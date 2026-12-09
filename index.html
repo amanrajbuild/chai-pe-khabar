@@ -67,12 +67,24 @@ a{color:var(--ink);text-underline-offset:3px}
 /* masthead */
 .mast{background:var(--accent);color:var(--on-accent)}
 .mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:end;padding-block:26px 24px}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .mast h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,12.5vw,92px);line-height:.92;letter-spacing:-.035em;margin:10px 0 14px;text-wrap:balance}
 .mast p{margin:0;max-width:46ch;font-weight:500}
 .mast .stamp{margin-top:12px;font-size:13px;font-weight:700}
-.mast .wrap{position:relative}
-.mtools{position:absolute;top:14px;right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px}
+.mtop{grid-column:1/-1;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mtools{flex:none;display:flex;gap:8px}
+.mast .mtop .datebtn{margin-top:0;height:36px;padding:0 12px 0 14px;gap:8px;white-space:nowrap;min-width:0;font-size:13px;line-height:1}
+.mtop{align-items:center}
+#stamptxt{overflow:hidden;text-overflow:ellipsis}
+.mtop .datebtn .upd{margin-left:4px}
+@media (max-width:380px){
+  .mast .mtop .datebtn{font-size:12px;padding:0 9px 0 11px;gap:5px}
+  .mtop .datebtn .upd{font-size:10px;margin-left:3px}
+  .mtop{gap:6px}.mtools{gap:6px}
+  .mtop .uw{display:none}
+}
+@media (max-width:330px){ .mtop .datebtn .upd{display:none} }
+@media (max-width:440px){ .mtop:has(#installbtn:not([hidden])) .uw{display:none} }
+@media (max-width:380px){ .mtop:has(#installbtn:not([hidden])) .datebtn .upd{display:none} }
 .mbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:2px solid var(--on-accent);background:transparent;color:var(--on-accent);font:700 13px/1 var(--font-body);cursor:pointer}
 .mbtn svg{width:18px;height:18px}
 .mbtn:hover{background:color-mix(in srgb,var(--on-accent) 10%,transparent)}
@@ -286,12 +298,10 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 
 <header class="mast">
   <div class="wrap">
+    <div class="mtop"><button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mtools"><button type="button" class="mbtn" id="installbtn" aria-label="Install app" title="Install app" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="mbtn" id="searchbtn" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div></div>
     <div>
-      <div class="mtools"><button type="button" class="mbtn" id="installbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Install</button><button type="button" class="mbtn" id="searchbtn" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div>
-      <div class="eyebrow" id="eyebrow">Aaj ka edition</div>
       <h1>Chai Pe Khabar</h1>
       <p>Politics, paisa aur cricket, bina bhaari bhaari shabdon ke. Jahan koi mushkil word aaye, uske neeche 'Difficult words' khol lena.</p>
-      <button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <svg class="cup" viewBox="0 0 120 130" aria-hidden="true">
       <path class="steam" d="M40 38c-8-8 8-14 0-24"/>
@@ -490,7 +500,9 @@ function setStamp(E){
   var el=document.getElementById('stamptxt');
   if(!E.date){ el.textContent=E.stamp||''; return; }
   var t=new Date(utcOf(E.date)), u=updTime(E);
-  el.innerHTML=DAYS[t.getUTCDay()]+', '+longDate(E.date)+(u?'<small class="upd">(Last updated '+u+' IST)</small>':'');
+  el.innerHTML=DAYS[t.getUTCDay()].slice(0,3)+', '+t.getUTCDate()+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()+(u?'<small class="upd">(<span class="uw">Updated </span>'+u+')</small>':'');
+  var full=DAYS[t.getUTCDay()]+', '+longDate(E.date)+(u?', last updated '+u+' IST':'');
+  var btn=document.getElementById('stamp'); btn.title=full; btn.setAttribute('aria-label',full+'. Tap to see other days.');
 }
 function chipLabel(iso){ var t=new Date(utcOf(iso)); return DAYS[t.getUTCDay()].slice(0,3)+', '+t.getUTCDate()+' '+MON[t.getUTCMonth()]; }
 function allDates(){
@@ -506,7 +518,6 @@ function show(data,iso){
   var E=data.EDITION||{}, S=data.STORIES, D=data.DIGEST; CUR=S;
   setStamp(E);
   var en=document.getElementById('ednote'); if(en) en.textContent=E.note||'';
-  document.getElementById('eyebrow').textContent=viewing?'Purana edition':'Aaj ka edition';
   feed.innerHTML = ORDER.map(function(k){
     var list=S.filter(function(s){return s.cat===k;});
     return '<section class="cat" id="sec-'+k+'" data-cat="'+k+'"><div class="wrap"><header class="cat-head"><span class="sw"></span><h2>'+CATS[k].name+'</h2><p>'+CATS[k].sub+' · '+list.length+' khabrein</p></header>'+list.map(card).join('')+'</div></section>';
