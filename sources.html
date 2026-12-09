@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<title>Source Trust Ratings</title>
+<meta name="description" content="How much can you trust the sources behind Chai Pe Khabar? Scores, fact-check ratings and reader trust for each outlet.">
+<meta name="theme-color" content="#FFB400">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<script>try{var t=localStorage.getItem('cpk-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@700&display=swap">
+<style>
+:root{
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F3F2FA; --surface:#FFFFFF; --surface-2:#ECEAF7;
+  --ink:#1A1738; --ink-2:#4A466E; --line:#D8D5EB;
+  --accent:#FFB400; --on-accent:#1A1738;
+  --good:#0A7F5F; --bad:#CF2F48; --mid:#B86A00;
+  --shadow:0 1px 0 rgba(26,23,56,.05),0 10px 26px -14px rgba(26,23,56,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#100E26; --surface:#1B1840; --surface-2:#25215A;
+    --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A;
+    --good:#3DDBA6; --bad:#FF7088; --mid:#FFB02E;
+    --shadow:0 12px 28px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#100E26; --surface:#1B1840; --surface-2:#25215A;
+  --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A;
+  --good:#3DDBA6; --bad:#FF7088; --mid:#FFB02E;
+  --shadow:0 12px 28px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body)}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.mast{background:var(--accent);color:var(--on-accent);padding-block:18px 26px}
+.back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:var(--on-accent);color:var(--accent);font:700 13px/1 var(--font-body);text-decoration:none}
+.mast h1{font:800 clamp(30px,8vw,46px)/1.02 var(--font-display);letter-spacing:-.02em;margin:18px 0 8px}
+.mast .tag{font:700 clamp(24px,6.4vw,30px)/1.1 "Caveat",cursive;margin:0}
+section{padding-block:22px 4px}
+h2{font:800 22px/1.2 var(--font-display);margin:0 0 12px;letter-spacing:-.01em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.scale{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.scale li{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;font-size:14.5px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:5px 10px;border-radius:999px;font:800 13px/1 var(--font-body);color:#fff}
+.p5{background:var(--good)}.p4{background:#2F6FD6}.p3{background:var(--mid)}.pw{background:var(--bad)}.po{background:var(--ink);color:var(--bg)}
+:root[data-theme="dark"] .p4{background:#5B8BFF}
+.two{display:grid;gap:12px;margin-top:14px;font-size:14.5px;color:var(--ink-2)}
+.two b{color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 13.5px/1 var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:12px}
+.sc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.sc-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sc h3{font:800 19px/1.2 var(--font-display);margin:0}
+.sc .type{margin:3px 0 0;font-size:13px;color:var(--ink-2)}
+.score{flex:none;text-align:right;font-family:var(--font-display)}
+.score b{font-size:30px;line-height:1;font-weight:800}
+.score span{font-size:14px;color:var(--ink-2);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--surface-2);margin:10px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.nums div{background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.nums dt{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.nums dd{margin:2px 0 0;font-weight:700;font-size:15px}
+.why{margin:0 0 8px;font-size:14.5px}
+.visit{font-size:13px;font-weight:700;color:var(--ink-2)}
+.foot{padding-block:28px 48px;color:var(--ink-2);font-size:13.5px}
+.foot p{margin:0 0 10px}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="back" href="./">&larr; Back to the news</a>
+    <h1>How much can you trust our sources?</h1>
+    <p class="tag">jitna bharosa, utna score.</p>
+  </div>
+</header>
+
+<main>
+  <section><div class="wrap">
+    <h2>How to read the score</h2>
+    <div class="panel">
+      <ul class="scale">
+        <li><span class="pill p5">5</span><span>Very reliable. One check is enough.</span></li>
+        <li><span class="pill p4">4 &ndash; 4.5</span><span>Reliable. Double-check the numbers.</span></li>
+        <li><span class="pill p3">3 &ndash; 3.5</span><span>Use only with a second source.</span></li>
+        <li><span class="pill po">Official</span><span>Government channel. Correct about what was said, but not independent.</span></li>
+      </ul>
+      <div class="two">
+        <div><b>Fact-check rating</b> comes from Media Bias/Fact Check, a US site that rates how factual each outlet&rsquo;s reporting is.</div>
+        <div><b>Trust in India survey</b> is the share of Indians who trust that brand (Reuters Institute, 2026). It covers English-speaking online readers, so treat it as a rough guide.</div>
+        <div>Our score mixes both with how much original reporting the outlet does. Sometimes they disagree, and we show both so you can decide.</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Fact check on every story</h2>
+    <div class="panel">
+      <ul class="scale">
+        <li><span class="pill p5">Strong</span><span>2 or more outlets, and at least one scores 4.5 or more.</span></li>
+        <li><span class="pill p4">Good</span><span>2 or more outlets, at least one from this list.</span></li>
+        <li><span class="pill p3">Fair</span><span>Just one outlet from this list, or several that aren&rsquo;t on it.</span></li>
+        <li><span class="pill pw">Weak</span><span>One outlet, not on this list. Read it with care.</span></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>All 20 sources</h2>
+    <div class="chips" id="chips" role="group" aria-label="Filter by section"></div>
+    <div class="list" id="list"></div>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p id="checked"></p>
+  <p id="refs"></p>
+</div></footer>
+
+<script src="data/sources.js"></script>
+<script>
+(function(){
+  var S=window.SOURCES||[];
+  var SECS=[['all','All'],['india','India'],['duniya','World'],['paisa','Business'],['tech','Tech'],['khel','Sports']];
+  function cls(t){ return t==='official'?'po':t>=5?'p5':t>=4?'p4':'p3'; }
+  function col(t){ return t==='official'?'var(--ink)':t>=5?'var(--good)':t>=4?'#2F6FD6':'var(--mid)'; }
+  function card(o){
+    var score=o.trust==='official'?'<span class="pill po">Official</span>':'<b>'+o.trust+'</b><span>/5</span>';
+    var w=o.trust==='official'?100:(o.trust/5*100);
+    return '<article class="sc"><div class="sc-top"><div><h3>'+o.name+'</h3><p class="type">'+o.type+' &middot; Best for: '+o.best+'</p></div><div class="score">'+score+'</div></div>'+
+      '<div class="bar" aria-hidden="true"><i style="width:'+w+'%;background:'+col(o.trust)+'"></i></div>'+
+      '<dl class="nums"><div><dt>Fact-check rating</dt><dd>'+(o.mbfc||'Not rated yet')+'</dd></div><div><dt>Trust in India survey</dt><dd>'+(o.people||'Not in survey')+'</dd></div></dl>'+
+      '<p class="why">'+o.why+'</p><a class="visit" href="'+o.url+'" target="_blank" rel="noopener noreferrer">Visit site &#8599;</a></article>';
+  }
+  var cur='all';
+  function render(){
+    var items=S.filter(function(o){ return cur==='all'||o.secs.indexOf(cur)>-1; });
+    document.getElementById('list').innerHTML=items.map(card).join('');
+    document.getElementById('chips').innerHTML=SECS.map(function(s){ return '<button type="button" class="chip" data-k="'+s[0]+'" aria-pressed="'+(s[0]===cur)+'">'+s[1]+'</button>'; }).join('');
+  }
+  document.getElementById('chips').addEventListener('click',function(e){ var b=e.target.closest('[data-k]'); if(!b) return; cur=b.getAttribute('data-k'); render(); });
+  render();
+  document.getElementById('checked').textContent='Ratings last checked: '+(window.SOURCES_CHECKED||'')+'. Outlets change, so we re-check these from time to time.';
+  document.getElementById('refs').innerHTML='Where the numbers come from: '+(window.SOURCE_REFS||[]).map(function(r){ return '<a href="'+r[1]+'" target="_blank" rel="noopener noreferrer">'+r[0]+'</a>'; }).join(' &middot; ');
+})();
+</script>
+</body>
+</html>

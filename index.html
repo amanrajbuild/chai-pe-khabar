@@ -179,6 +179,14 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .share svg{width:15px;height:15px}
 .share:hover{border-color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;box-shadow:var(--shadow)}
+.fc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;padding:9px 12px;border-radius:12px;background:var(--surface-2);font-size:13px;color:var(--ink-2)}
+.fc .fc-k{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;color:var(--ink)}
+.fc .lvl{padding:3px 10px;border-radius:999px;font-weight:800;font-size:12.5px;color:#fff}
+.fc-strong .lvl{background:var(--good)}.fc-good .lvl{background:#2F6FD6}.fc-fair .lvl{background:#B86A00}.fc-weak .lvl{background:var(--bad)}
+:root[data-theme="dark"] .fc-good .lvl{background:#5B8BFF}
+.fc a{margin-left:auto;font-weight:700;color:var(--ink);white-space:nowrap}
+.tb{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--ink);font-size:11px;font-weight:800;text-decoration:none;vertical-align:1px}
+.tb.nr{color:var(--ink-2);font-weight:600}
 .one{padding:2px 9px;border-radius:999px;border:1px dashed var(--ink-2);font-size:12px}
 
 /* graphics */
@@ -370,12 +378,14 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 
 <footer class="foot">
   <div class="wrap">
+    <p><a href="sources.html"><b>How much can you trust our sources? &rarr;</b></a></p>
     <p id="ednote">Ye pehla version hai. Khabrein 1 aur 2 December 2026 ke sources se hain, 2 December ki shaam tak ki. Jis khabar pe 'Ek hi source' likha hai, wo sirf ek jagah mili, toh usse thoda sambhal ke padhna.</p>
     <p>Asli photos ki jagah har khabar ke liye original graphics banaye hain. Naksha ya chitra jahan 'schematic' likha hai, wo sirf samajhne ke liye hai, scale pe nahi.</p>
   </div>
 </footer>
 <noscript><div class="wrap"><p>Ye page dekhne ke liye JavaScript chalu karna padega.</p></div></noscript>
 
+<script src="data/sources.js"></script>
 <script src="data/stories.js"></script>
 <script src="data/archive/index.js"></script>
 <script>
@@ -493,6 +503,35 @@ function vStrait(v){
 var RENDER={bars:vBars,meter:vMeter,diverge:vDiverge,facts:vFacts,timeline:vTimeline,ring:vRing,toggles:vToggles,pizza:vPizza,strait:vStrait};
 
 function hl(t){ return String(t).replace(/\*\*(.+?)\*\*/g,'<strong class="hl">$1</strong>'); }
+function wordCount(s){
+  var txt=[s.h,s.gist||''].concat(s.parts.filter(function(p){return typeof p==='string';})).join(' ').replace(/\*\*/g,'');
+  return txt.split(/\s+/).filter(Boolean).length;
+}
+function matchSource(x){
+  var L=window.SOURCES||[], host='';
+  try{ host=new URL(x[1]).hostname.replace(/^www\./,''); }catch(e){}
+  for(var i=0;i<L.length;i++){
+    var o=L[i];
+    if(o.domains.some(function(d){ return host===d || host.slice(-d.length-1)==='.'+d; })) return o;
+    if(o.labels.some(function(l){ return new RegExp('(^|[^A-Za-z])'+l.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^A-Za-z]|$)').test(x[0]); })) return o;
+  }
+  return null;
+}
+function tnum(o){ return o.trust==='official'?4:o.trust; }
+function factCheck(s){
+  var hosts={}, rated={}, best=null;
+  s.src.forEach(function(x){
+    try{ hosts[new URL(x[1]).hostname.replace(/^www\./,'')]=1; }catch(e){}
+    var o=matchSource(x); if(o){ rated[o.id]=o; if(!best||tnum(o)>tnum(best)) best=o; }
+  });
+  var n=Object.keys(hosts).length, r=Object.keys(rated).length, b=best?tnum(best):0, lvl;
+  if(n>=2 && b>=4.5) lvl=['strong','Strong'];
+  else if(n>=2 && r>0) lvl=['good','Good'];
+  else if(n>=2 || r>0) lvl=['fair','Fair'];
+  else lvl=['weak','Weak'];
+  var detail=n+(n===1?' outlet':' outlets')+' \u00b7 '+(best?'best: '+best.name.split(' (')[0]+' '+(best.trust==='official'?'(official)':best.trust+'/5'):'none from our trusted list');
+  return '<div class="fc fc-'+lvl[0]+'"><span class="fc-k">Fact check</span><span class="lvl">'+lvl[1]+'</span><span>'+detail+'</span><a href="sources.html">How we rate &rarr;</a></div>';
+}
 function readMins(s){
   var txt=[s.h,s.gist||''].concat(s.parts.filter(function(p){return typeof p==='string';})).join(' ').replace(/\*\*/g,'');
   var w=txt.split(/\s+/).filter(Boolean).length, v=s.parts.filter(function(p){return typeof p!=='string';}).length;
@@ -510,8 +549,8 @@ function card(s){
   var gist = s.gist ? '<div class="gist"><b>Seedhi baat</b>'+hl(s.gist)+'</div>' : '';
   var note = s.note ? '<p class="note">'+s.note+'</p>' : '';
   var jargon = s.jargon && s.jargon.length ? '<details class="jargon"><summary>Difficult words ('+s.jargon.length+')</summary><dl>'+s.jargon.map(function(j){return '<dt>'+j[0]+'</dt><dd>'+j[1]+'</dd>';}).join('')+'</dl></details>' : '';
-  var src = '<div class="src"><span>Source:</span>'+s.src.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>';}).join('')+(s.src.length===1?'<span class="one">Ek hi source</span>':'')+'<button type="button" class="share" data-share="'+s.id+'">'+SHARE_ICO+'Share</button></div>';
-  return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+(s.update?'<span class="upd-tag">Update</span>':'')+tone+'<span class="rt">'+readMins(s)+' min read</span>'+(CAN_SPEAK?'<button type="button" class="listen" data-listen="'+s.id+'" aria-pressed="false">'+LISTEN_ICO+'<span>Listen</span></button>':'')+'</div><h3>'+s.h+'</h3>'+note+parts+gist+jargon+src+'</article>';
+  var src = factCheck(s)+'<div class="src"><span>Source:</span>'+s.src.map(function(x){var o=matchSource(x);return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>'+(o?'<a class="tb" href="sources.html" title="Our trust score for '+o.name+'">'+(o.trust==='official'?'Official':o.trust+'/5')+'</a>':'<span class="tb nr" title="Not on our trusted list">not rated</span>');}).join('')+(s.src.length===1?'<span class="one">Ek hi source</span>':'')+'<button type="button" class="share" data-share="'+s.id+'">'+SHARE_ICO+'Share</button></div>';
+  return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+(s.update?'<span class="upd-tag">Update</span>':'')+tone+'<span class="rt">'+wordCount(s)+' words \u00b7 '+readMins(s)+' min read</span>'+(CAN_SPEAK?'<button type="button" class="listen" data-listen="'+s.id+'" aria-pressed="false">'+LISTEN_ICO+'<span>Listen</span></button>':'')+'</div><h3>'+s.h+'</h3>'+note+parts+gist+jargon+src+'</article>';
 }
 
 /* ---------- build page ---------- */
