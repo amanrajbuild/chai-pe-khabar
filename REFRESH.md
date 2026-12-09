@@ -63,6 +63,23 @@ A story:
 | `note` | string, optional | dashed caution box |
 | `update` | bool, optional | `true` when the story continues one from the previous edition (shows an "Update" tag). Leave it out for fresh stories. |
 
+Stories mode (`card`, optional): about 10 stories a day get a `card` object and show up in the full-screen "Aaj ki stories" swipe mode. `n` sets the order (1 first). Every fact in a card must come from the story itself. Pick the style that fits the news:
+
+| style | use for | fields |
+|---|---|---|
+| `colour` | big India / politics story with a vote or count | `big`, `label`, `bar:{a,b,al,bl,need?,needl?}`, `points[]`, `guess?` |
+| `poster` | sad or tragic news (`mood:'serious'`). No games, no jokes | `big` (a number in the headline to colour), `lines[]` |
+| `number` | one key figure (economy, forecast) | `big`, `label`, `points[]`, `example?`, `guess?` |
+| `qa` | world news that needs context | `qa:[[question, answer], ...]` (3 to 4) |
+| `chat` | tech or company drama told like a chat | `chat:[['c'|'u', text], ...]` (c = Chai, u = reader) |
+| `bill` | IPOs, results, lists of money things | `title`, `rows:[[label, value]]`, `total:[label, value]`, `foot` (must say "Ye investment advice nahi hai" for money tips) |
+| `cinema` | serious world events, attacks | `place`, `stats:[[number, label]]`, `line` |
+| `deck` | sports match or head-to-head | `vs:[[name, score],[name, score]]`, `lines[]`, `guess?` |
+| `board` | market close | `rows:[[name, value or '', change, 'up'|'down']]`, `note`, `guess?` |
+| `quote` | a striking quote from a public figure | `quote` (exact words from the source), `by`, `ctx`, `more?` |
+
+`guess` = `{q, o:[3 options], a: index of the right one}`. The right answer must be the story's real number; the other two plainly wrong but believable. Never put a guess on a `poster` or `cinema` card. Keep politics neutral in every style.
+
 Visual parts (`{type: ..., cap: 'caption'}`):
 
 - `bars`: `items:[{l,v,t}]` label, number, text shown.

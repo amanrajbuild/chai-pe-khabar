@@ -43,7 +43,7 @@ var U = {
 
 var STORIES = [
 /* ---------------- INDIA ---------------- */
-{id:'odisha-hooch',cat:'india',hero:true,mood:'serious',day:'3-9 Dec',
+{id:'odisha-hooch',card:{"style": "poster", "big": "42", "lines": ["76 log abhi bhi hospital mein hain (7 Dec tak)", "BJD ne aaj bandh bulaya, Excise Minister ka resignation maanga", "Sarkar ka jawab sources mein nahi tha"], "n": 2},cat:'india',hero:true,mood:'serious',day:'3-9 Dec',
  h:`Odisha ke Balasore mein zehreeli sharab se 42 maut, aaj BJD ka bandh`,
  parts:[
   `Odisha ke Balasore district ke Simulia ilaake mein 3 December ke aas-paas spurious (nakli ya zehreeli) sharab peene se logon ki maut ki khabar hai. PTI ki report (Deccan Chronicle mein, 7 December) ke mutabiq **maut ka aankda 42 tak pahunch gaya**. Inme se 37 log alag-alag aspataalon mein ilaaj ke dauran guzre aur 5 ne apne gaon mein sharab peene ke baad jaan gawayi. Ye aankda 7 December ka hai, aaj tak badla ho sakta hai.`,
@@ -64,7 +64,7 @@ var STORIES = [
  note:`Aankde 7 December ke PTI report ke hain. Aaj ka taaza toll alag ho sakta hai.`,
  src:[['Deccan Chronicle (PTI), 7 Dec',U.dc],['UNI, 7 Dec',U.uniOd],['UNI digest, 9 Dec',U.uniDig]]},
 
-{id:'delimitation-passed',cat:'india',update:true,day:'1-3 Dec',
+{id:'delimitation-passed',card:{"style": "colour", "big": "177–65", "label": "Rajya Sabha ka vote", "bar": {"a": 177, "b": 65, "al": "haan", "bl": "na", "need": 162, "needl": "two-thirds ke liye ~162"}, "guess": {"q": "Rajya Sabha mein kitne vote \"haan\" mein pade?", "o": ["132", "177", "212"], "a": 1}, "points": ["Lok Sabha seats 850 tak ja sakti hain", "33% seats women ke liye", "States ki haan chahiye ya nahi, sources mein farq hai"], "n": 1},cat:'india',update:true,day:'1-3 Dec',
  h:`Delimitation bills Parliament se pass: Rajya Sabha mein 177 vs 65`,
  parts:[
   `Pichli edition mein ye bill Rajya Sabha mein atka tha. Ab teen sources kehte hain ki 3 December ko **Rajya Sabha ne delimitation package pass kar diya**: **177 vote favour mein, 65 against**, koi abstain nahi. Lok Sabha ye package 1 December ko pass kar chuka tha.`,
@@ -141,7 +141,7 @@ var STORIES = [
  src:[['CareerIndia bulletin, 9 Dec',U.career]]},
 
 /* ---------------- DUNIYA ---------------- */
-{id:'afd-saxony',cat:'duniya',hero:false,day:'8-9 Dec',
+{id:'afd-saxony',card:{"style": "quote", "quote": "Profound turning point.", "by": "Chancellor Friedrich Merz", "ctx": "Saxony-Anhalt mein AfD ke Ulrich Siegmund premier chune gaye. WW2 ke baad pehli baar koi far-right party Germany ke kisi state mein sarkar chala rahi hai.", "more": "German intelligence AfD ko \"suspected extremist\" maanti hai. AfD ye label nahi maanti.", "n": 10},cat:'duniya',hero:false,day:'8-9 Dec',
  h:`Germany: Saxony-Anhalt mein AfD ka premier, WW2 ke baad pehli baar`,
  parts:[
   `10 Things ke mutabiq Saxony-Anhalt ki state assembly ne Tuesday ko **AfD ke Ulrich Siegmund (36) ko premier chuna**. Secret ballot mein doosri parties ke paanch members ne bhi unhe vote diya. September ke state election mein AfD ko 43.8% vote mile the. Euronews ki headline ke mutabiq ye **pehli baar hai jab WW2 ke baad koi far-right party** Germany ke kisi state mein sarkar chala rahi hai.`,
@@ -151,7 +151,7 @@ var STORIES = [
  jargon:[['Premier','Jarman state ka mukhya (CM jaisa).'],['Far-right','Bahut zyada rashtravadi, aksar immigration-virodhi raajneeti.']],
  src:[['10 Things, 9 Dec',U.t10],['Euronews, 9 Dec',U.euro]]},
 
-{id:'houthi-riyadh',cat:'duniya',day:'9 Dec',
+{id:'houthi-riyadh',card:{"style": "cinema", "place": "RIYADH · WEDNESDAY", "stats": [["13", "ghayal"], ["3rd", "hamla, ek hafte mein"]], "line": "Ghayal logon mein 6 foreigners hain. Houthi spokesman ne hamle se pehle evacuation ki apeal ki thi.", "n": 8},cat:'duniya',day:'9 Dec',
  h:`Riyadh ke Kingdom Tower pe Houthi missile hamla, 13 ghayal`,
  parts:[
   `Saudi Civil Defence ke hawale se 10 Things likhta hai ki Houthi ne Wednesday ko **Riyadh ke Kingdom Tower pe hamla kiya**, jisme **13 log ghayal hue**, chhah videshi. Al Jazeera ki headline bhi yehi aankda deti hai. Houthi military spokesman Yahya Saree ne hamle se pehle evacuation ki apeal ki thi.`,
@@ -160,7 +160,7 @@ var STORIES = [
  jargon:[['Houthi','Yemen ka armed group jo Saudi-led coalition se ladta hai.']],
  src:[['10 Things, 9 Dec',U.t10],['Al Jazeera (headline), 9 Dec',U.aj],['Euronews, 9 Dec',U.euro]]},
 
-{id:'iran-sanctions',cat:'duniya',update:true,day:'8-9 Dec',
+{id:'iran-sanctions',card:{"style": "qa", "qa": [["Kya hua?", "US ne Iran ka tel le jaane wali companies aur shipping network pe naye sanctions lagaye."], ["US kya keh raha hai?", "Treasury Secretary Bessent ka daawa hai ki Iran ki economy tezi se collapse ho rahi hai. Ye unka claim hai."], ["Kitna asar?", "US Treasury ke estimate mein March 2027 tak Iran ka output 25% gir sakta hai."], ["Aur Iran?", "Iran ke Foreign Ministry ne in steps ko \"crime against humanity\" kaha."]], "n": 3},cat:'duniya',update:true,day:'8-9 Dec',
  h:`US ne Iran pe naye sanctions lagaye, Bessent ka 'economic collapse' ka daawa`,
  parts:[
   `10 Things (Reuters aur CNBC ke hawale se) ke mutabiq US Treasury Secretary Scott Bessent ne Tuesday ko kaha ki **Iran ki arthvyavastha ka collapse tez ho raha hai**, jab US ne Iranian tel dhone wale companies aur shipping facilitators ke network pe sanctions lagaye. Bessent ka daawa hai ki Iran ab tel export nahi kar sakta. **Ye unka claim hai**.`,
@@ -197,7 +197,7 @@ var STORIES = [
  src:[['10 Things, 9 Dec',U.t10]]},
 
 /* ---------------- PAISA ---------------- */
-{id:'markets-close',cat:'paisa',day:'9 Dec',
+{id:'markets-close',card:{"style": "board", "rows": [["SENSEX", "84,512", "+0.13%", "up"], ["NIFTY 50", "25,963", "+0.11%", "up"], ["NIFTY IT", "", "+1.41%", "up"], ["PSU BANK", "", "+1.36%", "up"], ["NIFTY FMCG", "", "−0.83%", "down"]], "note": "Din bhar upar-neeche ke baad market halka upar band hua. Ab sab US Fed ke faisle ka intezaar kar rahe hain, result pending.", "guess": {"q": "Sensex aaj kitne point upar band hua?", "o": ["+15", "+105", "+850"], "a": 1}, "n": 4},cat:'paisa',day:'9 Dec',
  h:`Sensex 105 point upar band, Nifty 25,963 pe, sabki nazar US Fed pe`,
  parts:[
   `NationPress ke mutabiq **Sensex 105.51 point (0.13%) badhkar 84,512.45 pe band hua**. Kotak Neo ke closing bell mein Sensex 84,507.89 hai, yaani 4-5 point ka farq. Dono ka matlab lagbhag ek hi hai: halka upar. **Nifty 50 dono jagah 25,963.35 pe band hua**, 28 point (0.11%) upar.`,
@@ -228,7 +228,7 @@ var STORIES = [
  jargon:[['Brent','Duniya bhar mein tel ka sabse jaana-mana benchmark daam.'],['MCX','India ka commodity exchange, jahan gold-silver ke futures chalte hain.']],
  src:[['Kotak Neo, 9 Dec',U.kotak],['NationPress, 9 Dec',U.nation]]},
 
-{id:'ipo-watch',cat:'paisa',day:'9 Dec',
+{id:'ipo-watch',card:{"style": "bill", "title": "IPO ka din", "rows": [["Aaj khule", "InCred Holdings, Veritas Finance"], ["Doosra din", "Mehta Hitech, Milestone Gears, Mother Agri Food"], ["Aakhri din", "4 IPO"], ["Listing", "Monomark Engineering, Swara Baby Products"], ["GMP andaza", "Monomark ~19.6%, Swara ~1.2%"]], "total": ["Aaj khule", "2 naye IPO"], "foot": "GMP sirf andaza hai. Ye investment advice nahi hai.", "n": 7},cat:'paisa',day:'9 Dec',
  h:`IPO ka din: InCred Holdings aur Veritas Finance khule, do listing`,
  parts:[
   `Ek hi source (Business Standard live blog, subah 10 baje tak) ke mutabiq 9 December ko **InCred Holdings aur Veritas Finance** ke IPO subscription ke liye khule. Mehta Hitech Industries, Milestone Gears aur Mother Agri Food ka doosra din tha. Gujarat Victory Forging, Cloud Interiors, Yogiraj Powertech aur Shreyas Fabtech ka aakhri din.`,
@@ -246,7 +246,7 @@ var STORIES = [
  note:`Ek source, sirf ek line. Company ka bayan khud padh lena.`,
  src:[['Business Standard live blog, 9 Dec',U.bs]]},
 
-{id:'adb-forecast',cat:'paisa',day:'9 Dec',
+{id:'adb-forecast',card:{"style": "number", "big": "7.1%", "label": "FY27 GDP growth forecast", "guess": {"q": "ADB ne India ka FY27 growth forecast kitna kiya?", "o": ["5.2%", "7.1%", "9.4%"], "a": 1}, "points": ["ADB ne forecast badhaya", "Mehngai ke risk ki taraf ishara kiya", "Pichla forecast kitna tha, source mein nahi tha"], "example": "GDP growth matlab desh ki kul kamaai saal bhar mein kitni badhi.", "n": 9},cat:'paisa',day:'9 Dec',
  h:`ADB ne India ka FY27 growth forecast 7.1% kiya, mehngai pe chetavani`,
  parts:[
   `Ek hi source (UNI ke 2 baje ke digest ka teaser) ke mutabiq ADB ne India ka **FY27 GDP growth forecast badhakar 7.1% kiya** aur inflation ke jokhim ki taraf ishara kiya. Digest paywall ke peeche hai, isliye pichhla forecast kitna tha, ya kya jokhim bataye gaye, ye mujhe nahi mila. Ye bhi teaser mein tha ki banks **Rs 500 tak ke payments pe SMS alert** January 2027 se band karenge, par detail nahi mili, isliye us pe likha nahi.`
@@ -256,7 +256,7 @@ var STORIES = [
  src:[['UNI digest, 9 Dec',U.uniDig]]},
 
 /* ---------------- TECH ---------------- */
-{id:'nvidia-huang',cat:'tech',day:'27 Nov-4 Dec',
+{id:'nvidia-huang',card:{"style": "chat", "chat": [["c", "Nvidia mein drama khatam?"], ["c", "Board ne sab ki ek rai se Jensen Huang ko dobara CEO, president aur director bana diya."], ["u", "Toh sab theek ho gaya?"], ["c", "Poora nahi. Nvidia apni quarterly 10-Q filing ki deadline miss karega, aur share us din 7.8% gira."], ["c", "Board ki jaanch abhi chal rahi hai."]], "n": 5},cat:'tech',day:'27 Nov-4 Dec',
  h:`Nvidia: Jensen Huang CEO ke roop mein wapas, par 10-Q mein deri`,
  parts:[
   `TechRepublic (27 Nov) ke mutabiq Nvidia ke board ne **Jensen Huang ko CEO, president aur director ke roop mein ek-mat se bahal kiya**. Page ke mutabiq ye US adhikariyon, nivesh karne walon aur tech leaders ki lobbying ke baad hua. Foreign intelligence ke dwara targeting ki ek swatantra jaanch abhi khuli hai.`,
@@ -311,7 +311,7 @@ var STORIES = [
  src:[['Techmeme, 4 Dec',U.tm]]},
 
 /* ---------------- KHEL ---------------- */
-{id:'chess-wcc',cat:'khel',day:'8 Dec',
+{id:'chess-wcc',card:{"style": "deck", "vs": [["Gukesh", 5], ["Sindarov", 6]], "guess": {"q": "11 game ke baad score kya hai?", "o": ["Gukesh 6–5 aage", "Sindarov 6–5 aage", "6–6 barabar"], "a": 1}, "lines": ["Gukesh ne game 11 jeeta", "14 game ka match, 3 game baaki", "Game 12 ka result pending"], "n": 6},cat:'khel',day:'8 Dec',
  h:`World Chess Championship: Gukesh ne game 11 jeeta, Sindarov ab bhi 6-5 se aage`,
  parts:[
   `NewsOnAir ke mutabiq Geneva mein **D Gukesh ne game 11 mein Javokhir Sindarov ko haraya**. 14 game ke match mein **Sindarov abhi bhi 6-5 se aage hai**. Game 10 draw raha tha, jab Sindarov 6-4 se aage tha.`,
