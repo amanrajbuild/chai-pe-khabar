@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chai Pe Khabar">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>try{var t=localStorage.getItem('cpk-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>try{var t=localStorage.getItem('cpk-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var z=localStorage.getItem('cpk-size');if(z==='l'||z==='xl')document.documentElement.setAttribute('data-size',z);}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
 <style>
@@ -83,8 +83,36 @@ a{color:var(--ink);text-underline-offset:3px}
   .mtop .uw{display:none}
 }
 @media (max-width:330px){ .mtop .datebtn .upd{display:none} }
-@media (max-width:440px){ .mtop:has(#installbtn:not([hidden])) .uw{display:none} }
-@media (max-width:380px){ .mtop:has(#installbtn:not([hidden])) .datebtn .upd{display:none} }
+@media (max-width:440px){ .mtop .uw{display:none} }
+@media (max-width:380px){ .mtop .datebtn .upd{display:none} }
+.mbtn.aa{font:800 15px/1 var(--font-display);letter-spacing:-.02em}
+.instbar{background:var(--surface-2);border-bottom:1px solid var(--line);padding-block:8px;font-size:14px;font-weight:600}
+.instbar .wrap{display:flex;align-items:center;gap:10px}
+.instbar span{flex:1;min-width:0}
+/* text size */
+:root[data-size="l"] .card p,:root[data-size="l"] .gist{font-size:18.5px}
+:root[data-size="l"] .dg .tx{font-size:18px}
+:root[data-size="l"] .note,:root[data-size="l"] .jargon dt,:root[data-size="l"] .jargon dd,:root[data-size="l"] details.jargon summary{font-size:16px}
+:root[data-size="l"] .viz figcaption{font-size:15px}
+:root[data-size="l"] .card h3{font-size:clamp(24px,6vw,31px)}
+:root[data-size="xl"] .card p,:root[data-size="xl"] .gist{font-size:21px;line-height:1.55}
+:root[data-size="xl"] .dg .tx{font-size:20px}
+:root[data-size="xl"] .note,:root[data-size="xl"] .jargon dt,:root[data-size="xl"] .jargon dd,:root[data-size="xl"] details.jargon summary{font-size:18px}
+:root[data-size="xl"] .viz figcaption{font-size:16.5px}
+:root[data-size="xl"] .card h3{font-size:clamp(26px,6.8vw,34px)}
+/* listen */
+.listen{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:6px 12px;font:700 12.5px/1 var(--font-body);letter-spacing:0;text-transform:none;cursor:pointer}
+.listen svg{width:14px;height:14px}
+.listen[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card.speaking{box-shadow:0 0 0 3px var(--accent)}
+/* short mode */
+.short-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.short-row b{display:block;font-size:14px}
+.short-row small{display:block;font-size:12.5px;color:var(--ink-2)}
+.sw-btn{flex:none;position:relative;width:52px;height:30px;border-radius:999px;border:0;background:var(--line);cursor:pointer;transition:background .2s}
+.sw-btn i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw-btn[aria-checked="true"]{background:var(--ink)}
+.sw-btn[aria-checked="true"] i{transform:translateX(22px)}
 .mbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:2px solid var(--on-accent);background:transparent;color:var(--on-accent);font:700 13px/1 var(--font-body);cursor:pointer}
 .mbtn svg{width:18px;height:18px}
 .mbtn:hover{background:color-mix(in srgb,var(--on-accent) 10%,transparent)}
@@ -298,7 +326,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 
 <header class="mast">
   <div class="wrap">
-    <div class="mtop"><button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mtools"><button type="button" class="mbtn" id="installbtn" aria-label="Install app" title="Install app" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="mbtn" id="searchbtn" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div></div>
+    <div class="mtop"><button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mtools"><button type="button" class="mbtn aa" id="sizebtn" aria-label="Text size: Normal" title="Text size">Aa</button><button type="button" class="mbtn" id="searchbtn" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div></div>
     <div>
       <h1>Chai Pe Khabar</h1>
       <p>Politics, paisa aur cricket, bina bhaari bhaari shabdon ke. Jahan koi mushkil word aaye, uske neeche 'Difficult words' khol lena.</p>
@@ -313,6 +341,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
     </svg>
   </div>
 </header>
+<div class="instbar" id="instbar" hidden><div class="wrap"><span>Add Chai Pe Khabar to your home screen</span><button type="button" class="arc-back" id="installbtn">Install</button><button type="button" class="sclose" id="instx" aria-label="Not now">&times;</button></div></div>
 
 <section class="dates" id="dates" hidden aria-label="Pichhle din ke edition"><div class="wrap"><p class="dates-h">Kaunsa din dekhna hai?</p><div class="chips" id="chips"></div></div></section>
 <section class="search" id="search" hidden aria-label="Search all editions"><div class="wrap">
@@ -326,6 +355,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
   <div class="wrap">
     <h2>Sirf 1 minute hai? Ye 5 padh lo</h2>
     <p class="sub">Tap a headline to read it.</p>
+    <div class="short-row"><div><b>Short mode</b><small>Show only these top 5 stories</small></div><button type="button" class="sw-btn" id="shortbtn" role="switch" aria-checked="false" aria-label="Short mode: only the top 5 stories"><i></i></button></div>
     <ol class="dg" id="dg"></ol>
   </div>
 </section>
@@ -464,6 +494,8 @@ function readMins(s){
   var w=txt.split(/\s+/).filter(Boolean).length, v=s.parts.filter(function(p){return typeof p!=='string';}).length;
   return Math.max(1,Math.round(w/180+v*0.25));
 }
+var CAN_SPEAK=!!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+var LISTEN_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 var SHARE_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4M6 12v7h12v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function card(s){
   var parts = s.parts.map(function(p){
@@ -475,7 +507,7 @@ function card(s){
   var note = s.note ? '<p class="note">'+s.note+'</p>' : '';
   var jargon = s.jargon && s.jargon.length ? '<details class="jargon"><summary>Difficult words ('+s.jargon.length+')</summary><dl>'+s.jargon.map(function(j){return '<dt>'+j[0]+'</dt><dd>'+j[1]+'</dd>';}).join('')+'</dl></details>' : '';
   var src = '<div class="src"><span>Source:</span>'+s.src.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>';}).join('')+(s.src.length===1?'<span class="one">Ek hi source</span>':'')+'<button type="button" class="share" data-share="'+s.id+'">'+SHARE_ICO+'Share</button></div>';
-  return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+(s.update?'<span class="upd-tag">Update</span>':'')+tone+'<span class="rt">'+readMins(s)+' min read</span></div><h3>'+s.h+'</h3>'+note+parts+gist+jargon+src+'</article>';
+  return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+(s.update?'<span class="upd-tag">Update</span>':'')+tone+'<span class="rt">'+readMins(s)+' min read</span>'+(CAN_SPEAK?'<button type="button" class="listen" data-listen="'+s.id+'" aria-pressed="false">'+LISTEN_ICO+'<span>Listen</span></button>':'')+'</div><h3>'+s.h+'</h3>'+note+parts+gist+jargon+src+'</article>';
 }
 
 /* ---------- build page ---------- */
@@ -518,7 +550,8 @@ function show(data,iso){
   var E=data.EDITION||{}, S=data.STORIES, D=data.DIGEST; CUR=S;
   setStamp(E);
   var en=document.getElementById('ednote'); if(en) en.textContent=E.note||'';
-  feed.innerHTML = ORDER.map(function(k){
+  document.getElementById('tabs').hidden=SHORT;
+  feed.innerHTML = SHORT ? shortFeed(S,D) : ORDER.map(function(k){
     var list=S.filter(function(s){return s.cat===k;});
     return '<section class="cat" id="sec-'+k+'" data-cat="'+k+'"><div class="wrap"><header class="cat-head"><span class="sw"></span><h2>'+CATS[k].name+'</h2><p>'+CATS[k].sub+' · '+list.length+' khabrein</p></header>'+list.map(card).join('')+'</div></section>';
   }).join('');
@@ -536,6 +569,25 @@ function show(data,iso){
 }
 
 /* ---------- behaviour ---------- */
+var SHORT=false;
+try{ SHORT=localStorage.getItem('cpk-short')==='1'; }catch(e){}
+function shortFeed(S,D){
+  var by={}; S.forEach(function(x){ by[x.id]=x; });
+  var list=D.map(function(d){ return by[d[0]]; }).filter(Boolean);
+  return '<section class="cat" id="sec-top"><div class="wrap"><header class="cat-head"><span class="sw" style="background:var(--accent)"></span><h2>Top 5</h2><p>Short mode on · turn it off to see all '+S.length+' stories</p></header>'+list.map(card).join('')+'</div></section>';
+}
+function setShort(on,save){
+  SHORT=on;
+  if(save){ try{ localStorage.setItem('cpk-short',on?'1':'0'); }catch(e){} }
+  var b=document.getElementById('shortbtn'); b.setAttribute('aria-checked',String(on));
+  stopSpeech();
+  show(viewing?(window.EDITIONS&&window.EDITIONS[viewing])||LATEST:LATEST, viewing);
+}
+function findStory(id){
+  var el=document.getElementById('s-'+id);
+  if(!el && SHORT && CUR.some(function(x){return x.id===id;})){ setShort(false,false); el=document.getElementById('s-'+id); }
+  return el;
+}
 function apply(k,scroll){
   Array.prototype.forEach.call(document.querySelectorAll('.cat'),function(sec){ sec.hidden = !(k==='sab' || sec.getAttribute('data-cat')===k); });
   document.getElementById('digest').hidden = (k!=='sab');
@@ -549,7 +601,7 @@ function route(scroll){
   var h=location.hash.slice(1);
   if(h.indexOf('s-')===0){
     apply('sab',false);
-    var el=document.getElementById(h);
+    var el=findStory(h.slice(2));
     if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); },60);
     return;
   }
@@ -685,14 +737,16 @@ paintThemeBtn();
 var deferredInstall=null;
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault(); deferredInstall=e;
-  document.getElementById('installbtn').hidden=false;
+  var x=false; try{ x=localStorage.getItem('cpk-inst-x')==='1'; }catch(err){}
+  if(!x) document.getElementById('instbar').hidden=false;
 });
 document.getElementById('installbtn').addEventListener('click',function(){
   if(!deferredInstall) return;
   deferredInstall.prompt();
-  deferredInstall.userChoice.then(function(){ deferredInstall=null; document.getElementById('installbtn').hidden=true; });
+  deferredInstall.userChoice.then(function(){ deferredInstall=null; document.getElementById('instbar').hidden=true; });
 });
-window.addEventListener('appinstalled',function(){ document.getElementById('installbtn').hidden=true; });
+window.addEventListener('appinstalled',function(){ document.getElementById('instbar').hidden=true; });
+document.getElementById('instx').addEventListener('click',function(){ document.getElementById('instbar').hidden=true; try{ localStorage.setItem('cpk-inst-x','1'); }catch(e){} });
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
@@ -764,10 +818,76 @@ document.getElementById('sres').addEventListener('click',function(e){
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(err){}
   goTo(d,true,function(){
     apply('sab',false);
-    var el=document.getElementById('s-'+id); if(!el) return;
+    var el=findStory(id); if(!el) return;
     setTimeout(function(){ el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); },60);
   });
 });
+
+/* ---------- text size ---------- */
+var SIZES=['m','l','xl'], SIZE_NAMES={m:'Normal',l:'Large',xl:'Extra large'};
+function curSize(){ return document.documentElement.getAttribute('data-size')||'m'; }
+function paintSize(){ var z=curSize(), b=document.getElementById('sizebtn'); b.setAttribute('aria-label','Text size: '+SIZE_NAMES[z]+'. Tap to change.'); b.title='Text size: '+SIZE_NAMES[z]; }
+document.getElementById('sizebtn').addEventListener('click',function(){
+  var next=SIZES[(SIZES.indexOf(curSize())+1)%SIZES.length];
+  if(next==='m') document.documentElement.removeAttribute('data-size'); else document.documentElement.setAttribute('data-size',next);
+  try{ localStorage.setItem('cpk-size',next); }catch(e){}
+  paintSize(); toast('Text size: '+SIZE_NAMES[next]);
+});
+paintSize();
+
+/* ---------- listen (phone's built-in voice, no server, no cost) ---------- */
+var speakingId=null, VOICE=null;
+function pickVoice(){
+  if(!CAN_SPEAK) return;
+  var vs=speechSynthesis.getVoices()||[];
+  VOICE=vs.filter(function(v){return /en[-_]IN/i.test(v.lang);})[0]||vs.filter(function(v){return /hi[-_]IN/i.test(v.lang);})[0]||vs.filter(function(v){return /^en/i.test(v.lang);})[0]||null;
+}
+if(CAN_SPEAK){ pickVoice(); try{ speechSynthesis.addEventListener('voiceschanged',pickVoice); }catch(e){} }
+function storyText(st){
+  var parts=[st.h+'.'].concat(st.parts.filter(function(p){return typeof p==='string';}));
+  if(st.gist) parts.push('Seedhi baat. '+st.gist);
+  return plain(parts.join(' ')).replace(/~/g,'lagbhag ').replace(/\s+/g,' ');
+}
+function chunks(t){
+  var out=[], buf='';
+  (t.match(/[^.!?]+[.!?]*/g)||[t]).forEach(function(sn){
+    if((buf+sn).length>220 && buf){ out.push(buf); buf=''; }
+    buf+=sn;
+  });
+  if(buf.trim()) out.push(buf);
+  return out;
+}
+function paintListen(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-listen]'),function(b){
+    var on=b.getAttribute('data-listen')===speakingId;
+    b.setAttribute('aria-pressed',String(on)); b.querySelector('span').textContent=on?'Stop':'Listen';
+    var c=b.closest('.card'); if(c) c.classList.toggle('speaking',on);
+  });
+}
+function stopSpeech(){ if(!CAN_SPEAK) return; speakingId=null; try{ speechSynthesis.cancel(); }catch(e){} paintListen(); }
+function speak(id){
+  var st=CUR.filter(function(x){return x.id===id;})[0]; if(!st) return;
+  speechSynthesis.cancel(); speakingId=id; paintListen();
+  var cs=chunks(storyText(st));
+  cs.forEach(function(c,i){
+    var u=new SpeechSynthesisUtterance(c);
+    if(VOICE){ u.voice=VOICE; u.lang=VOICE.lang; } else u.lang='en-IN';
+    u.rate=0.95;
+    if(i===cs.length-1){ u.onend=function(){ if(speakingId===id){ speakingId=null; paintListen(); } }; }
+    u.onerror=function(){ if(speakingId===id){ speakingId=null; paintListen(); } };
+    speechSynthesis.speak(u);
+  });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-listen]'); if(!b) return;
+  var id=b.getAttribute('data-listen');
+  if(speakingId===id) stopSpeech(); else speak(id);
+});
+window.addEventListener('pagehide',stopSpeech);
+
+/* ---------- short mode ---------- */
+document.getElementById('shortbtn').setAttribute('aria-checked',String(SHORT));
+document.getElementById('shortbtn').addEventListener('click',function(){ setShort(!SHORT,true); });
 
 (function init(){
   var q=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);
