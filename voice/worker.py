@@ -129,6 +129,13 @@ class Parler:
         self.tok = AutoTokenizer.from_pretrained(cfg['model'])
         self.dtok = AutoTokenizer.from_pretrained(self.m.config.text_encoder._name_or_path)
         self.sr = self.m.config.sampling_rate
+        # No designed reference yet (VoxCPM2 too big for this PC)? Make one with Parler from the
+        # profile's description, so Chatterbox can clone the same Chai voice every day.
+        self.ref = os.path.join(ROOT, PROFILE['reference']['wav'])
+        if not os.path.exists(self.ref):
+            os.makedirs(os.path.dirname(self.ref), exist_ok=True)
+            self.synth(PROFILE['reference']['text'], 'explain', 0.55, 1.0, self.ref)
+            log('parler: reference voice saved to', self.ref)
 
     def synth(self, text, tone, intensity, speed, out):
         style, expr = style_words(tone, intensity)
