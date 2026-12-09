@@ -190,6 +190,69 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .tb{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--ink);font-size:11px;font-weight:800;text-decoration:none;vertical-align:1px}
 .tb.nr{color:var(--ink-2);font-weight:600}
 /* ---------- Stories mode ---------- */
+.st-mini{margin-top:6px;border-top:1.5px dashed currentColor;padding-top:10px;font-size:13px;opacity:.9}
+.st-mini-q{font-weight:700;margin-bottom:8px}
+.st-mini-o{display:flex;flex-wrap:wrap;gap:6px}
+.st-mini .st-opt{min-height:40px;padding:4px 12px;font-size:13.5px;border-radius:999px;border-width:1px}
+.st-mini .st-res{font-size:13px;margin-top:6px;min-height:0}
+.st-qa-i{background:var(--st-panel);border-radius:16px;padding:12px 14px;opacity:0;animation:stUp .45s forwards;animation-delay:calc(var(--i)*.12s + .15s)}
+.st-qa-i .q{font:700 24px/1.05 "Caveat",cursive;color:var(--st-ac);margin-bottom:4px}
+.st-qa-i .st-p{font-size:15.5px}
+.st-chat .st-msg{opacity:0}
+.ix{background:#fff;color:#1A1738;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ix-t{font-weight:800;font-size:15px}
+.ix-sub{font-weight:500;color:#4A466E;font-size:12.5px}
+.ix-note{font-size:13.5px;color:#4A466E;min-height:20px}
+.ix-num{font-size:14px;font-weight:700}
+.ix-big{font:800 40px/1 var(--font-display);letter-spacing:-.02em}
+.ix-dots{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px}
+.ix-dots i{aspect-ratio:1;border-radius:50%;background:#E4E1F2;transform:scale(.55);transition:transform .45s,background .45s;transition-delay:calc(var(--i)*8ms)}
+.ix-dots i.on{background:#1A1738;transform:scale(1)}
+.ix-dots i.on.w{background:#E02F6B}
+.ix-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.ix-tabs button,.ix-cta{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #1A1738;background:#fff;color:#1A1738;font:700 14px var(--font-body);cursor:pointer}
+.ix-tabs button[aria-pressed="true"],.ix-cta{background:#1A1738;color:#FFB400}
+.ix-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:8px;align-items:center;width:100%;min-height:44px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:4px 6px}
+.ix-bar[aria-pressed="true"]{background:#F3F2FA}
+.ix-bl{font-size:13px;font-weight:600}
+.ix-bv{font-weight:800;font-size:14px;white-space:nowrap}
+.ix-track{position:relative;height:14px;background:#F3F2FA;border-radius:999px;display:block}
+.ix-bars .ix-track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#8D8AAE}
+.ix-bars .ix-fill{position:absolute;top:0;bottom:0;border-radius:999px;width:0;animation:ixGrow .9s forwards;animation-delay:var(--d)}
+.ix-bars .ix-fill.neg{right:50%;background:#CF2F48}
+.ix-bars .ix-fill.pos{left:50%;background:#0A7F5F}
+@keyframes ixGrow{to{width:var(--w)}}
+.ix-line svg{width:100%;height:auto;overflow:visible}
+.ix-base{stroke:#D8D5EB;stroke-width:2;stroke-dasharray:4 4}
+.ix-path{fill:none;stroke:#0A7F5F;stroke-width:3.5;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:ixDraw 1.4s .3s forwards}
+@keyframes ixDraw{to{stroke-dashoffset:0}}
+.ix-pt{cursor:pointer;outline:none}
+.ix-pt .hit{fill:transparent}
+.ix-pt .dot{fill:#fff;stroke:#0A7F5F;stroke-width:3;transition:r .2s}
+.ix-pt.sel .dot,.ix-pt:focus .dot{fill:#0A7F5F}
+.ix-pt text{font:800 13px var(--font-body);fill:#1A1738;text-anchor:middle}
+.ix-race{display:grid;gap:10px}
+.ix-race>div{display:grid;grid-template-columns:72px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13.5px;font-weight:700}
+.ix-race b{font:800 18px var(--font-display);text-align:right}
+.ix-chess .ix-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.ix-chess .ix-fill.pos{background:#E02F6B}.ix-chess .ix-fill.neg{background:#1A1738}
+.ix-goal{position:absolute;top:-4px;bottom:-4px;width:2px;background:#0A7F5F}
+.ix-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ix-g{min-height:58px;border-radius:14px;border:1.5px dashed #8D8AAE;background:#F3F2FA;color:#1A1738;font:600 12.5px var(--font-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ix-g b{font-size:14px}
+.ix-g[data-v="a"]{background:#FFE3EC;border:1.5px solid #E02F6B}
+.ix-g[data-v="b"]{background:#E4E1F2;border:1.5px solid #1A1738}
+.ix-g[data-v="d"]{background:#fff;border:1.5px solid #8D8AAE}
+.ix-p{margin:0;font-size:15px;line-height:1.45}
+.ix-coins{display:flex;justify-content:center;gap:40px;align-items:flex-end;height:150px}
+.ix-col{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px}
+.ix-col small{font-size:12px;color:#4A466E}
+.ix-stack{width:64px;border-radius:10px 10px 4px 4px;background:repeating-linear-gradient(0deg,#E0A21B 0 8px,#FFB400 8px 14px);transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.ix-stack.grow{background:repeating-linear-gradient(0deg,#C9C6DE 0 8px,#E4E1F2 8px 14px)}
+.ix-grow.on .ix-stack.grow{background:repeating-linear-gradient(0deg,#0A7F5F 0 8px,#3DDBA6 8px 14px)}
+.ix-cta{align-self:center}
+@media (prefers-reduced-motion:reduce){.ix-dots i,.ix-chess .ix-fill,.ix-stack{transition:none}.ix-bars .ix-fill{animation:none;width:var(--w)}.ix-path{animation:none;stroke-dashoffset:0}.st-qa-i,.st-chat .st-msg{animation:none;opacity:1}}
+
 .st-open{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:0 0 14px;border:0;border-radius:16px;background:var(--on-accent);color:var(--accent);font:800 16px/1.2 var(--font-body);cursor:pointer;padding:10px 16px}
 :root[data-theme="dark"] .st-open{background:var(--accent);color:var(--on-accent)}
 .st-open small{display:block;font-weight:600;font-size:12.5px;opacity:.85}
@@ -1092,42 +1155,81 @@ function stViz(s){
   return v?'<div class="st-viz"><figure class="viz v-'+v.type+'">'+RENDER[v.type](v)+(v.cap?'<figcaption>'+v.cap+'</figcaption>':'')+'</figure></div>':'';
 }
 function stPoints(arr){ return '<ol class="st-pts">'+arr.map(function(p,i){ return '<li style="--i:'+i+'"><span>'+(i+1)+'</span><span>'+esc(p)+'</span></li>'; }).join('')+'</ol>'; }
-function stGuess(g,reveal){
-  return '<div class="st-panel st-guess" data-reveal="'+reveal+'"><div class="st-hand">pehle guess karo!</div><div class="st-q">'+esc(g.q)+'</div><div class="st-opts">'+
+function stGuess(g){
+  return '<div class="st-mini"><div class="st-mini-q">Chhota sa sawaal: '+esc(g.q)+'</div><div class="st-mini-o">'+
     g.o.map(function(o,i){ return '<button type="button" class="st-opt" data-opt="'+i+'" data-ans="'+g.a+'">'+esc(o)+'</button>'; }).join('')+'</div><div class="st-res" aria-live="polite"></div></div>';
 }
+function stHead(s){ return '<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h">'+esc(s.h)+'</h2>'; }
+function stBig(c){ return c.big?'<div><div class="st-big">'+esc(c.big)+'</div>'+(c.label?'<div class="st-lab">'+esc(c.label)+'</div>':'')+'</div>':''; }
+
+/* interactive graphics: tap to explore, nothing hidden behind them */
+var IX={
+  seats:function(x){
+    var dots='', n=Math.round(x.after/10);
+    for(var i=0;i<n;i++) dots+='<i style="--i:'+i+'"'+(i<Math.round(x.now/10)?' class="on"':'')+'></i>';
+    return '<div class="ix ix-seats" data-now="'+x.now+'" data-after="'+x.after+'" data-w="'+x.women+'"><div class="ix-t">Lok Sabha ki seats <span class="ix-sub">(1 dot = 10 seats)</span></div>'+
+      '<div class="ix-num"><span class="ix-big" data-seatn>'+x.now+'</span> seats</div><div class="ix-dots">'+dots+'</div>'+
+      '<div class="ix-tabs" role="group" aria-label="Seats dekho"><button type="button" data-seat="now" aria-pressed="true">Abhi</button><button type="button" data-seat="after" aria-pressed="false">Bill ke baad</button><button type="button" data-seat="women" aria-pressed="false">33% women</button></div></div>';
+  },
+  bars:function(x){
+    var max=Math.max.apply(null,x.items.map(function(i){return Math.abs(i[1]);}));
+    return '<div class="ix ix-bars"><div class="ix-t">'+esc(x.title)+'</div>'+x.items.map(function(it,i){
+      var w=(Math.abs(it[1])/max*50).toFixed(1), pos=it[1]>=0;
+      return '<button type="button" class="ix-bar" data-src="'+esc(it[2])+'" aria-pressed="false"><span class="ix-bl">'+esc(it[0])+'</span><span class="ix-track"><span class="ix-fill '+(pos?'pos':'neg')+'" style="--w:'+w+'%;--d:'+(i*.15)+'s"></span></span><span class="ix-bv">'+(pos?'+':'')+it[1]+x.unit+'</span></button>';
+    }).join('')+'<div class="ix-note" aria-live="polite">Kisi bhi line pe tap karo: kiska andaza hai</div></div>';
+  },
+  intraday:function(x){
+    var W=320,H=150,pad=28, max=Math.max.apply(null,x.points.map(function(p){return p[1];}))||1;
+    var pts=x.points.map(function(p,i){ return [pad+i*(W-2*pad)/(x.points.length-1), H-pad-(p[1]/max)*(H-2*pad)]; });
+    var path='M'+pts.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1);}).join(' L');
+    return '<div class="ix ix-line"><div class="ix-t">Sensex aaj kaise chala <span class="ix-sub">(sirf 3 points pata hain)</span></div>'+
+      '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sensex: kal ke close se subah 350 upar, band hone pe 105 upar"><line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+(H-pad)+'" y2="'+(H-pad)+'" class="ix-base"/><path d="'+path+'" class="ix-path"/>'+
+      pts.map(function(q,i){ return '<g class="ix-pt" data-pt="'+i+'" tabindex="0" role="button" aria-label="'+esc(x.points[i][0])+': +'+x.points[i][1]+'"><circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="16" class="hit"/><circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="7" class="dot"/><text x="'+q[0].toFixed(1)+'" y="'+(q[1]-14).toFixed(1)+'">'+(x.points[i][1]>0?'+':'')+x.points[i][1]+'</text></g>'; }).join('')+
+      '</svg><div class="ix-note" aria-live="polite">Points pe tap karo</div></div>';
+  },
+  chess:function(x){
+    var slots='';
+    for(var i=0;i<x.left;i++) slots+='<button type="button" class="ix-g" data-g="'+i+'" data-v="">Game '+(x.total-x.left+i+1)+'<b>?</b></button>';
+    return '<div class="ix ix-chess" data-a="'+x.a[1]+'" data-b="'+x.b[1]+'" data-total="'+x.total+'" data-an="'+esc(x.a[0])+'" data-bn="'+esc(x.b[0])+'"><div class="ix-t">Khud khelo: baaki '+x.left+' game ka result chuno</div>'+
+      '<div class="ix-race"><div><span>'+esc(x.a[0])+'</span><span class="ix-track"><span class="ix-fill pos" data-ra style="width:'+(x.a[1]/x.total*100).toFixed(1)+'%"></span><span class="ix-goal" style="left:'+(7.5/x.total*100).toFixed(1)+'%"></span></span><b data-sa>'+x.a[1]+'</b></div>'+
+      '<div><span>'+esc(x.b[0])+'</span><span class="ix-track"><span class="ix-fill neg" data-rb style="width:'+(x.b[1]/x.total*100).toFixed(1)+'%"></span><span class="ix-goal" style="left:'+(7.5/x.total*100).toFixed(1)+'%"></span></span><b data-sb>'+x.b[1]+'</b></div></div>'+
+      '<div class="ix-slots">'+slots+'</div><div class="ix-note" aria-live="polite">Har game pe tap karo: '+esc(x.a[0])+' jeete, draw, ya '+esc(x.b[0])+' jeete</div></div>';
+  },
+  grow:function(x){
+    var after=(100*(1+x.rate/100)).toFixed(2);
+    return '<div class="ix ix-grow" data-after="'+after+'"><div class="ix-t">Simple tareeka samajhne ka</div><p class="ix-p">Maan lo India ki saari kamaai ek saal mein <b>₹100</b> thi.</p>'+
+      '<div class="ix-coins"><div class="ix-col"><span class="ix-stack" style="height:100px"></span><b>₹100</b><small>is saal</small></div><div class="ix-col"><span class="ix-stack grow" data-gh style="height:100px"></span><b data-gv>?</b><small>agle saal</small></div></div>'+
+      '<button type="button" class="ix-cta" data-grow>'+x.rate+'% growth lagao</button></div>';
+  }
+};
+function stIx(c){ return c.ix&&IX[c.ix.type]?IX[c.ix.type](c.ix):''; }
+
 var STYLES={
   colour:function(s,c){
     var b=c.bar, tot=b?(b.a+b.b):0;
-    return '<div class="st-cat">'+stCat(s)+'</div>'+(c.guess?stGuess(c.guess,'v1'):'')+
-      '<div class="st-veil'+(c.guess?' hide':'')+'" id="v1"><div class="st-big">'+esc(c.big)+'</div><div class="st-lab">'+esc(c.label||'')+'</div></div>'+
-      '<h2 class="st-h">'+esc(s.h)+'</h2>'+
-      (b?'<div><div class="st-barlab"><span>'+b.a+' '+esc(b.al)+'</span><span>'+b.b+' '+esc(b.bl)+'</span></div><div class="st-bar" data-w="'+(b.a/tot*100).toFixed(1)+'"><i></i>'+(b.need?'<b style="left:'+(b.need/tot*100).toFixed(1)+'%" title="'+esc(b.needl)+'"></b>':'')+'</div>'+(b.needl?'<div class="st-lab" style="margin-top:6px">Line: '+esc(b.needl)+'</div>':'')+'</div>':'')+
-      (c.points?stPoints(c.points):'');
+    return stHead(s)+stBig(c)+(c.points?stPoints(c.points):'')+stIx(c)+
+      (b?'<div><div class="st-barlab"><span>'+b.a+' '+esc(b.al)+'</span><span>'+b.b+' '+esc(b.bl)+'</span></div><div class="st-bar" data-w="'+(b.a/tot*100).toFixed(1)+'"><i></i>'+(b.need?'<b style="left:'+(b.need/tot*100).toFixed(1)+'%"></b>':'')+'</div>'+(b.needl?'<div class="st-lab" style="margin-top:6px">Line: '+esc(b.needl)+'</div>':'')+'</div>':'')+
+      (c.guess?stGuess(c.guess):'');
   },
   poster:function(s,c){
     return '<div class="st-cat">'+stCat(s)+' · DUKHAD KHABAR</div><h2 class="st-h st-slow" style="font-size:clamp(34px,10vw,50px)">'+hl(s.h).replace(c.big,'<span style="color:var(--st-ac)">'+c.big+'</span>')+'</h2>'+
       '<div class="st-panel st-slow" style="animation-delay:.4s">'+c.lines.map(function(l){ return '<p class="st-p" style="margin:4px 0">'+esc(l)+'</p>'; }).join('')+'</div>';
   },
   number:function(s,c){
-    return '<div class="st-cat">'+stCat(s)+'</div>'+(c.guess?stGuess(c.guess,'v1'):'')+
-      '<div class="st-veil'+(c.guess?' hide':'')+'" id="v1"><div class="st-big">'+esc(c.big)+'</div><div class="st-lab">'+esc(c.label||'')+'</div></div>'+
-      '<h2 class="st-h">'+esc(s.h)+'</h2>'+(c.points?stPoints(c.points):'')+
-      (c.example?'<div class="st-panel"><div class="st-hand">simple example</div><p class="st-p" style="margin-top:4px">'+esc(c.example)+'</p></div>':'')+stViz(s);
+    return stHead(s)+stBig(c)+(c.points?stPoints(c.points):'')+stIx(c)+
+      (c.example?'<div class="st-panel"><div class="st-hand">matlab?</div><p class="st-p" style="margin-top:4px">'+esc(c.example)+'</p></div>':'')+stViz(s)+(c.guess?stGuess(c.guess):'');
   },
   qa:function(s,c){
-    return '<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h">'+esc(s.h)+'</h2><div class="st-lab">Har sawaal pe tap karo</div><div class="st-qa">'+
-      c.qa.map(function(x,i){ return '<button type="button" aria-expanded="'+(i===0)+'"><span class="q"><span>'+esc(x[0])+'</span><span aria-hidden="true">+</span></span><span class="a"><span>'+esc(x[1])+'</span></span></button>'; }).join('')+'</div>';
+    return stHead(s)+'<div class="st-qa">'+c.qa.map(function(x,i){ return '<div class="st-qa-i" style="--i:'+i+'"><div class="q">'+esc(x[0])+'</div><p class="st-p">'+esc(x[1])+'</p></div>'; }).join('')+'</div>'+stIx(c);
   },
   chat:function(s,c){
-    return '<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h">'+esc(s.h)+'</h2><div class="st-chat" data-chat="1" data-n="1"><div class="st-msg c">'+esc(c.chat[0][1])+'</div></div>'+
-      '<button type="button" class="st-btn" data-more style="align-self:flex-start">Aage bolo</button>';
+    return stHead(s)+'<div class="st-chat">'+c.chat.map(function(m,i){ return '<div class="st-msg '+m[0]+'" style="animation-delay:'+(i*.45+.2).toFixed(2)+'s">'+esc(m[1])+'</div>'; }).join('')+'</div>';
   },
   bill:function(s,c){
     var r=c.rows.map(function(x,i){ return '<div class="row" style="--i:'+(i+1)+'"><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>'; }).join('');
     var n=c.rows.length;
-    return '<div class="st-hand" style="text-align:center">aaj ka bill, '+esc((c.title||'').toLowerCase())+' wala</div><div class="st-bill">'+
-      '<div class="row" style="--i:0;justify-content:center;text-align:center"><span><b style="font:800 19px var(--font-display)">CHAI PE KHABAR</b><br>'+stCat(s)+' counter</span></div><hr>'+r+'<hr>'+
+    return '<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h">'+esc(s.h)+'</h2><div class="st-bill">'+
+      '<div class="row" style="--i:0;justify-content:center;text-align:center"><span><b style="font:800 19px var(--font-display)">CHAI PE KHABAR</b><br>aaj ka bill: '+esc((c.title||'').toLowerCase())+'</span></div><hr>'+r+'<hr>'+
       '<div class="row tot" style="--i:'+(n+1)+'"><span>TOTAL</span><span>'+esc(c.total[1])+'</span></div>'+
       '<div class="row" style="--i:'+(n+2)+';justify-content:center;text-align:center;font-size:12px"><span>'+esc(c.foot||'')+'<br>Shukriya, kal phir aana!</span></div></div>';
   },
@@ -1138,14 +1240,12 @@ var STYLES={
   },
   deck:function(s,c){
     var a=c.vs[0], b=c.vs[1], lead=a[1]>b[1]?0:1;
-    return '<div class="st-cat">'+stCat(s)+'</div>'+(c.guess?stGuess(c.guess,'v1'):'')+
-      '<div class="st-veil'+(c.guess?' hide':'')+'" id="v1"><div class="st-vs"><div class="'+(lead===0?'lead':'')+'"><div class="nm">'+esc(a[0])+'</div><div class="sc">'+a[1]+'</div></div><div class="'+(lead===1?'lead':'')+'"><div class="nm">'+esc(b[0])+'</div><div class="sc">'+b[1]+'</div></div></div></div>'+
-      '<h2 class="st-h">'+esc(s.h)+'</h2>'+(c.lines?stPoints(c.lines):'');
+    return stHead(s)+'<div class="st-vs"><div class="'+(lead===0?'lead':'')+'"><div class="nm">'+esc(a[0])+'</div><div class="sc">'+a[1]+'</div></div><div class="'+(lead===1?'lead':'')+'"><div class="nm">'+esc(b[0])+'</div><div class="sc">'+b[1]+'</div></div></div>'+
+      (c.lines?stPoints(c.lines):'')+stIx(c)+(c.guess?stGuess(c.guess):'');
   },
   board:function(s,c){
-    return '<div class="st-cat">'+stCat(s)+' · MARKET BAND HONE PE</div><h2 class="st-h">Aaj ka scoreboard</h2>'+(c.guess?stGuess(c.guess,'v1'):'')+
-      '<div class="st-veil'+(c.guess?' hide':'')+'" id="v1"><div class="st-board">'+c.rows.map(function(r,i){ return '<div class="r"><span class="k">'+esc(r[0])+'</span><span class="v" style="--i:'+i+'">'+esc(r[1]||(r[3]==='up'?'chala':'dheela'))+'</span><span class="c '+r[3]+'">'+esc(r[2])+'</span></div>'; }).join('')+'</div></div>'+
-      '<div class="st-panel" style="background:#EAF7F1;color:#10241D"><div class="st-hand" style="color:#0A6B50">matlab?</div><p class="st-p" style="margin-top:4px">'+esc(c.note||'')+'</p></div>';
+    return stHead(s)+'<div class="st-board">'+c.rows.map(function(r,i){ return '<div class="r"><span class="k">'+esc(r[0])+'</span><span class="v" style="--i:'+i+'">'+esc(r[1]||(r[3]==='up'?'chala':'dheela'))+'</span><span class="c '+r[3]+'">'+esc(r[2])+'</span></div>'; }).join('')+'</div>'+
+      '<p class="st-p">'+esc(c.note||'')+'</p>'+stIx(c)+(c.guess?stGuess(c.guess):'');
   },
   quote:function(s,c){
     var w=c.quote.split(' ').map(function(x,i){ return '<span style="--i:'+i+'">'+esc(x)+'&nbsp;</span>'; }).join('');
@@ -1153,6 +1253,49 @@ var STYLES={
       '<p class="st-p">'+esc(c.ctx||'')+'</p><p class="st-p" style="font-size:15px;opacity:.85">'+esc(c.more||'')+'</p>';
   }
 };
+/* clicks inside the interactive graphics */
+function ixClick(t){
+  var sb=t.closest('[data-seat]');
+  if(sb){
+    var w=sb.closest('.ix-seats'), mode=sb.getAttribute('data-seat'), now=+w.getAttribute('data-now'), after=+w.getAttribute('data-after'), women=+w.getAttribute('data-w');
+    if(mode==='women'){ var on=sb.getAttribute('aria-pressed')!=='true'; sb.setAttribute('aria-pressed',String(on)); w.classList.toggle('women',on); var tot=w.classList.contains('after')?after:now; var dots=w.querySelectorAll('.ix-dots i'), k=Math.round(tot/10*women/100); Array.prototype.forEach.call(dots,function(d,i){ d.classList.toggle('w',on&&i<k); }); return true; }
+    var aft=mode==='after', cur=+w.querySelector('[data-seatn]').textContent;
+    w.classList.toggle('after',aft);
+    Array.prototype.forEach.call(w.querySelectorAll('[data-seat="now"],[data-seat="after"]'),function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-seat')===mode)); });
+    var target=aft?after:now, nOn=Math.round(target/10);
+    Array.prototype.forEach.call(w.querySelectorAll('.ix-dots i'),function(d,i){ d.classList.toggle('on',i<nOn); d.classList.remove('w'); });
+    var wb=w.querySelector('[data-seat="women"]'); wb.setAttribute('aria-pressed','false'); w.classList.remove('women');
+    countTo(w.querySelector('[data-seatn]'),cur,target,0,'','',900);
+    return true;
+  }
+  var bar=t.closest('.ix-bar');
+  if(bar){ var wrap=bar.closest('.ix-bars'); Array.prototype.forEach.call(wrap.querySelectorAll('.ix-bar'),function(b){ b.setAttribute('aria-pressed',String(b===bar)); }); wrap.querySelector('.ix-note').textContent=bar.querySelector('.ix-bl').textContent+': '+bar.getAttribute('data-src'); return true; }
+  var pt=t.closest('[data-pt]');
+  if(pt){ var lw=pt.closest('.ix-line'), i=+pt.getAttribute('data-pt'), s=ST.list[ST.i], P=s.card.ix.points;
+    Array.prototype.forEach.call(lw.querySelectorAll('[data-pt]'),function(g){ g.classList.toggle('sel',g===pt); });
+    var msg=i===0?'Yahan se shuru: kal jahan band hua tha.':(P[i][0]+': kal ke close se '+P[i][1]+' point upar.');
+    if(i===2) msg+=' Yaani subah ki badhat mein se kaafi ghat gayi.'; lw.querySelector('.ix-note').textContent=msg; return true; }
+  var g=t.closest('.ix-g');
+  if(g){ var cw=g.closest('.ix-chess'), order=['','a','d','b'], nx=order[(order.indexOf(g.getAttribute('data-v'))+1)%4];
+    g.setAttribute('data-v',nx); g.querySelector('b').textContent=nx===''?'?':(nx==='a'?cw.getAttribute('data-an'):nx==='b'?cw.getAttribute('data-bn'):'Draw');
+    var A=+cw.getAttribute('data-a'), B=+cw.getAttribute('data-b'), T=+cw.getAttribute('data-total'), done=0;
+    Array.prototype.forEach.call(cw.querySelectorAll('.ix-g'),function(x){ var v=x.getAttribute('data-v'); if(v) done++; if(v==='a') A+=1; else if(v==='b') B+=1; else if(v==='d'){ A+=.5; B+=.5; } });
+    cw.querySelector('[data-sa]').textContent=A; cw.querySelector('[data-sb]').textContent=B;
+    cw.querySelector('[data-ra]').style.width=(A/T*100).toFixed(1)+'%'; cw.querySelector('[data-rb]').style.width=(B/T*100).toFixed(1)+'%';
+    var an=cw.getAttribute('data-an'), bn=cw.getAttribute('data-bn'), note;
+    if(A>=7.5) note=an+' '+A+' pe: ab koi pakad nahi sakta, champion!';
+    else if(B>=7.5) note=bn+' '+B+' pe: ab koi pakad nahi sakta, champion!';
+    else if(done===3) note='Barabar '+A+'–'+B+'! Iske baad kya hota hai, source mein nahi tha.';
+    else note='Score: '+an+' '+A+', '+bn+' '+B+'. Aur games chuno.';
+    cw.querySelector('.ix-note').textContent=note; return true; }
+  var gr=t.closest('[data-grow]');
+  if(gr){ var gw=gr.closest('.ix-grow'), on2=!gw.classList.contains('on'), aft2=+gw.getAttribute('data-after');
+    gw.classList.toggle('on',on2); gw.querySelector('[data-gh]').style.height=(on2?aft2:100)+'px';
+    gw.querySelector('[data-gv]').textContent=on2?'₹'+aft2.toFixed(2):'?';
+    gr.textContent=on2?'Wapas':gr.textContent.replace('Wapas',''); if(!on2){ gr.textContent=ST.list[ST.i].card.ix.rate+'% growth lagao'; }
+    return true; }
+  return false;
+}
 function stRender(dir){
   var box=document.getElementById('stBody'), prog=document.getElementById('stProg'), cnt=document.getElementById('stCount');
   var st=document.getElementById('st');
@@ -1218,35 +1361,24 @@ document.getElementById('stOpen').addEventListener('click',stOpen);
 document.getElementById('stClose').addEventListener('click',stClose);
 document.getElementById('st').addEventListener('click',function(e){
   var t=e.target;
+  if(ixClick(t)) return;
   var g=t.closest('[data-stgo]'); if(g){ stGo(+g.getAttribute('data-stgo')); return; }
   if(t.closest('[data-stclose]')){ stClose(); return; }
   if(t.closest('[data-stagain]')){ ST.i=0; ST.score=0; ST.tries=0; stRender(1); return; }
   var o=t.closest('.st-opt');
   if(o && !o.disabled){
-    var wrap=o.closest('.st-guess'), ans=+o.getAttribute('data-ans'), pick=+o.getAttribute('data-opt'), ok=ans===pick;
+    var wrap=o.closest('.st-mini'), ans=+o.getAttribute('data-ans'), pick=+o.getAttribute('data-opt'), ok=ans===pick;
     ST.tries++; if(ok) ST.score++;
     Array.prototype.forEach.call(wrap.querySelectorAll('.st-opt'),function(b){ b.disabled=true; if(+b.getAttribute('data-opt')===ans) b.classList.add('right'); });
     if(!ok) o.classList.add('wrong');
-    wrap.querySelector('.st-res').textContent=ok?'Sahi jawab! Ek dum khabri.':'Arre, sahi jawab hai: '+wrap.querySelectorAll('.st-opt')[ans].textContent;
-    var v=document.getElementById(wrap.getAttribute('data-reveal')); if(v) v.classList.remove('hide');
+    wrap.querySelector('.st-res').textContent=ok?'Sahi!':'Sahi jawab: '+wrap.querySelectorAll('.st-opt')[ans].textContent;
     if(ok){ var r=o.getBoundingClientRect(); stBurst(r.left+r.width/2, r.top+r.height/2); }
     return;
-  }
-  var q=t.closest('.st-qa button'); if(q){ q.setAttribute('aria-expanded', String(q.getAttribute('aria-expanded')!=='true')); return; }
-  var m=t.closest('[data-more]');
-  if(m){
-    var chat=document.querySelector('#stBody [data-chat]'), s=ST.list[ST.i], n=+chat.getAttribute('data-n'), lines=s.card.chat;
-    if(n>=lines.length){ stGo(1); return; }
-    var typing=document.createElement('div'); typing.className='st-typing'; typing.innerHTML='<i></i><i></i><i></i>'; chat.appendChild(typing); m.disabled=true;
-    setTimeout(function(){
-      typing.remove(); var d=document.createElement('div'); d.className='st-msg '+lines[n][0]; d.textContent=lines[n][1]; chat.appendChild(d);
-      chat.setAttribute('data-n',n+1); m.disabled=false; m.textContent=(n+1>=lines.length)?'Agli khabar':'Aage bolo';
-      d.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
-    }, RM?0:650);
   }
 });
 document.addEventListener('keydown',function(e){
   if(!ST.open) return;
+  if((e.key==='Enter'||e.key===' ') && e.target.closest && e.target.closest('[data-pt]')){ e.preventDefault(); ixClick(e.target); return; }
   if(e.key==='Escape') stClose();
   else if(e.key==='ArrowRight') stGo(1);
   else if(e.key==='ArrowLeft' && ST.i>0) stGo(-1);
