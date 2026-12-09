@@ -51,7 +51,7 @@ def recommend(info):
         rec = {'voxcpm': 'good (GPU)', 'chatterbox': 'good (GPU)', 'parler': 'good (GPU)', 'kokoro': 'good'}
         info['best'] = 'voxcpm'
     elif g and g['kind'] == 'cuda' and vram >= 4:
-        rec = {'voxcpm': 'tight, may run out of GPU memory', 'chatterbox': 'good (GPU)', 'parler': 'good (GPU)', 'kokoro': 'good'}
+        rec = {'voxcpm': 'runs on the CPU here (needs ~8 GB GPU): use it once to design the voice', 'chatterbox': 'good (GPU), clones the designed voice', 'parler': 'good (GPU, half precision)', 'kokoro': 'good'}
         info['best'] = 'parler'
     elif g and g['kind'] == 'mps':
         rec = {'voxcpm': 'ok (about real time on newer M chips)', 'chatterbox': 'ok', 'parler': 'slow', 'kokoro': 'good'}

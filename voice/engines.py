@@ -20,6 +20,15 @@ def env_python(engine):
     return exe if os.path.exists(exe) else None
 
 
+def small_gpu():
+    try:
+        import hw
+        g = hw.gpus()
+        return not g or (g[0].get('vram_gb') or 0) < 7
+    except Exception:
+        return True
+
+
 def installed():
     return {e: bool(env_python(e)) for e in NAMES}
 
@@ -44,8 +53,12 @@ class Engine:
         if not py:
             raise RuntimeError(f'{NAMES[name]} is not installed. Run setup.ps1 -Engines {name}')
         self.name, self.lock, self.n = name, threading.Lock(), 0
+        env = dict(os.environ)
+        if name == 'voxcpm' and small_gpu():
+            env['CUDA_VISIBLE_DEVICES'] = ''   # VoxCPM2 needs ~8 GB of GPU memory; on smaller cards run it on the CPU
+            device = 'cpu'
         self.p = subprocess.Popen([py, os.path.join(HERE, 'worker.py'), '--engine', name, '--device', device],
-                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding='utf-8', cwd=ROOT)
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding='utf-8', cwd=ROOT, env=env)
         hello = self.p.stdout.readline()
         if not hello:
             raise RuntimeError(f'{NAMES[name]} failed to start (see the console for the error)')

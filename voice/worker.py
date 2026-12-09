@@ -124,7 +124,8 @@ class Parler:
         from parler_tts import ParlerTTSForConditionalGeneration
         from transformers import AutoTokenizer
         self.torch, self.device, self.cfg = torch, device, cfg
-        self.m = ParlerTTSForConditionalGeneration.from_pretrained(cfg['model']).to(device)
+        dtype = torch.float16 if device == 'cuda' else torch.float32   # fp16 halves GPU memory (fits 4 GB cards)
+        self.m = ParlerTTSForConditionalGeneration.from_pretrained(cfg['model'], torch_dtype=dtype).to(device)
         self.tok = AutoTokenizer.from_pretrained(cfg['model'])
         self.dtok = AutoTokenizer.from_pretrained(self.m.config.text_encoder._name_or_path)
         self.sr = self.m.config.sampling_rate
