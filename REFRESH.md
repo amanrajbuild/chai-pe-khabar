@@ -45,7 +45,7 @@ A story:
 | `h` | string | headline in Hinglish |
 | `parts` | array | strings (paragraphs) and visual objects, in reading order |
 | `gist` | string, optional | the "Seedhi baat" box, 1 to 2 lines |
-| `jargon` | `[[term, meaning], ...]`, optional | "Mushkil words" dropdown |
+| `jargon` | `[[term, meaning], ...]`, optional | "Difficult words" dropdown |
 | `src` | `[[label, https url], ...]` | at least one |
 | `hero` | bool, optional | big bordered card (one per day, top story) |
 | `mood` | `'live'` or `'serious'`, optional | adds a tag |

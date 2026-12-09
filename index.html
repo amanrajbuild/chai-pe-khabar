@@ -249,7 +249,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
     <div>
       <div class="eyebrow" id="eyebrow">Aaj ka edition</div>
       <h1>Chai Pe Khabar</h1>
-      <p>Politics, paisa aur cricket, bina bhaari bhaari shabdon ke. Jahan koi mushkil word aaye, uske neeche 'Mushkil words' khol lena.</p>
+      <p>Politics, paisa aur cricket, bina bhaari bhaari shabdon ke. Jahan koi mushkil word aaye, uske neeche 'Difficult words' khol lena.</p>
       <button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <svg class="cup" viewBox="0 0 120 130" aria-hidden="true">
@@ -410,7 +410,7 @@ function card(s){
   var tone = s.mood==='live' ? '<span class="live">'+(viewing?'Us din ka live mudda':'Aaj ka live mudda')+'</span>' : (s.mood==='serious' ? '<span class="tone">Gambhir khabar</span>' : '');
   var gist = s.gist ? '<div class="gist"><b>Seedhi baat</b>'+s.gist+'</div>' : '';
   var note = s.note ? '<p class="note">'+s.note+'</p>' : '';
-  var jargon = s.jargon && s.jargon.length ? '<details class="jargon"><summary>Mushkil words ('+s.jargon.length+')</summary><dl>'+s.jargon.map(function(j){return '<dt>'+j[0]+'</dt><dd>'+j[1]+'</dd>';}).join('')+'</dl></details>' : '';
+  var jargon = s.jargon && s.jargon.length ? '<details class="jargon"><summary>Difficult words ('+s.jargon.length+')</summary><dl>'+s.jargon.map(function(j){return '<dt>'+j[0]+'</dt><dd>'+j[1]+'</dd>';}).join('')+'</dl></details>' : '';
   var src = '<div class="src"><span>Source:</span>'+s.src.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>';}).join('')+(s.src.length===1?'<span class="one">Ek hi source</span>':'')+'</div>';
   return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+tone+'</div><h3>'+s.h+'</h3>'+note+parts+gist+jargon+src+'</article>';
 }
