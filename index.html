@@ -105,6 +105,7 @@ a{color:var(--ink);text-underline-offset:3px}
 @keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
 .card h3{font:700 clamp(21px,5.2vw,28px)/1.15 var(--font-display);letter-spacing:-.015em;margin:12px 0 14px;text-wrap:balance}
 .card p{margin:0 0 12px;max-width:65ch}
+.hl{font-weight:700;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 45%,transparent) 58%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .note{font-size:13.5px;border:1px dashed var(--ink-2);border-radius:10px;padding:8px 12px;color:var(--ink-2)}
 .gist{background:color-mix(in srgb,var(--accent) 24%,var(--surface));border-radius:12px;padding:12px 14px;margin:6px 0 12px}
 .gist b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
@@ -402,13 +403,14 @@ function vStrait(v){
 }
 var RENDER={bars:vBars,meter:vMeter,diverge:vDiverge,facts:vFacts,timeline:vTimeline,ring:vRing,toggles:vToggles,pizza:vPizza,strait:vStrait};
 
+function hl(t){ return String(t).replace(/\*\*(.+?)\*\*/g,'<strong class="hl">$1</strong>'); }
 function card(s){
   var parts = s.parts.map(function(p){
-    if(typeof p==='string') return '<p>'+p+'</p>';
+    if(typeof p==='string') return '<p>'+hl(p)+'</p>';
     return '<figure class="viz v-'+p.type+'">'+RENDER[p.type](p)+(p.cap?'<figcaption>'+p.cap+'</figcaption>':'')+'</figure>';
   }).join('');
   var tone = s.mood==='live' ? '<span class="live">'+(viewing?'Us din ka live mudda':'Aaj ka live mudda')+'</span>' : (s.mood==='serious' ? '<span class="tone">Gambhir khabar</span>' : '');
-  var gist = s.gist ? '<div class="gist"><b>Seedhi baat</b>'+s.gist+'</div>' : '';
+  var gist = s.gist ? '<div class="gist"><b>Seedhi baat</b>'+hl(s.gist)+'</div>' : '';
   var note = s.note ? '<p class="note">'+s.note+'</p>' : '';
   var jargon = s.jargon && s.jargon.length ? '<details class="jargon"><summary>Difficult words ('+s.jargon.length+')</summary><dl>'+s.jargon.map(function(j){return '<dt>'+j[0]+'</dt><dd>'+j[1]+'</dd>';}).join('')+'</dl></details>' : '';
   var src = '<div class="src"><span>Source:</span>'+s.src.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>';}).join('')+(s.src.length===1?'<span class="one">Ek hi source</span>':'')+'</div>';

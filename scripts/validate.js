@@ -50,6 +50,8 @@ const urlValues = new Set(Object.values(U || {}));
   (s.src || []).forEach((x) => {
     if (!Array.isArray(x) || x.length !== 2 || !/^https:\/\//.test(x[1] || '')) err(`${w}: src entry must be [label, https url]`);
   });
+  (s.parts || []).forEach((p, j) => { if (typeof p === 'string' && (p.split('**').length - 1) % 2) err(`${w}: part ${j} has an unclosed ** highlight`); });
+  if (s.parts && !s.parts.some((p) => typeof p === 'string' && p.includes('**'))) warn(`${w}: no **highlights** (bold 1-2 key facts per paragraph)`);
   if (s.src && s.src.length === 1) warn(`${w}: single source (page will show the "Ek hi source" tag, hedge the text)`);
   // tu/tera register is not allowed anywhere in reader-facing text
   const text = JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.note]);
