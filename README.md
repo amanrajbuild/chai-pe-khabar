@@ -6,7 +6,9 @@ No backend, no build step. Open `index.html` in a browser, or host the folder on
 ```
 index.html          layout, styles, renderers (rarely changes)
 data/stories.js     the day's content (rewritten every refresh)
+data/archive/       one file per past edition + index.js (powers the date picker)
 scripts/validate.js schema and style checks for stories.js
+scripts/archive.js  saves the current edition into data/archive/
 REFRESH.md          how a daily run writes stories.js (rules and schema)
 ```
 

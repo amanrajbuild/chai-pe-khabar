@@ -23,12 +23,13 @@ The page is a personal news explainer for Aman (India). Every day, a run rewrite
 5. If a result is pending (a vote, a match), say it is pending. Do not guess.
 6. Stories about Anthropic or Claude carry a `note` saying the page is made with Claude, so the reader should read the source themselves.
 7. No photos of real people. Visuals are original graphics. Anything schematic says "schematic".
-8. Update `EDITION.stamp` and `EDITION.note` with today's date and the time of the last check.
+8. Update `EDITION.date` (YYYY-MM-DD), `EDITION.stamp` and `EDITION.note` with today's date and the time of the last check.
 
 ## `data/stories.js` schema
 
 ```js
-var EDITION = { stamp: 'Guruvaar, 3 December 2026 · update subah 9 baje tak', note: 'footer line' };
+var EDITION = { date: '2026-12-03', stamp: 'Guruvaar, 3 December 2026 · update subah 9 baje tak', note: 'footer line' };
+// date = ISO date of this edition (required). It drives the date picker at the top of the page.
 var U = { key: 'https://...' };          // optional URL table used by src entries
 var STORIES = [ story, ... ];
 var DIGEST = [ ['story-id', 'cat', 'one-line headline'], ... ];   // exactly 5, the "1 minute" list
@@ -67,6 +68,7 @@ Visual parts (`{type: ..., cap: 'caption'}`):
 1. Research today's top stories per category. Fetch the actual pages, not just search snippets.
 2. Rewrite `data/stories.js`. Reuse visual types that fit; do not invent new ones.
 3. `node scripts/validate.js` (or `npm run validate`). Fix every ERROR. Read the warnings.
+   Then run `node scripts/archive.js`. It saves today's edition to `data/archive/<date>.js` and updates `data/archive/index.js`, which lets Aman open earlier days from the date at the top of the page. Never delete or edit older files in `data/archive/`.
 4. Open `index.html` in a browser at 400px width and check nothing overflows and no console errors.
-5. Commit with a message like `Edition: 3 Dec 2026` and push to `main`. GitHub Pages redeploys by itself (about a minute).
+5. Commit `data/stories.js` and `data/archive/` together with a message like `Edition: 3 Dec 2026` and push to `main`. GitHub Pages redeploys by itself (about a minute).
 6. Repo: `amanrajbuild/chai-pe-khabar`. Live page: https://amanrajbuild.github.io/chai-pe-khabar/ . Open it after the push and confirm the new stamp shows.
