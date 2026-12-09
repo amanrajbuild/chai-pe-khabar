@@ -1,6 +1,6 @@
 # Daily refresh guide for Chai Pe Khabar
 
-The page is a personal news explainer for Aman (India). Every day, a run rewrites **only `data/stories.js`**. `index.html` is the layout and is not touched.
+The page is a personal news explainer for Aman (India). Every day, a run rewrites **only `data/stories.js`**. `index.html` is the layout and is not touched. The page also works as an installable app (`manifest.webmanifest`, `sw.js`, `icons/`); the daily run doesn't touch those either.
 
 ## Who it is for and how it sounds
 
@@ -51,6 +51,7 @@ A story:
 | `hero` | bool, optional | big bordered card (one per day, top story) |
 | `mood` | `'live'` or `'serious'`, optional | adds a tag |
 | `note` | string, optional | dashed caution box |
+| `update` | bool, optional | `true` when the story continues one from the previous edition (shows an "Update" tag). Leave it out for fresh stories. |
 
 Visual parts (`{type: ..., cap: 'caption'}`):
 

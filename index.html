@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
 <title>Chai Pe Khabar</title>
+<meta name="description" content="Roz ki khabrein, simple Hinglish mein, chai ke saath.">
+<meta name="theme-color" content="#FFB400">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chai Pe Khabar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>try{var t=localStorage.getItem('cpk-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
 <style>
@@ -61,6 +71,11 @@ a{color:var(--ink);text-underline-offset:3px}
 .mast h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,12.5vw,92px);line-height:.92;letter-spacing:-.035em;margin:10px 0 14px;text-wrap:balance}
 .mast p{margin:0;max-width:46ch;font-weight:500}
 .mast .stamp{margin-top:12px;font-size:13px;font-weight:700}
+.mast .wrap{position:relative}
+.mtools{position:absolute;top:14px;right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px}
+.mbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:2px solid var(--on-accent);background:transparent;color:var(--on-accent);font:700 13px/1 var(--font-body);cursor:pointer}
+.mbtn svg{width:18px;height:18px}
+.mbtn:hover{background:color-mix(in srgb,var(--on-accent) 10%,transparent)}
 .cup{width:clamp(70px,17vw,128px);height:auto;color:var(--on-accent);align-self:end}
 .steam{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;opacity:.8;animation:steam 3.4s ease-in-out infinite}
 .s2{animation-delay:.6s}.s3{animation-delay:1.2s}
@@ -115,6 +130,12 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .jargon dt{font-weight:700;font-size:14px}
 .jargon dd{margin:0;color:var(--ink-2);font-size:14px}
 .src{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--ink-2);margin-top:12px}
+.rt{font-weight:600;letter-spacing:.04em;text-transform:none}
+.upd-tag{padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.share{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:7px 13px;font:700 13px/1 var(--font-body);cursor:pointer}
+.share svg{width:15px;height:15px}
+.share:hover{border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;box-shadow:var(--shadow)}
 .one{padding:2px 9px;border-radius:999px;border:1px dashed var(--ink-2);font-size:12px}
 
 /* graphics */
@@ -248,6 +269,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 <header class="mast">
   <div class="wrap">
     <div>
+      <div class="mtools"><button type="button" class="mbtn" id="installbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Install</button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div>
       <div class="eyebrow" id="eyebrow">Aaj ka edition</div>
       <h1>Chai Pe Khabar</h1>
       <p>Politics, paisa aur cricket, bina bhaari bhaari shabdon ke. Jahan koi mushkil word aaye, uske neeche 'Difficult words' khol lena.</p>
@@ -404,6 +426,12 @@ function vStrait(v){
 var RENDER={bars:vBars,meter:vMeter,diverge:vDiverge,facts:vFacts,timeline:vTimeline,ring:vRing,toggles:vToggles,pizza:vPizza,strait:vStrait};
 
 function hl(t){ return String(t).replace(/\*\*(.+?)\*\*/g,'<strong class="hl">$1</strong>'); }
+function readMins(s){
+  var txt=[s.h,s.gist||''].concat(s.parts.filter(function(p){return typeof p==='string';})).join(' ').replace(/\*\*/g,'');
+  var w=txt.split(/\s+/).filter(Boolean).length, v=s.parts.filter(function(p){return typeof p!=='string';}).length;
+  return Math.max(1,Math.round(w/180+v*0.25));
+}
+var SHARE_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4M6 12v7h12v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function card(s){
   var parts = s.parts.map(function(p){
     if(typeof p==='string') return '<p>'+hl(p)+'</p>';
@@ -413,8 +441,8 @@ function card(s){
   var gist = s.gist ? '<div class="gist"><b>Seedhi baat</b>'+hl(s.gist)+'</div>' : '';
   var note = s.note ? '<p class="note">'+s.note+'</p>' : '';
   var jargon = s.jargon && s.jargon.length ? '<details class="jargon"><summary>Difficult words ('+s.jargon.length+')</summary><dl>'+s.jargon.map(function(j){return '<dt>'+j[0]+'</dt><dd>'+j[1]+'</dd>';}).join('')+'</dl></details>' : '';
-  var src = '<div class="src"><span>Source:</span>'+s.src.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>';}).join('')+(s.src.length===1?'<span class="one">Ek hi source</span>':'')+'</div>';
-  return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+tone+'</div><h3>'+s.h+'</h3>'+note+parts+gist+jargon+src+'</article>';
+  var src = '<div class="src"><span>Source:</span>'+s.src.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>';}).join('')+(s.src.length===1?'<span class="one">Ek hi source</span>':'')+'<button type="button" class="share" data-share="'+s.id+'">'+SHARE_ICO+'Share</button></div>';
+  return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+(s.update?'<span class="upd-tag">Update</span>':'')+tone+'<span class="rt">'+readMins(s)+' min read</span></div><h3>'+s.h+'</h3>'+note+parts+gist+jargon+src+'</article>';
 }
 
 /* ---------- build page ---------- */
@@ -422,7 +450,7 @@ var MONTHS=['January','February','March','April','May','June','July','August','S
 var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var LATEST={EDITION:(typeof EDITION!=='undefined'&&EDITION)||{},STORIES:STORIES,DIGEST:DIGEST};
 var LATEST_DATE=LATEST.EDITION.date||'';
-var viewing='';
+var viewing='', CUR=[];
 var refTs=todayTs();
 function todayTs(){ var n=new Date(); return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()); }
 function longDate(iso){ var t=new Date(utcOf(iso)); return t.getUTCDate()+' '+MONTHS[t.getUTCMonth()]+' '+t.getUTCFullYear(); }
@@ -452,7 +480,7 @@ var feed=document.getElementById('feed');
 function show(data,iso){
   viewing=iso||'';
   refTs=viewing?utcOf(viewing):todayTs();
-  var E=data.EDITION||{}, S=data.STORIES, D=data.DIGEST;
+  var E=data.EDITION||{}, S=data.STORIES, D=data.DIGEST; CUR=S;
   setStamp(E);
   var en=document.getElementById('ednote'); if(en) en.textContent=E.note||'';
   document.getElementById('eyebrow').textContent=viewing?'Purana edition':'Aaj ka edition';
@@ -485,6 +513,12 @@ function apply(k,scroll){
 }
 function route(scroll){
   var h=location.hash.slice(1);
+  if(h.indexOf('s-')===0){
+    apply('sab',false);
+    var el=document.getElementById(h);
+    if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); },60);
+    return;
+  }
   apply(ORDER.indexOf(h)>-1 ? h : 'sab', scroll);
 }
 document.getElementById('tabs').addEventListener('click',function(e){
@@ -572,6 +606,62 @@ window.addEventListener('popstate',function(){
   var q=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);
   goTo(q?q[1]:'',false);
 });
+
+/* ---------- share ---------- */
+function toast(msg){
+  var t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=msg;
+  document.body.appendChild(t); setTimeout(function(){ t.remove(); },2200);
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-share]'); if(!b) return;
+  var id=b.getAttribute('data-share'), st=CUR.filter(function(x){return x.id===id;})[0]; if(!st) return;
+  var url=location.origin+location.pathname+'?d='+(viewing||LATEST_DATE)+'#s-'+id;
+  var head=st.h.replace(/\*\*/g,'');
+  if(navigator.share){ navigator.share({title:head,text:head+' (Chai Pe Khabar)',url:url}).catch(function(){}); return; }
+  window.open('https://wa.me/?text='+encodeURIComponent(head+'\n'+url),'_blank','noopener');
+  toast('WhatsApp khul raha hai');
+});
+
+/* ---------- theme ---------- */
+var MOON='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z', SUN='M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10l2.1 2.1M4.9 19.1L7 17m10-10l2.1-2.1';
+function isDark(){
+  var t=document.documentElement.getAttribute('data-theme');
+  if(t) return t==='dark';
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function paintThemeBtn(){
+  var d=isDark(), ico=document.getElementById('themeico'), b=document.getElementById('themebtn');
+  ico.setAttribute('d', d?SUN:MOON);
+  ico.setAttribute('fill', d?'none':'currentColor');
+  ico.setAttribute('stroke', d?'currentColor':'none');
+  ico.setAttribute('stroke-width','2.2'); ico.setAttribute('stroke-linecap','round');
+  b.setAttribute('aria-label', d?'Light mode':'Dark mode');
+  b.setAttribute('title', d?'Light mode':'Dark mode');
+}
+document.getElementById('themebtn').addEventListener('click',function(){
+  var next=isDark()?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  try{ localStorage.setItem('cpk-theme',next); }catch(e){}
+  paintThemeBtn();
+});
+if(window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintThemeBtn); }catch(e){} }
+paintThemeBtn();
+
+/* ---------- install as app ---------- */
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); deferredInstall=e;
+  document.getElementById('installbtn').hidden=false;
+});
+document.getElementById('installbtn').addEventListener('click',function(){
+  if(!deferredInstall) return;
+  deferredInstall.prompt();
+  deferredInstall.userChoice.then(function(){ deferredInstall=null; document.getElementById('installbtn').hidden=true; });
+});
+window.addEventListener('appinstalled',function(){ document.getElementById('installbtn').hidden=true; });
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
 
 (function init(){
   var q=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);

@@ -64,7 +64,7 @@ var STORIES = [
  note:`Aankde 7 December ke PTI report ke hain. Aaj ka taaza toll alag ho sakta hai.`,
  src:[['Deccan Chronicle (PTI), 7 Dec',U.dc],['UNI, 7 Dec',U.uniOd],['UNI digest, 9 Dec',U.uniDig]]},
 
-{id:'delimitation-passed',cat:'india',day:'1-3 Dec',
+{id:'delimitation-passed',cat:'india',update:true,day:'1-3 Dec',
  h:`Delimitation bills Parliament se pass: Rajya Sabha mein 177 vs 65`,
  parts:[
   `Pichli edition mein ye bill Rajya Sabha mein atka tha. Ab teen sources kehte hain ki 3 December ko **Rajya Sabha ne delimitation package pass kar diya**: **177 vote favour mein, 65 against**, koi abstain nahi. Lok Sabha ye package 1 December ko pass kar chuka tha.`,
@@ -160,7 +160,7 @@ var STORIES = [
  jargon:[['Houthi','Yemen ka armed group jo Saudi-led coalition se ladta hai.']],
  src:[['10 Things, 9 Dec',U.t10],['Al Jazeera (headline), 9 Dec',U.aj],['Euronews, 9 Dec',U.euro]]},
 
-{id:'iran-sanctions',cat:'duniya',day:'8-9 Dec',
+{id:'iran-sanctions',cat:'duniya',update:true,day:'8-9 Dec',
  h:`US ne Iran pe naye sanctions lagaye, Bessent ka 'economic collapse' ka daawa`,
  parts:[
   `10 Things (Reuters aur CNBC ke hawale se) ke mutabiq US Treasury Secretary Scott Bessent ne Tuesday ko kaha ki **Iran ki arthvyavastha ka collapse tez ho raha hai**, jab US ne Iranian tel dhone wale companies aur shipping facilitators ke network pe sanctions lagaye. Bessent ka daawa hai ki Iran ab tel export nahi kar sakta. **Ye unka claim hai**.`,
@@ -323,7 +323,7 @@ var STORIES = [
  jargon:[['Classical game','Lambe time control wala chess game, jisme ek game kai ghante chal sakta hai.']],
  src:[['NewsOnAir, game 11',U.noaChess11],['NewsOnAir, game 10',U.noaChess10],['CareerIndia, 9 Dec',U.career]]},
 
-{id:'sa-test-women',cat:'khel',day:'9 Dec',
+{id:'sa-test-women',cat:'khel',update:true,day:'9 Dec',
  h:`India Women vs South Africa Women: Gqeberha mein akela Test aaj se`,
  parts:[
   `ESPN ke schedule ke mutabiq India Women aur South Africa Women ka akela Test St George's Park, Gqeberha mein **9-12 December** ko hai, shuruaat 10:00 local (**1:30 PM IST**) pe. Wikipedia bhi yehi dates deta hai. **Result pending hai**, mere paas tak koi score nahi tha.`
