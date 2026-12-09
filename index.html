@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<title>Chai Pe Khabar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+/* Layout concept: a chai-stall hoarding. One loud marigold masthead, then a quiet reading column
+   where every story carries its own small animated graphic. */
+:root{
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F3F2FA; --surface:#FFFFFF; --surface-2:#ECEAF7;
+  --ink:#1A1738; --ink-2:#4A466E; --line:#D8D5EB;
+  --accent:#FFB400; --on-accent:#1A1738;
+  --good:#0A7F5F; --bad:#CF2F48;
+  --c-india:#EF8A00; --c-duniya:#3555E0; --c-paisa:#0C8F6B; --c-tech:#7A47E0; --c-khel:#E02F6B;
+  --shadow:0 1px 0 rgba(26,23,56,.05),0 10px 26px -14px rgba(26,23,56,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#100E26; --surface:#1B1840; --surface-2:#25215A;
+    --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A;
+    --accent:#FFB400; --on-accent:#1A1738;
+    --good:#3DDBA6; --bad:#FF7088;
+    --c-india:#FFB02E; --c-duniya:#8BA0FF; --c-paisa:#3DDBA6; --c-tech:#B995FF; --c-khel:#FF6F9F;
+    --shadow:0 12px 28px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#100E26; --surface:#1B1840; --surface-2:#25215A;
+  --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A;
+  --accent:#FFB400; --on-accent:#1A1738;
+  --good:#3DDBA6; --bad:#FF7088;
+  --c-india:#FFB02E; --c-duniya:#8BA0FF; --c-paisa:#3DDBA6; --c-tech:#B995FF; --c-khel:#FF6F9F;
+  --shadow:0 12px 28px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+[data-cat="india"]{--c:var(--c-india)}
+[data-cat="duniya"]{--c:var(--c-duniya)}
+[data-cat="paisa"]{--c:var(--c-paisa)}
+[data-cat="tech"]{--c:var(--c-tech)}
+[data-cat="khel"]{--c:var(--c-khel)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;padding-block:0 72px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.wrap{max-width:780px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* masthead */
+.mast{background:var(--accent);color:var(--on-accent)}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:end;padding-block:26px 24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.mast h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,12.5vw,92px);line-height:.92;letter-spacing:-.035em;margin:10px 0 14px;text-wrap:balance}
+.mast p{margin:0;max-width:46ch;font-weight:500}
+.mast .stamp{margin-top:12px;font-size:13px;font-weight:700}
+.cup{width:clamp(70px,17vw,128px);height:auto;color:var(--on-accent);align-self:end}
+.steam{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;opacity:.8;animation:steam 3.4s ease-in-out infinite}
+.s2{animation-delay:.6s}.s3{animation-delay:1.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(9px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-10px)}}
+
+/* top five */
+.digest{padding-block:28px 4px}
+.digest h2{font:800 clamp(22px,5.4vw,30px)/1.1 var(--font-display);letter-spacing:-.02em;margin:0 0 4px}
+.digest .sub{margin:0 0 14px;color:var(--ink-2);font-size:14px}
+.dg{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dg a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-decoration:none}
+.dg a:hover{border-color:var(--ink)}
+.dg .no{font:800 24px/1 var(--font-display)}
+.dg .tx{font-weight:600;line-height:1.3}
+
+/* tabs */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line);margin-top:22px}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px/1 var(--font-body);cursor:pointer}
+.tab .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent))}
+.tab small{font-size:12px;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.tab[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* sections */
+#feed{scroll-margin-top:62px}
+.cat{padding-top:34px}
+.cat-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:16px}
+.cat-head .sw{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+.cat-head h2{font:800 clamp(32px,8vw,46px)/1 var(--font-display);letter-spacing:-.025em;margin:0}
+.cat-head p{margin:0;color:var(--ink-2);font-size:14px}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:72px}
+.card.hero{border:2px solid var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,var(--surface));color:var(--ink)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--bad)}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--bad);animation:pulse 1.4s ease-in-out infinite}
+.tone{padding:3px 10px;border-radius:999px;border:1px solid var(--ink-2)}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.card h3{font:700 clamp(21px,5.2vw,28px)/1.15 var(--font-display);letter-spacing:-.015em;margin:12px 0 14px;text-wrap:balance}
+.card p{margin:0 0 12px;max-width:65ch}
+.note{font-size:13.5px;border:1px dashed var(--ink-2);border-radius:10px;padding:8px 12px;color:var(--ink-2)}
+.gist{background:color-mix(in srgb,var(--accent) 24%,var(--surface));border-radius:12px;padding:12px 14px;margin:6px 0 12px}
+.gist b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+details.jargon{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
+.jargon dl{margin:10px 0 0;display:grid;gap:10px}
+.jargon dt{font-weight:700;font-size:14px}
+.jargon dd{margin:0;color:var(--ink-2);font-size:14px}
+.src{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--ink-2);margin-top:12px}
+.one{padding:2px 9px;border-radius:999px;border:1px dashed var(--ink-2);font-size:12px}
+
+/* graphics */
+.viz{background:var(--surface-2);border-radius:12px;padding:14px;margin:0 0 14px}
+.viz figcaption{font-size:13px;color:var(--ink-2);margin-top:12px;line-height:1.45;max-width:65ch}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@keyframes dash{from{stroke-dasharray:0 100}}
+
+.bars{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:minmax(84px,32%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.brow .lb{font-weight:600;line-height:1.2}
+.track{height:18px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.fill{display:block;height:100%;background:var(--c);border-radius:9px;transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) backwards}
+.brow .vl{font-weight:700;font-variant-numeric:tabular-nums}
+
+.meter{position:relative;padding-top:34px}
+.mlab{position:absolute;top:0;left:clamp(62px,var(--x),calc(100% - 62px));transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);padding:2px 9px;border-radius:6px}
+.mline{position:absolute;left:var(--x);top:20px;height:46px;border-left:3px solid var(--ink);transform:translateX(-1.5px)}
+.mbar{display:flex;height:28px;border-radius:14px;overflow:hidden;background:var(--line);animation:reveal 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+.mseg{height:100%;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+
+.dhead{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.dv{display:grid;gap:7px}
+.drow{display:grid;grid-template-columns:minmax(76px,28%) minmax(0,1fr);gap:10px;align-items:center;font-size:13.5px}
+.drow .lb{font-weight:600;line-height:1.15}
+.dtrack{position:relative;height:22px}
+.dtrack::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid var(--ink-2);opacity:.5}
+.dbar{position:absolute;top:2px;bottom:2px;border-radius:5px;animation:grow 1s cubic-bezier(.2,.8,.2,1) backwards}
+.dbar.pos{left:50%;background:var(--good);transform-origin:left}
+.dbar.neg{right:50%;background:var(--bad);transform-origin:right}
+.dval{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-variant-numeric:tabular-nums}
+.dval.pos{left:calc(50% + var(--w) + 6px)}
+.dval.neg{right:calc(50% + var(--w) + 6px)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.fact .n{display:block;font:800 clamp(24px,6vw,32px)/1.05 var(--font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fact .n.sm{font-size:clamp(19px,4.8vw,23px)}
+.fact .u{font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.35}
+.fact.bad .n{color:var(--bad)}
+.fact.good .n{color:var(--good)}
+
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:92px 18px minmax(0,1fr);gap:0 10px;align-items:start;padding:7px 0;font-size:14px;animation:rise .55s ease backwards;animation-delay:calc(var(--i) * 70ms)}
+.tl .d{font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.tl .rel{display:block;font-weight:500;font-size:12px;color:var(--ink-2)}
+.tl .dot{position:relative;align-self:stretch}
+.tl .dot::before{content:"";position:absolute;left:8px;top:0;bottom:0;border-left:2px solid var(--line)}
+.tl .dot::after{content:"";position:absolute;left:3px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--surface-2)}
+.tl li.today .dot::after{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent);animation:pulse 1.6s ease-in-out infinite}
+.tl li.today .t{font-weight:700}
+.tl li.past{opacity:.55}
+.tl .t{line-height:1.3;padding-top:1px}
+
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{width:116px;height:116px;flex:none}
+.rarc{animation:dash 1.2s cubic-bezier(.2,.8,.2,1) backwards}
+.rn{font:800 24px var(--font-display);fill:var(--ink);text-anchor:middle}
+.rtxt{font-size:14px;line-height:1.4;min-width:0}
+
+.tgr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;font-weight:600}
+.tgr + .tgr{border-top:1px solid var(--line)}
+.tgs{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink-2)}
+.sw2{width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;border:2px solid var(--ink-2)}
+.sw2 i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--ink-2);transition:transform .3s}
+.sw2.on{background:var(--good);border-color:var(--good)}
+.sw2.on i{background:#fff;transform:translateX(20px);animation:knob .7s .3s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes knob{from{transform:translateX(0)}}
+
+.pz-wrap{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:14px 22px;align-items:center}
+.pz{width:100%;height:auto;display:block}
+.pz-g{transform-origin:110px 110px;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pz-wrap.big .pz-g{transform:scale(1.232)}
+.pzs{stroke:var(--surface-2);stroke-width:1.5}
+.pzt{font:800 12px var(--font-display);fill:#fff;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.pz-num{font:800 clamp(36px,9vw,50px)/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pz-num small{font:600 15px var(--font-body);letter-spacing:0;margin-left:6px;color:var(--ink-2)}
+.pz-sub{margin:6px 0 12px;font-weight:600}
+.pz-leg{margin:12px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.btn{font:700 14px var(--font-body);padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--accent);color:var(--on-accent);cursor:pointer}
+
+.strait{width:100%;height:auto;display:block;border-radius:10px}
+.strait .sea{fill:color-mix(in srgb,#3B82F6 20%,var(--surface))}
+.strait .land{fill:var(--line)}
+.lt{font:700 12.5px var(--font-body);fill:var(--ink-2);letter-spacing:.12em}
+.hull,.cab{fill:var(--ink)}
+.deck{fill:var(--accent)}
+.ping{fill:none;stroke:var(--bad);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
+.ship{animation:sail 16s linear infinite}
+@keyframes sail{from{transform:translateX(-90px)}to{transform:translateX(670px)}}
+@keyframes ping{from{transform:scale(.4);opacity:.95}to{transform:scale(1.6);opacity:0}}
+
+.foot{padding-top:40px;color:var(--ink-2);font-size:13.5px}
+.foot p{max-width:65ch;margin:0 0 10px}
+
+@media (max-width:520px){
+  .card{padding:16px}
+  .pz-wrap{grid-template-columns:minmax(0,1fr)}
+  .pz{max-width:240px;margin-inline:auto}
+  .tl li{grid-template-columns:84px 16px minmax(0,1fr);gap:0 8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .steam{opacity:.75}
+  .ship{transform:translateX(280px)}
+}
+</style>
+</head>
+<body>
+
+
+<header class="mast">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Aaj ka edition</div>
+      <h1>Chai Pe Khabar</h1>
+      <p>Politics, paisa aur cricket, bina bhaari bhaari shabdon ke. Jahan koi mushkil word aaye, uske neeche 'Mushkil words' khol lena.</p>
+      <div class="stamp" id="stamp">Budhvaar, 2 December 2026 · update shaam 7 baje tak</div>
+    </div>
+    <svg class="cup" viewBox="0 0 120 130" aria-hidden="true">
+      <path class="steam" d="M40 38c-8-8 8-14 0-24"/>
+      <path class="steam s2" d="M60 40c-8-9 8-17 0-30"/>
+      <path class="steam s3" d="M80 38c-8-8 8-14 0-24"/>
+      <path d="M24 52h72v26c0 20-14 34-36 34S24 98 24 78z" fill="currentColor"/>
+      <path d="M96 60h8a12 12 0 0 1 0 24h-9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <rect x="14" y="116" width="92" height="6" rx="3" fill="currentColor"/>
+    </svg>
+  </div>
+</header>
+
+<section class="digest" id="digest">
+  <div class="wrap">
+    <h2>Sirf 1 minute hai? Ye 5 padh lo</h2>
+    <p class="sub">Tap karo, seedha us khabar pe pahunch jaoge.</p>
+    <ol class="dg" id="dg"></ol>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Khabron ke hisse" id="tabs"><div class="wrap" id="tabrow"></div></nav>
+
+<main id="feed"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p id="ednote">Ye pehla version hai. Khabrein 1 aur 2 December 2026 ke sources se hain, 2 December ki shaam tak ki. Jis khabar pe 'Ek hi source' likha hai, wo sirf ek jagah mili, toh usse thoda sambhal ke padhna.</p>
+    <p>Asli photos ki jagah har khabar ke liye original graphics banaye hain. Naksha ya chitra jahan 'schematic' likha hai, wo sirf samajhne ke liye hai, scale pe nahi.</p>
+  </div>
+</footer>
+<noscript><div class="wrap"><p>Ye page dekhne ke liye JavaScript chalu karna padega.</p></div></noscript>
+
+<script src="data/stories.js"></script>
+<script>
+(function(){
+'use strict';
+var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmt(n,d){ return new Intl.NumberFormat('en-IN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).format(n); }
+
+var CATS = {
+  india:{name:'India',sub:'Desh ki khabrein'},
+  duniya:{name:'Duniya',sub:'Baaki duniya mein kya chal raha hai'},
+  paisa:{name:'Paisa',sub:'Bazaar, bank aur business'},
+  tech:{name:'Tech',sub:'AI, gadgets aur internet'},
+  khel:{name:'Khel',sub:'Cricket aur baaki sports'}
+};
+var ORDER = ['india','duniya','paisa','tech','khel'];
+
+/* ---------- renderers ---------- */
+function vBars(v){
+  var max = v.max || Math.max.apply(null, v.items.map(function(i){return i.v;}));
+  return '<div class="bars">' + v.items.map(function(i){
+    return '<div class="brow"><span class="lb">'+i.l+'</span><span class="track"><span class="fill" style="width:'+(i.v/max*100).toFixed(1)+'%"></span></span><span class="vl">'+(i.t||i.v)+'</span></div>';
+  }).join('') + '</div>';
+}
+function vMeter(v){
+  var segs = v.segs.map(function(s){
+    return '<span class="mseg" style="width:'+(s.v/v.total*100).toFixed(3)+'%;background:'+s.c+(s.o?';opacity:'+s.o:'')+'"></span>';
+  }).join('');
+  var x = (v.th.v/v.total*100).toFixed(3);
+  var legend = v.segs.map(function(s){
+    return '<span><i style="background:'+s.c+(s.o?';opacity:'+s.o:'')+'"></i>'+s.l+': <b>'+(s.t||s.v)+'</b></span>';
+  }).join('');
+  return '<div class="meter" style="--x:'+x+'%"><span class="mlab">'+v.th.l+'</span><span class="mline"></span><div class="mbar">'+segs+'</div></div><div class="legend">'+legend+'</div>';
+}
+function vDiverge(v){
+  var maxA = Math.max.apply(null, v.items.map(function(i){return Math.abs(i.v);}));
+  var rows = v.items.map(function(i){
+    var w = (Math.abs(i.v)/maxA*40).toFixed(1), pos = i.v>0;
+    return '<div class="drow"><span class="lb">'+i.l+'</span><span class="dtrack"><span class="dbar '+(pos?'pos':'neg')+'" style="width:'+w+'%"></span><span class="dval '+(pos?'pos':'neg')+'" style="--w:'+w+'%">'+(pos?'+':'-')+Math.abs(i.v)+'</span></span></div>';
+  }).join('');
+  return '<div class="dhead"><span>&larr; '+v.left+'</span><span>'+v.right+' &rarr;</span></div><div class="dv">'+rows+'</div>';
+}
+function vFacts(v){
+  return '<div class="facts">' + v.items.map(function(i){
+    var n;
+    if(typeof i.n==='number'){
+      var pre=i.pre||'', suf=i.suf||'', d=i.d||0;
+      n='<span class="n" data-to="'+i.n+'" data-dec="'+d+'" data-pre="'+pre+'" data-suf="'+suf+'">'+pre+fmt(i.n,d)+suf+'</span>';
+    } else {
+      n='<span class="n'+(i.sm?' sm':'')+'">'+i.n+'</span>';
+    }
+    return '<div class="fact '+(i.k||'')+'">'+n+'<div class="u">'+i.u+'</div></div>';
+  }).join('') + '</div>';
+}
+function utcOf(s){ var p=s.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]); }
+function dLabel(ts){ var d=new Date(ts); return d.getUTCDate()+' '+MON[d.getUTCMonth()]; }
+function vTimeline(v){
+  var now=new Date(), t0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var items=v.items.map(function(i){ return {ts:utcOf(i.d), te:i.to?utcOf(i.to):utcOf(i.d), t:i.t, range:!!i.to}; });
+  items.push({today:true,ts:t0,te:t0});
+  items.sort(function(a,b){ return a.ts-b.ts || (a.today?-1:(b.today?1:0)); });
+  return '<ol class="tl">' + items.map(function(it,idx){
+    var label, rel='', cls='';
+    if(it.today){ label='Aaj'; cls='today'; rel=dLabel(t0); it.t='Aaj ki tareekh'; }
+    else {
+      if(it.range){
+        var a=new Date(it.ts), b=new Date(it.te);
+        label = a.getUTCMonth()===b.getUTCMonth() ? a.getUTCDate()+'-'+b.getUTCDate()+' '+MON[a.getUTCMonth()] : dLabel(it.ts)+' - '+dLabel(it.te);
+      } else label = dLabel(it.ts);
+      var days=Math.round((it.ts-t0)/864e5);
+      if(it.te<t0){ rel='ho chuka'; cls='past'; }
+      else if(it.ts<=t0 && t0<=it.te){ rel='chal raha hai'; }
+      else if(days===1){ rel='kal'; }
+      else { rel=days+' din baad'; }
+    }
+    return '<li class="'+cls+'" style="--i:'+idx+'"><span class="d">'+label+'<span class="rel">'+rel+'</span></span><span class="dot"></span><span class="t">'+it.t+'</span></li>';
+  }).join('') + '</ol>';
+}
+function vRing(v){
+  var col = v.bad ? 'var(--bad)' : 'var(--c)';
+  return '<div class="ring"><svg viewBox="0 0 120 120" role="img" aria-label="'+(v.aria||v.label)+'"><circle cx="60" cy="60" r="48" fill="none" stroke-width="14" style="stroke:var(--line)"/><circle class="rarc" cx="60" cy="60" r="48" fill="none" stroke-width="14" stroke-linecap="round" pathLength="100" style="stroke:'+col+';stroke-dasharray:'+v.p+' 100" transform="rotate(-90 60 60)"/><text x="60" y="67" class="rn">'+v.label+'</text></svg><div class="rtxt">'+v.text+'</div></div>';
+}
+function vToggles(v){
+  return '<div class="tg">' + v.items.map(function(i){
+    return '<div class="tgr"><span>'+i.l+'</span><span class="tgs"><span>'+(i.on?'ON':'OFF')+'</span><span class="sw2 '+(i.on?'on':'')+'"><i></i></span></span></div>';
+  }).join('') + '</div>';
+}
+var SHARES=[['UP',14.73,'#C2410C'],['MH',8.84,'#2F4FD6'],['WB',7.73,'#0B7A5E'],['BR',7.37,'#7A3FD8'],['TN',7.18,'#C0265B'],['MP',5.34,'#0E7490'],['KA',5.16,'#A16207'],['GJ',4.79,'#4D7C0F'],['RJ',4.60,'#9333EA'],['AP',4.60,'#BE123C'],['KL',3.68,'#0F766E']];
+function vPizza(){
+  var cx=110,cy=110,R=80,a=-Math.PI/2,paths='',labels='';
+  var all=SHARES.map(function(s){return {n:s[0],p:s[1],c:s[2]};});
+  var rest=100-all.reduce(function(t,s){return t+s.p;},0);
+  all.push({n:'',p:rest,c:'#8D8AAE'});
+  all.forEach(function(s){
+    var ang=s.p/100*2*Math.PI, a1=a+ang;
+    var x0=cx+R*Math.cos(a), y0=cy+R*Math.sin(a), x1=cx+R*Math.cos(a1), y1=cy+R*Math.sin(a1);
+    paths+='<path class="pzs" d="M'+cx+' '+cy+'L'+x0.toFixed(2)+' '+y0.toFixed(2)+'A'+R+' '+R+' 0 '+(ang>Math.PI?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'Z" fill="'+s.c+'"/>';
+    if(s.p>=7){ var m=a+ang/2; labels+='<text class="pzt" x="'+(cx+55*Math.cos(m)).toFixed(1)+'" y="'+(cy+55*Math.sin(m)).toFixed(1)+'">'+s.n+'</text>'; }
+    a=a1;
+  });
+  return '<div class="pz-wrap"><svg class="pz" viewBox="0 0 220 220" role="img" aria-label="Lok Sabha seats ka pizza. Har state ka hissa bill ke baad bhi wahi rehta hai."><g class="pz-g"><circle cx="110" cy="110" r="86" fill="#E3A94B"/>'+paths+labels+'</g></svg>'
+    +'<div><div class="pz-num"><span class="pzn">543</span><small>seats</small></div><div class="pz-sub">Abhi ki Lok Sabha</div><button type="button" class="btn" data-pz aria-pressed="false">Bill lagu hua toh?</button>'
+    +'<p class="pz-leg">UP Uttar Pradesh, MH Maharashtra, WB West Bengal, BR Bihar, TN Tamil Nadu. Baaki slices chhote states ke hain.</p></div></div>';
+}
+function vStrait(v){
+  return '<svg class="strait" viewBox="0 0 640 210" role="img" aria-label="Hormuz ke patle raaste mein jaata hua tanker, schematic">'
+   +'<rect class="sea" width="640" height="210"/>'
+   +'<path class="land" d="M0 0H640V58C560 68 500 56 420 64S250 80 150 64 40 62 0 66Z"/>'
+   +'<path class="land" d="M0 210V150C90 144 170 150 250 138S380 118 450 128 570 146 640 142V210Z"/>'
+   +'<text x="20" y="28" class="lt">IRAN</text><text x="20" y="196" class="lt">OMAN (MUSANDAM)</text>'
+   +'<text x="20" y="108" class="lt">PERSIAN GULF</text><text x="620" y="108" text-anchor="end" class="lt">GULF OF OMAN</text>'
+   +'<g class="ship"><g transform="translate(0,86)"><circle class="ping" cx="38" cy="14" r="20"/><path class="hull" d="M0 12H76L66 28H10Z"/><rect class="cab" x="50" y="0" width="14" height="12"/><rect class="deck" x="12" y="6" width="34" height="6" rx="2"/></g></g></svg>';
+}
+var RENDER={bars:vBars,meter:vMeter,diverge:vDiverge,facts:vFacts,timeline:vTimeline,ring:vRing,toggles:vToggles,pizza:vPizza,strait:vStrait};
+
+function card(s){
+  var parts = s.parts.map(function(p){
+    if(typeof p==='string') return '<p>'+p+'</p>';
+    return '<figure class="viz v-'+p.type+'">'+RENDER[p.type](p)+(p.cap?'<figcaption>'+p.cap+'</figcaption>':'')+'</figure>';
+  }).join('');
+  var tone = s.mood==='live' ? '<span class="live">Aaj ka live mudda</span>' : (s.mood==='serious' ? '<span class="tone">Gambhir khabar</span>' : '');
+  var gist = s.gist ? '<div class="gist"><b>Seedhi baat</b>'+s.gist+'</div>' : '';
+  var note = s.note ? '<p class="note">'+s.note+'</p>' : '';
+  var jargon = s.jargon && s.jargon.length ? '<details class="jargon"><summary>Mushkil words ('+s.jargon.length+')</summary><dl>'+s.jargon.map(function(j){return '<dt>'+j[0]+'</dt><dd>'+j[1]+'</dd>';}).join('')+'</dl></details>' : '';
+  var src = '<div class="src"><span>Source:</span>'+s.src.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>';}).join('')+(s.src.length===1?'<span class="one">Ek hi source</span>':'')+'</div>';
+  return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+tone+'</div><h3>'+s.h+'</h3>'+note+parts+gist+jargon+src+'</article>';
+}
+
+/* ---------- build page ---------- */
+if(typeof EDITION!=='undefined'){
+  var st=document.getElementById('stamp'), en=document.getElementById('ednote');
+  if(EDITION.stamp&&st) st.textContent=EDITION.stamp;
+  if(EDITION.note&&en) en.textContent=EDITION.note;
+}
+var feed=document.getElementById('feed');
+feed.innerHTML = ORDER.map(function(k){
+  var list=STORIES.filter(function(s){return s.cat===k;});
+  return '<section class="cat" id="sec-'+k+'" data-cat="'+k+'"><div class="wrap"><header class="cat-head"><span class="sw"></span><h2>'+CATS[k].name+'</h2><p>'+CATS[k].sub+' · '+list.length+' khabrein</p></header>'+list.map(card).join('')+'</div></section>';
+}).join('');
+
+document.getElementById('dg').innerHTML = DIGEST.map(function(d,i){
+  return '<li><a href="#s-'+d[0]+'" data-go="'+d[0]+'" data-cat="'+d[1]+'"><span class="no">'+(i+1)+'</span><span class="tx">'+d[2]+'</span><span class="pill">'+CATS[d[1]].name+'</span></a></li>';
+}).join('');
+
+document.getElementById('tabrow').innerHTML = '<button type="button" class="tab" data-k="sab"><span>Sab</span><small>'+STORIES.length+'</small></button>' + ORDER.map(function(k){
+  var n=STORIES.filter(function(s){return s.cat===k;}).length;
+  return '<button type="button" class="tab" data-k="'+k+'" data-cat="'+k+'"><span class="dot"></span><span>'+CATS[k].name+'</span><small>'+n+'</small></button>';
+}).join('');
+
+/* ---------- behaviour ---------- */
+function apply(k,scroll){
+  Array.prototype.forEach.call(document.querySelectorAll('.cat'),function(sec){ sec.hidden = !(k==='sab' || sec.getAttribute('data-cat')===k); });
+  document.getElementById('digest').hidden = (k!=='sab');
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){ t.setAttribute('aria-current', String(t.getAttribute('data-k')===k)); });
+  if(scroll){
+    var target = k==='sab' ? document.getElementById('digest') : document.getElementById('feed');
+    target.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+  }
+}
+function route(scroll){
+  var h=location.hash.slice(1);
+  apply(ORDER.indexOf(h)>-1 ? h : 'sab', scroll);
+}
+document.getElementById('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab'); if(!b) return;
+  var k=b.getAttribute('data-k');
+  if(location.hash.slice(1)===k) apply(k,true); else location.hash=k;
+});
+window.addEventListener('hashchange',function(){ route(true); });
+document.getElementById('dg').addEventListener('click',function(e){
+  var a=e.target.closest('a[data-go]'); if(!a) return;
+  e.preventDefault();
+  var el=document.getElementById('s-'+a.getAttribute('data-go'));
+  if(el) el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+});
+
+function countTo(el,from,to,dec,pre,suf,ms){
+  if(RM){ el.textContent=pre+fmt(to,dec)+suf; return; }
+  var t0=performance.now();
+  function step(t){
+    var p=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-p,3);
+    el.textContent=pre+fmt(from+(to-from)*e,dec)+suf;
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+Array.prototype.forEach.call(document.querySelectorAll('.n[data-to]'),function(el){
+  countTo(el,0,+el.getAttribute('data-to'),+el.getAttribute('data-dec'),el.getAttribute('data-pre'),el.getAttribute('data-suf'),1000);
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-pz]'); if(!b) return;
+  var w=b.closest('.pz-wrap'), big=!w.classList.contains('big');
+  w.classList.toggle('big',big);
+  b.setAttribute('aria-pressed',String(big));
+  b.textContent = big ? 'Wapas abhi wale pe' : 'Bill lagu hua toh?';
+  w.querySelector('.pz-sub').textContent = big ? 'Bill ke baad: har state ka hissa wahi' : 'Abhi ki Lok Sabha';
+  countTo(w.querySelector('.pzn'), big?543:824, big?824:543, 0, '', '', 1000);
+});
+
+route(!!location.hash && location.hash.length>1);
+})();
+</script>
+
+</body>
+</html>

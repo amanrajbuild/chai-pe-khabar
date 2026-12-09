@@ -1,0 +1,9 @@
+{
+  "name": "chai-pe-khabar",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal daily news explainer in simple Hinglish",
+  "scripts": {
+    "validate": "node scripts/validate.js"
+  }
+}

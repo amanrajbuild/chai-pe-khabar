@@ -1,0 +1,71 @@
+// Checks data/stories.js against the schema in REFRESH.md.
+// Run from the repo root:  node scripts/validate.js
+// Exit code 1 means do not publish.
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+
+const file = path.join(__dirname, '..', 'data', 'stories.js');
+const ctx = {};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(file, 'utf8') + '\nthis.EDITION=EDITION;this.U=U;this.STORIES=STORIES;this.DIGEST=DIGEST;', ctx);
+const { EDITION, U, STORIES, DIGEST } = ctx;
+
+const CATS = ['india', 'duniya', 'paisa', 'tech', 'khel'];
+const PART_TYPES = {
+  bars: ['items'], meter: ['total', 'segs', 'th'], diverge: ['left', 'right', 'items'],
+  facts: ['items'], timeline: ['items'], ring: ['p', 'label', 'text'],
+  toggles: ['items'], pizza: [], strait: []
+};
+const errs = [], warns = [];
+const err = (m) => errs.push(m);
+const warn = (m) => warns.push(m);
+
+if (!EDITION || !EDITION.stamp) err('EDITION.stamp missing');
+if (!Array.isArray(STORIES) || !STORIES.length) err('STORIES empty');
+
+const ids = new Set();
+const urlValues = new Set(Object.values(U || {}));
+(STORIES || []).forEach((s, i) => {
+  const w = `story[${i}] ${s.id || '?'}`;
+  ['id', 'cat', 'day', 'h', 'parts', 'src'].forEach((k) => { if (!s[k]) err(`${w}: missing ${k}`); });
+  if (ids.has(s.id)) err(`${w}: duplicate id`);
+  ids.add(s.id);
+  if (!CATS.includes(s.cat)) err(`${w}: bad cat "${s.cat}"`);
+  if (!/^[a-z0-9-]+$/.test(s.id || '')) err(`${w}: id must be lowercase letters, digits, hyphens`);
+  (s.parts || []).forEach((p, j) => {
+    if (typeof p === 'string') return;
+    const need = PART_TYPES[p.type];
+    if (!need) return err(`${w}: part ${j} unknown type "${p.type}"`);
+    need.forEach((k) => { if (p[k] === undefined) err(`${w}: part ${j} (${p.type}) missing ${k}`); });
+    if (p.type === 'timeline') (p.items || []).forEach((t) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(t.d) || (t.to && !/^\d{4}-\d{2}-\d{2}$/.test(t.to))) err(`${w}: timeline date must be YYYY-MM-DD`);
+    });
+    if (p.type === 'meter') {
+      const sum = (p.segs || []).reduce((a, x) => a + x.v, 0);
+      if (sum > p.total) err(`${w}: meter segments (${sum}) exceed total (${p.total})`);
+    }
+  });
+  (s.src || []).forEach((x) => {
+    if (!Array.isArray(x) || x.length !== 2 || !/^https:\/\//.test(x[1] || '')) err(`${w}: src entry must be [label, https url]`);
+  });
+  if (s.src && s.src.length === 1) warn(`${w}: single source (page will show the "Ek hi source" tag, hedge the text)`);
+  // tu/tera register is not allowed anywhere in reader-facing text
+  const text = JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.note]);
+  if (/\b(tu|tera|teri|tujhe|tujhse|tumhara)\b/i.test(text)) err(`${w}: uses tu/tera register, use aap/tum`);
+});
+
+CATS.forEach((c) => {
+  const n = (STORIES || []).filter((s) => s.cat === c).length;
+  if (n === 0) err(`category ${c} has no stories`);
+  else if (n < 5) warn(`category ${c} has only ${n} stories (aim for 5 to 10 if well sourced; never pad)`);
+});
+(DIGEST || []).forEach((d, i) => {
+  if (!ids.has(d[0])) err(`DIGEST[${i}] points to unknown story "${d[0]}"`);
+});
+if ((DIGEST || []).length !== 5) warn(`DIGEST has ${(DIGEST || []).length} entries (expected 5)`);
+
+warns.forEach((m) => console.log('warn:', m));
+errs.forEach((m) => console.log('ERROR:', m));
+console.log(`${STORIES.length} stories checked, ${errs.length} errors, ${warns.length} warnings`);
+process.exit(errs.length ? 1 : 0);

@@ -1,0 +1,71 @@
+# Daily refresh guide for Chai Pe Khabar
+
+The page is a personal news explainer for Aman (India). Every day, a run rewrites **only `data/stories.js`**. `index.html` is the layout and is not touched.
+
+## Who it is for and how it sounds
+
+- Reader: Aman, working towards performance marketing, wants to follow India and the world without the jargon.
+- Language: simple Hinglish in Roman script, like a friend explaining over chai. Everyday analogies (the "pizza with slices = seats" one for delimitation was the approved example). Pure English and mostly-Hindi versions were rejected.
+- Address the reader as "aap" or "tum". Never "tu / tera / tujhe". `npm run validate` fails if those appear.
+- Every hard word goes into the story's `jargon` list with a one-line meaning.
+- No cursing, no hype, no clickbait. Serious stories (deaths, accidents) get `mood:'serious'` and a plain tone.
+
+## Categories (keys are fixed)
+
+`india`, `duniya` (world), `paisa` (markets, banks, business), `tech`, `khel` (sports). Aim for 5 to 10 well-sourced stories each. If fewer than 5 are properly sourced that day, publish fewer and say so. Never pad.
+
+## Honesty rules (these matter more than length)
+
+1. Only write what a source in the story's `src` says. If the source does not give a detail, leave it out, or say "source mein nahi tha".
+2. Prefer two sources. A story with one source gets the "Ek hi source" tag automatically, and its text must hedge ("ek source ke mutabiq", "dobara check kar lena").
+3. Claims and allegations are written as claims ("aarop hai", "Opposition ka dawa hai"). Give the government or other side where the sources have it.
+4. Numbers: copy from the source, label the date. If today's close or result is not available, show the last available one and label it. Do the arithmetic in code, not in your head.
+5. If a result is pending (a vote, a match), say it is pending. Do not guess.
+6. Stories about Anthropic or Claude carry a `note` saying the page is made with Claude, so the reader should read the source themselves.
+7. No photos of real people. Visuals are original graphics. Anything schematic says "schematic".
+8. Update `EDITION.stamp` and `EDITION.note` with today's date and the time of the last check.
+
+## `data/stories.js` schema
+
+```js
+var EDITION = { stamp: 'Guruvaar, 3 December 2026 · update subah 9 baje tak', note: 'footer line' };
+var U = { key: 'https://...' };          // optional URL table used by src entries
+var STORIES = [ story, ... ];
+var DIGEST = [ ['story-id', 'cat', 'one-line headline'], ... ];   // exactly 5, the "1 minute" list
+```
+
+A story:
+
+| field | type | notes |
+|---|---|---|
+| `id` | string | lowercase letters, digits, hyphens; unique |
+| `cat` | string | one of the five keys |
+| `day` | string | e.g. `'2 Dec'`, `'1-2 Dec'` |
+| `h` | string | headline in Hinglish |
+| `parts` | array | strings (paragraphs) and visual objects, in reading order |
+| `gist` | string, optional | the "Seedhi baat" box, 1 to 2 lines |
+| `jargon` | `[[term, meaning], ...]`, optional | "Mushkil words" dropdown |
+| `src` | `[[label, https url], ...]` | at least one |
+| `hero` | bool, optional | big bordered card (one per day, top story) |
+| `mood` | `'live'` or `'serious'`, optional | adds a tag |
+| `note` | string, optional | dashed caution box |
+
+Visual parts (`{type: ..., cap: 'caption'}`):
+
+- `bars`: `items:[{l,v,t}]` label, number, text shown.
+- `meter`: `total`, `segs:[{v,c,l,t,o?}]`, `th:{v,l}` threshold line. Segments must sum to at most `total`.
+- `diverge`: `left`, `right`, `items:[{l,v}]` positive and negative bars.
+- `facts`: `items:[{n,u,k?,d?,pre?,suf?,sm?}]` big numbers. A numeric `n` counts up. `k` is `'good'` or `'bad'`. Use a string `n` for non-numbers (add `sm:true` for long text).
+- `timeline`: `items:[{d:'YYYY-MM-DD', to?:'YYYY-MM-DD', t}]`. Today is inserted automatically.
+- `ring`: `p` (0 to 100), `label`, `text`, `aria`, `bad?`.
+- `toggles`: `items:[{l,on}]`.
+- `pizza`: the delimitation seat pie (only useful while that story runs).
+- `strait`: the schematic Hormuz animation.
+
+## Steps for one run
+
+1. Research today's top stories per category. Fetch the actual pages, not just search snippets.
+2. Rewrite `data/stories.js`. Reuse visual types that fit; do not invent new ones.
+3. `node scripts/validate.js` (or `npm run validate`). Fix every ERROR. Read the warnings.
+4. Open `index.html` in a browser at 400px width and check nothing overflows and no console errors.
+5. Commit with a message like `Edition: 3 Dec 2026` and push to `main`. GitHub Pages redeploys by itself.
