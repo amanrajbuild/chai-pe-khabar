@@ -22,8 +22,12 @@ Open `index.html`. To check the data: `node scripts/validate.js`.
 
 Any other static host (Netlify, Vercel, Cloudflare Pages) works the same way: upload the folder.
 
+## Where it lives
+
+- Repo: `amanrajbuild/chai-pe-khabar` (public, branch `main`)
+- Live: https://amanrajbuild.github.io/chai-pe-khabar/ (GitHub Pages, deploys from `main` root)
+
 ## Status
 
-- Page built and tested at phone and desktop width. First edition: 2 Dec 2026, 31 stories.
-- Not yet pushed: the GitHub account is not connected to Claude.
-- Daily refresh: planned as a scheduled task that follows `REFRESH.md`. Not created yet.
+- First edition: 2 Dec 2026, 31 stories. Live since 9 Dec 2026.
+- Daily refresh: a scheduled task follows `REFRESH.md` every morning and pushes a new `data/stories.js`.

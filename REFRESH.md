@@ -68,4 +68,5 @@ Visual parts (`{type: ..., cap: 'caption'}`):
 2. Rewrite `data/stories.js`. Reuse visual types that fit; do not invent new ones.
 3. `node scripts/validate.js` (or `npm run validate`). Fix every ERROR. Read the warnings.
 4. Open `index.html` in a browser at 400px width and check nothing overflows and no console errors.
-5. Commit with a message like `Edition: 3 Dec 2026` and push to `main`. GitHub Pages redeploys by itself.
+5. Commit with a message like `Edition: 3 Dec 2026` and push to `main`. GitHub Pages redeploys by itself (about a minute).
+6. Repo: `amanrajbuild/chai-pe-khabar`. Live page: https://amanrajbuild.github.io/chai-pe-khabar/ . Open it after the push and confirm the new stamp shows.
