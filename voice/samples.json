@@ -1,0 +1,12 @@
+[
+  {"id": "politics", "label": "Politics, gossip style", "tone": "gossip",
+   "text": "अच्छा सुनो, Parliament वाली ख़बर! Delimitation वाले bill अब राज्यसभा से भी पास हो गए, 177 वोट हाँ में और 65 ना में। मतलब आगे चलकर लोकसभा की सीटें 850 तक जा सकती हैं, और 33 परसेंट सीटें महिलाओं के लिए होंगी। हाँ, एक पेंच है... कुछ reports कहती हैं राज्यों की मंज़ूरी भी चाहिए, कुछ नहीं। तो वो अभी साफ़ नहीं है।"},
+  {"id": "money", "label": "Money, explained simply", "tone": "explain",
+   "text": "आज Sensex करीब 105 पॉइंट ऊपर बंद हुआ। अब सब अमेरिका के Fed का इंतज़ार कर रहे हैं। सोचो, अगर वहाँ ब्याज दर बढ़ी, तो जैसे home loan की EMI बढ़ती है, वैसे ही कंपनियों के लिए पैसा महँगा हो जाता है, और market थोड़ा डर जाता है।"},
+  {"id": "sad", "label": "Sad news, serious", "tone": "serious",
+   "text": "एक बुरी ख़बर भी है, ध्यान से सुनना। ओडिशा के बालासोर में ज़हरीली शराब पीने से कम से कम 42 लोगों की जान चली गई। 76 लोग अभी भी hospital में हैं। सच में, बहुत दुखद है।"},
+  {"id": "sports", "label": "Sports, excited", "tone": "excited",
+   "text": "और सुनो, शतरंज में तो मज़ा आ गया! अपने गुकेश ने game 11 जीत लिया, क्या वापसी की है! हाँ, सिंदारोव अभी भी छह-पाँच से आगे है... पर अभी तीन game बाकी हैं। मतलब खेल पूरा खुला है, यार!"},
+  {"id": "roman", "label": "Roman Hinglish input (test)", "tone": "gossip",
+   "text": "Arre suno, aaj Sensex thoda upar band hua, aur sabki nazar US Fed pe hai. Dekhte hain kal kya hota hai!"}
+]

@@ -1,0 +1,10 @@
+# local voice system (models, cache, personal settings)
+voice/envs/
+voice/cache/
+voice/samples/
+voice/hw.json
+voice/report.json
+voice/ratings.json
+voice/config.json
+voice/daily.log
+voice/__pycache__/

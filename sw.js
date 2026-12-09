@@ -15,7 +15,7 @@ self.addEventListener('activate', (e) => {
 });
 
 function put(req, res) {
-  if (res && (res.ok || res.type === 'opaque')) {
+  if (res && (res.status === 200 || res.type === 'opaque') && !req.headers.has('range')) {
     const copy = res.clone();
     caches.open(CACHE).then((c) => c.put(req, copy));
   }
