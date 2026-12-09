@@ -239,6 +239,24 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .datebtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .datebtn.single .chev{display:none}
 .dates{padding-block:16px 2px}
+.search{padding-block:14px 4px;background:var(--bg);border-bottom:1px solid var(--line)}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:0 6px 0 12px}
+.sbox svg{width:18px;height:18px;flex:none;color:var(--ink-2)}
+.sbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 16px/1.2 var(--font-body);padding:12px 0;outline:none}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sclose{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);font:400 24px/1 var(--font-body);cursor:pointer}
+.sclose:hover{background:var(--surface-2)}
+.shint{margin:8px 2px 6px;font-size:13px;color:var(--ink-2)}
+.shint:empty{display:none}
+.sres{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:min(60vh,520px);overflow-y:auto;padding-bottom:8px}
+.sres button{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink);font:inherit;cursor:pointer}
+.sres button:hover{border-color:var(--ink)}
+.sres .sm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.sres .sh{display:block;font:700 16px/1.3 var(--font-display);margin:6px 0 3px}
+.sres .sx{display:block;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.sres mark{background:color-mix(in srgb,var(--accent) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.card.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:var(--shadow)}}
 .dates-h{margin:0 0 10px;font-weight:700;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;max-height:210px;overflow-y:auto}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px/1 var(--font-body);cursor:pointer}
@@ -269,7 +287,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 <header class="mast">
   <div class="wrap">
     <div>
-      <div class="mtools"><button type="button" class="mbtn" id="installbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Install</button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div>
+      <div class="mtools"><button type="button" class="mbtn" id="installbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Install</button><button type="button" class="mbtn" id="searchbtn" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div>
       <div class="eyebrow" id="eyebrow">Aaj ka edition</div>
       <h1>Chai Pe Khabar</h1>
       <p>Politics, paisa aur cricket, bina bhaari bhaari shabdon ke. Jahan koi mushkil word aaye, uske neeche 'Difficult words' khol lena.</p>
@@ -287,6 +305,11 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 </header>
 
 <section class="dates" id="dates" hidden aria-label="Pichhle din ke edition"><div class="wrap"><p class="dates-h">Kaunsa din dekhna hai?</p><div class="chips" id="chips"></div></div></section>
+<section class="search" id="search" hidden aria-label="Search all editions"><div class="wrap">
+  <div class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search news, e.g. Sensex, Gukesh" autocomplete="off" enterkeyhint="search" aria-label="Search all editions"><button type="button" class="sclose" id="sclose" aria-label="Close search">&times;</button></div>
+  <p class="shint" id="shint" aria-live="polite"></p>
+  <ol class="sres" id="sres"></ol>
+</div></section>
 <div class="arcbar" id="arcbar" hidden><div class="wrap"><span id="arctxt"></span><button type="button" class="arc-back" id="arc-back">Aaj ka edition dekho</button></div></div>
 
 <section class="digest" id="digest">
@@ -576,9 +599,9 @@ function togglePanel(open){
 function setUrl(target){
   try{ history.pushState(null,'',location.pathname+(target?'?d='+target:'')+location.hash); }catch(e){}
 }
-function goTo(iso,push){
+function goTo(iso,push,after){
   var target=(iso && iso!==LATEST_DATE)?iso:'';
-  function finish(data){ show(data,target); if(push) setUrl(target); renderChips(); }
+  function finish(data){ show(data,target); if(push) setUrl(target); renderChips(); if(after) after(); }
   function miss(){
     document.getElementById('arctxt').textContent='Is din ('+longDate(target)+') ka edition nahi mila.';
     document.getElementById('arcbar').hidden=false;
@@ -662,6 +685,78 @@ window.addEventListener('appinstalled',function(){ document.getElementById('inst
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
+
+/* ---------- search (all editions) ---------- */
+var SIDX=null, sLoading=false, sTimer=0;
+function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function escRe(t){ return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function markUp(t,words){
+  var h=esc(t); if(!words.length) return h;
+  return h.replace(new RegExp('('+words.map(function(w){return escRe(esc(w));}).join('|')+')','gi'),'<mark>$1</mark>');
+}
+function plain(x){ return String(x||'').replace(/\*\*/g,'').replace(/<[^>]*>/g,''); }
+function liveIdx(){
+  // today's edition straight from the page, in case the saved index is a step behind
+  return (LATEST.STORIES||[]).map(function(st){
+    return {d:LATEST_DATE,id:st.id,c:st.cat,h:plain(st.h),t:plain([st.gist||''].concat(st.parts.filter(function(p){return typeof p==='string';})).join(' ')+' '+(st.jargon||[]).map(function(j){return j[0];}).join(' '))};
+  });
+}
+function loadIdx(cb){
+  if(SIDX){ cb(); return; }
+  if(sLoading) return; sLoading=true;
+  var sc=document.createElement('script'); sc.src='data/archive/search.js';
+  function done(){
+    var all=liveIdx(), seen={};
+    all.forEach(function(e){ seen[e.d+'|'+e.id]=1; });
+    (window.SEARCH_INDEX||[]).forEach(function(e){ if(!seen[e.d+'|'+e.id]) all.push(e); });
+    SIDX=all; sLoading=false; cb();
+  }
+  sc.onload=done; sc.onerror=done; document.head.appendChild(sc);
+}
+function snippet(t,words){
+  var low=t.toLowerCase(), at=-1;
+  words.forEach(function(w){ var i=low.indexOf(w); if(i>-1 && (at<0||i<at)) at=i; });
+  if(at<0) return t.slice(0,120)+(t.length>120?'…':'');
+  var a=Math.max(0,at-45), b=Math.min(t.length,at+95);
+  if(a>0){ var sp=t.indexOf(' ',a); if(sp>-1 && sp<at) a=sp+1; }
+  if(b<t.length){ var sp2=t.lastIndexOf(' ',b); if(sp2>at) b=sp2; }
+  return (a>0?'…':'')+t.slice(a,b)+(b<t.length?'…':'');
+}
+function runSearch(){
+  var q=document.getElementById('q').value.trim(), hint=document.getElementById('shint'), list=document.getElementById('sres');
+  if(q.length<2){ hint.textContent=q?'Type at least 2 letters':''; list.innerHTML=''; return; }
+  if(!SIDX){ hint.textContent='Loading…'; loadIdx(runSearch); return; }
+  var words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  var hits=SIDX.filter(function(e){ var hay=(e.h+' '+e.t).toLowerCase(); return words.every(function(w){return hay.indexOf(w)>-1;}); });
+  hits.forEach(function(e){ var hl=e.h.toLowerCase(); e._s=words.filter(function(w){return hl.indexOf(w)>-1;}).length; });
+  hits.sort(function(a,b){ return a.d<b.d?1:a.d>b.d?-1:(b._s-a._s); });
+  var shown=hits.slice(0,40);
+  hint.textContent=hits.length?(hits.length+(hits.length===1?' story':' stories')+' found'+(hits.length>40?', showing newest 40':'')):'No matches. Try another word.';
+  list.innerHTML=shown.map(function(e){
+    var cat=CATS[e.c]?CATS[e.c].name:e.c;
+    return '<li><button type="button" data-sd="'+e.d+'" data-sid="'+esc(e.id)+'"><span class="sm"><span class="pill" data-cat="'+e.c+'">'+cat+'</span><span>'+chipLabel(e.d)+'</span></span><span class="sh">'+markUp(e.h,words)+'</span><span class="sx">'+markUp(snippet(e.t,words),words)+'</span></button></li>';
+  }).join('');
+}
+function openSearch(open){
+  var p=document.getElementById('search'), b=document.getElementById('searchbtn');
+  p.hidden=!open; b.setAttribute('aria-expanded',String(open));
+  if(open){ togglePanel(false); loadIdx(function(){ if(document.getElementById('q').value) runSearch(); }); setTimeout(function(){ document.getElementById('q').focus(); },30); window.scrollTo({top:0,behavior:RM?'auto':'smooth'}); }
+}
+document.getElementById('searchbtn').addEventListener('click',function(){ openSearch(document.getElementById('search').hidden); });
+document.getElementById('sclose').addEventListener('click',function(){ openSearch(false); });
+document.getElementById('q').addEventListener('input',function(){ clearTimeout(sTimer); sTimer=setTimeout(runSearch,140); });
+document.getElementById('q').addEventListener('keydown',function(e){ if(e.key==='Escape') openSearch(false); if(e.key==='Enter'){ e.preventDefault(); this.blur(); } });
+document.getElementById('sres').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-sd]'); if(!b) return;
+  var d=b.getAttribute('data-sd'), id=b.getAttribute('data-sid');
+  openSearch(false);
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(err){}
+  goTo(d,true,function(){
+    apply('sab',false);
+    var el=document.getElementById('s-'+id); if(!el) return;
+    setTimeout(function(){ el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); },60);
+  });
+});
 
 (function init(){
   var q=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);

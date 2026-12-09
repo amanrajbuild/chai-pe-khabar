@@ -31,4 +31,20 @@ const dates = fs.readdirSync(dir)
   .map((f) => f.slice(0, 10))
   .sort();
 fs.writeFileSync(path.join(dir, 'index.js'), 'var ARCHIVE_DATES = ' + JSON.stringify(dates) + ';\n');
-console.log('archived ' + EDITION.date + ' (' + STORIES.length + ' stories); dates: ' + dates.join(', '));
+
+// Search index for every saved edition (loaded by the page only when someone searches).
+const plain = (x) => String(x || '').replace(/\*\*/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+const index = [];
+dates.slice().reverse().forEach((d) => {
+  const c = {}; c.window = c; vm.createContext(c);
+  vm.runInContext(fs.readFileSync(path.join(dir, d + '.js'), 'utf8'), c);
+  const ed = c.EDITIONS && c.EDITIONS[d];
+  if (!ed) return;
+  ed.STORIES.forEach((st) => {
+    const body = plain([st.gist || ''].concat((st.parts || []).filter((p) => typeof p === 'string')).join(' '));
+    const terms = (st.jargon || []).map((j) => j[0]).join(' ');
+    index.push({ d, id: st.id, c: st.cat, h: plain(st.h), t: (body.length > 420 ? body.slice(0, 420) : body) + (terms ? ' ' + terms : '') });
+  });
+});
+fs.writeFileSync(path.join(dir, 'search.js'), 'window.SEARCH_INDEX = ' + JSON.stringify(index) + ';\n');
+console.log('archived ' + EDITION.date + ' (' + STORIES.length + ' stories); dates: ' + dates.join(', ') + '; search index: ' + index.length + ' stories');

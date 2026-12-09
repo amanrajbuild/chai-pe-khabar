@@ -70,7 +70,7 @@ Visual parts (`{type: ..., cap: 'caption'}`):
 1. Research today's top stories per category. Fetch the actual pages, not just search snippets.
 2. Rewrite `data/stories.js`. Reuse visual types that fit; do not invent new ones.
 3. `node scripts/validate.js` (or `npm run validate`). Fix every ERROR. Read the warnings.
-   Then run `node scripts/archive.js`. It saves today's edition to `data/archive/<date>.js` and updates `data/archive/index.js`, which lets Aman open earlier days from the date at the top of the page. Never delete or edit older files in `data/archive/`.
+   Then run `node scripts/archive.js`. It saves today's edition to `data/archive/<date>.js` and updates `data/archive/index.js`, which lets Aman open earlier days from the date at the top of the page. It also rebuilds `data/archive/search.js`, the index behind the search button, so commit that file too. Never delete or edit older files in `data/archive/`.
 4. Open `index.html` in a browser at 400px width and check nothing overflows and no console errors.
-5. Commit `data/stories.js` and `data/archive/` together with a message like `Edition: 3 Dec 2026` and push to `main`. GitHub Pages redeploys by itself (about a minute).
+5. Commit `data/stories.js` and `data/archive/` (including `search.js`) together with a message like `Edition: 3 Dec 2026` and push to `main`. GitHub Pages redeploys by itself (about a minute).
 6. Repo: `amanrajbuild/chai-pe-khabar`. Live page: https://amanrajbuild.github.io/chai-pe-khabar/ . Open it after the push and confirm the new stamp shows.
