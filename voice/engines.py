@@ -59,10 +59,24 @@ class Engine:
             device = 'cpu'
         self.p = subprocess.Popen([py, os.path.join(HERE, 'worker.py'), '--engine', name, '--device', device],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding='utf-8', cwd=ROOT, env=env)
-        hello = self.p.stdout.readline()
-        if not hello:
+        self.info = self._reply()
+        if self.info is None:
             raise RuntimeError(f'{NAMES[name]} failed to start (see the console for the error)')
-        self.info = json.loads(hello)
+
+    def _reply(self):
+        """Next JSON reply from the worker. Any stray non-JSON line is shown and skipped."""
+        while True:
+            line = self.p.stdout.readline()
+            if not line:
+                return None
+            line = line.strip()
+            if line.startswith('{'):
+                try:
+                    return json.loads(line)
+                except ValueError:
+                    pass
+            if line:
+                print(f'  [{self.name}] {line}', file=sys.stderr)
 
     def synth(self, text, tone='explain', intensity=0.6, speed=1.0, force=False):
         """Returns (mp3_path, stats). Cached: the same text and settings are never generated twice."""
@@ -79,7 +93,9 @@ class Engine:
             self.p.stdin.write(json.dumps({'id': self.n, 'text': text, 'tone': tone, 'intensity': intensity,
                                            'speed': speed if native_speed else 1.0, 'out': wav}, ensure_ascii=False) + '\n')
             self.p.stdin.flush()
-            r = json.loads(self.p.stdout.readline())
+            r = self._reply()
+        if r is None:
+            raise RuntimeError(f'{NAMES[self.name]} stopped (see the console for the error)')
         if not r.get('ok'):
             raise RuntimeError(r.get('error', 'generation failed'))
         to_mp3(wav, mp3, 1.0 if native_speed else speed)

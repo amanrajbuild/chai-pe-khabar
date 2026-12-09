@@ -197,10 +197,20 @@ def main():
     ap.add_argument('--engine', required=True, choices=ENGINES)
     ap.add_argument('--device', default='auto')
     a = ap.parse_args()
+    # Keep a private copy of stdout for our JSON replies, then point stdout at stderr, so download
+    # messages and prints from the voice libraries can never get mixed into the replies.
+    proto = os.fdopen(os.dup(1), 'w', encoding='utf-8', buffering=1)
+    os.dup2(2, 1)
+    sys.stdout = sys.stderr
+
+    def send(obj):
+        proto.write(json.dumps(obj, ensure_ascii=False) + '\n')
+        proto.flush()
+
     device = pick_device(a.device) if a.engine != 'dummy' else 'cpu'
     t0 = time.time()
     eng = ENGINES[a.engine](device, PROFILE['engines'][a.engine])
-    print(json.dumps({'ready': True, 'engine': a.engine, 'device': device, 'load_sec': round(time.time() - t0, 1)}), flush=True)
+    send({'ready': True, 'engine': a.engine, 'device': device, 'load_sec': round(time.time() - t0, 1)})
     for line in sys.stdin:
         if not line.strip():
             continue
@@ -208,10 +218,10 @@ def main():
         t = time.time()
         try:
             audio = eng.synth(r['text'], r.get('tone', 'explain'), float(r.get('intensity', 0.6)), float(r.get('speed', 1.0)), r['out'])
-            print(json.dumps({'id': r.get('id'), 'ok': True, 'sec': round(time.time() - t, 2), 'audio_sec': round(audio, 2),
-                              'peak_ram_mb': peak_ram_mb(), 'peak_vram_mb': peak_vram_mb()}), flush=True)
+            send({'id': r.get('id'), 'ok': True, 'sec': round(time.time() - t, 2), 'audio_sec': round(audio, 2),
+                  'peak_ram_mb': peak_ram_mb(), 'peak_vram_mb': peak_vram_mb()})
         except Exception as e:
-            print(json.dumps({'id': r.get('id'), 'ok': False, 'error': repr(e)[:400]}), flush=True)
+            send({'id': r.get('id'), 'ok': False, 'error': repr(e)[:400]})
 
 
 if __name__ == '__main__':
