@@ -3,6 +3,7 @@
 var EDITION = {
   date: '2026-12-09',   // ISO date of this edition (required)
   stamp: 'Budhvaar, 9 December 2026 · aakhri check shaam 6 baje (IST)',
+  updated: '6:00 PM',   // time of the last check, IST, shown as '(Last updated 6:00 PM IST)'
   note: 'Ye 9 December 2026 ki edition hai, shaam 6 baje tak ke sources se. Jis khabar pe \'Ek hi source\' likha hai, wo sirf ek jagah mili, toh usse thoda sambhal ke padhna. Kai jagah sirf headline ya short summary mili, poora article nahi, aur jo detail source mein nahi thi wo yahan nahi likhi.'
 };
 

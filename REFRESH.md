@@ -12,7 +12,7 @@ The page is a personal news explainer for Aman (India). Every day, a run rewrite
 
 ## Categories (keys are fixed)
 
-`india`, `duniya` (world), `paisa` (markets, banks, business), `tech`, `khel` (sports). Aim for 5 to 10 well-sourced stories each. If fewer than 5 are properly sourced that day, publish fewer and say so. Never pad.
+`india`, `duniya` (world), `paisa` (markets, banks, business), `tech`, `khel` (sports). The keys stay as they are; the page shows them in English as India, World, Business, Tech and Sports. Aim for 5 to 10 well-sourced stories each. If fewer than 5 are properly sourced that day, publish fewer and say so. Never pad.
 
 ## Honesty rules (these matter more than length)
 
@@ -23,12 +23,12 @@ The page is a personal news explainer for Aman (India). Every day, a run rewrite
 5. If a result is pending (a vote, a match), say it is pending. Do not guess.
 6. Stories about Anthropic or Claude carry a `note` saying the page is made with Claude, so the reader should read the source themselves.
 7. No photos of real people. Visuals are original graphics. Anything schematic says "schematic".
-8. Update `EDITION.date` (YYYY-MM-DD), `EDITION.stamp` and `EDITION.note` with today's date and the time of the last check.
+8. Update `EDITION.date` (YYYY-MM-DD), `EDITION.updated` (time of the last check in IST, like `'6:00 PM'`), `EDITION.stamp` and `EDITION.note`. The page builds the top line itself in English, e.g. "Wednesday, 9 December 2026 (Last updated 6:00 PM IST)", from `date` and `updated`.
 
 ## `data/stories.js` schema
 
 ```js
-var EDITION = { date: '2026-12-03', stamp: 'Guruvaar, 3 December 2026 · update subah 9 baje tak', note: 'footer line' };
+var EDITION = { date: '2026-12-03', updated: '9:00 AM', stamp: 'Guruvaar, 3 December 2026 · update subah 9 baje tak', note: 'footer line' };
 // date = ISO date of this edition (required). It drives the date picker at the top of the page.
 var U = { key: 'https://...' };          // optional URL table used by src entries
 var STORIES = [ story, ... ];

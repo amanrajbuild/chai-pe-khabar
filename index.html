@@ -212,6 +212,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 
 .mast .datebtn{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:var(--on-accent);color:var(--accent);border:0;border-radius:999px;padding:9px 16px;font:700 13px/1.25 var(--font-body);text-align:left;cursor:pointer}
 .mast .datebtn.single{cursor:default}
+.datebtn .upd{font-size:11px;font-weight:600;opacity:.75;margin-left:6px;white-space:nowrap}
 .datebtn .chev{width:14px;height:14px;flex:none;transition:transform .2s}
 .datebtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .datebtn.single .chev{display:none}
@@ -249,7 +250,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
       <div class="eyebrow" id="eyebrow">Aaj ka edition</div>
       <h1>Chai Pe Khabar</h1>
       <p>Politics, paisa aur cricket, bina bhaari bhaari shabdon ke. Jahan koi mushkil word aaye, uske neeche 'Mushkil words' khol lena.</p>
-      <button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates"><span id="stamptxt">Budhvaar, 2 December 2026 · update shaam 7 baje tak</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <svg class="cup" viewBox="0 0 120 130" aria-hidden="true">
       <path class="steam" d="M40 38c-8-8 8-14 0-24"/>
@@ -268,7 +269,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 <section class="digest" id="digest">
   <div class="wrap">
     <h2>Sirf 1 minute hai? Ye 5 padh lo</h2>
-    <p class="sub">Tap karo, seedha us khabar pe pahunch jaoge.</p>
+    <p class="sub">Tap a headline to read it.</p>
     <ol class="dg" id="dg"></ol>
   </div>
 </section>
@@ -296,10 +297,10 @@ function fmt(n,d){ return new Intl.NumberFormat('en-IN',{minimumFractionDigits:d
 
 var CATS = {
   india:{name:'India',sub:'Desh ki khabrein'},
-  duniya:{name:'Duniya',sub:'Baaki duniya mein kya chal raha hai'},
-  paisa:{name:'Paisa',sub:'Bazaar, bank aur business'},
+  duniya:{name:'World',sub:'Baaki duniya mein kya chal raha hai'},
+  paisa:{name:'Business',sub:'Bazaar, bank aur business'},
   tech:{name:'Tech',sub:'AI, gadgets aur internet'},
-  khel:{name:'Khel',sub:'Cricket aur baaki sports'}
+  khel:{name:'Sports',sub:'Cricket aur baaki sports'}
 };
 var ORDER = ['india','duniya','paisa','tech','khel'];
 
@@ -416,13 +417,28 @@ function card(s){
 
 /* ---------- build page ---------- */
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-var DAYS=['Ravi','Som','Mangal','Budh','Guru','Shukra','Shani'];
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var LATEST={EDITION:(typeof EDITION!=='undefined'&&EDITION)||{},STORIES:STORIES,DIGEST:DIGEST};
 var LATEST_DATE=LATEST.EDITION.date||'';
 var viewing='';
 var refTs=todayTs();
 function todayTs(){ var n=new Date(); return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()); }
 function longDate(iso){ var t=new Date(utcOf(iso)); return t.getUTCDate()+' '+MONTHS[t.getUTCMonth()]+' '+t.getUTCFullYear(); }
+function updTime(E){
+  if(E.updated) return E.updated;
+  var m=/(subah|dopahar|shaam|raat)\s+(\d{1,2})(?::(\d{2}))?\s*baje/i.exec(E.stamp||'');
+  if(!m) return '';
+  var h=+m[2], w=m[1].toLowerCase(), pm=(w==='shaam'||w==='raat'||(w==='dopahar'&&h<12)), mm=m[3]||'00';
+  if(w==='raat' && h>=10) pm=true;
+  if(w==='subah' && h===12) pm=false;
+  return h+':'+mm+' '+(pm?'PM':'AM');
+}
+function setStamp(E){
+  var el=document.getElementById('stamptxt');
+  if(!E.date){ el.textContent=E.stamp||''; return; }
+  var t=new Date(utcOf(E.date)), u=updTime(E);
+  el.innerHTML=DAYS[t.getUTCDay()]+', '+longDate(E.date)+(u?'<small class="upd">(Last updated '+u+' IST)</small>':'');
+}
 function chipLabel(iso){ var t=new Date(utcOf(iso)); return DAYS[t.getUTCDay()].slice(0,3)+', '+t.getUTCDate()+' '+MON[t.getUTCMonth()]; }
 function allDates(){
   var s={};
@@ -435,7 +451,7 @@ function show(data,iso){
   viewing=iso||'';
   refTs=viewing?utcOf(viewing):todayTs();
   var E=data.EDITION||{}, S=data.STORIES, D=data.DIGEST;
-  document.getElementById('stamptxt').textContent=E.stamp||'';
+  setStamp(E);
   var en=document.getElementById('ednote'); if(en) en.textContent=E.note||'';
   document.getElementById('eyebrow').textContent=viewing?'Purana edition':'Aaj ka edition';
   feed.innerHTML = ORDER.map(function(k){
@@ -445,7 +461,7 @@ function show(data,iso){
   document.getElementById('dg').innerHTML = D.map(function(d,i){
     return '<li><a href="#s-'+d[0]+'" data-go="'+d[0]+'" data-cat="'+d[1]+'"><span class="no">'+(i+1)+'</span><span class="tx">'+d[2]+'</span><span class="pill">'+CATS[d[1]].name+'</span></a></li>';
   }).join('');
-  document.getElementById('tabrow').innerHTML = '<button type="button" class="tab" data-k="sab"><span>Sab</span><small>'+S.length+'</small></button>' + ORDER.map(function(k){
+  document.getElementById('tabrow').innerHTML = '<button type="button" class="tab" data-k="sab"><span>All</span><small>'+S.length+'</small></button>' + ORDER.map(function(k){
     var n=S.filter(function(s){return s.cat===k;}).length;
     return '<button type="button" class="tab" data-k="'+k+'" data-cat="'+k+'"><span class="dot"></span><span>'+CATS[k].name+'</span><small>'+n+'</small></button>';
   }).join('');
