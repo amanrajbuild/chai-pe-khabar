@@ -8,7 +8,7 @@ The page is a personal news explainer for Aman (India). Every day, a run rewrite
 - Language: simple Hinglish in Roman script, like a friend explaining over chai. Everyday analogies (the "pizza with slices = seats" one for delimitation was the approved example). Pure English and mostly-Hindi versions were rejected.
 - Address the reader as "aap" or "tum". Never "tu / tera / tujhe". `npm run validate` fails if those appear.
 - Every hard word goes into the story's `jargon` list with a one-line meaning.
-- Make stories easy to skim: in each paragraph, wrap the 1 or 2 most important facts (the main number, who did what, or "pending") in `**double stars**`. The page shows them bold with a yellow marker. Don't bold whole paragraphs, and keep it to short phrases.
+- Make stories easy to skim: in each paragraph, wrap the 1 or 2 most important facts (the main number, who did what, or "pending") in `**double stars**`. The page shows them bold with a hand-drawn yellow marker. Don't bold whole paragraphs, and keep it to short phrases.
 - No cursing, no hype, no clickbait. Serious stories (deaths, accidents) get `mood:'serious'` and a plain tone.
 
 ## Categories (keys are fixed)
