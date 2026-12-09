@@ -22,6 +22,7 @@ const err = (m) => errs.push(m);
 const warn = (m) => warns.push(m);
 
 if (!EDITION || !EDITION.stamp) err('EDITION.stamp missing');
+if (!EDITION || !/^\d{4}-\d{2}-\d{2}$/.test(EDITION.date || '')) err('EDITION.date missing (use YYYY-MM-DD)');
 if (!Array.isArray(STORIES) || !STORIES.length) err('STORIES empty');
 
 const ids = new Set();

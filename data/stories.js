@@ -1,6 +1,7 @@
 /* Daily content for Chai Pe Khabar. The layout in index.html never changes;
    a daily refresh rewrites ONLY this file. See REFRESH.md for the schema and rules. */
 var EDITION = {
+  date: '2026-12-02',   // ISO date of this edition (required)
   stamp: 'Budhvaar, 2 December 2026 · update shaam 7 baje tak',
   note: 'Ye pehla version hai. Khabrein 1 aur 2 December 2026 ke sources se hain, 2 December ki shaam tak ki. Jis khabar pe \'Ek hi source\' likha hai, wo sirf ek jagah mili, toh usse thoda sambhal ke padhna.'
 };

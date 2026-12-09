@@ -210,6 +210,20 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 @keyframes sail{from{transform:translateX(-90px)}to{transform:translateX(670px)}}
 @keyframes ping{from{transform:scale(.4);opacity:.95}to{transform:scale(1.6);opacity:0}}
 
+.mast .datebtn{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:var(--on-accent);color:var(--accent);border:0;border-radius:999px;padding:9px 16px;font:700 13px/1.25 var(--font-body);text-align:left;cursor:pointer}
+.mast .datebtn.single{cursor:default}
+.datebtn .chev{width:14px;height:14px;flex:none;transition:transform .2s}
+.datebtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.datebtn.single .chev{display:none}
+.dates{padding-block:16px 2px}
+.dates-h{margin:0 0 10px;font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-height:210px;overflow-y:auto}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px/1 var(--font-body);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.arcbar{background:color-mix(in srgb,var(--accent) 28%,var(--bg));border-bottom:1px solid var(--line);padding-block:10px;font-size:14px;font-weight:600}
+.arcbar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.arc-back{border:2px solid var(--ink);background:var(--accent);color:var(--on-accent);border-radius:999px;padding:6px 14px;font:700 13px var(--font-body);cursor:pointer}
 .foot{padding-top:40px;color:var(--ink-2);font-size:13.5px}
 .foot p{max-width:65ch;margin:0 0 10px}
 
@@ -232,10 +246,10 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 <header class="mast">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Aaj ka edition</div>
+      <div class="eyebrow" id="eyebrow">Aaj ka edition</div>
       <h1>Chai Pe Khabar</h1>
       <p>Politics, paisa aur cricket, bina bhaari bhaari shabdon ke. Jahan koi mushkil word aaye, uske neeche 'Mushkil words' khol lena.</p>
-      <div class="stamp" id="stamp">Budhvaar, 2 December 2026 · update shaam 7 baje tak</div>
+      <button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates"><span id="stamptxt">Budhvaar, 2 December 2026 · update shaam 7 baje tak</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <svg class="cup" viewBox="0 0 120 130" aria-hidden="true">
       <path class="steam" d="M40 38c-8-8 8-14 0-24"/>
@@ -247,6 +261,9 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
     </svg>
   </div>
 </header>
+
+<section class="dates" id="dates" hidden aria-label="Pichhle din ke edition"><div class="wrap"><p class="dates-h">Kaunsa din dekhna hai?</p><div class="chips" id="chips"></div></div></section>
+<div class="arcbar" id="arcbar" hidden><div class="wrap"><span id="arctxt"></span><button type="button" class="arc-back" id="arc-back">Aaj ka edition dekho</button></div></div>
 
 <section class="digest" id="digest">
   <div class="wrap">
@@ -269,6 +286,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 <noscript><div class="wrap"><p>Ye page dekhne ke liye JavaScript chalu karna padega.</p></div></noscript>
 
 <script src="data/stories.js"></script>
+<script src="data/archive/index.js"></script>
 <script>
 (function(){
 'use strict';
@@ -325,13 +343,13 @@ function vFacts(v){
 function utcOf(s){ var p=s.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]); }
 function dLabel(ts){ var d=new Date(ts); return d.getUTCDate()+' '+MON[d.getUTCMonth()]; }
 function vTimeline(v){
-  var now=new Date(), t0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var t0=refTs;
   var items=v.items.map(function(i){ return {ts:utcOf(i.d), te:i.to?utcOf(i.to):utcOf(i.d), t:i.t, range:!!i.to}; });
   items.push({today:true,ts:t0,te:t0});
   items.sort(function(a,b){ return a.ts-b.ts || (a.today?-1:(b.today?1:0)); });
   return '<ol class="tl">' + items.map(function(it,idx){
     var label, rel='', cls='';
-    if(it.today){ label='Aaj'; cls='today'; rel=dLabel(t0); it.t='Aaj ki tareekh'; }
+    if(it.today){ label=viewing?'Us din':'Aaj'; cls='today'; rel=dLabel(t0); it.t=viewing?'Us din ki tareekh':'Aaj ki tareekh'; }
     else {
       if(it.range){
         var a=new Date(it.ts), b=new Date(it.te);
@@ -388,7 +406,7 @@ function card(s){
     if(typeof p==='string') return '<p>'+p+'</p>';
     return '<figure class="viz v-'+p.type+'">'+RENDER[p.type](p)+(p.cap?'<figcaption>'+p.cap+'</figcaption>':'')+'</figure>';
   }).join('');
-  var tone = s.mood==='live' ? '<span class="live">Aaj ka live mudda</span>' : (s.mood==='serious' ? '<span class="tone">Gambhir khabar</span>' : '');
+  var tone = s.mood==='live' ? '<span class="live">'+(viewing?'Us din ka live mudda':'Aaj ka live mudda')+'</span>' : (s.mood==='serious' ? '<span class="tone">Gambhir khabar</span>' : '');
   var gist = s.gist ? '<div class="gist"><b>Seedhi baat</b>'+s.gist+'</div>' : '';
   var note = s.note ? '<p class="note">'+s.note+'</p>' : '';
   var jargon = s.jargon && s.jargon.length ? '<details class="jargon"><summary>Mushkil words ('+s.jargon.length+')</summary><dl>'+s.jargon.map(function(j){return '<dt>'+j[0]+'</dt><dd>'+j[1]+'</dd>';}).join('')+'</dl></details>' : '';
@@ -397,25 +415,45 @@ function card(s){
 }
 
 /* ---------- build page ---------- */
-if(typeof EDITION!=='undefined'){
-  var st=document.getElementById('stamp'), en=document.getElementById('ednote');
-  if(EDITION.stamp&&st) st.textContent=EDITION.stamp;
-  if(EDITION.note&&en) en.textContent=EDITION.note;
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DAYS=['Ravi','Som','Mangal','Budh','Guru','Shukra','Shani'];
+var LATEST={EDITION:(typeof EDITION!=='undefined'&&EDITION)||{},STORIES:STORIES,DIGEST:DIGEST};
+var LATEST_DATE=LATEST.EDITION.date||'';
+var viewing='';
+var refTs=todayTs();
+function todayTs(){ var n=new Date(); return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()); }
+function longDate(iso){ var t=new Date(utcOf(iso)); return t.getUTCDate()+' '+MONTHS[t.getUTCMonth()]+' '+t.getUTCFullYear(); }
+function chipLabel(iso){ var t=new Date(utcOf(iso)); return DAYS[t.getUTCDay()].slice(0,3)+', '+t.getUTCDate()+' '+MON[t.getUTCMonth()]; }
+function allDates(){
+  var s={};
+  (typeof ARCHIVE_DATES!=='undefined'?ARCHIVE_DATES:[]).forEach(function(d){ s[d]=1; });
+  if(LATEST_DATE) s[LATEST_DATE]=1;
+  return Object.keys(s).sort().reverse();
 }
 var feed=document.getElementById('feed');
-feed.innerHTML = ORDER.map(function(k){
-  var list=STORIES.filter(function(s){return s.cat===k;});
-  return '<section class="cat" id="sec-'+k+'" data-cat="'+k+'"><div class="wrap"><header class="cat-head"><span class="sw"></span><h2>'+CATS[k].name+'</h2><p>'+CATS[k].sub+' · '+list.length+' khabrein</p></header>'+list.map(card).join('')+'</div></section>';
-}).join('');
-
-document.getElementById('dg').innerHTML = DIGEST.map(function(d,i){
-  return '<li><a href="#s-'+d[0]+'" data-go="'+d[0]+'" data-cat="'+d[1]+'"><span class="no">'+(i+1)+'</span><span class="tx">'+d[2]+'</span><span class="pill">'+CATS[d[1]].name+'</span></a></li>';
-}).join('');
-
-document.getElementById('tabrow').innerHTML = '<button type="button" class="tab" data-k="sab"><span>Sab</span><small>'+STORIES.length+'</small></button>' + ORDER.map(function(k){
-  var n=STORIES.filter(function(s){return s.cat===k;}).length;
-  return '<button type="button" class="tab" data-k="'+k+'" data-cat="'+k+'"><span class="dot"></span><span>'+CATS[k].name+'</span><small>'+n+'</small></button>';
-}).join('');
+function show(data,iso){
+  viewing=iso||'';
+  refTs=viewing?utcOf(viewing):todayTs();
+  var E=data.EDITION||{}, S=data.STORIES, D=data.DIGEST;
+  document.getElementById('stamptxt').textContent=E.stamp||'';
+  var en=document.getElementById('ednote'); if(en) en.textContent=E.note||'';
+  document.getElementById('eyebrow').textContent=viewing?'Purana edition':'Aaj ka edition';
+  feed.innerHTML = ORDER.map(function(k){
+    var list=S.filter(function(s){return s.cat===k;});
+    return '<section class="cat" id="sec-'+k+'" data-cat="'+k+'"><div class="wrap"><header class="cat-head"><span class="sw"></span><h2>'+CATS[k].name+'</h2><p>'+CATS[k].sub+' · '+list.length+' khabrein</p></header>'+list.map(card).join('')+'</div></section>';
+  }).join('');
+  document.getElementById('dg').innerHTML = D.map(function(d,i){
+    return '<li><a href="#s-'+d[0]+'" data-go="'+d[0]+'" data-cat="'+d[1]+'"><span class="no">'+(i+1)+'</span><span class="tx">'+d[2]+'</span><span class="pill">'+CATS[d[1]].name+'</span></a></li>';
+  }).join('');
+  document.getElementById('tabrow').innerHTML = '<button type="button" class="tab" data-k="sab"><span>Sab</span><small>'+S.length+'</small></button>' + ORDER.map(function(k){
+    var n=S.filter(function(s){return s.cat===k;}).length;
+    return '<button type="button" class="tab" data-k="'+k+'" data-cat="'+k+'"><span class="dot"></span><span>'+CATS[k].name+'</span><small>'+n+'</small></button>';
+  }).join('');
+  var bar=document.getElementById('arcbar');
+  if(viewing){ document.getElementById('arctxt').textContent='Aap '+longDate(viewing)+' ka purana edition dekh rahe hain.'; bar.hidden=false; } else { bar.hidden=true; }
+  runCounters();
+  route(false);
+}
 
 /* ---------- behaviour ---------- */
 function apply(k,scroll){
@@ -454,9 +492,11 @@ function countTo(el,from,to,dec,pre,suf,ms){
   }
   requestAnimationFrame(step);
 }
-Array.prototype.forEach.call(document.querySelectorAll('.n[data-to]'),function(el){
-  countTo(el,0,+el.getAttribute('data-to'),+el.getAttribute('data-dec'),el.getAttribute('data-pre'),el.getAttribute('data-suf'),1000);
-});
+function runCounters(){
+  Array.prototype.forEach.call(document.querySelectorAll('.n[data-to]'),function(el){
+    countTo(el,0,+el.getAttribute('data-to'),+el.getAttribute('data-dec'),el.getAttribute('data-pre'),el.getAttribute('data-suf'),1000);
+  });
+}
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-pz]'); if(!b) return;
   var w=b.closest('.pz-wrap'), big=!w.classList.contains('big');
@@ -467,7 +507,60 @@ document.addEventListener('click',function(e){
   countTo(w.querySelector('.pzn'), big?543:824, big?824:543, 0, '', '', 1000);
 });
 
-route(!!location.hash && location.hash.length>1);
+/* ---------- date picker (previous editions) ---------- */
+function renderChips(){
+  var ds=allDates(), cur=viewing||LATEST_DATE;
+  document.getElementById('chips').innerHTML=ds.map(function(d){
+    return '<button type="button" class="chip'+(d===cur?' cur':'')+'" data-d="'+d+'" aria-label="'+longDate(d)+' ka edition"'+(d===cur?' aria-current="true"':'')+'>'+chipLabel(d)+'</button>';
+  }).join('');
+  var b=document.getElementById('stamp');
+  b.disabled=ds.length<2;
+  b.classList.toggle('single',ds.length<2);
+}
+function togglePanel(open){
+  var p=document.getElementById('dates'), b=document.getElementById('stamp');
+  p.hidden=!open; b.setAttribute('aria-expanded',String(open));
+}
+function setUrl(target){
+  try{ history.pushState(null,'',location.pathname+(target?'?d='+target:'')+location.hash); }catch(e){}
+}
+function goTo(iso,push){
+  var target=(iso && iso!==LATEST_DATE)?iso:'';
+  function finish(data){ show(data,target); if(push) setUrl(target); renderChips(); }
+  function miss(){
+    document.getElementById('arctxt').textContent='Is din ('+longDate(target)+') ka edition nahi mila.';
+    document.getElementById('arcbar').hidden=false;
+  }
+  if(!target){ finish(LATEST); return; }
+  if(window.EDITIONS && window.EDITIONS[target]){ finish(window.EDITIONS[target]); return; }
+  var sc=document.createElement('script');
+  sc.src='data/archive/'+target+'.js';
+  sc.onload=function(){ if(window.EDITIONS && window.EDITIONS[target]) finish(window.EDITIONS[target]); else miss(); };
+  sc.onerror=miss;
+  document.head.appendChild(sc);
+}
+document.getElementById('stamp').addEventListener('click',function(){
+  if(this.disabled) return;
+  togglePanel(document.getElementById('dates').hidden);
+});
+document.getElementById('chips').addEventListener('click',function(e){
+  var c=e.target.closest('.chip'); if(!c) return;
+  togglePanel(false);
+  goTo(c.getAttribute('data-d'),true);
+  window.scrollTo(0,0);
+});
+document.getElementById('arc-back').addEventListener('click',function(){ goTo('',true); window.scrollTo(0,0); });
+window.addEventListener('popstate',function(){
+  var q=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+  goTo(q?q[1]:'',false);
+});
+
+(function init(){
+  var q=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+  renderChips();
+  goTo(q?q[1]:'',false);
+  if(!viewing && location.hash.length>1) route(true);
+})();
 })();
 </script>
 
