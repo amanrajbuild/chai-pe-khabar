@@ -4,7 +4,7 @@
 param(
   [string]$Engines = "kokoro,parler,chatterbox,voxcpm"
 )
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"   # pip prints notices on stderr; do not treat them as fatal
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Root = Split-Path -Parent $Here
 Set-Location $Root

@@ -1,7 +1,7 @@
 # Daily: fetch the new edition, make its audio with the chosen voice, publish it.
 # Schedule it once (after the 6:35 AM news refresh), from PowerShell:
 #   schtasks /Create /SC DAILY /ST 07:15 /TN "ChaiPeKhabarVoice" /TR "powershell -ExecutionPolicy Bypass -File `"$PWD\voice\run_daily.ps1`""
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"   # pip prints notices on stderr; do not treat them as fatal
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Root = Split-Path -Parent $Here
 Set-Location $Root
