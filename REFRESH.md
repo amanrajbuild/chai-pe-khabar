@@ -15,6 +15,16 @@ The page is a personal news explainer for Aman (India). Every day, a run rewrite
 
 `india`, `duniya` (world), `paisa` (markets, banks, business), `tech`, `khel` (sports). The keys stay as they are; the page shows them in English as India, World, Business, Tech and Sports. Aim for 5 to 10 well-sourced stories each. If fewer than 5 are properly sourced that day, publish fewer and say so. Never pad.
 
+## Where to get the news
+
+`data/sources.js` lists the outlets we trust, with a score out of 5. The page uses it to show a **Fact check** rating (Strong / Good / Fair / Weak) and a score badge next to every source.
+
+- Prefer outlets from that list: Reuters, AP, PTI, BBC, The Hindu, Business Standard, Indian Express, Mint, Scroll, ThePrint, The Verge, ESPNcricinfo, PIB (official), NewsOnAir/DD, and the rest.
+- Aim for at least two outlets per story, at least one scoring 4.5 or more. That makes the story "Strong".
+- Avoid aggregators and summary sites (10 Things, Indian Opinion, CareerIndia, NationPress, Techmeme) unless nothing else covers the story. If you use one, the story will honestly show "Weak".
+- Wire copy carried by another paper counts as the wire: write the label like "Deccan Chronicle (PTI)" so it is matched.
+- Do not edit the scores in `data/sources.js` during a daily run.
+
 ## Honesty rules (these matter more than length)
 
 1. Only write what a source in the story's `src` says. If the source does not give a detail, leave it out, or say "source mein nahi tha".
