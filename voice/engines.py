@@ -54,6 +54,8 @@ class Engine:
             raise RuntimeError(f'{NAMES[name]} is not installed. Run setup.ps1 -Engines {name}')
         self.name, self.lock, self.n = name, threading.Lock(), 0
         env = dict(os.environ)
+        env['PYTHONUTF8'] = '1'
+        env['PYTHONIOENCODING'] = 'utf-8'
         if name == 'voxcpm' and small_gpu():
             env['CUDA_VISIBLE_DEVICES'] = ''   # VoxCPM2 needs ~8 GB of GPU memory; on smaller cards run it on the CPU
             device = 'cpu'

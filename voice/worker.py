@@ -199,6 +199,7 @@ def main():
     a = ap.parse_args()
     # Keep a private copy of stdout for our JSON replies, then point stdout at stderr, so download
     # messages and prints from the voice libraries can never get mixed into the replies.
+    sys.stdin.reconfigure(encoding='utf-8')   # Windows would otherwise read the Hindi text in the old console code page
     proto = os.fdopen(os.dup(1), 'w', encoding='utf-8', buffering=1)
     os.dup2(2, 1)
     sys.stdout = sys.stderr
