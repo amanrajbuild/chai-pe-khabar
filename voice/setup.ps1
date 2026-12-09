@@ -37,7 +37,7 @@ $torchIndex = if ($gpu) { "https://download.pytorch.org/whl/cu124" } else { "htt
 
 $pkgs = @{
   "kokoro"     = @('"kokoro>=0.9.4"', 'soundfile', 'numpy', 'psutil')
-  "parler"     = @('git+https://github.com/huggingface/parler-tts.git', 'soundfile', 'psutil')
+  "parler"     = @('git+https://github.com/huggingface/parler-tts.git', 'soundfile', 'psutil', 'sentencepiece', '"protobuf>=5.28"')
   "chatterbox" = @('chatterbox-tts', 'psutil')
   "voxcpm"     = @('voxcpm', 'soundfile', 'psutil')
 }
