@@ -1,0 +1,24 @@
+{
+  "name": "Chai",
+  "about": "Original voice for Chai Pe Khabar. Inspired by the feel of friendly conversational assistants, not a copy of any real person or product voice.",
+  "design": "A young Indian woman in her mid-twenties, warm, soft and slightly airy voice, medium-high pitch, cheerful, candid and curious, speaks fluent Hindi and English with an easy Hinglish rhythm, natural pauses and light breaths, expressive but never theatrical, like a smart friend telling you the news over chai",
+  "reference": {
+    "wav": "voice/voices/chai_ref.wav",
+    "text": "अरे सुनो, आज की खबरें थोड़ी मज़ेदार हैं। चलो, chai के साथ आराम से बात करते हैं, एक-एक करके।",
+    "seed": 7
+  },
+  "tones": {
+    "gossip":   {"style": "playful, curious, conversational, like sharing gossip with a close friend, still neutral and factual", "intensity": 0.65},
+    "explain":  {"style": "clear, friendly and curious, like explaining something to a friend with a simple example", "intensity": 0.5},
+    "excited":  {"style": "bright, excited and upbeat", "intensity": 0.75},
+    "serious":  {"style": "calm, gentle, serious and respectful, slower pace, no jokes", "intensity": 0.25}
+  },
+  "defaults": {"speed": 1.0, "intensity": 0.6},
+  "engines": {
+    "voxcpm":     {"model": "openbmb/VoxCPM2", "cfg_value": 2.0, "inference_timesteps": 10},
+    "parler":     {"model": "ai4bharat/indic-parler-tts", "speaker": "Divya"},
+    "chatterbox": {"model": "multilingual-v3", "language_id": "hi", "cfg_weight": 0.4},
+    "kokoro":     {"model": "hexgrad/Kokoro-82M", "voice": "hf_alpha", "lang_code": "h"},
+    "dummy":      {"model": "test-tone"}
+  }
+}
