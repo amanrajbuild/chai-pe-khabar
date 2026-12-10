@@ -8,3 +8,4 @@ voice/ratings.json
 voice/config.json
 voice/daily.log
 voice/__pycache__/
+voice/gemini_key.txt

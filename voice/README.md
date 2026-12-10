@@ -49,6 +49,8 @@ py -3.11 voice\build_edition.py               # today's edition with the chosen 
 - Script: the story's `say` field if the daily refresh wrote one; otherwise a local model through
   [Ollama](https://ollama.com) if it is running (`ollama pull qwen2.5:7b`); otherwise a plain cleanup of the text.
 - Keeps 14 days of audio, deletes older days.
+- Top 5 stories with a `talk` field become two-voice conversations made by Gemini TTS (free tier, about 10 a day;
+  key in `voice/gemini_key.txt`, never committed). If Gemini fails or the day's limit is used up, that story uses the local voice.
 
 `run_daily.ps1` does pull, build, commit and push. Its first line shows how to schedule it at 7:15 AM. The PC must be on.
 

@@ -1,0 +1,158 @@
+"""Two-voice news conversations with Google's Gemini TTS (free tier).
+
+A story's `talk` field is a list of [speaker, style, text]:
+  speaker  "A" = the anchor (Fola, like Monika), "B" = the friend (Rami, like Guddu)
+  style    how to say the whole line ("excited", "calm"), or ""
+  text     the words, with sound tags like <gasp> <laugh> <sigh> <short pause> <whispers>
+
+One story = one request. The free tier allows about 10 requests a day per model, so the
+daily run only sends the top stories here; everything else uses the local voice.
+The API key lives only on this PC: voice/gemini_key.txt (git ignores it) or GEMINI_API_KEY.
+
+  py -3.11 voice/gemini_talk.py --check     # is the key and library OK? (uses no speech quota)
+"""
+import hashlib, io, json, os, re, sys, time, wave
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CACHE = os.path.join(HERE, 'cache')
+VOICES = {'A': 'Fola', 'B': 'Rami'}
+MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']   # each has its own free daily quota
+GAP_SEC = 7          # stay under the ~10 requests a minute limit
+_last = [0.0]
+_spent = set()       # models whose daily quota ran out during this run
+
+
+def api_key():
+    k = os.environ.get('GEMINI_API_KEY', '').strip()
+    p = os.path.join(HERE, 'gemini_key.txt')
+    if not k and os.path.exists(p):
+        k = open(p, encoding='utf-8-sig').read().strip()
+    return k
+
+
+def available():
+    """(ok, reason)"""
+    if not api_key():
+        return False, 'no Gemini key yet (run "9 Save Gemini key.cmd")'
+    try:
+        from google.genai import types
+        types.SpeechMetadata
+    except Exception as e:
+        return False, f'google-genai library missing or too old ({type(e).__name__})'
+    return True, ''
+
+
+def _client():
+    from google import genai
+    from google.genai import types
+    return genai.Client(api_key=api_key(), http_options=types.HttpOptions(api_version='v1beta'))
+
+
+def _meta(types, speaker, style):
+    kw = {}
+    if speaker:
+        kw['speaker'] = speaker
+    if style:
+        kw['style'] = style
+    try:
+        return types.SpeechMetadata(**kw)
+    except Exception:                       # older library without `style`
+        kw.pop('style', None)
+        return types.SpeechMetadata(**kw) if kw else None
+
+
+def _request(model, talk):
+    from google.genai import types
+    names = {'A': 'Speaker 1', 'B': 'Speaker 2'}
+    who = {line[0] for line in talk}
+    two = len(who) > 1
+    parts = []
+    for sp, style, text in talk:
+        m = _meta(types, names[sp] if two else None, style)
+        parts.append(types.Part(text=text, speech_metadata=m) if m else types.Part(text=text))
+    if two:
+        speech = types.SpeechConfig(multi_speaker_voice_config=types.MultiSpeakerVoiceConfig(
+            mode='VERBATIM',
+            speaker_voice_configs=[
+                types.SpeakerVoiceConfig(speaker=names[k], voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICES[k]))) for k in ('A', 'B')]))
+    else:
+        speech = types.SpeechConfig(voice_config=types.VoiceConfig(
+            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICES[next(iter(who))])))
+    cfg = types.GenerateContentConfig(temperature=1, response_modalities=['audio'], speech_config=speech)
+    wait = GAP_SEC - (time.time() - _last[0])
+    if wait > 0:
+        time.sleep(wait)
+    _last[0] = time.time()
+    r = _client().models.generate_content(model=model, contents=[types.Content(role='user', parts=parts)], config=cfg)
+    pcm, mime = bytearray(), ''
+    for c in (r.candidates or []):
+        for p in ((c.content and c.content.parts) or []):
+            if p.inline_data and p.inline_data.data:
+                pcm.extend(p.inline_data.data)
+                mime = p.inline_data.mime_type or mime
+    if not pcm:
+        raise RuntimeError('Gemini returned no audio')
+    return bytes(pcm), mime
+
+
+def _to_wav(data, mime):
+    if data[:4] == b'RIFF':
+        return data
+    rate = int((re.search(r'rate=(\d+)', mime or '') or [0, 24000])[1])
+    buf = io.BytesIO()
+    with wave.open(buf, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(data)
+    return buf.getvalue()
+
+
+def _quota(e):
+    s = str(e)
+    return '429' in s or 'RESOURCE_EXHAUSTED' in s or 'quota' in s.lower()
+
+
+def synth(talk, to_mp3):
+    """Returns (mp3_path, model). Cached by script, so a re-run spends no quota.
+    to_mp3(wav, mp3, speed) is engines.to_mp3. Raises if every model fails."""
+    os.makedirs(CACHE, exist_ok=True)
+    key = hashlib.sha256(json.dumps([VOICES, talk], ensure_ascii=False).encode('utf-8')).hexdigest()[:24]
+    mp3 = os.path.join(CACHE, 'gemini-' + key + '.mp3')
+    if os.path.exists(mp3):
+        return mp3, 'cache'
+    errors = []
+    for model in MODELS:
+        if model in _spent:
+            continue
+        try:
+            data, mime = _request(model, talk)
+        except Exception as e:
+            if _quota(e):
+                _spent.add(model)
+            errors.append(f'{model}: {str(e)[:200]}')
+            continue
+        wav = mp3[:-4] + '.wav'
+        open(wav, 'wb').write(_to_wav(data, mime))
+        to_mp3(wav, mp3, 1.0)
+        os.remove(wav)
+        return mp3, model
+    raise RuntimeError(' | '.join(errors) or 'daily free limit reached')
+
+
+def check():
+    ok, why = available()
+    if not ok:
+        print('  NOT OK:', why)
+        return 1
+    try:
+        m = _client().models.get(model=MODELS[0])
+        print(f'  OK: the Gemini key works and {getattr(m, "name", MODELS[0])} is available.')
+        return 0
+    except Exception as e:
+        print('  NOT OK: the key did not work:', str(e)[:300])
+        return 1
+
+
+if __name__ == '__main__':
+    if '--check' in sys.argv:
+        sys.exit(check())
+    print(__doc__)

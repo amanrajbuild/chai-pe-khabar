@@ -117,6 +117,17 @@ The Listen button plays an AI voice (Kokoro, Hindi) made on Aman's PC after each
 - Tone follows the news: calm and plain for deaths and accidents, friendly for politics, clear for money, bright for good sports news. Use "!" only where it fits.
 - Address the listener politely (आप). Never तू or तेरा.
 
+## Two-voice conversation (`talk`), top 5 only
+
+For the 5 stories in `DIGEST`, also write `talk`: the same story as a short chat between two people, made with Gemini's free voices on Aman's PC (about 10 free requests a day, so only these 5). All other stories just have `say`.
+
+- Format: a list of `["A" or "B", style, text]`. **A** is the anchor (female, clear, explains the news). **B** is Guddu, her younger friend (male, energetic, reacts and asks the questions a listener would ask). A calls him "Guddu", he calls her "दीदी".
+- `style` is a short delivery note for the whole line in English ("excited", "calm", "curious", "serious", "surprised"), or "" for normal. Inside `text`, use only these sound tags: `<gasp>` `<laugh>` `<chuckle>` `<sigh>` `<whispers>` `<short pause>` `<long pause>`.
+- 4 to 7 lines, about 60 to 100 words in all. Same facts and hedges as `say`, nothing new. A explains the facts; B only reacts or asks, he never adds a fact.
+- Deaths, accidents, disasters: **A alone**, one line, style "calm, gentle and respectful, a little sad", no B and no jokes. Politics stays neutral, no jokes at anyone's expense.
+- Same script rules as `say`: Devanagari Hindi with English words in English letters, आप/तुम, never तू or तेरा.
+- Example: `"talk": [["A", "excited", "Guddu, chess की ख़बर सुनी? World Championship में बड़ा मोड़ आया है!"], ["B", "excited", "क्या हुआ? बताओ बताओ!"], ["A", "", "Sindarov ने game 12 में अपनी queen कुर्बान करके Gukesh को हरा दिया."], ["B", "amazed", "<gasp> Queen कुर्बान करके? अब score क्या है?"]]`
+
 ## Steps for one run
 
 1. Research today's top stories per category. Fetch the actual pages, not just search snippets.

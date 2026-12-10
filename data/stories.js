@@ -41,6 +41,7 @@ var STORIES = [
  {
   "id": "odisha-hooch",
   "say": "Odisha से एक दुखद ख़बर है. Balasore में 3 December को ज़हरीली शराब पीने से कम से कम 42 लोगों की जान चली गई. इसके बाद 9 December को BJD ने आठ घंटे का Odisha bandh किया. कई जगह buses नहीं चलीं, दुकानें बंद रहीं, और Bhubaneswar station पे trains रोकी गईं. BJD चाहती है कि Excise Minister हटाए जाएँ और हर परिवार को 25 लाख रुपये मिलें. वहीं BJP का कहना है कि लोगों ने bandh को नकार दिया. Minister ने अभी resign नहीं किया है.",
+  "talk": [["A", "calm, gentle and respectful, a little sad", "<sigh> Odisha से एक दुखद ख़बर है. Balasore में 3 December को ज़हरीली शराब पीने से कम से कम 42 लोगों की जान चली गई. <short pause> इसके बाद 9 December को BJD ने आठ घंटे का Odisha bandh किया. कई जगह buses नहीं चलीं, दुकानें बंद रहीं, और Bhubaneswar station पे trains रोकी गईं. BJD चाहती है कि Excise Minister हटाए जाएँ और हर परिवार को 25 लाख रुपये मिलें. वहीं BJP का कहना है कि लोगों ने bandh को नकार दिया. <short pause> Minister ने अभी resign नहीं किया है."]],
   "card": {
    "style": "poster",
    "big": "42",
@@ -275,6 +276,7 @@ var STORIES = [
  {
   "id": "israel-eisenkot",
   "say": "Israel में आज बड़ा दिन है. Gadi Eisenkot की नई सरकार पे आज Knesset में confidence vote है. 120 seats में से कम से कम 61 votes चाहिए. October के election में किसी को majority नहीं मिली थी. Netanyahu इस सरकार के ख़िलाफ़ हैं, और vote एक-एक member पे अटक सकता है. Vote करीब रात 9 बजे, India के time से, होगा. Result अभी pending है.",
+  "talk": [["A", "curious, lively", "Guddu, आज Israel में बड़ा दिन है. Gadi Eisenkot की नई सरकार पे आज Knesset में confidence vote है."], ["B", "curious", "Confidence vote? मतलब vote मिला तो सरकार चलेगी?"], ["A", "", "हाँ. 120 seats में से कम से कम 61 votes चाहिए. October के election में किसी को majority नहीं मिली थी."], ["B", "intrigued", "और Netanyahu? <short pause> वो किसकी तरफ़ हैं?"], ["A", "serious", "Netanyahu इस सरकार के ख़िलाफ़ हैं, और vote एक-एक member पे अटक सकता है. Vote करीब रात 9 बजे होगा, India के time से."], ["B", "excited", "मतलब आज रात पूरा nail-biter है!"], ["A", "calm", "बिल्कुल. Result अभी pending है."]],
   "card": {
    "style": "qa",
    "qa": [
@@ -350,6 +352,7 @@ var STORIES = [
  {
   "id": "fed-hike",
   "say": "America के Federal Reserve ने interest rate 0.25 percent बढ़ा दिया है. अब ये 4 से 4.25 percent के बीच है. ये इस साल की दूसरी hike है. Fed का कहना है कि economy तेज़ी से बढ़ रही है, और महंगाई अभी भी ज़्यादा है. मतलब America में loan थोड़ा और महंगा. India में RBI ने भी 4 December को repo rate बढ़ाकर 6 percent किया था. आज Sensex और rupee कैसे react करते हैं, ये market खुलने के बाद पता चलेगा.",
+  "talk": [["A", "clear, friendly", "Guddu, America से पैसों वाली ख़बर है. Federal Reserve ने interest rate 0.25 percent बढ़ा दिया है."], ["B", "surprised", "<gasp> फिर से? अब कितना हो गया?"], ["A", "", "अब ये 4 से 4.25 percent के बीच है. ये इस साल की दूसरी hike है. Fed का कहना है कि economy तेज़ी से बढ़ रही है, और महंगाई अभी भी ज़्यादा है."], ["B", "", "<sigh> मतलब America में loan थोड़ा और महंगा. और India में, दीदी?"], ["A", "clear", "India में RBI ने भी 4 December को repo rate बढ़ाकर 6 percent किया था. आज Sensex और rupee कैसे react करते हैं, ये market खुलने के बाद पता चलेगा."]],
   "card": {
    "style": "number",
    "big": "4–4.25%",
@@ -503,6 +506,7 @@ var STORIES = [
  {
   "id": "us-chip-curbs",
   "say": "America के एक नए defence bill से China तक AI chips पहुँचना और मुश्किल हो सकता है. एक expert के मुताबिक, इससे Nvidia के Blackwell chips का China को export 18 महीने के लिए रुक सकता है. China ने कहा कि trade और tech को हथियार बनाना किसी के हित में नहीं. ध्यान रहे, ये bill अभी law नहीं बना है. House और Senate दोनों को इसे पास करना होगा.",
+  "talk": [["A", "clear, a little dramatic", "Guddu, tech की दुनिया में नई खींचतान है. America के एक नए defence bill से China तक AI chips पहुँचना और मुश्किल हो सकता है."], ["B", "curious", "कितना मुश्किल, दीदी?"], ["A", "", "एक expert के मुताबिक, इससे Nvidia के Blackwell chips का China को export 18 महीने के लिए रुक सकता है."], ["B", "shocked", "<gasp> 18 महीने! China ने कुछ कहा?"], ["A", "calm", "China ने कहा कि trade और tech को हथियार बनाना किसी के हित में नहीं. <short pause> पर ध्यान रहे, ये bill अभी law नहीं बना है. House और Senate दोनों को इसे पास करना होगा."]],
   "card": {
    "style": "chat",
    "chat": [
@@ -602,6 +606,7 @@ var STORIES = [
  {
   "id": "chess-wcc",
   "say": "Chess World Championship में बड़ा मोड़ आया है. Sindarov ने game 12 में अपनी queen कुर्बान करके Gukesh को हरा दिया. अब score 7-5 है, Sindarov आगे. 14 games के match में 2 games बचे हैं. मतलब Sindarov को title के लिए बस एक draw चाहिए, और Gukesh को दोनों games जीतने होंगे. Game 13 आज शाम 7:30 बजे है.",
+  "talk": [["A", "excited", "Guddu, chess की ख़बर सुनी? World Championship में बड़ा मोड़ आया है!"], ["B", "excited", "क्या हुआ? बताओ बताओ!"], ["A", "", "Sindarov ने game 12 में अपनी queen कुर्बान करके Gukesh को हरा दिया."], ["B", "amazed", "<gasp> Queen कुर्बान करके? Wow! अब score क्या है?"], ["A", "", "अब score 7-5 है, Sindarov आगे. 14 games के match में 2 games बचे हैं. <whispers> मतलब Sindarov को title के लिए बस एक draw चाहिए..."], ["B", "hopeful", "और Gukesh को दोनों games जीतने होंगे! Game 13 कब है?"], ["A", "cheerful", "आज शाम 7:30 बजे. <laugh> देखते हैं!"]],
   "card": {
    "style": "deck",
    "vs": [

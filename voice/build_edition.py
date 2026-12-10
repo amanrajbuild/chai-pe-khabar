@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import engines as E
+import gemini_talk as GT
 import script as SC
 
 
@@ -78,6 +79,7 @@ def main():
     ap.add_argument('--only', choices=['all', 'top5'], default=cfg.get('only', 'all'))
     ap.add_argument('--ollama-model', default=cfg.get('ollama_model', 'qwen2.5:7b'))
     ap.add_argument('--no-ollama', action='store_true')
+    ap.add_argument('--no-gemini', action='store_true', help='make every story with the local voice')
     ap.add_argument('--keep-days', type=int, default=14)
     a = ap.parse_args()
 
@@ -95,8 +97,14 @@ def main():
     for s in stories:
         text, tone, src = SC.script_for(s, use_ollama=use_ollama, model=a.ollama_model, add_spice=cfg.get('spice', True))
         plan.append((s, text, tone, src, SC.chunks(text)))
-    total = sum(len(p[4]) for p in plan)
-    say(f'  {total} audio pieces to make for {len(plan)} stories')
+    gem_ok, gem_why = (False, 'turned off') if a.no_gemini else GT.available()
+    talks = [p for p in plan if p[0].get('talk')]
+    if talks and not gem_ok:
+        say(f'  Two-voice stories will use the local voice instead: {gem_why}')
+    use_gem = {p[0]['id'] for p in talks} if gem_ok else set()
+    total = sum(1 if p[0]['id'] in use_gem else len(p[4]) for p in plan)
+    say(f'  {total} audio pieces to make for {len(plan)} stories'
+        + (f' ({len(use_gem)} as Gemini two-voice conversations)' if use_gem else ''))
 
     say(f'Step 2 of 3: loading the {E.NAMES[a.engine]} voice model (this can take a minute or two)...')
     set_title(f'Chai voice - loading {E.NAMES[a.engine]}...')
@@ -114,6 +122,25 @@ def main():
     for k, (s, text, tone, src, pieces) in enumerate(plan, 1):
         tone_int = min(a.intensity, 0.3) if tone == 'serious' else a.intensity
         files = []
+        if s['id'] in use_gem:
+            t = time.time()
+            try:
+                mp3, model = GT.synth(s['talk'], E.to_mp3)
+                rel = f'audio/{date}/{s["id"]}-00.mp3'
+                E.copy_to(mp3, os.path.join(ROOT, rel))
+                done += 1
+                if model != 'cache':
+                    made += 1
+                    made_sec += time.time() - t
+                manifest['stories'][s['id']] = {'chunks': [rel], 'tone': tone, 'script': 'talk', 'text': text,
+                                                'voice': 'gemini', 'model': model}
+                pct = round(100 * done / total) if total else 100
+                say(f'  {bar(done, total)} {pct:3d}%  {done}/{total} pieces | story {k}/{len(plan)}: {s["id"]} | Gemini two-voice ({model})')
+                set_title(f'Chai voice {pct}% ({done}/{total})')
+                continue
+            except Exception as e:
+                say(f'  Gemini failed for {s["id"]}, using the local voice: {str(e)[:300]}')
+                total += len(pieces) - 1
         for i, ch in enumerate(pieces):
             t = time.time()
             mp3, st = eng.synth(ch, tone, tone_int, a.speed, opts=opts)

@@ -13,6 +13,10 @@ git checkout -q main 2>&1 | Add-Content $log
 git reset -q --hard origin/main 2>&1 | Add-Content $log           # this copy only ever adds audio, so match the site first
 $env:PYTHONUNBUFFERED = "1"   # show each progress line the moment it is printed
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+if (Test-Path voice\gemini_key.txt) {   # two-voice Gemini conversations need Google's library
+  py -3.11 -c "from google.genai import types; types.SpeechMetadata" 2>$null
+  if ($LASTEXITCODE -ne 0) { Write-Host "Installing the Gemini voice library (one time)..."; py -3.11 -m pip install -q --user -U "google-genai>=2.25" 2>&1 | Add-Content $log }
+}
 Write-Host "Making today's Chai Pe Khabar audio. Progress shows below."
 py -3.11 voice\build_edition.py 2>&1 | ForEach-Object { $line = "$_"; Write-Host $line; Add-Content $log $line }   # on screen and in the log
 git add audio data/audio 2>&1 | Add-Content $log
