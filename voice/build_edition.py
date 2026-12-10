@@ -43,6 +43,31 @@ def prune(keep_days):
             os.remove(js)
 
 
+def bar(done, total, width=24):
+    n = int(width * done / total) if total else width
+    return '[' + '#' * n + '-' * (width - n) + ']'
+
+
+def nice_time(sec):
+    sec = int(round(sec))
+    m, s = divmod(sec, 60)
+    return f'{m} min {s:02d} s' if m else f'{s} s'
+
+
+def set_title(text):
+    """Shows progress in the window's title bar too (Windows only)."""
+    if os.name == 'nt':
+        try:
+            import ctypes
+            ctypes.windll.kernel32.SetConsoleTitleW(text)
+        except Exception:
+            pass
+
+
+def say(msg):
+    print(msg, flush=True)
+
+
 def main():
     cfg = config()
     ap = argparse.ArgumentParser()
@@ -63,34 +88,62 @@ def main():
         top = [d[0] for d in ed['DIGEST']]
         stories = [s for s in stories if s['id'] in top]
 
+    say(f'Chai Pe Khabar voice: edition {date}, {len(stories)} stories')
+    say('Step 1 of 3: preparing the spoken scripts...')
+    use_ollama = False if a.no_ollama else None
+    plan = []
+    for s in stories:
+        text, tone, src = SC.script_for(s, use_ollama=use_ollama, model=a.ollama_model, add_spice=cfg.get('spice', True))
+        plan.append((s, text, tone, src, SC.chunks(text)))
+    total = sum(len(p[4]) for p in plan)
+    say(f'  {total} audio pieces to make for {len(plan)} stories')
+
+    say(f'Step 2 of 3: loading the {E.NAMES[a.engine]} voice model (this can take a minute or two)...')
+    set_title(f'Chai voice - loading {E.NAMES[a.engine]}...')
     eng = E.Engine(a.engine)
     opts = cfg.get('opts') if a.engine == cfg.get('engine') else None   # e.g. the Kokoro voice and expressive mode
-    print(f"{E.NAMES[a.engine]} on {eng.info['device']} (loaded in {eng.info['load_sec']}s); {len(stories)} stories for {date}")
+    say(f"  loaded on {eng.info['device']} in {eng.info['load_sec']}s")
+
+    say('Step 3 of 3: making the audio')
     out_dir = os.path.join(ROOT, 'audio', date)
     shutil.rmtree(out_dir, ignore_errors=True)
     manifest = {'date': date, 'engine': a.engine, 'engine_name': E.NAMES[a.engine], 'voice': 'Chai',
                 'made': time.strftime('%Y-%m-%d %H:%M'), 'stories': {}}
     t0 = time.time()
-    use_ollama = False if a.no_ollama else None
-    for s in stories:
-        text, tone, src = SC.script_for(s, use_ollama=use_ollama, model=a.ollama_model, add_spice=cfg.get('spice', True))
+    done, made, made_sec = 0, 0, 0.0
+    for k, (s, text, tone, src, pieces) in enumerate(plan, 1):
         tone_int = min(a.intensity, 0.3) if tone == 'serious' else a.intensity
-        files, secs = [], 0.0
-        for i, ch in enumerate(SC.chunks(text)):
+        files = []
+        for i, ch in enumerate(pieces):
+            t = time.time()
             mp3, st = eng.synth(ch, tone, tone_int, a.speed, opts=opts)
             rel = f'audio/{date}/{s["id"]}-{i:02d}.mp3'
             E.copy_to(mp3, os.path.join(ROOT, rel))
             files.append(rel)
-            secs += st.get('audio_sec') or 0
+            done += 1
+            if not st.get('cached'):
+                made += 1
+                made_sec += time.time() - t
+            left = total - done
+            pct = round(100 * done / total) if total else 100
+            if not left:
+                eta = 'finishing up'
+            elif made:
+                rest = made_sec / made * left
+                eta = 'a few seconds left' if rest < 5 else f'about {nice_time(rest)} left'
+            else:
+                eta = 'working out the time left'
+            say(f'  {bar(done, total)} {pct:3d}%  {done}/{total} pieces | story {k}/{len(plan)}: {s["id"]} | {eta}')
+            set_title(f'Chai voice {pct}% ({done}/{total}) - {eta}')
         manifest['stories'][s['id']] = {'chunks': files, 'tone': tone, 'script': src, 'text': text}
-        print(f'  {s["id"]}: {len(files)} chunk(s), tone={tone}, script={src}')
     eng.close()
     os.makedirs(os.path.join(ROOT, 'data', 'audio'), exist_ok=True)
     with open(os.path.join(ROOT, 'data', 'audio', date + '.js'), 'w', encoding='utf-8') as f:
         f.write('window.AUDIO = window.AUDIO || {};\nwindow.AUDIO[' + json.dumps(date) + '] = ' +
                 json.dumps(manifest, ensure_ascii=False, indent=1) + ';\n')
     prune(a.keep_days)
-    print(f'done in {round(time.time() - t0)}s -> data/audio/{date}.js')
+    say(f'Done! {len(plan)} stories, {total} pieces in {nice_time(time.time() - t0)} -> data/audio/{date}.js')
+    set_title('Chai voice - done')
 
 
 if __name__ == '__main__':
