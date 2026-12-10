@@ -19,6 +19,7 @@
     "parler":     {"model": "ai4bharat/indic-parler-tts", "speaker": "Divya"},
     "chatterbox": {"model": "multilingual-v3", "language_id": "hi", "cfg_weight": 0.4},
     "kokoro":     {"model": "hexgrad/Kokoro-82M", "voice": "hf_alpha", "lang_code": "h", "expressive": true},
+    "svara":      {"model": "kenpath/svara-tts-v1", "gguf_repo": "rudro12356/svara-tts", "gguf_file": "svara-tts-v1-Q3_K_M.gguf", "speaker": "Hindi (Female)"},
     "dummy":      {"model": "test-tone"}
   }
 }

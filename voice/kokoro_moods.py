@@ -1,6 +1,7 @@
-"""Kokoro mood test: the same 5 sample lines in a few expressive styles, so you can pick by ear.
+"""Mood test: the same sample lines in a few expressive styles, so you can pick by ear.
 
-  py -3.11 voice/kokoro_moods.py
+  py -3.11 voice/kokoro_moods.py                  # Kokoro styles
+  py -3.11 voice/kokoro_moods.py --engine svara   # Svara (real emotion tags)
 
 Writes voice/samples/moods/<variant>/<sample>.mp3 and a "moods" section in voice/report.json.
 The voice studio shows them under "Kokoro moods", each with a button to use it for the news."""
@@ -23,6 +24,11 @@ SAMPLES += [
              '[excited] और खेल में, India ने match जीत लिया! क्या बात है! '
              '[serious] लेकिन Odisha से एक दुखद ख़बर भी है. वहाँ ज़हरीली शराब से कई लोगों की जान चली गई.'},
 ]
+VARIANTS_SVARA = [
+    ('svara-f',  'Svara, female voice',               0.6, {'speaker': 'Hindi (Female)'}, False),
+    ('svara-f+', 'Svara, female voice, more lively',  0.95, {'speaker': 'Hindi (Female)'}, False),
+    ('svara-m',  'Svara, male voice',                 0.6, {'speaker': 'Hindi (Male)'}, False),
+]
 VARIANTS = [
     ('flat',   'As it is now (flat)',             0.6,  {'voice': 'hf_alpha', 'expressive': False}, False),
     ('alpha',  'Expressive, Alpha voice',         0.6,  {'voice': 'hf_alpha', 'expressive': True}, True),
@@ -33,14 +39,19 @@ VARIANTS = [
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--engine', default='kokoro', choices=['kokoro', 'svara'])
+    engine = ap.parse_args().engine
+    variants = VARIANTS_SVARA if engine == 'svara' else VARIANTS
     path = os.path.join(HERE, 'report.json')
     report = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {'engines': {}}
-    report['moods'] = {}
+    report['moods'] = {k: v for k, v in report.get('moods', {}).items() if v.get('engine', 'kokoro') != engine}
     report['mood_samples'] = [{k: x[k] for k in ('id', 'label', 'tone', 'text')} for x in SAMPLES]
-    eng = E.Engine('kokoro')
-    for vid, label, inten, opts, spiced in VARIANTS:
+    eng = E.Engine(engine)
+    for vid, label, inten, opts, spiced in variants:
         print('==', label)
-        row = {'label': label, 'intensity': inten, 'opts': opts, 'samples': {}}
+        row = {'label': label, 'engine': engine, 'intensity': inten, 'opts': opts, 'samples': {}}
         try:
             for s in SAMPLES:
                 text = SC.spice(s['text'], s['tone']) if spiced else s['text']
@@ -48,8 +59,10 @@ def main():
                 mp3, st = eng.synth(text, s['tone'], inten, 1.0, force=True, opts=opts)
                 folder = vid.replace('+', '-plus')
                 E.copy_to(mp3, os.path.join(HERE, 'samples', 'moods', folder, s['id'] + '.mp3'))
-                row['samples'][s['id']] = {'file': f'samples/moods/{folder}/{s["id"]}.mp3', 'audio_sec': st.get('audio_sec')}
-                print(f"  {s['id']}: {round(time.time() - t, 1)}s")
+                sec = round(time.time() - t, 1)
+                row['samples'][s['id']] = {'file': f'samples/moods/{folder}/{s["id"]}.mp3', 'audio_sec': st.get('audio_sec'),
+                                           'gen_sec': sec}
+                print(f"  {s['id']}: {sec}s for {st.get('audio_sec')}s of audio")
         except Exception as e:
             row['error'] = str(e)[:300]
             print('  failed:', row['error'])

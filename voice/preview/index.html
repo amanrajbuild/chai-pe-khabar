@@ -75,8 +75,8 @@ select{font:500 15px "DM Sans",sans-serif;padding:9px;border-radius:10px;border:
     </div>
   </div>
 
-  <h2 id="moodsH" hidden>Kokoro moods</h2>
-  <p class="note" id="moodsN" hidden>Same Kokoro voice, told with different amounts of feeling. Play the same story in each and pick the one that sounds most like a friend telling you the news.</p>
+  <h2 id="moodsH" hidden>Mood test</h2>
+  <p class="note" id="moodsN" hidden>The same lines in different voices and amounts of feeling. Play the same story in each and pick the one that sounds most like a friend telling you the news.</p>
   <div class="engines" id="moods"></div>
 
   <h2>Compare the models</h2>
@@ -103,7 +103,7 @@ function vals(){ $('iv').textContent=(+$('intensity').value).toFixed(2); $('sv')
 
 let jobLive=false;
 async function generate(){
-  const body={engine:$('engine').value,text:$('txt').value.trim(),tone:$('tone').value,intensity:+$('intensity').value,speed:+$('speed').value,opts:($('engine').value==='kokoro'&&S.config.engine==='kokoro'&&S.config.opts)||null};
+  const body={engine:$('engine').value,text:$('txt').value.trim(),tone:$('tone').value,intensity:+$('intensity').value,speed:+$('speed').value,opts:(S.config.engine===$('engine').value&&S.config.opts)||null};
   if(!body.text) return;
   stop(); $('status').className='status'; $('status').textContent='Starting '+(S.names[body.engine]||body.engine)+'… the first run loads the model and can take a minute.';
   const r=await fetch('/api/synth',{method:'POST',body:JSON.stringify(body)}).then(r=>r.json());
@@ -156,8 +156,7 @@ $('engines').addEventListener('click',e=>{
 function renderMoods(){
   const m=(S.report&&S.report.moods)||{}, ids=Object.keys(m);
   $('moodsH').hidden=$('moodsN').hidden=!ids.length;
-  const cur=JSON.stringify((S.config.engine==='kokoro'&&S.config.opts)||null);
-  $('moods').innerHTML=ids.map(v=>{const r=m[v], sm=r.samples||{}, on=cur===JSON.stringify(r.opts)&&S.config.intensity===r.intensity;
+  $('moods').innerHTML=ids.map(v=>{const r=m[v], sm=r.samples||{}, en=r.engine||'kokoro', on=S.config.engine===en&&JSON.stringify(S.config.opts||null)===JSON.stringify(r.opts)&&S.config.intensity===r.intensity;
     return `<article class="eng${on?' sel':''}"><h3>${esc(r.label)}</h3>
       ${r.error?`<div class="err">${esc(r.error)}</div>`:''}
       <div class="plays">${((S.report.mood_samples)||S.samples).map(s=>sm[s.id]?`<button type="button" data-play="${esc(sm[s.id].file)}">▶ ${esc(s.label.split(',')[0])}</button>`:'').join('')}</div>
@@ -167,7 +166,7 @@ $('moods').addEventListener('click',async e=>{
   const p=e.target.closest('[data-play]'); if(p){ if(p.classList.contains('on')) stop(); else playList(['/'+p.dataset.play],p); return; }
   const u=e.target.closest('[data-mood]'); if(!u) return;
   const r=S.report.moods[u.dataset.mood];
-  S.config=await fetch('/api/select',{method:'POST',body:JSON.stringify({engine:'kokoro',intensity:r.intensity,opts:r.opts})}).then(x=>x.json());
+  S.config=await fetch('/api/select',{method:'POST',body:JSON.stringify({engine:r.engine||'kokoro',intensity:r.intensity,opts:r.opts})}).then(x=>x.json());
   renderMoods(); renderEngines();
 });
 

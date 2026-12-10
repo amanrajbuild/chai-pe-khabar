@@ -255,7 +255,76 @@ class Kokoro:
         return write_wav(out, np.concatenate(out_parts), self.sr)
 
 
-ENGINES = {'dummy': Dummy, 'voxcpm': VoxCPM, 'parler': Parler, 'chatterbox': Chatterbox, 'kokoro': Kokoro}
+class Svara:
+    """svara-TTS v1 (Apache-2.0, Orpheus-style, 19 Indian languages incl. Hindi) with real emotion tags
+    (<happy>, <sad>). A small 3-bit GGUF copy runs in llama.cpp so it fits a 4 GB card; the SNAC codec
+    turns the model's sound codes into audio. Each line is spoken with its own mood and tag."""
+    sr = 24000
+    EMO = {'excited': '<happy>', 'light': '<happy>', 'serious': '<sad>', 'gossip': '', 'explain': '', 'secret': ''}
+    BOS, SOH, AUDIO, EOH, EOT, SOA, SOS = 128000, 128259, 156939, 128260, 128009, 128261, 128257
+    STOP = {128258, 128262, 128009, 128001}
+    CODE0 = 128266
+
+    def __init__(self, device, cfg):
+        from huggingface_hub import hf_hub_download
+        from llama_cpp import Llama
+        from tokenizers import Tokenizer
+        from snac import SNAC
+        self.cfg = cfg
+        self.tok = Tokenizer.from_file(hf_hub_download(cfg['model'], 'tokenizer.json'))
+        gguf = hf_hub_download(cfg['gguf_repo'], cfg['gguf_file'])
+        self.llm = Llama(model_path=gguf, n_gpu_layers=-1 if device == 'cuda' else 0, n_ctx=4096, verbose=False)
+        self.dev = 'cuda' if device == 'cuda' else 'cpu'
+        self.snac = SNAC.from_pretrained('hubertsiuzdak/snac_24khz').eval().to(self.dev)
+
+    def _line(self, text, speaker, emo, temp):
+        import numpy as np, torch
+        ids = self.tok.encode(f'{speaker}: {text}{(" " + emo) if emo else ""}', add_special_tokens=False).ids
+        prompt = [self.BOS, self.SOH, self.AUDIO] + ids + [self.EOH, self.EOT, self.SOA, self.SOS]
+        limit = min(2400, int((len(text) / 10 + 3) * 90))
+        codes, n = [], 0
+        for t in self.llm.generate(prompt, temp=temp, top_p=0.9, repeat_penalty=1.1, reset=True):
+            if t in self.STOP or n >= limit:
+                break
+            n += 1
+            c = t - self.CODE0 - (len(codes) % 7) * 4096
+            if 0 < c <= 4096:
+                codes.append(c)
+        f = len(codes) // 7
+        if f < 2:
+            return np.zeros(0, dtype='float32')
+        x = torch.tensor(codes[:f * 7], dtype=torch.int32, device=self.dev).view(f, 7).clamp(0, 4095)
+        streams = [x[:, 0].reshape(1, -1), x[:, [1, 4]].reshape(1, -1), x[:, [2, 3, 5, 6]].reshape(1, -1)]
+        with torch.inference_mode():
+            audio = self.snac.decode(streams)
+        return audio.squeeze().float().cpu().numpy()
+
+    def synth(self, text, tone, intensity, speed, out, opts=None):
+        import numpy as np
+        o = dict(self.cfg)
+        o.update(opts or {})
+        speaker = o.get('speaker', 'Hindi (Female)')
+        temp = 0.6 + 0.3 * max(0.0, min(1.0, intensity))     # a little more life at higher emotion
+        sil = lambda sec: np.zeros(int(self.sr * sec), dtype='float32')
+        parts, mood = [sil(0.06)], tone if tone in Kokoro.MOODS else 'explain'
+        sents = [x.strip() for x in re.findall(r'[^.!?।…]+(?:[.!?।…]+|$)', text) if x.strip()]
+        for i, sent in enumerate(sents):
+            m = Kokoro.TAG.match(sent)
+            if m:
+                if m.group(1).lower() in Kokoro.MOODS:
+                    mood = m.group(1).lower()
+                sent = sent[m.end():]
+            if not sent.strip(' .!?।…'):
+                continue
+            a = self._line(sent, speaker, self.EMO.get(mood, ''), temp)
+            pk = float(np.max(np.abs(a))) if len(a) else 0
+            parts.append(a * (0.89 * Kokoro.MOODS[mood][3] / pk) if pk > 0 else a)
+            if i < len(sents) - 1:
+                parts.append(sil(Kokoro.MOODS[mood][2] * (1.5 if sent.endswith(('?', '…', '...')) else 1.0)))
+        return write_wav(out, np.concatenate(parts), self.sr)
+
+
+ENGINES = {'dummy': Dummy, 'voxcpm': VoxCPM, 'parler': Parler, 'chatterbox': Chatterbox, 'kokoro': Kokoro, 'svara': Svara}
 
 
 def main():

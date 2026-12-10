@@ -7,9 +7,9 @@ ROOT = os.path.dirname(HERE)
 CACHE = os.path.join(HERE, 'cache')
 PROFILE = json.load(open(os.path.join(HERE, 'profile.json'), encoding='utf-8'))
 NAMES = {'voxcpm': 'VoxCPM2', 'parler': 'Indic Parler-TTS', 'chatterbox': 'Chatterbox Multilingual',
-         'kokoro': 'Kokoro-82M', 'dummy': 'Test tone (no model)'}
+         'kokoro': 'Kokoro-82M', 'svara': 'Svara (with emotions)', 'dummy': 'Test tone (no model)'}
 LICENSES = {'voxcpm': 'Apache-2.0, commercial use allowed', 'parler': 'Apache-2.0 (accept terms on Hugging Face)',
-            'chatterbox': 'MIT; adds an inaudible Perth watermark', 'kokoro': 'Apache-2.0', 'dummy': '-'}
+            'chatterbox': 'MIT; adds an inaudible Perth watermark', 'kokoro': 'Apache-2.0', 'svara': 'Apache-2.0', 'dummy': '-'}
 
 
 def env_python(engine):

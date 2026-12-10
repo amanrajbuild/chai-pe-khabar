@@ -2,7 +2,7 @@
 #   Right-click > Run with PowerShell, or:
 #   powershell -ExecutionPolicy Bypass -File voice\setup.ps1 -Engines kokoro,parler,chatterbox,voxcpm
 param(
-  [string]$Engines = "kokoro,parler,chatterbox,voxcpm"
+  [string]$Engines = "kokoro,parler,chatterbox,voxcpm"  # also: svara
 )
 $ErrorActionPreference = "Continue"   # pip prints notices on stderr; do not treat them as fatal
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -40,6 +40,7 @@ $pkgs = @{
   "parler"     = @('git+https://github.com/huggingface/parler-tts.git', 'soundfile', 'psutil', 'sentencepiece', '"protobuf>=5.28"')
   "chatterbox" = @('chatterbox-tts', 'psutil')
   "voxcpm"     = @('voxcpm', 'soundfile', 'psutil')
+  "svara"      = @('snac', 'tokenizers', 'huggingface_hub', 'soundfile', 'numpy', 'psutil')
 }
 
 foreach ($e in $Engines.Split(",")) {
@@ -51,6 +52,12 @@ foreach ($e in $Engines.Split(",")) {
   & $py -m pip install --upgrade pip --quiet
   & $py -m pip install torch torchaudio --index-url $torchIndex --quiet
   foreach ($p in $pkgs[$e]) { & $py -m pip install $p --quiet }
+  if ($e -eq "svara") {
+    # llama.cpp runs the small GGUF copy of Svara; ready-made Windows builds, so no compiler is needed.
+    $llIndex = if ($gpu) { "https://abetlen.github.io/llama-cpp-python/whl/cu124" } else { "https://abetlen.github.io/llama-cpp-python/whl/cpu" }
+    & $py -m pip install llama-cpp-python --only-binary llama-cpp-python --extra-index-url $llIndex --quiet
+    & $py -c "import llama_cpp;print('  llama.cpp', llama_cpp.__version__, '| GPU offload:', llama_cpp.llama_supports_gpu_offload())"
+  }
   if ($gpu) {
     # Some packages pin a torch version and pull the CPU build; put the GPU build of that same version back.
     $tv = (& $py -c "import torch;print(torch.__version__.split('+')[0])")
