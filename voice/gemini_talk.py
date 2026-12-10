@@ -77,11 +77,13 @@ def _request(model, talk):
         m = _meta(types, names[sp] if two else None, style)
         parts.append(types.Part(text=text, speech_metadata=m) if m else types.Part(text=text))
     if two:
-        speech = types.SpeechConfig(multi_speaker_voice_config=types.MultiSpeakerVoiceConfig(
-            mode='VERBATIM',
-            speaker_voice_configs=[
-                types.SpeakerVoiceConfig(speaker=names[k], voice_config=types.VoiceConfig(
-                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICES[k]))) for k in ('A', 'B')]))
+        cfgs = [types.SpeakerVoiceConfig(speaker=names[k], voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICES[k]))) for k in ('A', 'B')]
+        try:   # AI Studio sends mode=VERBATIM; older google-genai releases don't have the field
+            multi = types.MultiSpeakerVoiceConfig(mode='VERBATIM', speaker_voice_configs=cfgs)
+        except Exception:
+            multi = types.MultiSpeakerVoiceConfig(speaker_voice_configs=cfgs)
+        speech = types.SpeechConfig(multi_speaker_voice_config=multi)
     else:
         speech = types.SpeechConfig(voice_config=types.VoiceConfig(
             prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICES[next(iter(who))])))
