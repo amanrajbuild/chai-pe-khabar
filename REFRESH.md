@@ -1,6 +1,6 @@
 # Daily refresh guide for Chai Pe Khabar
 
-The page is a personal news explainer for Aman (India). Every day, a run rewrites **only `data/stories.js`**. `index.html` is the layout and is not touched. The page also works as an installable app (`manifest.webmanifest`, `sw.js`, `icons/`); the daily run doesn't touch those either.
+The page is a personal news explainer for Aman (India). Every day, a run rewrites **only `data/stories.js`** (and fills one "Used on" date in `CONCEPTS.md`, see "Chai Ke Baad" below). `index.html` is the layout and is not touched. The page also works as an installable app (`manifest.webmanifest`, `sw.js`, `icons/`); the daily run doesn't touch those either.
 
 ## Who it is for and how it sounds
 
@@ -164,3 +164,51 @@ For the 5 stories in `DIGEST`, also write `talk`: the same story as a short chat
 4. Open `index.html` in a browser at 400px width and check nothing overflows and no console errors.
 5. Commit `data/stories.js` and `data/archive/` (including `search.js`) together with a message like `Edition: 3 Dec 2026` and push to `main`. GitHub Pages redeploys by itself (about a minute).
 6. Repo: `amanrajbuild/chai-pe-khabar`. Live page: https://amanrajbuild.github.io/chai-pe-khabar/ . Open it after the push and confirm the new stamp shows.
+
+## Chai Ke Baad (one concept a day)
+
+After all the news, the page shows a section called **Chai Ke Baad** (tagline "Gyaan Ki Chuski"): one idea worth knowing, told with a short story, so the reader can talk about it with anyone. It also appears as the last row under the top 5, with its own cream colour. It is not news, and it never goes into `STORIES`.
+
+### Picking today's concept
+
+1. If yesterday's edition set `CONCEPT.next`, today's concept is that one (the page promised it).
+2. Otherwise, if today's news has a natural hook (a Fed rate story → Inflation; an AI chatbot story → AI Hallucination; a crowd stampede → Bystander Effect only if the tone allows), use that concept. Trending wins over the list.
+3. Otherwise take the first row in `CONCEPTS.md` with an empty "Used on".
+4. Then choose `next` for tomorrow the same way (a trend you can see building, else the next unused row).
+5. Write today's date in the "Used on" column of `CONCEPTS.md`. Add a new row first if the concept was not in the list.
+
+Mix: no two days in a row of the same kind, Spiritual at most once a week, nothing used in the last 90 days.
+
+### How it is written
+
+- Concept names stay in their original English: "Schrödinger's Cat", never "Schrödinger ki billi".
+- Same simple Hinglish as the stories, "aap/tum", never "tu/tera".
+- `story`: a short everyday Indian scene, 2 to 4 short paragraphs, with a small twist at the end. Made-up characters only (Priya, Rohan, a chaiwala, a society WhatsApp group). Never a real private person.
+- `gist`: "Seedhi baat", 1 to 2 short paragraphs. What it is, said plainly.
+- `fact`: one real, checkable fact with a big number or year (who named it, when, the famous experiment). Must come from a `src`.
+- `chat`: two lines, Dost then Aap, showing how to drop it into a normal conversation.
+- Neutral always. For Spiritual and religious ideas, say what each tradition itself teaches ("Jain soch mein...", "Islam mein..."), side by side where it fits. Never say one is right, never make fun of a belief. Politics-linked ideas (Overton Window etc.) stay neutral too.
+- Mind topics are ideas, not diagnoses. Never tell the reader they "have" something. If a topic touches health, say "ye bimaari nahi hai" or point to a doctor, as fits.
+- No chatty extras: no polls, no "aapko kabhi aisa laga?", no instructions to the reader.
+
+### Where to read up
+
+Free sites, no subscription needed: Aeon, Psyche, The Marginalian, Arts & Letters Daily (for what thinkers are discussing this week), Reader's Digest, Farnam Street, The Decision Lab, Simply Psychology, Stanford Encyclopedia of Philosophy, Britannica, Investopedia, NASA, Scientific American. Read them for the idea and the fact, then write our own story and explanation. Never copy their sentences. At least one source in `src`; two is better.
+
+### Schema (in `data/stories.js`, after `DIGEST`)
+
+```js
+var CONCEPT = {
+  name: 'Imposter Syndrome',            // original English name
+  kind: 'mind',                         // mind | science | philosophy | spiritual | money | society
+  one: 'one line, what it feels like',
+  story: ['para', 'para', 'para'],      // "Ek chhoti kahaani"
+  gist: ['para', 'para'],               // "Seedhi baat"
+  fact: { big: '1978', t: 'one sourced fact' },
+  chat: [['Dost', 'line'], ['Aap', 'line']],
+  src: [['Label', 'https://...']],
+  next: { name: "Schrödinger's Cat", kind: 'science' }   // "Kal ki chuski" teaser
+};
+```
+
+`**double stars**` work here too (one or two per paragraph). `npm run validate` checks the fields and warns if `CONCEPT` is missing; `npm run archive` saves it with the edition so old dates still show their concept.

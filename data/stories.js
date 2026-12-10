@@ -800,3 +800,29 @@ var STORIES = [
 ];
 
 var DIGEST = [["odisha-hooch","india","Odisha sharab kand: 42 maut, BJD ka bandh"],["israel-eisenkot","duniya","Israel mein Eisenkot sarkar pe aaj confidence vote"],["fed-hike","paisa","US Fed ne rate 0.25% badhaaya, range 4-4.25%"],["us-chip-curbs","tech","US defence bill mein China pe naye AI chip curbs"],["chess-wcc","khel","Sindarov 7-5 aage, title se ek draw door"]];
+
+// Chai Ke Baad: one concept a day, shown after all the news. See "Chai Ke Baad" in REFRESH.md.
+var CONCEPT = {
+  name: 'Imposter Syndrome',
+  kind: 'mind',
+  one: 'Jab mehnat se kuch mila ho, par andar se lage ki "main iske laayak nahi hoon."',
+  story: [
+    'Priya ko office mein promotion mila. Boss ne meeting mein naam liya, sab ne taaliyan bajaayi, ghar pe mithai bhi aa gayi.',
+    'Par raat ko Priya so nahi paayi. Dimaag mein ek hi baat ghoom rahi thi: "Ye galti se ho gaya hai. Ek din sabko pata chal jaayega ki main itni smart nahi hoon."',
+    'Mazedaar baat? Uski team mein **sabse zyada kaam usi ne** kiya tha.'
+  ],
+  gist: [
+    'Imposter syndrome woh feeling hai jab koi **apni mehnat se** kuch achieve kare, phir bhi use lage ki ye bas luck tha, aur kisi din wo "pakda" jaayega.',
+    'Ye koi bimaari nahi hai. Bas **soch ka ek pattern** hai, jo bahut log feel karte hain.'
+  ],
+  fact: { big: '1978', t: 'Do psychologists, Pauline Clance aur Suzanne Imes, ne pehli baar isko naam diya ("impostor phenomenon"). Unhone dekha ki ye feeling aksar unhi logon mein thi jo kaam mein achhe the.' },
+  chat: [
+    ['Dost', 'Yaar pata nahi mujhe ye job kaise mil gayi. Wahan sab mujhse zyada smart hain.'],
+    ['Aap', 'Ye imposter syndrome bol raha hai. Interview tumne diya tha, kismat ne nahi.']
+  ],
+  src: [
+    ['Simply Psychology', 'https://www.simplypsychology.org/imposter-syndrome.html'],
+    ['The Psychologist (BPS)', 'https://bps.org.uk/psychologist/feeling-fraud']
+  ],
+  next: { name: "Schrödinger's Cat", kind: 'science' }
+};

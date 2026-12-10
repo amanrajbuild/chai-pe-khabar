@@ -8,8 +8,8 @@ const path = require('path');
 const file = path.join(__dirname, '..', 'data', 'stories.js');
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(file, 'utf8') + '\nthis.EDITION=EDITION;this.U=U;this.STORIES=STORIES;this.DIGEST=DIGEST;', ctx);
-const { EDITION, U, STORIES, DIGEST } = ctx;
+vm.runInContext(fs.readFileSync(file, 'utf8') + '\nthis.EDITION=EDITION;this.U=U;this.STORIES=STORIES;this.DIGEST=DIGEST;this.CONCEPT=(typeof CONCEPT!=="undefined"?CONCEPT:null);', ctx);
+const { EDITION, U, STORIES, DIGEST, CONCEPT } = ctx;
 
 const CATS = ['india', 'duniya', 'paisa', 'tech', 'khel'];
 const PART_TYPES = {
@@ -69,6 +69,23 @@ CATS.forEach((c) => {
   if (!ids.has(d[0])) err(`DIGEST[${i}] points to unknown story "${d[0]}"`);
 });
 if ((DIGEST || []).length !== 5) warn(`DIGEST has ${(DIGEST || []).length} entries (expected 5)`);
+
+// Chai Ke Baad (optional but expected daily)
+const KINDS = ['mind', 'science', 'philosophy', 'spiritual', 'money', 'society'];
+if (!CONCEPT) warn('no CONCEPT (Chai Ke Baad) in this edition');
+else {
+  const w = 'CONCEPT';
+  ['name', 'kind', 'one', 'story', 'gist', 'chat', 'src'].forEach((k) => { if (!CONCEPT[k]) err(`${w}: missing ${k}`); });
+  if (!KINDS.includes(CONCEPT.kind)) err(`${w}: bad kind "${CONCEPT.kind}" (use ${KINDS.join(', ')})`);
+  ['story', 'gist', 'chat', 'src'].forEach((k) => { if (CONCEPT[k] && (!Array.isArray(CONCEPT[k]) || !CONCEPT[k].length)) err(`${w}: ${k} must be a non-empty array`); });
+  (CONCEPT.chat || []).forEach((c, i) => { if (!Array.isArray(c) || c.length !== 2) err(`${w}: chat[${i}] must be [who, line]`); });
+  (CONCEPT.src || []).forEach((x) => { if (!Array.isArray(x) || x.length !== 2 || !/^https:\/\//.test(x[1] || '')) err(`${w}: src entry must be [label, https url]`); });
+  if (CONCEPT.fact && (!CONCEPT.fact.big || !CONCEPT.fact.t)) err(`${w}: fact needs big and t`);
+  if (CONCEPT.next && (!CONCEPT.next.name || !KINDS.includes(CONCEPT.next.kind))) err(`${w}: next needs name and a valid kind`);
+  const ct = JSON.stringify([CONCEPT.one, CONCEPT.story, CONCEPT.gist, CONCEPT.fact, CONCEPT.chat]);
+  if (/\b(tu|tera|teri|tujhe|tujhse|tumhara)\b/i.test(ct)) err(`${w}: uses tu/tera register, use aap/tum`);
+  if ((ct.split('**').length - 1) % 2) err(`${w}: unclosed ** highlight`);
+}
 
 warns.forEach((m) => console.log('warn:', m));
 errs.forEach((m) => console.log('ERROR:', m));
