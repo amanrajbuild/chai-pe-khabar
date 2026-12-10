@@ -442,15 +442,28 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .st-open{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:0 0 14px;border:0;border-radius:16px;background:var(--on-accent);color:var(--accent);font:800 16px/1.2 var(--font-body);cursor:pointer;padding:10px 16px}
 :root[data-theme="dark"] .st-open{background:var(--accent);color:var(--on-accent)}
 .st-open small{display:block;font-weight:600;font-size:12.5px;opacity:.85}
+/* fast scroller: drag the handle on the right edge to move through the feed */
+.fs{position:fixed;right:0;top:calc(env(safe-area-inset-top,0px) + 74px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:44px;z-index:35;pointer-events:none}
+.fs[hidden]{display:none}
+.fs-h{position:absolute;right:3px;top:0;width:30px;height:46px;margin-top:-23px;box-sizing:border-box;border-radius:999px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;cursor:grab;box-shadow:0 6px 16px -6px rgba(0,0,0,.45);opacity:.85;transform:translateY(var(--y,23px));transition:width .15s,background-color .15s,opacity .15s;-webkit-tap-highlight-color:transparent}
+.fs-h svg{width:10px;height:16px}
+.fs-h:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fs.drag .fs-h{width:40px;background:var(--accent);color:var(--on-accent);opacity:1;cursor:grabbing}
+.fs-b{position:absolute;right:52px;top:0;width:min(250px,calc(100vw - 84px));box-sizing:border-box;padding:10px 12px;border-radius:14px;background:var(--ink);color:var(--bg);font:600 13.5px/1.35 var(--font-body);box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transform:translateY(calc(var(--y,23px) - 50%));opacity:0;transition:opacity .12s;pointer-events:none}
+.fs.drag .fs-b{opacity:1}
+.fs-c{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+.fs-c::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--c,var(--accent))}
+.fs-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #st{position:fixed;inset:0;z-index:90;background:var(--st-bg);color:var(--st-fg);display:flex;justify-content:center;overscroll-behavior:contain;transition:background .35s,color .35s}
 .st-in{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 14px)}
 .st-prog{display:flex;gap:4px}
-.st-prog i{flex:1;height:4px;border-radius:4px;background:currentColor;opacity:.22}
-.st-prog i.done{opacity:1}
+.st-prog i{flex:1;height:4px;border-radius:4px;background:color-mix(in srgb,currentColor 22%,transparent)}
+.st-prog i.done{background:currentColor}
+.st-prog i.cur{background:linear-gradient(90deg,currentColor var(--f,100%),color-mix(in srgb,currentColor 22%,transparent) var(--f,100%))}
 .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
 .st-top b{font:800 17px/1 var(--font-display)}
 .st-x{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:400 22px/1 var(--font-body);cursor:pointer}
-.st-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:6px;touch-action:pan-y;animation:stIn .45s cubic-bezier(.2,.8,.2,1)}
+.st-body{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding-bottom:6px;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:stIn .45s cubic-bezier(.2,.8,.2,1)}
 .st-body.back{animation-name:stBack}
 @keyframes stIn{from{opacity:0;transform:translateX(26px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes stBack{from{opacity:0;transform:translateX(-26px) scale(.98)}to{opacity:1;transform:none}}
@@ -458,6 +471,8 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .st-btn{min-height:48px;border-radius:14px;padding:0 16px;font:800 15px/1.1 var(--font-body);cursor:pointer;border:1.5px solid currentColor;background:transparent;color:inherit}
 .st-btn.pri{flex:1;background:var(--st-fg);color:var(--st-bg);border-color:var(--st-fg)}
 .st-btn.ico{width:48px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.st-nav .sp{flex:1}
+.st-btn:disabled{opacity:.3;cursor:default}
 .st-btn svg{width:18px;height:18px}
 .st-cat{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--st-ac)}
 .st-h{margin:0;font:800 clamp(26px,7.4vw,36px)/1.06 var(--font-display);letter-spacing:-.02em}
@@ -528,8 +543,6 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 @keyframes stFade{from{opacity:0}to{opacity:1}}
 .st-viz{--surface:#fff;--surface-2:#F3F2FA;--ink:#1A1738;--ink-2:#4A466E;--line:#D8D5EB;--bg:#F3F2FA;background:#fff;color:#1A1738;border-radius:18px;padding:12px}
 .st-viz .viz{margin:0;background:transparent;padding:4px}
-.st-end{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
-.st-end .st-big{color:var(--st-fg)}
 .st-burst{position:fixed;pointer-events:none;z-index:95}
 .st-burst i{position:absolute;width:9px;height:9px;border-radius:2px;animation:stBurst .8s ease-out forwards}
 @keyframes stBurst{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
@@ -735,12 +748,11 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <path d="M96 60h8a12 12 0 0 1 0 24h-9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
       <rect x="14" y="116" width="92" height="6" rx="3" fill="currentColor"/>
     </svg>
-    <p class="taghint">Tough word? Check 'Difficult words' under each story.</p>
   </div>
 </header>
 
 <dialog class="cal" id="dates" aria-labelledby="cal-m"><div class="cal-in">
-<div class="cal-top"><div><p class="cal-k">Kaunsa din dekhna hai?</p><h2 class="cal-m" id="cal-m"></h2></div><button type="button" class="cal-btn cal-x" id="cal-x" aria-label="Band karo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+<div class="cal-top"><div><h2 class="cal-m" id="cal-m"></h2></div><button type="button" class="cal-btn cal-x" id="cal-x" aria-label="Band karo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div class="cal-nav"><button type="button" class="cal-btn" id="cal-prev" aria-label="Pichhla mahina"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="cal-btn" id="cal-next" aria-label="Agla mahina"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="cal-grid" id="cal-grid"></div>
 <p class="cal-note">Sirf in dinon ka edition hai. Baaki din band hain.</p>
@@ -755,7 +767,6 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 <section class="digest" id="digest">
   <div class="wrap">
     <h2>Sirf 1 minute hai? Ye 5 padh lo</h2>
-    <p class="sub">Tap a headline to read it.</p>
     <button type="button" class="st-open" id="stOpen" hidden></button>
     <div class="short-row"><div><b>Short mode</b><small>Show only these top 5 stories</small></div><button type="button" class="sw-btn" id="shortbtn" role="switch" aria-checked="false" aria-label="Short mode: only the top 5 stories"><i></i></button></div>
     <ol class="dg" id="dg"></ol>
@@ -776,6 +787,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 <div class="instbar" id="instbar" hidden><div class="wrap"><div class="instcard"><span>Get Chai Pe Khabar on your phone like an app</span><button type="button" class="arc-back" id="installbtn" aria-expanded="false">Install</button><button type="button" class="sclose" id="instx" aria-label="Not now">&times;</button></div><p class="insthow" id="insthow" hidden></p></div></div>
 <noscript><div class="wrap"><p>Ye page dekhne ke liye JavaScript chalu karna padega.</p></div></noscript>
 
+<div class="fs" id="fs" hidden><div class="fs-h" id="fsH" role="slider" tabindex="0" aria-label="Khabron mein jaldi jao" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 6l3-3 3 3M2 10l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fs-b" id="fsB" aria-hidden="true"><span class="fs-c"></span><span class="fs-t"></span></div></div>
 <div id="st" hidden role="dialog" aria-modal="true" aria-label="Aaj ki stories">
   <div class="st-in">
     <div class="st-prog" id="stProg" aria-hidden="true"></div>
@@ -1783,44 +1795,51 @@ function ixClick(t){
     return true; }
   return false;
 }
-function stRender(dir){
-  var box=document.getElementById('stBody'), prog=document.getElementById('stProg'), cnt=document.getElementById('stCount');
+function stRender(dir,toLast){
+  var box=document.getElementById('stBody'), cnt=document.getElementById('stCount');
   var st=document.getElementById('st');
-  if(ST.i>=ST.list.length){ return stEnd(); }
+  if(ST.i>=ST.list.length){ stClose(); return; }
   var s=ST.list[ST.i], th=stTheme(s);
   st.style.setProperty('--st-bg',th[0]); st.style.setProperty('--st-fg',th[1]); st.style.setProperty('--st-ac',th[2]); st.style.setProperty('--st-panel',th[3]);
-  prog.innerHTML=ST.list.map(function(_,i){ return '<i class="'+(i<=ST.i?'done':'')+'"></i>'; }).join('');
   cnt.textContent=(ST.i+1)+' of '+ST.list.length;
-  box.className='st-body'+(dir<0?' back':''); void box.offsetWidth;
   box.innerHTML=(STYLES[s.card.style]||STYLES.number)(s,s.card);
   box.scrollTop=0;
-  document.getElementById('stNav').innerHTML='<button type="button" class="st-btn ico" data-stgo="-1" aria-label="Pichli khabar"'+(ST.i===0?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
-    '<button type="button" class="st-btn ico" data-listen="'+s.id+'" aria-pressed="false" aria-label="Listen">'+LISTEN_ICO+'<span hidden>Listen</span></button>'+
-    '<button type="button" class="st-btn ico" data-share="'+s.id+'" aria-label="Share">'+SHARE_ICO+'</button>'+
-    '<button type="button" class="st-btn pri" data-stgo="1">'+(ST.i===ST.list.length-1?'Khatam':'Agli khabar')+'</button>';
+  stPaginate();
+  ST.p=toLast?ST.pages.length-1:0;
+  stShowPage(dir);
   setTimeout(function(){
     Array.prototype.forEach.call(box.querySelectorAll('.st-bar[data-w] i'),function(i){ i.style.width=i.parentNode.getAttribute('data-w')+'%'; });
     Array.prototype.forEach.call(box.querySelectorAll('.n[data-to]'),function(el){ countTo(el,0,+el.getAttribute('data-to'),+el.getAttribute('data-dec'),el.getAttribute('data-pre'),el.getAttribute('data-suf'),1000); });
   },250);
 }
-function stEnd(){
-  var st=document.getElementById('st'), box=document.getElementById('stBody');
-  st.style.setProperty('--st-bg','#FFB400'); st.style.setProperty('--st-fg','#1A1738'); st.style.setProperty('--st-ac','#1A1738'); st.style.setProperty('--st-panel','rgba(255,255,255,.45)');
-  var streak=1, today=(viewing||LATEST_DATE);
-  try{
-    var o=JSON.parse(localStorage.getItem('cpk-streak')||'{}');
-    if(o.last===today) streak=o.days||1;
-    else { var prev=new Date(utcOf(today)-864e5).toISOString().slice(0,10); streak=(o.last===prev?(o.days||0)+1:1); localStorage.setItem('cpk-streak',JSON.stringify({last:today,days:streak})); }
-  }catch(e){}
-  document.getElementById('stProg').innerHTML=ST.list.map(function(){ return '<i class="done"></i>'; }).join('');
-  document.getElementById('stCount').textContent='Ho gaya!';
-  box.className='st-body'; void box.offsetWidth;
-  box.innerHTML='<div class="st-end"><div class="st-hand" style="font-size:34px">wah, aaj ki khabrein khatam!</div><div class="st-big">'+ST.list.length+'/'+ST.list.length+'</div><div class="st-lab">khabrein padh li</div>'+
-    (ST.tries?'<div class="st-panel"><b style="font-size:20px">Guess score: '+ST.score+' / '+ST.tries+'</b><div class="st-lab">'+(ST.score===ST.tries?'Ek dum sahi! Aap toh pakke khabri ho.':'Kal phir try karna!')+'</div></div>':'')+
-    '<div class="st-panel"><b style="font-size:20px">'+streak+' din</b><div class="st-lab">se lagatar padh rahe ho</div></div></div>';
-  document.getElementById('stNav').innerHTML='<button type="button" class="st-btn" data-stagain>Shuru se</button><button type="button" class="st-btn pri" data-stclose>Feed pe wapas</button>';
-  if(ST.score&&ST.score===ST.tries) stBurst(window.innerWidth/2, window.innerHeight/3);
+/* a story never scrolls: blocks that don't fit move to a second screen of the same story */
+function stPaginate(){
+  var box=document.getElementById('stBody'), kids=Array.prototype.slice.call(box.children);
+  if(kids.length===1 && kids[0].children.length>1) kids=Array.prototype.slice.call(kids[0].children);
+  kids.forEach(function(k){ k.style.display=''; k.style.zoom=''; });
+  var H=box.clientHeight-8, pages=[[]];
+  kids.forEach(function(k){
+    var cur=pages[pages.length-1];
+    if(cur.length && k.offsetTop+k.offsetHeight-cur[0].offsetTop>H) pages.push([k]); else cur.push(k);
+  });
+  ST.kids=kids; ST.pages=pages;
 }
+function stShowPage(dir){
+  var box=document.getElementById('stBody'), s=ST.list[ST.i];
+  ST.kids.forEach(function(k){ k.style.display='none'; k.style.zoom=''; });
+  ST.pages[ST.p].forEach(function(k){ k.style.display=''; });
+  if(box.scrollHeight>box.clientHeight+1){ var z=Math.max(.8,box.clientHeight/box.scrollHeight); ST.pages[ST.p].forEach(function(k){ k.style.zoom=z; }); }
+  box.className='st-body'+(dir<0?' back':''); if(dir){ box.style.animation='none'; void box.offsetWidth; box.style.animation=''; }
+  var f=((ST.p+1)/ST.pages.length*100).toFixed(1)+'%';
+  document.getElementById('stProg').innerHTML=ST.list.map(function(_,i){ return i<ST.i?'<i class="done"></i>':(i===ST.i?'<i class="cur" style="--f:'+f+'"></i>':'<i></i>'); }).join('');
+  var first=ST.i===0&&ST.p===0, last=ST.i===ST.list.length-1&&ST.p===ST.pages.length-1;
+  document.getElementById('stNav').innerHTML='<button type="button" class="st-btn ico" data-stgo="-1" aria-label="Pichli khabar"'+(first?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="sp"></span>'+
+    '<button type="button" class="st-btn ico" data-listen="'+s.id+'" aria-pressed="false" aria-label="Listen">'+LISTEN_ICO+'<span hidden>Listen</span></button>'+
+    '<button type="button" class="st-btn ico" data-share="'+s.id+'" aria-label="Share">'+SHARE_ICO+'</button><span class="sp"></span>'+
+    '<button type="button" class="st-btn ico" data-stgo="1" aria-label="'+(last?'Stories band karo':'Agli khabar')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+}
+function stNext(){ if(ST.p<ST.pages.length-1){ ST.p++; stShowPage(1); } else if(ST.i<ST.list.length-1){ stopSpeech(); ST.i++; stRender(1); } else stClose(); }
+function stPrev(){ if(ST.p>0){ ST.p--; stShowPage(-1); } else if(ST.i>0){ stopSpeech(); ST.i--; stRender(-1,true); } }
 function stBurst(x,y){
   if(RM) return;
   var b=document.createElement('div'); b.className='st-burst'; b.style.left=x+'px'; b.style.top=y+'px';
@@ -1839,10 +1858,10 @@ function stClose(){
   ST.open=false; stopSpeech(); document.getElementById('st').hidden=true; document.documentElement.style.overflow='';
   var b=document.getElementById('stOpen'); if(b) b.focus();
 }
-function stGo(d){ stopSpeech(); ST.i=Math.max(0,Math.min(ST.list.length,ST.i+d)); stRender(d); }
+function stGo(d){ if(d>0) stNext(); else stPrev(); }
 function stPaintOpen(){
   var n=CUR.filter(function(s){ return s.card; }).length, b=document.getElementById('stOpen');
-  b.hidden=!n; b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Aaj ki stories dekho<small>'+n+' khabrein, swipe karke, chhote games ke saath</small></span>';
+  b.hidden=!n; b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Aaj ki stories<small>'+n+' khabrein</small></span>';
 }
 document.getElementById('stOpen').addEventListener('click',stOpen);
 document.getElementById('stClose').addEventListener('click',stClose);
@@ -1850,8 +1869,6 @@ document.getElementById('st').addEventListener('click',function(e){
   var t=e.target;
   if(ixClick(t)) return;
   var g=t.closest('[data-stgo]'); if(g){ stGo(+g.getAttribute('data-stgo')); return; }
-  if(t.closest('[data-stclose]')){ stClose(); return; }
-  if(t.closest('[data-stagain]')){ ST.i=0; ST.score=0; ST.tries=0; stRender(1); return; }
   var o=t.closest('.st-opt');
   if(o && !o.disabled){
     var wrap=o.closest('.st-mini'), ans=+o.getAttribute('data-ans'), pick=+o.getAttribute('data-opt'), ok=ans===pick;
@@ -1862,21 +1879,77 @@ document.getElementById('st').addEventListener('click',function(e){
     if(ok){ var r=o.getBoundingClientRect(); stBurst(r.left+r.width/2, r.top+r.height/2); }
     return;
   }
+  /* tap the right side for the next screen, the left third to go back */
+  if(t.closest('button,a,input,select,label,summary,.st-top,.st-nav,[data-pt],[role="button"],[tabindex]')) return;
+  if(window.getSelection && String(window.getSelection())) return;
+  var r=document.querySelector('#st .st-in').getBoundingClientRect();
+  if(e.clientX-r.left<r.width/3) stPrev(); else stNext();
 });
 document.addEventListener('keydown',function(e){
   if(!ST.open) return;
   if((e.key==='Enter'||e.key===' ') && e.target.closest && e.target.closest('[data-pt]')){ e.preventDefault(); ixClick(e.target); return; }
   if(e.key==='Escape') stClose();
-  else if(e.key==='ArrowRight') stGo(1);
-  else if(e.key==='ArrowLeft' && ST.i>0) stGo(-1);
+  else if(e.key==='ArrowRight') stNext();
+  else if(e.key==='ArrowLeft') stPrev();
 });
+window.addEventListener('resize',function(){ if(!ST.open) return; clearTimeout(ST.rt); ST.rt=setTimeout(function(){ var p=ST.p; stPaginate(); ST.p=Math.min(p,ST.pages.length-1); stShowPage(0); },200); });
+
+/* ---------- fast scroller ---------- */
 (function(){
-  var x0=null,y0=0, body=document.getElementById('stBody');
-  body.addEventListener('pointerdown',function(e){ if(e.target.closest('button,a,input')) { x0=null; return; } x0=e.clientX; y0=e.clientY; });
-  body.addEventListener('pointerup',function(e){
-    if(x0===null) return; var dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
-    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.3){ if(dx<0) stGo(1); else if(ST.i>0) stGo(-1); }
+  var fs=document.getElementById('fs'), h=document.getElementById('fsH'), bub=document.getElementById('fsB');
+  var drag=false, off=0, raf=0, lastY=23;
+  function maxScroll(){ return document.documentElement.scrollHeight-window.innerHeight; }
+  function cards(){ return document.querySelectorAll('#feed .card'); }
+  function label(){
+    var cs=cards(), pick=null, idx=-1;
+    for(var i=0;i<cs.length;i++){ if(cs[i].getBoundingClientRect().top<=150){ pick=cs[i]; idx=i; } else break; }
+    var c=bub.querySelector('.fs-c'), t=bub.querySelector('.fs-t');
+    if(!pick){ var d=document.querySelector('#digest h2'); c.textContent='TOP'; t.textContent=d?d.textContent:''; bub.style.removeProperty('--c'); return; }
+    var cat=pick.getAttribute('data-cat'), hh=pick.querySelector('h3');
+    c.textContent=((CATS[cat]&&CATS[cat].name)||'').toUpperCase()+' · '+(idx+1)+'/'+cs.length;
+    t.textContent=hh?hh.textContent:'';
+    bub.style.setProperty('--c',getComputedStyle(pick).getPropertyValue('--c'));
+  }
+  function place(){
+    raf=0;
+    var m=maxScroll(), show=m>window.innerHeight*1.5 && window.scrollY>200;
+    if(fs.hidden===show) fs.hidden=!show;
+    if(!show){ if(drag){ drag=false; fs.classList.remove('drag'); } return; }
+    var f=m>0?Math.min(1,window.scrollY/m):0, H=fs.clientHeight;
+    lastY=Math.round(23+f*(H-46));
+    fs.style.setProperty('--y',lastY+'px');
+    h.setAttribute('aria-valuenow',String(Math.round(f*100)));
+    if(drag) label();
+  }
+  function queue(){ if(!raf) raf=requestAnimationFrame(place); }
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  function seek(clientY){
+    var r=fs.getBoundingClientRect(), f=(clientY-off-r.top-23)/(r.height-46);
+    f=Math.min(1,Math.max(0,f));
+    window.scrollTo({top:Math.round(f*maxScroll()),behavior:'instant'});
+  }
+  h.addEventListener('pointerdown',function(e){
+    e.preventDefault();
+    var r=fs.getBoundingClientRect(); off=e.clientY-(r.top+lastY);
+    drag=true; fs.classList.add('drag');
+    try{ h.setPointerCapture(e.pointerId); }catch(_){}
+    label();
   });
+  h.addEventListener('pointermove',function(e){ if(drag){ e.preventDefault(); seek(e.clientY); } });
+  function end(){ if(!drag) return; drag=false; fs.classList.remove('drag'); }
+  h.addEventListener('pointerup',end); h.addEventListener('pointercancel',end); h.addEventListener('lostpointercapture',end);
+  h.addEventListener('keydown',function(e){
+    var k=e.key; if(k!=='ArrowDown'&&k!=='ArrowUp'&&k!=='Home'&&k!=='End') return;
+    e.preventDefault();
+    var cs=cards(); if(!cs.length) return;
+    if(k==='Home'){ window.scrollTo({top:0}); return; }
+    if(k==='End'){ cs[cs.length-1].scrollIntoView({block:'start'}); return; }
+    var cur=0; for(var i=0;i<cs.length;i++){ if(cs[i].getBoundingClientRect().top<=150) cur=i; }
+    var n=Math.max(0,Math.min(cs.length-1,cur+(k==='ArrowDown'?1:-1)));
+    cs[n].scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});
+  });
+  queue();
 })();
 
 (function init(){
