@@ -1,10 +1,10 @@
 window.AUDIO = window.AUDIO || {};
 window.AUDIO["2026-12-10"] = {
  "date": "2026-12-10",
- "engine": "kokoro",
- "engine_name": "Kokoro-82M",
+ "engine": "svara",
+ "engine_name": "Svara (with emotions)",
  "voice": "Chai",
- "made": "2026-12-10 13:21",
+ "made": "2026-12-10 13:24",
  "stories": {
   "odisha-hooch": {
    "chunks": [
