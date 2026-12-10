@@ -73,7 +73,7 @@ def main():
     t0 = time.time()
     use_ollama = False if a.no_ollama else None
     for s in stories:
-        text, tone, src = SC.script_for(s, use_ollama=use_ollama, model=a.ollama_model)
+        text, tone, src = SC.script_for(s, use_ollama=use_ollama, model=a.ollama_model, add_spice=cfg.get('spice', True))
         tone_int = min(a.intensity, 0.3) if tone == 'serious' else a.intensity
         files, secs = [], 0.0
         for i, ch in enumerate(SC.chunks(text)):

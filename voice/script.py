@@ -100,19 +100,20 @@ def spice(text, tone):
     return t
 
 
-def script_for(story, use_ollama=None, model='qwen2.5:7b'):
+def script_for(story, use_ollama=None, model='qwen2.5:7b', add_spice=True):
     """Returns (text, tone, source)."""
     tone = tone_for(story)
+    sp = spice if add_spice else (lambda t, _tone: t.strip())
     if story.get('say'):
-        return spice(story['say'], tone), tone, 'story'
+        return sp(story['say'], tone), tone, 'story'
     if use_ollama is None:
         use_ollama = ollama_ok()
     if use_ollama:
         try:
-            return spice(ollama_script(story, model), tone), tone, 'ollama:' + model
+            return sp(ollama_script(story, model), tone), tone, 'ollama:' + model
         except Exception:
             pass
-    return spice(fallback_script(story), tone), tone, 'plain'
+    return sp(fallback_script(story), tone), tone, 'plain'
 
 
 def chunks(text, limit=220):
