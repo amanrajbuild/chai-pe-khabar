@@ -1,11 +1,11 @@
 # Daily: fetch the new edition, make its audio with the chosen voice, publish it.
-# Schedule it once (after the 6:35 AM news refresh), from PowerShell:
-#   schtasks /Create /SC DAILY /ST 07:15 /TN "ChaiPeKhabarVoice" /TR "powershell -ExecutionPolicy Bypass -File `"$PWD\voice\run_daily.ps1`""
+# Scheduled by "7 Turn on daily voice.cmd": every day at 7:15 AM, or as soon as the PC is on after that.
 $ErrorActionPreference = "Continue"   # pip prints notices on stderr; do not treat them as fatal
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Root = Split-Path -Parent $Here
 Set-Location $Root
 $log = Join-Path $Here "daily.log"
+$env:PYTHONUTF8 = "1"   # Hindi text stays readable on Windows
 "--- $(Get-Date -Format 'yyyy-MM-dd HH:mm')" | Add-Content $log
 git checkout main 2>&1 | Add-Content $log
 git pull --ff-only 2>&1 | Add-Content $log
