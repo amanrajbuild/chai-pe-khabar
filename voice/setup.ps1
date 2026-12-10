@@ -55,7 +55,9 @@ foreach ($e in $Engines.Split(",")) {
   if ($e -eq "svara") {
     # llama.cpp runs the small GGUF copy of Svara; ready-made Windows builds, so no compiler is needed.
     $llIndex = if ($gpu) { "https://abetlen.github.io/llama-cpp-python/whl/cu124" } else { "https://abetlen.github.io/llama-cpp-python/whl/cpu" }
-    & $py -m pip install llama-cpp-python --only-binary llama-cpp-python --extra-index-url $llIndex --quiet
+    # 0.3.4 is the last build made for ordinary AVX2 CPUs; newer builds crash on many PCs (Windows error 0xc000001d).
+    & $py -m pip install "llama-cpp-python==0.3.4" --only-binary llama-cpp-python --extra-index-url $llIndex --force-reinstall --no-deps --quiet
+    & $py -m pip install typing-extensions numpy diskcache jinja2 --quiet
     & $py -c "import llama_cpp;print('  llama.cpp', llama_cpp.__version__, '| GPU offload:', llama_cpp.llama_supports_gpu_offload())"
   }
   if ($gpu) {
