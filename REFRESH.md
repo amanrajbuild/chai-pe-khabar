@@ -62,6 +62,8 @@ A story:
 | `mood` | `'live'` or `'serious'`, optional | adds a tag |
 | `note` | string, optional | dashed caution box |
 | `update` | bool, optional | `true` when the story continues one from the previous edition (shows an "Update" tag). Leave it out for fresh stories. |
+| `say` | string | what the AI voice reads aloud (see "Spoken script" below). Write one for every story. |
+| `tone` | string, optional | voice mood: `gossip`, `explain`, `excited`, `light`, `serious`, `secret`. Leave it out to use the default (sad news serious, India/World gossip, Business/Tech explain, Sports excited). |
 
 Stories mode (`card`, optional): about 10 stories a day get a `card` object and show up in the full-screen "Aaj ki stories" swipe mode. `n` sets the order (1 first). Every fact in a card must come from the story itself. Pick the style that fits the news:
 
@@ -91,6 +93,16 @@ Visual parts (`{type: ..., cap: 'caption'}`):
 - `toggles`: `items:[{l,on}]`.
 - `pizza`: the delimitation seat pie (only useful while that story runs).
 - `strait`: the schematic Hormuz animation.
+
+## Spoken script (`say`)
+
+The Listen button plays an AI voice (Kokoro, Hindi) made on Aman's PC after each refresh. It reads `say`, not the page text, because the voice reads Roman Hinglish badly.
+
+- Hindi words in **Devanagari**, English words people use (Sensex, Test, deal, AI) in **English letters**. Example: "India और America की trade deal पे Rubio ने कहा है कि deal बहुत क़रीब है."
+- 50 to 90 words. Same facts as the story, nothing new. Keep the hedges: single-source stories say "एक source के मुताबिक", claims stay claims, pending stays pending.
+- Spoken and simple: short sentences, everyday words (no शुद्ध Hindi), numbers the way people say them ("करीब 9 percent", "3 लाख 64 हज़ार"). No brackets, no URLs, no source names except to hedge.
+- Tone follows the news: calm and plain for deaths and accidents, friendly for politics, clear for money, bright for good sports news. Use "!" only where it fits.
+- Address the listener politely (आप). Never तू or तेरा.
 
 ## Steps for one run
 
