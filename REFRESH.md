@@ -97,6 +97,13 @@ Stories mode (`card`, optional): about 10 stories a day get a `card` object and 
 
 Visual parts (`{type: ..., cap: 'caption'}`):
 
+**Every story gets at least one visual part** (Aman's rule from 10 Dec 2026: pictures pull people into the news). Put it after the first or second paragraph. All of them animate when the card scrolls into view.
+
+- Use only numbers and dates that are in the story's own text. If a story has no numbers, use a `timeline` of its dates or `facts` with short text values (`sm:true`).
+- Sad or tragic news (deaths, accidents, disasters, `mood:'serious'`): exactly one calm visual, a `timeline` or plain `facts` with no `k:'bad'` colouring. No meters, no counters racing up to a death toll.
+- Show money and figures exactly as the text writes them. A foreign amount (A$364,000) goes in as a string, since numeric `n` counts up in Indian grouping.
+- Good fits: a vote or majority → `meter` with `th`; a split budget → `meter` with segments; before vs after or a ranking → `bars`; upcoming dates → `timeline`; two to three key numbers → `facts`.
+
 - `bars`: `items:[{l,v,t}]` label, number, text shown.
 - `meter`: `total`, `segs:[{v,c,l,t,o?}]`, `th:{v,l}` threshold line. Segments must sum to at most `total`.
 - `diverge`: `left`, `right`, `items:[{l,v}]` positive and negative bars.

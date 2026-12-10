@@ -61,6 +61,7 @@ var STORIES = [
   "h": "Odisha mein zehreeli sharab se 42 maut, aur ab sadkon pe BJD ka bandh",
   "parts": [
    "Balasore ke Simulia ilaake mein 3 December ko nakli sharab peene se **kam se kam 42 log** nahi rahe. 7 December tak **76 log hospital** mein the.",
+   {"type": "timeline", "items": [{"d": "2026-12-03", "t": "Simulia mein nakli sharab, kam se kam 42 log nahi rahe"}, {"d": "2026-12-07", "t": "76 log hospital mein"}, {"d": "2026-12-09", "t": "BJD ka 8 ghante ka Odisha bandh"}], "cap": "Ek hafte mein kya kya hua"},
    "Iske baad 9 December ko BJD ne **8 ghante ka Odisha bandh** kiya. Cuttack mein buses nahi chali, dukaane aur petrol pump band rahe, aur Bhubaneswar station pe trains rokni padi. Police ka kehna hai kahin badi hinsa nahi hui.",
    "BJD ki teen maangein hain: Excise Minister Prithviraj Harichandan hatein, har parivar ko **Rs 25 lakh** mile, aur nishpaksh jaanch ho. Party ka daawa hai ki maut \"nearly 50\" hain, par official aankda **42** hai.",
    "Doosri taraf BJP ke Biranchi Narayan Tripathy kehte hain logon ne bandh ko nakaar diya. Minister ne **resign nahi kiya** hai. Giraftaari ya compensation pe sarkar ki taraf se pakki jaankari abhi nahi aayi."
@@ -126,6 +127,7 @@ var STORIES = [
   "h": "Ganga ke paani ka 30 saal purana samjhauta 12 December ko khatam: ab aage kya?",
   "parts": [
    "Socho do padosi 30 saal se ek hi tanki ka paani ek tay formula se baant rahe hon, aur formula ki **expiry date 12 December** ho. India aur Bangladesh ke beech **1996 ka Ganga Water Treaty** bilkul yahi hai.",
+   {"type": "facts", "items": [{"n": 30, "u": "saal purana treaty (1996 ka)"}, {"n": "12 Dec", "u": "expiry date", "sm": true}, {"n": "Pakki nahi", "u": "nayi deal", "sm": true}]},
    "Ye treaty batata hai ki **Farakka** pe Ganga ka paani dono desh kaise baantenge. Ab **Dhaka chahta hai renew**, aur **Delhi chahta hai review**. Jal Shakti ministry ke sources naye 30 saal ke pact ke khilaaf hain, aur chahte hain Bihar aur West Bengal ki zaroorat bhi gini jaye.",
    "MEA ke Randhir Jaiswal ne kaha paani \"an important development issue\" hai. Bangladesh ke adviser Zahed Ur Rahman bole baat chal rahi hai, par 12 December se pehle deal ki **\"no certainty\"** hai, aur unhone Sheikh Hasina ko, jo abhi India mein exile mein hain, ek \"key factor\" bataya.",
    "Aage kya? Abhi **koi nayi deal pakki nahi**. Treaty khatam hone ke baad dono desh kya karte hain, ye dekhna hoga."
@@ -165,6 +167,7 @@ var STORIES = [
   "parts": [
    "Northeast ke aathon states ke liye ek badi khabar. IANS* ki report hai ki Union Cabinet ne 9 December ko DoNER ministry ki schemes ko **2030-31 tak** chalate rehne ki haan kar di.",
    "Kul paisa **Rs 30,000 crore**. Pehle **Rs 20,000 crore** milenge (jisme Rs 10,000 crore pehle se chal rahe kaam ke hain), aur baaki **Rs 10,000 crore teesre saal**, kaam ki raftaar dekh kar. Jaise ghar ki renovation mein pehle aadha budget, phir kaam dekh ke baaki.",
+   {"type": "meter", "total": 30000, "segs": [{"v": 10000, "c": "var(--c)", "l": "Pehle se chal raha kaam", "t": "Rs 10,000 cr"}, {"v": 10000, "c": "var(--c)", "o": 0.6, "l": "Nayi pehli kisht", "t": "Rs 10,000 cr"}, {"v": 10000, "c": "var(--c)", "o": 0.3, "l": "Teesre saal, kaam dekh kar", "t": "Rs 10,000 cr"}], "th": {"v": 20000, "l": "Pehle Rs 20,000 cr"}, "cap": "Kul Rs 30,000 crore, 2030-31 tak"},
    "Isme PM-DevINE 2.0, SoNEC aur Special Development Packages hain, aur **saara paisa Centre** dega. Opposition ka koi response abhi nahi aaya."
   ],
   "jargon": [
@@ -193,6 +196,7 @@ var STORIES = [
   "h": "Monuments mein private company? 144 se 500 jagah ticket ka plan",
   "parts": [
    "Taj Mahal pe ticket lagta hai, par aapke shehar ke purane monument pe? Abhi sirf **144 monuments** pe ticket hai. Ye number **500 tak** jaane wala hai.",
+   {"type": "bars", "items": [{"l": "Abhi", "v": 144, "t": "144"}, {"l": "Plan", "v": 500, "t": "500"}], "cap": "Kitne monuments pe ticket lagega"},
    "Northlines* ki report hai ki Cabinet ne **heritage PPP policy** ko haan kar di. Seedha samjho: **jaise railway station sarkar ka rehta hai par stall private wale chalate hain**, waise hi monument sarkar ke rahenge, aur private company **15 saal** tak ticket aur commercial kamaai se apna paisa wapas nikalegi.",
    "Target bada hai: teen saal mein **Rs 10,000 crore ka private investment** aur **80,000 jobs**. ASI mein ek naya Heritage Investment Cell bhi banega.",
    "Aage kya? Kaunse monuments pehle, aur kab se, ye abhi report mein nahi tha."
@@ -248,6 +252,7 @@ var STORIES = [
   "h": "Riyadh ka mashhoor Kingdom Tower Houthi hamle mein damage, 13 ghayal",
   "parts": [
    "Riyadh ka mashhoor **302 metre ka Kingdom Tower** Houthi hamle mein damage ho gaya. **13 log ghayal** hue: 7 Saudi aur 6 videshi.",
+   {"type": "facts", "items": [{"n": 302, "u": "metre ooncha Kingdom Tower"}, {"n": 13, "u": "ghayal: 7 Saudi, 6 videshi", "k": "bad"}, {"n": 2, "u": "missile giraane ka Saudi daawa"}]},
    "Saudi-led coalition ka kehna hai ki unke air defence ne Riyadh ki taraf aayi **do ballistic missiles giraayi**, phir bhi tower ko \"material damage\" hua. Houthis ne pehle hi **tower khaali karne ki warning** di thi.",
    "Ye **ek hafte mein doosra tower** hai: Sunday ko Faisaliah Tower pe drone hamla hua tha. Is tower mein IMF ka regional office bhi hai. Prince Alwaleed bin Talal kehte hain repair turant shuru hoga. Kitna nuksaan hua, **abhi saaf nahi**."
   ],
@@ -305,6 +310,7 @@ var STORIES = [
   "parts": [
    "Aaj raat Israel mein ek-ek vote ginaa jayega. Gadi Eisenkot apni nayi \"emergency government\" ko Knesset ke **confidence vote** mein le ja rahe hain. 120 seat mein se **kam se kam 61** chahiye.",
    "October ke election mein kisi ko majority nahi mili thi. Eisenkot ke Change bloc ke paas **47 members** hain, aur unhe Arab-led parties aur shayad UTJ ke support ki ummeed hai. Al Jazeera* ki report kehti hai vote **ek member pe bhi atak** sakta hai.",
+   {"type": "meter", "total": 120, "segs": [{"v": 47, "c": "var(--c)", "l": "Eisenkot ka Change bloc", "t": "47"}], "th": {"v": 61, "l": "Bahumat: 61"}, "cap": "120 seat ki Knesset. Baaki support Arab-led parties aur shayad UTJ se aana hai."},
    "Netanyahu ne ise \"government of destruction\" kaha. Defence Minister Israel Katz ka aarop hai ki Eisenkot Iran pe ek aur US-Israel hamla rokne ki jaldi mein hain, jise Eisenkot ka camp nakaarta hai.",
    "Kab? Vote **lagbhag raat 9 baje IST**. Result **abhi pending** hai."
   ],
@@ -339,6 +345,7 @@ var STORIES = [
   "h": "Afghanistan bola 'Balochistan mein hamla kiya', Pakistan ne kaha 'galat'",
   "parts": [
    "Afghanistan ka daawa hai ki uske hamlon mein Pakistan ke Balochistan mein **24 personnel ghayal** hue. Pakistan ne ye daawa **seedha nakaar** diya.",
+   {"type": "facts", "items": [{"n": 24, "u": "personnel ghayal: Afghanistan ka daawa"}, {"n": "Nakaara", "u": "Pakistan ka jawab", "sm": true}, {"n": "Nahi", "u": "independent confirmation", "sm": true}]},
    "Yaani abhi do alag kahaniyan hain, aur **kisi independent confirmation** ka zikr nahi hai. Jagah aur poori detail bhi abhi saamne nahi aayi."
   ],
   "note": "Ye khabar ek short digest se hai.",
@@ -403,6 +410,7 @@ var STORIES = [
   "parts": [
    "Socho aapka bank achanak message kare: **\"EMI thodi badhegi.\"** America mein aaj kuch aisa hi hua.",
    "US Federal Reserve ne interest rate **0.25% badhakar 4–4.25%** kar diya. Is saal ki ye **doosri hike** hai, aur vote 12-0 raha, yaani kamre mein sab ek raay pe the.",
+   {"type": "facts", "items": [{"n": 0.25, "d": 2, "pre": "+", "suf": "%", "u": "is baar ki hike"}, {"n": "4–4.25%", "u": "nayi rate range", "sm": true}, {"n": "12-0", "u": "vote, sab ek raay", "sm": true}]},
    "Kyun? Fed kehta hai economy **tez daud rahi hai** aur mehngai abhi bhi zyada hai. Ye wahi purani dawai hai: **loan mehnga, toh kharcha kam, toh daam thande.**",
    "Masaledaar hissa: President Trump ne **\"giant\" rate cut** maanga tha, Fed ne ulta rate badha diya. Chair Kevin Warsh bole Fed \"independent\" hai, aur White House ke ek official ka jawab tha: \"The Fed is totally political.\"",
    "Aapke liye kya? RBI bhi 4 December ko **repo rate 6%** kar chuka hai. Sensex, Nifty aur rupee pe Fed ka asar aaj market khulne ke baad dikhega, **abhi pending**. Aage ka andaza: 2027 ke end tak rate **4.6%** tak ja sakta hai. Ye andaza hai, faisla nahi."
@@ -455,6 +463,7 @@ var STORIES = [
   "parts": [
    "Shaadi ki baat pakki hone jaisi feeling hai, par card abhi chhape nahi. US Secretary of State Marco Rubio ne 9 December ko kaha deal **\"very close\"** hai, par abhi India ke saath trade deal ka **announcement tay nahi**.",
    "Rubio ke hisaab se bachi rukaawatein \"not insurmountable\" hain. Pichhli baar Foreign Secretary Vikram Misri ne bhi kaha tha baat **\"final stage\"** mein hai.",
+   {"type": "timeline", "items": [{"d": "2026-12-09", "t": "Rubio: deal \"very close\""}, {"d": "2026-12-14", "t": "PM Modi G20 ke liye US pahunchenge"}], "cap": "Deal abhi sign nahi hui"},
    "Aage kya? PM Modi **14 December** ko G20 ke liye US pahunchne wale hain. Ek USTR report mein **tariff 17% pe cap** karne ki baat bhi aayi hai. Deal abhi **sign nahi hui**."
   ],
   "jargon": [
@@ -483,6 +492,7 @@ var STORIES = [
   "h": "Tesla aur SpaceX ka merger tooti, wajah: daam pe sahmati nahi",
   "parts": [
    "Dono companies ke boss ek hi, Elon Musk, phir bhi deal nahi bani. TechCrunch* ki report hai ki **Tesla aur SpaceX ke merger ki baat tooti**, kyunki dono ki committees **valuation**, yaani company ki keemat, pe agree nahi ho payi.",
+   {"type": "facts", "items": [{"n": 9, "pre": "~", "suf": "%", "u": "Tesla share neeche khulne ke aasaar", "k": "bad"}, {"n": "Tooti", "u": "merger ki baat, valuation pe", "sm": true}, {"n": "Dissolved", "u": "Tesla ki Special Committee", "sm": true}]},
    "Tesla ki Special Committee ab **\"has been dissolved\"**. Us din Tesla ka share **lagbhag 9% neeche** khulne ke aasaar the, jabki SpaceX halka upar tha. Musk ya SpaceX ka seedha jawab abhi nahi aaya."
   ],
   "jargon": [
@@ -542,6 +552,7 @@ var STORIES = [
   "h": "America ka naya bill: China tak AI chips pahunchna aur mushkil, Nvidia pe asar",
   "parts": [
    "4,000 se zyada page ka bill, par sabki nazar ek hisse pe hai: **AI chips**. House Armed Services Committee ke chair Mike Rogers ka **annual defence bill** China ki **US AI chips tak pahunch** kam karega.",
+   {"type": "facts", "items": [{"n": 4000, "suf": "+", "u": "page ka defence bill"}, {"n": 18, "u": "mahine Blackwell export ruk sakta (expert ka andaza)"}, {"n": "2042", "u": "tak US mein Chinese gaadiyon pe ban", "sm": true}]},
    "Isme advanced chip exports pe **Congress ko power** milegi aur companies ko chips track karne honge. Former NSC official Chris McGuire kehte hain ye **Nvidia ke Blackwell chips** ka China ko export **18 mahine** ke liye rok dega. Bill mein Chinese gaadiyon pe US mein **2042 tak ban** bhi hai.",
    "China ka jawab: trade aur tech ko \"weaponizing\" karna kisi ke hit mein nahi. Aage kya? House ka vote isi hafte ho sakta hai, par Senate ka version alag hai, isliye **ye abhi law nahi** hai. Nvidia CEO Jensen Huang aaj band kamre mein House Intelligence Committee ke saamne bolenge."
   ],
@@ -579,6 +590,7 @@ var STORIES = [
   "h": "Australia ka under-16 social media ban: pehla fine TikTok pe",
   "parts": [
    "Australia mein **16 saal se chhote bachche social media nahi chala sakte**. Ab is kanoon ka pehla fine laga hai, aur woh bhi **TikTok** pe: **A$364,000**, jo maximum hai.",
+   {"type": "facts", "items": [{"n": "A$364,000", "u": "TikTok pe pehla fine (maximum)", "k": "bad", "sm": true}, {"n": 16, "u": "saal se kam: social media band"}]},
    "Fine ban todne ka nahi, balki **documents na dene** ka hai. eSafety Commissioner jaanch rahe hain ki Meta, Snapchat, TikTok aur YouTube chhote users ko rokne ke liye theek kadam utha rahe hain ya nahi. TikTok kehta hai woh regulator ke saath kaam kar raha hai.",
    "Aage kya? Fine nahi bhara to **legal action** ho sakta hai."
   ],
@@ -714,6 +726,7 @@ var STORIES = [
   "parts": [
    "Pehle din ka scorecard dekh ke Indian fans khush honge. Gqeberha ke akele Test mein **South Africa Women 276 pe all out** ho gayi, 98.5 over mein.",
    "Hero rahi **Sayali Satghare: 4/52**. Saath mein **Sneh Rana 3/75** aur **Deepti Sharma 2/46**. Aur Jintimani Kalita ko mila apna **pehla Test wicket**.",
+   {"type": "bars", "items": [{"l": "Sayali Satghare", "v": 4, "t": "4/52"}, {"l": "Sneh Rana", "v": 3, "t": "3/75"}, {"l": "Deepti Sharma", "v": 2, "t": "2/46"}, {"l": "Jintimani Kalita", "v": 1, "t": "1"}], "cap": "India ke wicket. South Africa 276 all out, 98.5 over mein"},
    "South Africa ke liye Marizanne Kapp ne 60, Sune Luus ne 51 aur Alexandra Candler ne 41 banaye. Aage kya? India ki batting ka score abhi nahi aaya, aur **Day 2 aaj dopahar 1:30 IST** ke aas-paas shuru hoga."
   ],
   "jargon": [
@@ -765,6 +778,7 @@ var STORIES = [
   "h": "Lakshya Sen ne World No. 1 ko 35 minute mein haraya, Sindhu ki haar",
   "parts": [
    "35 minute, do game, aur samne **World No. 1**. **Lakshya Sen** ne Kunlavut Vitidsarn ko **21-10, 21-12** se haraya. IANS* ki report hai ki 2023 ke baad Kunlavut pe ye unki **pehli jeet** hai.",
+   {"type": "facts", "items": [{"n": 35, "u": "minute mein jeet", "k": "good"}, {"n": "21-10, 21-12", "u": "Lakshya vs World No. 1 Kunlavut", "sm": true}]},
    "Par **PV Sindhu** ke liye din achha nahi raha: Chen Yu Fei se **19-21, 18-21** se haar gayi. Har group ke **top 2 semifinal** mein jaate hain, toh abhi sab khula hai.",
    "Aaj dekhna: Lakshya vs Denmark ke **Anders Antonsen**, aur Sindhu vs Japan ki **Akane Yamaguchi**. Event 13 December tak Hangzhou mein hai."
   ],

@@ -356,6 +356,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 /* graphics */
 .viz{background:var(--surface-2);border-radius:12px;padding:14px;margin:0 0 14px}
 .viz figcaption{font-size:13px;color:var(--ink-2);margin-top:12px;line-height:1.45;max-width:65ch}
+.viz.wait,.viz.wait *{animation-play-state:paused!important}   /* waits until the card scrolls into view */
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
@@ -823,8 +824,25 @@ function show(data,iso){
   }).join('');
   var bar=document.getElementById('arcbar');
   if(viewing){ document.getElementById('arctxt').textContent='Aap '+longDate(viewing)+' ka purana edition dekh rahe hain.'; bar.hidden=false; } else { bar.hidden=true; }
+  armViz();
   runCounters();
   route(false);
+}
+/* each card's visual plays when it scrolls into view, not all at once on load */
+var vizObs = (!RM && 'IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    vizObs.unobserve(e.target); e.target.classList.remove('wait'); runCounters(e.target);
+  });
+},{threshold:.35}) : null;
+function armViz(){
+  if(!vizObs) return;
+  vizObs.disconnect();
+  Array.prototype.forEach.call(feed.querySelectorAll('.viz'),function(f){
+    f.classList.add('wait');
+    Array.prototype.forEach.call(f.querySelectorAll('.n[data-to]'),function(el){ el.textContent=(el.getAttribute('data-pre')||'')+fmt(0,+el.getAttribute('data-dec'))+(el.getAttribute('data-suf')||''); });
+    vizObs.observe(f);
+  });
 }
 
 /* ---------- behaviour ---------- */
@@ -889,8 +907,9 @@ function countTo(el,from,to,dec,pre,suf,ms){
   }
   requestAnimationFrame(step);
 }
-function runCounters(){
-  Array.prototype.forEach.call(document.querySelectorAll('.n[data-to]'),function(el){
+function runCounters(root){
+  Array.prototype.forEach.call((root||document).querySelectorAll('.n[data-to]'),function(el){
+    if(!root && el.closest('.viz.wait')) return;
     countTo(el,0,+el.getAttribute('data-to'),+el.getAttribute('data-dec'),el.getAttribute('data-pre'),el.getAttribute('data-suf'),1000);
   });
 }
