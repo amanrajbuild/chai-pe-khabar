@@ -167,7 +167,7 @@ For the 5 stories in `DIGEST`, also write `talk`: the same story as a short chat
 
 ## Chai Ke Baad (one concept a day)
 
-After all the news, the page shows a section called **Chai Ke Baad** (tagline "Gyaan Ki Chuski"): one idea worth knowing, told with a short story, so the reader can talk about it with anyone. It also appears as the last row under the top 5, with its own cream colour. It is not news, and it never goes into `STORIES`.
+**Chai Ke Baad** (tagline "Gyaan Ki Chuski") is one idea worth knowing, told with a short story, so the reader can talk about it with anyone. It shows as a cream row under the top 5 and opens on its own page, `chai-ke-baad.html` (like `sources.html`), which reads `CONCEPT` from `data/stories.js` or, for an old date, from `data/archive/<date>.js`. It is not news, and it never goes into `STORIES`. The daily run doesn't touch `chai-ke-baad.html`.
 
 ### Picking today's concept
 

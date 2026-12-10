@@ -147,55 +147,6 @@ a{color:var(--ink);text-underline-offset:3px}
 .dg .ckb-cup{width:30px;height:30px}
 .dg .ckb-k{display:block;font:700 18px/1.05 Caveat,cursive;color:#B26A00}
 .dg li.ckb-li .pill{--c:#E09C00;background:rgba(255,180,0,.22);color:#1A1738}
-.ckb{--ckb:#1A1738;--ckb-card:#262160;--ckb-soft:#36317A;--ckb-ink:#F2F0FF;--ckb-2:#C9C5EE;background:var(--ckb);color:var(--ckb-ink);margin-top:36px;padding-block:0 36px;border-radius:28px 28px 0 0}
-.ckb-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:var(--ckb);border-radius:28px 28px 0 0;padding-block:10px 4px}
-.ckb-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;margin-left:-10px;border:0;border-radius:99px;background:none;color:var(--ckb-2);font:600 14px/1 var(--font-body);cursor:pointer}
-.ckb-back:hover{color:var(--ckb-ink);background:rgba(255,255,255,.06)}
-.ckb-back svg{width:16px;height:16px}
-body.in-ckb .tabs{visibility:hidden}
-body.in-ckb .fs{visibility:hidden!important;opacity:0!important}
-.ckb[hidden]{display:none}
-.ckb{scroll-margin-top:0}
-.ckb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.ckb-head h2{font:800 clamp(36px,9.5vw,52px)/1 var(--font-display);letter-spacing:-.03em;margin:0}
-.ckb-tl{font:700 28px/1 Caveat,cursive;color:var(--accent);margin:4px 0 0}
-.ckb .ckb-share{margin:6px 0 0;background:transparent;color:var(--ckb-ink);border-color:#6A64B8;min-height:38px}
-.ckb .ckb-share:hover{border-color:var(--accent)}
-.ckb-kinds{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.ckb-kinds li{font-size:13px;padding:4px 12px;border-radius:99px;border:1px solid #4A4680;color:var(--ckb-2)}
-.ckb-kinds li.on{background:var(--accent);border-color:var(--accent);color:#1A1738;font-weight:700}
-.ckb-card{background:var(--ckb-card);border-radius:22px;margin-top:16px;overflow:hidden}
-.ckb-art{position:relative;aspect-ratio:16/7;background:#2E2A6E}
-.ckb-art svg{position:absolute;inset:0;width:100%;height:100%}
-.ckb-body{padding:20px 18px 22px}
-.ckb-body h3{font:800 clamp(28px,7.5vw,36px)/1.05 var(--font-display);letter-spacing:-.02em;margin:0}
-.ckb-one{font-size:18px;line-height:1.4;color:#DAD7F5;margin:8px 0 0}
-.ckb-meta{font-size:13px;color:var(--ckb-2);margin-top:8px}
-.ckb-blk{margin-top:22px}
-.ckb-blk h4{font:700 19px/1.2 var(--font-display);color:var(--accent);margin:0 0 6px}
-.ckb-blk p{margin:0 0 10px;color:#E6E4FA}
-.ckb .hl{color:inherit}
-.ckb-body > .ckb-blk:not(.ckb-story) .hl,.ckb-one .hl{background:none;padding:0;margin:0;color:var(--accent)}
-.ckb-story{background:#FFF6DC;border-radius:16px;padding:16px 18px;transform:rotate(-.6deg)}
-.ckb-story h4{color:#B26A00}
-.ckb-story p{color:#2A2440;font:16.5px/1.6 "Source Serif 4",Georgia,serif}
-.ckb-fact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--ckb-soft);border-radius:14px;padding:14px}
-.ckb-fact b{font:800 24px/1.1 var(--font-display);color:var(--accent);white-space:nowrap}
-.ckb-fact p{margin:0}
-.ckb-chat{display:grid;gap:8px}
-.ckb-b{max-width:85%;padding:10px 14px;border-radius:18px;font-size:15.5px;line-height:1.45;background:#3B3680;border-bottom-left-radius:4px}
-.ckb-b i{display:block;font-style:normal;font-size:12px;opacity:.75;margin-bottom:2px}
-.ckb-b.you{background:var(--accent);color:#1A1738;justify-self:end;border-bottom-left-radius:18px;border-bottom-right-radius:4px}
-.ckb-src{margin-top:18px;font-size:13px;color:var(--ckb-2)}
-.ckb-src a{color:var(--ckb-ink)}
-.ckb-next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:16px 18px;border-radius:18px;border:1.5px dashed #4A4680}
-.ckb-next small{display:block;font-size:13px;color:var(--ckb-2)}
-.ckb-next b{font:700 20px/1.2 var(--font-display)}
-.ckb-next span{font:700 22px/1 Caveat,cursive;color:var(--accent)}
-:root[data-theme="dark"] .ckb{--ckb:#1F1B4D;--ckb-card:#2A2560}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ckb{--ckb:#1F1B4D;--ckb-card:#2A2560}}
-:root[data-size="l"] .ckb-blk p,:root[data-size="l"] .ckb-b{font-size:18px}
-:root[data-size="xl"] .ckb-blk p,:root[data-size="xl"] .ckb-b{font-size:20px}
 
 /* tabs */
 .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line);margin-top:22px}
@@ -856,8 +807,6 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 
 <main id="feed"></main>
 
-<section class="ckb" id="chai-ke-baad" hidden aria-label="Chai Ke Baad"></section>
-
 <footer class="foot">
   <div class="wrap">
     <p><a href="sources.html"><b>How much can you trust our sources? &rarr;</b></a></p>
@@ -1168,60 +1117,14 @@ function card(s){
   return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+(s.update?'<span class="upd-tag">Update</span>':'')+tone+'<span class="rt"><span>'+readMins(s)+' min</span><span class="rtw">&nbsp;\u00b7 '+wordCount(s)+' words</span></span>'+((CAN_SPEAK||audioFor(s.id))?'<button type="button" class="listen" data-listen="'+s.id+'" aria-pressed="false"'+(audioFor(s.id)?' data-ai="1" title="AI voice (Chai)"':'')+'>'+LISTEN_ICO+'<span class="vh">Listen</span></button>':'')+'</div><h3>'+s.h+'</h3>'+parts+gist+jargon+note+src+'</article>';
 }
 
-/* ---------- Chai Ke Baad ---------- */
+/* ---------- Chai Ke Baad (its own page: chai-ke-baad.html) ---------- */
 var CKB_KINDS={mind:'Mind',science:'Science',philosophy:'Philosophy',spiritual:'Spiritual',money:'Money',society:'Society'};
 var CKB_CUP='<svg class="ckb-cup" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 6c-4 4 4 6 0 10M36 4c-4 4 4 6 0 10" stroke="#E09C00" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 24h36l-4 30a4 4 0 0 1-4 3H22a4 4 0 0 1-4-3z" fill="#C8642A"/><path d="M14 24h36l-1 6H15z" fill="#E08A4A"/><ellipse cx="32" cy="24" rx="18" ry="3" fill="#7A3A14"/></svg>';
-var CKB_ART={
-  mind:'<circle cx="250" cy="20" r="70" fill="#3A3585"/><path d="M96 140v-22q-24-4-24-26v-8l-10-4 12-16q0-38 40-42q44 0 46 40q0 26-20 36v42z" fill="#1A1738"/><circle cx="190" cy="66" r="5" fill="#F2F0FF"/><circle cx="204" cy="52" r="8" fill="#F2F0FF"/><ellipse cx="246" cy="34" rx="34" ry="24" fill="#F2F0FF"/><text x="246" y="46" text-anchor="middle" font-family="Caveat,cursive" font-size="34" font-weight="700" fill="#1A1738">?</text>',
-  science:'<circle cx="60" cy="120" r="80" fill="#3A3585"/><g transform="translate(160 70)" fill="none" stroke="#FFB400" stroke-width="4"><ellipse rx="70" ry="22"/><ellipse rx="70" ry="22" transform="rotate(60)"/><ellipse rx="70" ry="22" transform="rotate(-60)"/></g><circle cx="160" cy="70" r="12" fill="#F2F0FF"/><circle cx="230" cy="70" r="6" fill="#F2F0FF"/>',
-  philosophy:'<circle cx="260" cy="30" r="60" fill="#3A3585"/><rect y="118" width="320" height="22" fill="#24205C"/><rect x="156" y="40" width="8" height="80" fill="#1A1738"/><path d="M164 46h62l14 12-14 12h-62z" fill="#FFB400"/><path d="M156 74H96l-14 12 14 12h60z" fill="#F2F0FF"/>',
-  spiritual:'<rect width="320" height="140" fill="#2E2A6E"/><g stroke="#FFB400" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M160 30v-18M110 44l-12-12M210 44l12-12M84 84H64M236 84h20"/></g><circle cx="160" cy="96" r="44" fill="#FFB400"/><path d="M0 104q80-26 160-6t160-6v48H0z" fill="#1A1738"/>',
-  money:'<circle cx="60" cy="20" r="70" fill="#3A3585"/><path d="M40 118l70-30 60 14 100-70" fill="none" stroke="#3DDBA6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFB400" stroke="#1A1738" stroke-width="3"><ellipse cx="236" cy="118" rx="34" ry="9"/><ellipse cx="236" cy="106" rx="34" ry="9"/><ellipse cx="236" cy="94" rx="34" ry="9"/></g>',
-  society:'<circle cx="160" cy="150" r="110" fill="#3A3585"/><g fill="#1A1738"><circle cx="100" cy="66" r="14"/><path d="M80 140v-34q0-20 20-20t20 20v34z"/><circle cx="220" cy="66" r="14"/><path d="M200 140v-34q0-20 20-20t20 20v34z"/></g><g fill="#FFB400"><circle cx="160" cy="56" r="17"/><path d="M134 140v-40q0-24 26-24t26 24v40z"/></g>'
-};
-var CKB=null;
-function ckbParas(a){ return (a||[]).map(function(p){ return '<p>'+hl(p)+'</p>'; }).join(''); }
 function renderConcept(C){
-  var sec=document.getElementById('chai-ke-baad');
-  CKB=C||null;
-  if(!C){ sec.hidden=true; sec.innerHTML=''; document.body.classList.remove('in-ckb'); return ''; }
+  if(!C) return '';
   var kind=CKB_KINDS[C.kind]?C.kind:'mind';
-  var mins=Math.max(1,Math.round(JSON.stringify([C.story,C.gist,C.fact,C.chat]).split(/\s+/).length/170));
-  sec.innerHTML='<div class="ckb-top"><div class="wrap"><button type="button" class="ckb-back" data-ckb-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Chai Pe Khabar</button></div></div><div class="wrap">'+
-    '<div class="ckb-head"><div><h2>Chai Ke Baad</h2><p class="ckb-tl">Gyaan Ki Chuski</p></div><button type="button" class="share ckb-share" data-ckb-share>'+SHARE_ICO+'Share</button></div>'+
-    '<ul class="ckb-kinds" aria-label="Topic type">'+Object.keys(CKB_KINDS).map(function(k){ return '<li'+(k===kind?' class="on"':'')+'>'+CKB_KINDS[k]+'</li>'; }).join('')+'</ul>'+
-    '<article class="ckb-card">'+
-      '<div class="ckb-art" aria-hidden="true"><svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMax slice"><rect width="320" height="140" fill="#2E2A6E"/>'+CKB_ART[kind]+'</svg></div>'+
-      '<div class="ckb-body"><h3>'+C.name+'</h3>'+(C.one?'<p class="ckb-one">'+hl(C.one)+'</p>':'')+'<div class="ckb-meta">'+CKB_KINDS[kind]+' · '+mins+' min ki chuski</div>'+
-      (C.story&&C.story.length?'<div class="ckb-blk ckb-story"><h4>Ek chhoti kahaani</h4>'+ckbParas(C.story)+'</div>':'')+
-      (C.gist&&C.gist.length?'<div class="ckb-blk"><h4>Seedhi baat</h4>'+ckbParas(C.gist)+'</div>':'')+
-      (C.fact?'<div class="ckb-blk ckb-fact"><b>'+C.fact.big+'</b><p>'+hl(C.fact.t)+'</p></div>':'')+
-      (C.chat&&C.chat.length?'<div class="ckb-blk"><h4>Baaton baaton mein</h4><div class="ckb-chat">'+C.chat.map(function(c,i){ return '<div class="ckb-b'+(i%2?' you':'')+'"><i>'+c[0]+'</i>'+hl(c[1])+'</div>'; }).join('')+'</div></div>':'')+
-      (C.src&&C.src.length?'<p class="ckb-src">Source: '+C.src.map(function(x){ return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>'; }).join(', ')+'</p>':'')+
-      '</div></article>'+
-    (C.next&&C.next.name?'<div class="ckb-next"><div><small>Kal ki chuski</small><b>'+C.next.name+'</b></div><span>'+(CKB_KINDS[C.next.kind]||'')+'</span></div>':'')+
-  '</div>';
-  sec.hidden=false;
-  setTimeout(ckbWatch,0);
-  return '<li class="ckb-li"><a href="#chai-ke-baad" data-ckb-go>'+CKB_CUP+'<span class="tx"><span class="ckb-k">Chai Ke Baad</span>'+C.name+'</span><span class="pill">'+CKB_KINDS[kind]+'</span></a></li>';
+  return '<li class="ckb-li"><a href="chai-ke-baad.html'+(viewing?'?d='+viewing:'')+'">'+CKB_CUP+'<span class="tx"><span class="ckb-k">Chai Ke Baad</span>'+C.name+'</span><span class="pill">'+CKB_KINDS[kind]+'</span></a></li>';
 }
-function ckbWatch(){ var sec=document.getElementById('chai-ke-baad'); document.body.classList.toggle('in-ckb', !!sec && !sec.hidden && sec.getBoundingClientRect().top<=60); }
-window.addEventListener('scroll',ckbWatch,{passive:true});
-function ckbScroll(){ var el=document.getElementById('chai-ke-baad'); if(el&&!el.hidden) el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); }
-document.addEventListener('click',function(e){
-  var g=e.target.closest('[data-ckb-go]');
-  if(g){ e.preventDefault(); ckbScroll(); return; }
-  if(e.target.closest('[data-ckb-back]')){
-    if(location.hash==='#chai-ke-baad') history.replaceState(null,'',location.pathname+location.search);
-    window.scrollTo({top:0,behavior:RM?'auto':'smooth'}); return;
-  }
-  var b=e.target.closest('[data-ckb-share]'); if(!b||!CKB) return;
-  var url=location.origin+location.pathname+'?d='+(viewing||LATEST_DATE)+'#chai-ke-baad';
-  var head=CKB.name+': '+String(CKB.one||'').replace(/\*\*/g,'');
-  if(navigator.share){ navigator.share({title:CKB.name,text:head+' (Chai Pe Khabar)',url:url}).catch(function(){}); return; }
-  window.open('https://wa.me/?text='+encodeURIComponent(head+'\n'+url),'_blank','noopener');
-  toast('WhatsApp khul raha hai');
-});
 
 /* ---------- build page ---------- */
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -1329,7 +1232,7 @@ function apply(k,scroll){
 }
 function route(scroll){
   var h=location.hash.slice(1);
-  if(h==='chai-ke-baad'){ apply('sab',false); setTimeout(ckbScroll,60); return; }
+  if(h==='chai-ke-baad'){ location.replace('chai-ke-baad.html'+location.search); return; }
   if(h.indexOf('s-')===0){
     apply('sab',false);
     var el=findStory(h.slice(2));

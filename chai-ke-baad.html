@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<title>Chai Ke Baad</title>
+<meta name="description" content="Chai Ke Baad, Gyaan Ki Chuski: one idea worth knowing every day, told with a short story, from Chai Pe Khabar.">
+<meta name="theme-color" content="#FFB400">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<script>try{var t=localStorage.getItem('cpk-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F3F2FA; --ink:#1A1738; --ink-2:#4A466E; --line:#D8D5EB;
+  --accent:#FFB400; --on-accent:#1A1738;
+  --card:#1A1738; --soft:#36317A; --cink:#F2F0FF; --c2:#C9C5EE;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#100E26; --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A; --card:#1F1B4D; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#100E26; --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A; --card:#1F1B4D; color-scheme:dark; }
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body);padding-bottom:56px}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.mast{background:var(--accent);color:var(--on-accent);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back,.share{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;font:700 13px/1 var(--font-body);text-decoration:none;cursor:pointer}
+.back{background:var(--on-accent);color:var(--accent);border:0}
+.share{background:transparent;color:var(--on-accent);border:1.5px solid var(--on-accent)}
+.share svg{width:15px;height:15px}
+.mast h1{font:800 clamp(38px,10vw,56px)/1 var(--font-display);letter-spacing:-.03em;margin:20px 0 4px}
+.tl{font:700 clamp(26px,7vw,32px)/1.05 Caveat,cursive;margin:0}
+.date{font-size:13px;margin:10px 0 0;opacity:.8}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.kinds li{font-size:13px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2)}
+.kinds li.on{background:var(--accent);border-color:var(--accent);color:#1A1738;font-weight:700}
+.card{background:var(--card);color:var(--cink);border-radius:22px;margin-top:16px;overflow:hidden}
+.art{position:relative;aspect-ratio:16/7;background:#2E2A6E}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:20px 18px 22px}
+.body h2{font:800 clamp(28px,7.5vw,38px)/1.05 var(--font-display);letter-spacing:-.02em;margin:0}
+.one{font-size:18px;line-height:1.4;color:#DAD7F5;margin:8px 0 0}
+.meta{font-size:13px;color:var(--c2);margin-top:8px}
+.blk{margin-top:22px}
+.blk h3{font:700 19px/1.2 var(--font-display);color:var(--accent);margin:0 0 6px}
+.blk p{margin:0 0 10px;color:#E6E4FA}
+.hl{font-weight:700;color:var(--accent)}
+.story{background:#FFF6DC;border-radius:16px;padding:16px 18px;transform:rotate(-.6deg)}
+.story h3{color:#B26A00}
+.story p{color:#2A2440;font:16.5px/1.6 "Source Serif 4",Georgia,serif}
+.story .hl{color:inherit;padding:1px 5px;margin:0 -2px;border-radius:.8em .3em;background:linear-gradient(104deg,rgba(255,180,0,0) .9%,rgba(255,180,0,.55) 2.4%,rgba(255,196,60,.4) 5.8%,rgba(255,196,60,.25) 93%,rgba(255,180,0,.6) 96%,rgba(255,180,0,0) 98%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border-radius:14px;padding:14px}
+.fact b{font:800 24px/1.1 var(--font-display);color:var(--accent);white-space:nowrap}
+.fact p{margin:0}
+.chat{display:grid;gap:8px}
+.b{max-width:85%;padding:10px 14px;border-radius:18px;border-bottom-left-radius:4px;font-size:15.5px;line-height:1.45;background:#3B3680}
+.b i{display:block;font-style:normal;font-size:12px;opacity:.75;margin-bottom:2px}
+.b.you{background:var(--accent);color:#1A1738;justify-self:end;border-bottom-left-radius:18px;border-bottom-right-radius:4px}
+.b.you .hl{color:inherit}
+.src{margin-top:18px;font-size:13px;color:var(--c2)}
+.src a{color:var(--cink)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:16px 18px;border-radius:18px;border:1.5px dashed var(--line)}
+.next small{display:block;font-size:13px;color:var(--ink-2)}
+.next b{font:700 20px/1.2 var(--font-display)}
+.next span{font:700 22px/1 Caveat,cursive;color:#B26A00}
+:root[data-theme="dark"] .next span{color:var(--accent)}
+.empty{margin-top:24px;color:var(--ink-2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:9}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="top"><a class="back" href="./" id="back">&larr; Back to the news</a><button type="button" class="share" id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4M6 12v7h12v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></div>
+  <h1>Chai Ke Baad</h1>
+  <p class="tl">Gyaan Ki Chuski</p>
+  <p class="date" id="date"></p>
+</div></header>
+<main class="wrap" id="main"></main>
+<script src="data/stories.js"></script>
+<script>
+(function(){
+var KINDS={mind:'Mind',science:'Science',philosophy:'Philosophy',spiritual:'Spiritual',money:'Money',society:'Society'};
+var ART={
+  mind:'<circle cx="250" cy="20" r="70" fill="#3A3585"/><path d="M96 140v-22q-24-4-24-26v-8l-10-4 12-16q0-38 40-42q44 0 46 40q0 26-20 36v42z" fill="#1A1738"/><circle cx="190" cy="66" r="5" fill="#F2F0FF"/><circle cx="204" cy="52" r="8" fill="#F2F0FF"/><ellipse cx="246" cy="34" rx="34" ry="24" fill="#F2F0FF"/><text x="246" y="46" text-anchor="middle" font-family="Caveat,cursive" font-size="34" font-weight="700" fill="#1A1738">?</text>',
+  science:'<circle cx="60" cy="120" r="80" fill="#3A3585"/><g transform="translate(160 70)" fill="none" stroke="#FFB400" stroke-width="4"><ellipse rx="70" ry="22"/><ellipse rx="70" ry="22" transform="rotate(60)"/><ellipse rx="70" ry="22" transform="rotate(-60)"/></g><circle cx="160" cy="70" r="12" fill="#F2F0FF"/><circle cx="230" cy="70" r="6" fill="#F2F0FF"/>',
+  philosophy:'<circle cx="260" cy="30" r="60" fill="#3A3585"/><rect y="118" width="320" height="22" fill="#24205C"/><rect x="156" y="40" width="8" height="80" fill="#1A1738"/><path d="M164 46h62l14 12-14 12h-62z" fill="#FFB400"/><path d="M156 74H96l-14 12 14 12h60z" fill="#F2F0FF"/>',
+  spiritual:'<g stroke="#FFB400" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M160 30v-18M110 44l-12-12M210 44l12-12M84 84H64M236 84h20"/></g><circle cx="160" cy="96" r="44" fill="#FFB400"/><path d="M0 104q80-26 160-6t160-6v48H0z" fill="#1A1738"/>',
+  money:'<circle cx="60" cy="20" r="70" fill="#3A3585"/><path d="M40 118l70-30 60 14 100-70" fill="none" stroke="#3DDBA6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFB400" stroke="#1A1738" stroke-width="3"><ellipse cx="236" cy="118" rx="34" ry="9"/><ellipse cx="236" cy="106" rx="34" ry="9"/><ellipse cx="236" cy="94" rx="34" ry="9"/></g>',
+  society:'<circle cx="160" cy="150" r="110" fill="#3A3585"/><g fill="#1A1738"><circle cx="100" cy="66" r="14"/><path d="M80 140v-34q0-20 20-20t20 20v34z"/><circle cx="220" cy="66" r="14"/><path d="M200 140v-34q0-20 20-20t20 20v34z"/></g><g fill="#FFB400"><circle cx="160" cy="56" r="17"/><path d="M134 140v-40q0-24 26-24t26 24v40z"/></g>'
+};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function hl(t){ return String(t).replace(/\*\*(.+?)\*\*/g,'<strong class="hl">$1</strong>'); }
+function paras(a){ return (a||[]).map(function(p){ return '<p>'+hl(p)+'</p>'; }).join(''); }
+function nice(iso){ var p=iso.split('-'), d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); return DAYS[d.getUTCDay()]+', '+d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear(); }
+var main=document.getElementById('main'), C=null, ISO='';
+function toast(m){ var t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=m; document.body.appendChild(t); setTimeout(function(){ t.remove(); },2200); }
+
+function render(c,iso){
+  C=c; ISO=iso;
+  document.getElementById('date').textContent=iso?nice(iso):'';
+  if(iso) document.getElementById('back').href='./'+(iso!==LATEST?'?d='+iso:'');
+  if(!c){ main.innerHTML='<p class="empty">Is din ka Chai Ke Baad nahi hai. <a href="./">News pe wapas jaao</a>.</p>'; return; }
+  var k=KINDS[c.kind]?c.kind:'mind';
+  var mins=Math.max(1,Math.round(JSON.stringify([c.story,c.gist,c.fact,c.chat]).split(/\s+/).length/170));
+  document.title=c.name+' · Chai Ke Baad';
+  main.innerHTML=
+    '<ul class="kinds" aria-label="Topic type">'+Object.keys(KINDS).map(function(x){ return '<li'+(x===k?' class="on"':'')+'>'+KINDS[x]+'</li>'; }).join('')+'</ul>'+
+    '<article class="card"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMax slice"><rect width="320" height="140" fill="#2E2A6E"/>'+ART[k]+'</svg></div>'+
+    '<div class="body"><h2>'+c.name+'</h2>'+(c.one?'<p class="one">'+hl(c.one)+'</p>':'')+'<div class="meta">'+KINDS[k]+' · '+mins+' min ki chuski</div>'+
+    (c.story&&c.story.length?'<div class="blk story"><h3>Ek chhoti kahaani</h3>'+paras(c.story)+'</div>':'')+
+    (c.gist&&c.gist.length?'<div class="blk"><h3>Seedhi baat</h3>'+paras(c.gist)+'</div>':'')+
+    (c.fact?'<div class="blk fact"><b>'+c.fact.big+'</b><p>'+hl(c.fact.t)+'</p></div>':'')+
+    (c.chat&&c.chat.length?'<div class="blk"><h3>Baaton baaton mein</h3><div class="chat">'+c.chat.map(function(x,i){ return '<div class="b'+(i%2?' you':'')+'"><i>'+x[0]+'</i>'+hl(x[1])+'</div>'; }).join('')+'</div></div>':'')+
+    (c.src&&c.src.length?'<p class="src">Source: '+c.src.map(function(x){ return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>'; }).join(', ')+'</p>':'')+
+    '</div></article>'+
+    (c.next&&c.next.name&&iso===LATEST?'<div class="next"><div><small>Kal ki chuski</small><b>'+c.next.name+'</b></div><span>'+(KINDS[c.next.kind]||'')+'</span></div>':'');
+  document.getElementById('share').hidden=false;
+}
+
+var LATEST=(typeof EDITION!=='undefined'&&EDITION.date)||'';
+var want=(new URLSearchParams(location.search).get('d')||'').trim();
+if(!/^\d{4}-\d{2}-\d{2}$/.test(want)) want='';
+if(!want||want===LATEST){ render(typeof CONCEPT!=='undefined'?CONCEPT:null, LATEST); }
+else{
+  var sc=document.createElement('script'); sc.src='data/archive/'+want+'.js';
+  sc.onload=function(){ var e=window.EDITIONS&&window.EDITIONS[want]; render(e?e.CONCEPT||null:null, want); };
+  sc.onerror=function(){ render(null, want); };
+  document.head.appendChild(sc);
+}
+
+document.getElementById('share').addEventListener('click',function(){
+  if(!C) return;
+  var url=location.origin+location.pathname+'?d='+ISO;
+  var text=C.name+': '+String(C.one||'').replace(/\*\*/g,'');
+  if(navigator.share){ navigator.share({title:C.name,text:text+' (Chai Pe Khabar)',url:url}).catch(function(){}); return; }
+  window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener');
+  toast('WhatsApp khul raha hai');
+});
+})();
+</script>
+</body>
+</html>

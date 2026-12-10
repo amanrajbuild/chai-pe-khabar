@@ -10,7 +10,8 @@ data/archive/       one file per past edition + index.js (powers the date picker
 scripts/validate.js schema and style checks for stories.js
 scripts/archive.js  saves the current edition into data/archive/
 REFRESH.md          how a daily run writes stories.js (rules and schema)
-CONCEPTS.md         topic bank for Chai Ke Baad, the daily concept after the news
+CONCEPTS.md         topic bank for Chai Ke Baad, the daily concept
+chai-ke-baad.html   the Chai Ke Baad page (reads CONCEPT from the edition)
 ```
 
 ## Run locally
