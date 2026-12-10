@@ -9,9 +9,14 @@ Facts are never changed; the LLM prompt forbids adding anything the story does n
 import json, re, urllib.request
 
 TONE_BY_CAT = {'india': 'gossip', 'duniya': 'gossip', 'paisa': 'explain', 'tech': 'explain', 'khel': 'excited'}
+TONES = ('gossip', 'explain', 'excited', 'light', 'serious', 'secret')
 
 
 def tone_for(story):
+    """The story's voice mood: its own `tone` if the daily refresh set one, else sad news is serious,
+    else by section (politics gossip, money and tech explain, sports excited)."""
+    if story.get('tone') in TONES:
+        return story['tone']
     if story.get('mood') == 'serious':
         return 'serious'
     return TONE_BY_CAT.get(story.get('cat'), 'explain')
@@ -51,6 +56,8 @@ TONE_TEXT = {
     'explain': 'friendly and clear, like explaining to a friend.',
     'excited': 'bright and excited, like sharing good sports news.',
     'serious': 'calm, gentle and respectful. This is sad news: no jokes, no excitement.',
+    'light': 'breezy and fun, like chatting about a movie.',
+    'secret': 'soft and a little conspiratorial, like sharing inside news.',
 }
 
 
@@ -76,19 +83,36 @@ def ollama_ok(host='http://localhost:11434'):
         return False
 
 
+OPENERS = {'gossip': 'अच्छा सुनो, ', 'explain': 'देखो, ', 'excited': 'अरे वाह! ', 'light': 'अरे सुनो, ', 'serious': '', 'secret': ''}
+HOOKS = ('अरे', 'अच्छा', 'सुनो', 'वाह', 'सोचो', 'देखो', 'हाँ', 'यार', 'arre', 'accha', 'suno', 'wah', 'socho', 'dekho')
+
+
+def spice(text, tone):
+    """Light, fact-free touches that make a script sound told, not read: a friendly opener and a small
+    pause before a twist ("लेकिन ...", "but ..."). Never on serious news."""
+    t = text.strip()
+    if tone == 'serious' or not t or t.startswith('['):
+        return t                                   # serious news, or the script already sets its own moods
+    first = t.split()[0].strip(',!?.…').lower()
+    if first not in HOOKS and OPENERS.get(tone):
+        t = OPENERS[tone] + t
+    t = re.sub(r'([^.!?।…])\s+(लेकिन|पर|मगर|but|lekin)\s', lambda m: m.group(1) + '… ' + m.group(2) + ' ', t, count=1)
+    return t
+
+
 def script_for(story, use_ollama=None, model='qwen2.5:7b'):
     """Returns (text, tone, source)."""
     tone = tone_for(story)
     if story.get('say'):
-        return story['say'].strip(), tone, 'story'
+        return spice(story['say'], tone), tone, 'story'
     if use_ollama is None:
         use_ollama = ollama_ok()
     if use_ollama:
         try:
-            return ollama_script(story, model), tone, 'ollama:' + model
+            return spice(ollama_script(story, model), tone), tone, 'ollama:' + model
         except Exception:
             pass
-    return fallback_script(story), tone, 'plain'
+    return spice(fallback_script(story), tone), tone, 'plain'
 
 
 def chunks(text, limit=220):

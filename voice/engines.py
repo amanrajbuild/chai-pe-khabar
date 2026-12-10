@@ -33,9 +33,11 @@ def installed():
     return {e: bool(env_python(e)) for e in NAMES}
 
 
-def cache_key(engine, text, tone, intensity, speed):
+def cache_key(engine, text, tone, intensity, speed, opts=None):
     ident = {'e': engine, 'cfg': PROFILE['engines'][engine], 'design': PROFILE['design'],
              'ref': PROFILE['reference'], 't': text, 'tone': tone, 'i': round(intensity, 2), 's': round(speed, 2)}
+    if opts:
+        ident['o'] = opts
     return hashlib.sha256(json.dumps(ident, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:24]
 
 
@@ -80,10 +82,10 @@ class Engine:
             if line:
                 print(f'  [{self.name}] {line}', file=sys.stderr)
 
-    def synth(self, text, tone='explain', intensity=0.6, speed=1.0, force=False):
+    def synth(self, text, tone='explain', intensity=0.6, speed=1.0, force=False, opts=None):
         """Returns (mp3_path, stats). Cached: the same text and settings are never generated twice."""
         os.makedirs(CACHE, exist_ok=True)
-        key = cache_key(self.name, text, tone, intensity, speed)
+        key = cache_key(self.name, text, tone, intensity, speed, opts)
         mp3 = os.path.join(CACHE, key + '.mp3')
         if os.path.exists(mp3) and not force:
             return mp3, {'cached': True}
@@ -92,8 +94,11 @@ class Engine:
         native_speed = self.name == 'kokoro'
         with self.lock:
             self.n += 1
-            self.p.stdin.write(json.dumps({'id': self.n, 'text': text, 'tone': tone, 'intensity': intensity,
-                                           'speed': speed if native_speed else 1.0, 'out': wav}, ensure_ascii=False) + '\n')
+            req = {'id': self.n, 'text': text, 'tone': tone, 'intensity': intensity,
+                   'speed': speed if native_speed else 1.0, 'out': wav}
+            if opts:
+                req['opts'] = opts
+            self.p.stdin.write(json.dumps(req, ensure_ascii=False) + '\n')
             self.p.stdin.flush()
             r = self._reply()
         if r is None:

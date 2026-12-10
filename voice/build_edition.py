@@ -64,6 +64,7 @@ def main():
         stories = [s for s in stories if s['id'] in top]
 
     eng = E.Engine(a.engine)
+    opts = cfg.get('opts') if a.engine == cfg.get('engine') else None   # e.g. the Kokoro voice and expressive mode
     print(f"{E.NAMES[a.engine]} on {eng.info['device']} (loaded in {eng.info['load_sec']}s); {len(stories)} stories for {date}")
     out_dir = os.path.join(ROOT, 'audio', date)
     shutil.rmtree(out_dir, ignore_errors=True)
@@ -76,7 +77,7 @@ def main():
         tone_int = min(a.intensity, 0.3) if tone == 'serious' else a.intensity
         files, secs = [], 0.0
         for i, ch in enumerate(SC.chunks(text)):
-            mp3, st = eng.synth(ch, tone, tone_int, a.speed)
+            mp3, st = eng.synth(ch, tone, tone_int, a.speed, opts=opts)
             rel = f'audio/{date}/{s["id"]}-{i:02d}.mp3'
             E.copy_to(mp3, os.path.join(ROOT, rel))
             files.append(rel)

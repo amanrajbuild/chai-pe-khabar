@@ -18,7 +18,7 @@
     "voxcpm":     {"model": "openbmb/VoxCPM2", "cfg_value": 2.0, "inference_timesteps": 10},
     "parler":     {"model": "ai4bharat/indic-parler-tts", "speaker": "Divya"},
     "chatterbox": {"model": "multilingual-v3", "language_id": "hi", "cfg_weight": 0.4},
-    "kokoro":     {"model": "hexgrad/Kokoro-82M", "voice": "hf_alpha", "lang_code": "h"},
+    "kokoro":     {"model": "hexgrad/Kokoro-82M", "voice": "hf_alpha", "lang_code": "h", "expressive": true},
     "dummy":      {"model": "test-tone"}
   }
 }

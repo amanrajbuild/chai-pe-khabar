@@ -35,7 +35,8 @@ def run_job(jid, body):
         parts = SC.chunks(body['text'])
         job['total'] = len(parts)
         for ch in parts:
-            mp3, st = eng.synth(ch, body.get('tone', 'gossip'), float(body.get('intensity', 0.6)), float(body.get('speed', 1.0)))
+            mp3, st = eng.synth(ch, body.get('tone', 'gossip'), float(body.get('intensity', 0.6)), float(body.get('speed', 1.0)),
+                                opts=body.get('opts') or None)
             job['chunks'].append('/cache/' + os.path.basename(mp3))
             job['stats'].append(st)
     except Exception as e:
@@ -90,7 +91,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, {'job': jid})
         if path == '/api/select':
             cfg = jload('config.json', {})
-            cfg.update({k: b[k] for k in ('engine', 'intensity', 'speed', 'only') if k in b})
+            cfg.update({k: b[k] for k in ('engine', 'intensity', 'speed', 'only', 'opts') if k in b})
             jsave('config.json', cfg)
             return self.send(200, cfg)
         if path == '/api/ratings':

@@ -7,7 +7,7 @@ and then sends lines like:
 and reads back:
   {"id": 1, "ok": true, "sec": 2.1, "audio_sec": 6.4, "peak_ram_mb": 900, "peak_vram_mb": 0}
 """
-import argparse, json, math, os, struct, sys, time, wave
+import argparse, json, math, os, re, struct, sys, time, wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -175,18 +175,84 @@ class Chatterbox:
 
 
 class Kokoro:
-    """Kokoro-82M (Apache-2.0): tiny and fast, runs fine on CPU. Fewer emotions; good fallback."""
+    """Kokoro-82M (Apache-2.0): tiny and fast. It has no emotion control of its own, so "expressive" mode
+    performs the text sentence by sentence: each sentence gets its own pitch, pace and pause from the
+    story's mood and its punctuation (! ? ...), like a person telling a story instead of reading it."""
     sr = 24000
+    # mood: (pace, pitch in semitones, pause after a sentence in seconds, loudness)
+    MOODS = {'gossip':  (1.05, 0.8, 0.26, 1.0),   # politics, world: curious, "suno na..."
+             'explain': (1.00, 0.2, 0.24, 1.0),   # money, tech: clear and friendly
+             'excited': (1.12, 1.8, 0.18, 1.0),   # sports wins, big good news: quick and bright
+             'light':   (1.08, 1.2, 0.22, 1.0),   # movies, fun stuff: breezy
+             'serious': (0.88, -1.4, 0.48, 0.9),  # deaths, accidents: slow, lower, calm
+             'secret':  (0.94, -0.6, 0.30, 0.75)} # "andar ki baat": softer, a little slower
+    TAG = re.compile(r'^\s*\[(\w+)\]\s*')
+    HOOKS = ('अरे', 'अच्छा', 'सुनो', 'वाह', 'सोचो', 'देखो', 'हाँ', 'यार', 'उफ़', 'arre', 'accha', 'suno', 'wah', 'socho', 'dekho')
 
     def __init__(self, device, cfg):
         from kokoro import KPipeline
         self.p = KPipeline(lang_code=cfg['lang_code'], device=device if device in ('cuda', 'cpu') else None)
         self.cfg = cfg
 
-    def synth(self, text, tone, intensity, speed, out):
+    def _say(self, text, voice, speed):
         import numpy as np
-        parts = [a for _, _, a in self.p(text, voice=self.cfg['voice'], speed=speed)]
-        return write_wav(out, np.concatenate(parts), self.sr)
+        parts = [a.detach().cpu().numpy() if hasattr(a, 'detach') else np.asarray(a)
+                 for _, _, a in self.p(text, voice=voice, speed=speed)]
+        return np.concatenate(parts) if parts else np.zeros(0, dtype='float32')
+
+    @staticmethod
+    def _shift(audio, semis):
+        """Raise or lower pitch by resampling. Duration is kept by generating at a matching pace first."""
+        import numpy as np
+        if abs(semis) < 0.05 or not len(audio):
+            return audio
+        f = 2 ** (semis / 12)
+        n = max(1, int(len(audio) / f))
+        return np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype('float32')
+
+    def synth(self, text, tone, intensity, speed, out, opts=None):
+        import numpy as np, re
+        o = dict(self.cfg)
+        o.update(opts or {})
+        voice = o.get('voice', 'hf_alpha')
+        if not o.get('expressive', True):
+            return write_wav(out, self._say(text, voice, speed), self.sr)
+        k = 0.4 + 1.2 * max(0.0, min(1.0, intensity))        # how strongly the mood shows
+        sents = [x.strip() for x in re.findall(r'[^.!?।…]+(?:[.!?।…]+|$)', text) if x.strip()]
+        sil = lambda sec: np.zeros(int(self.sr * sec), dtype='float32')
+        out_parts = [sil(0.06)]
+        mood = tone if tone in self.MOODS else 'explain'
+        for i, sent in enumerate(sents):
+            m = self.TAG.match(sent)                           # "[excited] Aur phir..." switches mood from this line on
+            if m:
+                if m.group(1).lower() in self.MOODS:
+                    mood = m.group(1).lower()
+                sent = sent[m.end():]
+            if not sent.strip(' .!?।…'):
+                continue
+            pace, pitch, pause, vol = self.MOODS[mood]
+            sp = speed * (1 + (pace - 1) * k)
+            semi = pitch * k
+            end = sent.rstrip()[-1:]
+            if end == '!':
+                sp *= 1.05; semi += 1.2 * k
+            elif end == '?':
+                sp *= 1.02; semi += 0.8 * k
+            elif sent.rstrip().endswith(('…', '...')):
+                sp *= 0.95
+            first = sent.split()[0].strip(',!?.').lower() if sent.split() else ''
+            if first in self.HOOKS:
+                semi += 0.6 * k                                    # "अरे सुनो" lifts the voice
+            if mood != 'serious':
+                semi += (0.35 if i % 2 == 0 else -0.25) * k        # gentle rise and fall across sentences
+            f = 2 ** (semi / 12)
+            a = self._shift(self._say(sent, voice, sp / f), semi)
+            pk = float(np.max(np.abs(a))) if len(a) else 0
+            out_parts.append(a * (0.89 * vol / pk) if pk > 0 else a)   # each line at its mood's loudness
+            if i < len(sents) - 1:
+                gap = pause * (1.5 if end == '?' or sent.endswith(('…', '...')) else 1.0)
+                out_parts.append(sil(gap))
+        return write_wav(out, np.concatenate(out_parts), self.sr)
 
 
 ENGINES = {'dummy': Dummy, 'voxcpm': VoxCPM, 'parler': Parler, 'chatterbox': Chatterbox, 'kokoro': Kokoro}
@@ -218,7 +284,8 @@ def main():
         r = json.loads(line)
         t = time.time()
         try:
-            audio = eng.synth(r['text'], r.get('tone', 'explain'), float(r.get('intensity', 0.6)), float(r.get('speed', 1.0)), r['out'])
+            kw = {'opts': r['opts']} if r.get('opts') else {}
+            audio = eng.synth(r['text'], r.get('tone', 'explain'), float(r.get('intensity', 0.6)), float(r.get('speed', 1.0)), r['out'], **kw)
             send({'id': r.get('id'), 'ok': True, 'sec': round(time.time() - t, 2), 'audio_sec': round(audio, 2),
                   'peak_ram_mb': peak_ram_mb(), 'peak_vram_mb': peak_vram_mb()})
         except Exception as e:
