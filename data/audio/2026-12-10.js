@@ -4,17 +4,17 @@ window.AUDIO["2026-12-10"] = {
  "engine": "svara",
  "engine_name": "Svara (with emotions)",
  "voice": "Chai",
- "made": "2026-12-10 13:24",
+ "made": "2026-12-10 19:06",
  "stories": {
   "odisha-hooch": {
    "chunks": [
-    "audio/2026-12-10/odisha-hooch-00.mp3",
-    "audio/2026-12-10/odisha-hooch-01.mp3",
-    "audio/2026-12-10/odisha-hooch-02.mp3"
+    "audio/2026-12-10/odisha-hooch-00.mp3"
    ],
    "tone": "serious",
-   "script": "story",
-   "text": "Odisha से एक दुखद ख़बर है. Balasore में तीन December को ज़हरीली शराब पीने से कम से कम बयालीस लोगों की जान चली गई. इसके बाद नौ December को बी जे डी ने आठ घंटे का Odisha bandh किया. कई जगह buses नहीं चलीं, दुकानें बंद रहीं, और Bhubaneswar station पे trains रोकी गईं. बी जे डी चाहती है कि Excise Minister हटाए जाएँ और हर परिवार को पच्चीस लाख रुपये मिलें. वहीं बी जे पी का कहना है कि लोगों ने bandh को नकार दिया. Minister ने अभी resign नहीं किया है."
+   "script": "talk",
+   "text": "Odisha से एक दुखद ख़बर है. Balasore में तीन December को ज़हरीली शराब पीने से कम से कम बयालीस लोगों की जान चली गई. इसके बाद नौ December को बी जे डी ने आठ घंटे का Odisha bandh किया. कई जगह buses नहीं चलीं, दुकानें बंद रहीं, और Bhubaneswar station पे trains रोकी गईं. बी जे डी चाहती है कि Excise Minister हटाए जाएँ और हर परिवार को पच्चीस लाख रुपये मिलें. वहीं बी जे पी का कहना है कि लोगों ने bandh को नकार दिया. Minister ने अभी resign नहीं किया है.",
+   "voice": "gemini",
+   "model": "gemini-3.8-flash-tts"
   },
   "ganga-treaty": {
    "chunks": [
