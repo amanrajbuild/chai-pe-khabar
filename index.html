@@ -479,6 +479,10 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
 .st-top b{font:800 17px/1 var(--font-display)}
 .st-x{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:400 22px/1 var(--font-body);cursor:pointer}
+.st-tb{display:flex;gap:8px;align-items:center}
+.st-lis{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.st-lis svg{width:18px;height:18px}
+.st-lis[aria-pressed="true"]{background:var(--st-fg);color:var(--st-bg)}
 .st-body{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding-bottom:6px;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:stIn .45s cubic-bezier(.2,.8,.2,1)}
 .st-body.back{animation-name:stBack}
 .st-body.fit1{gap:10px}
@@ -821,9 +825,9 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 <div id="st" hidden role="dialog" aria-modal="true" aria-label="Aaj ki stories">
   <div class="st-in">
     <div class="st-prog" id="stProg" aria-hidden="true"></div>
-    <div class="st-top"><b>Chai Pe Khabar</b><span id="stCount"></span><button type="button" class="st-x" id="stClose" aria-label="Stories band karo">&times;</button></div>
+    <div class="st-top"><b>Chai Pe Khabar</b><span id="stCount"></span><span class="st-tb"><span id="stLis"></span><button type="button" class="st-x" id="stClose" aria-label="Stories band karo">&times;</button></span></div>
     <div class="st-body" id="stBody" aria-live="polite"></div>
-    <div class="st-nav" id="stNav"></div>
+    <div class="st-nav vh" id="stNav"></div>
   </div>
 </div>
 <div class="dpage" id="dpage" role="dialog" aria-modal="true" aria-labelledby="dp-h" hidden></div>
@@ -1868,10 +1872,9 @@ function stShowPage(dir){
   box.className=box.className.replace(/\s*back\b/,'')+(dir<0?' back':''); if(dir){ box.style.animation='none'; void box.offsetWidth; box.style.animation=''; }
   document.getElementById('stProg').innerHTML=ST.list.map(function(_,i){ return '<i class="'+(i<=ST.i?'done':'')+'"></i>'; }).join('');
   var first=ST.i===0, last=ST.i===ST.list.length-1;
-  document.getElementById('stNav').innerHTML='<button type="button" class="st-btn ico" data-stgo="-1" aria-label="Pichli khabar"'+(first?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="sp"></span>'+
-    '<button type="button" class="st-btn ico" data-listen="'+s.id+'" aria-pressed="false" aria-label="Listen">'+LISTEN_ICO+'<span hidden>Listen</span></button>'+
-    '<button type="button" class="st-btn ico" data-share="'+s.id+'" aria-label="Share">'+SHARE_ICO+'</button><span class="sp"></span>'+
-    '<button type="button" class="st-btn ico" data-stgo="1" aria-label="'+(last?'Stories band karo':'Agli khabar')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  /* no bottom bar: taps move the story; these two are only for screen readers and keyboards */
+  document.getElementById('stNav').innerHTML='<button type="button" data-stgo="-1"'+(first?' disabled':'')+'>Pichli khabar</button><button type="button" data-stgo="1">'+(last?'Stories band karo':'Agli khabar')+'</button>';
+  document.getElementById('stLis').innerHTML='<button type="button" class="st-x st-lis" data-listen="'+s.id+'" aria-pressed="false" aria-label="Listen">'+LISTEN_ICO+'<span hidden>Listen</span></button>';
 }
 function stNext(){ if(ST.i<ST.list.length-1){ stopSpeech(); ST.i++; stRender(1); } else stClose(); }
 function stPrev(){ if(ST.i>0){ stopSpeech(); ST.i--; stRender(-1); } }
