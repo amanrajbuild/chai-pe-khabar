@@ -453,7 +453,6 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .datebtn .chev{width:14px;height:14px;flex:none;transition:transform .2s}
 .datebtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .datebtn.single .chev{display:none}
-.dates{padding-block:16px 2px}
 .search{padding-block:14px 4px;background:var(--bg);border-bottom:1px solid var(--line)}
 .sbox{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:0 6px 0 12px}
 .sbox svg{width:18px;height:18px;flex:none;color:var(--ink-2)}
@@ -472,11 +471,31 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .sres mark{background:color-mix(in srgb,var(--accent) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .card.flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:var(--shadow)}}
-.dates-h{margin:0 0 10px;font-weight:700;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;max-height:210px;overflow-y:auto}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px/1 var(--font-body);cursor:pointer}
-.chip:hover{border-color:var(--ink)}
-.chip.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* date picker: calendar pop-up */
+.cal{border:0;padding:0;background:transparent;color:var(--ink);width:min(360px,calc(100vw - 32px));max-width:none;max-height:none;overflow:visible}
+.cal::backdrop{background:rgba(16,14,38,.55)}
+.cal-in{background:var(--surface);border-radius:24px;padding:18px 18px 16px;box-shadow:0 24px 60px -20px rgba(16,14,38,.6);display:flex;flex-direction:column;gap:14px}
+.cal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cal-k{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.cal-m{margin:2px 0 0;font:800 26px/1.1 var(--font-display);letter-spacing:-.01em}
+.cal-btn{width:44px;height:44px;flex:none;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cal-btn svg{width:16px;height:16px}
+.cal-btn:disabled{opacity:.35;cursor:default}
+.cal-x{border:0;background:var(--surface-2)}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:-4px}
+.cal-nav .cal-btn{width:40px;height:40px}
+.cal-nav[hidden]{display:none}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-wd{text-align:center;font-size:12px;font-weight:700;color:var(--ink-2);padding-bottom:2px}
+.cal-d{aspect-ratio:1;border:0;border-radius:14px;background:transparent;color:var(--ink-2);opacity:.55;font:600 15px/1 var(--font-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.cal-d.has{opacity:1;background:var(--surface-2);color:var(--ink);font-weight:800;cursor:pointer}
+.cal-d.has::after{content:"";width:5px;height:5px;border-radius:999px;background:var(--accent)}
+.cal-d.has:hover{box-shadow:inset 0 0 0 2px var(--line)}
+.cal-d.today:not(.on){box-shadow:inset 0 0 0 2px var(--ink)}
+.cal-d.on{background:var(--ink);color:var(--surface)}
+.cal-d.on::after{display:none}
+.cal-note{margin:0;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.cal-note::before{content:"";width:8px;height:8px;flex:none;border-radius:999px;background:var(--accent)}
 .arcbar{background:color-mix(in srgb,var(--accent) 28%,var(--bg));border-bottom:1px solid var(--line);padding-block:10px;font-size:14px;font-weight:600}
 .arcbar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .arc-back{border:2px solid var(--ink);background:var(--accent);color:var(--on-accent);border-radius:999px;padding:6px 14px;font:700 13px var(--font-body);cursor:pointer}
@@ -518,7 +537,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 
 <header class="mast">
   <div class="wrap">
-    <div class="mtop"><button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mtools"><button type="button" class="mbtn aa" id="sizebtn" aria-label="Text size: Normal" title="Text size">Aa</button><button type="button" class="mbtn" id="searchbtn" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div></div>
+    <div class="mtop"><button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates" aria-haspopup="dialog"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mtools"><button type="button" class="mbtn aa" id="sizebtn" aria-label="Text size: Normal" title="Text size">Aa</button><button type="button" class="mbtn" id="searchbtn" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div></div>
     <div>
       <h1>Chai Pe Khabar</h1>
       <p class="tagline">sab samajh aaye,<br>bina sir khujaaye.</p>
@@ -535,7 +554,12 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
   </div>
 </header>
 
-<section class="dates" id="dates" hidden aria-label="Pichhle din ke edition"><div class="wrap"><p class="dates-h">Kaunsa din dekhna hai?</p><div class="chips" id="chips"></div></div></section>
+<dialog class="cal" id="dates" aria-labelledby="cal-m"><div class="cal-in">
+<div class="cal-top"><div><p class="cal-k">Kaunsa din dekhna hai?</p><h2 class="cal-m" id="cal-m"></h2></div><button type="button" class="cal-btn cal-x" id="cal-x" aria-label="Band karo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+<div class="cal-nav"><button type="button" class="cal-btn" id="cal-prev" aria-label="Pichhla mahina"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="cal-btn" id="cal-next" aria-label="Agla mahina"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="cal-grid" id="cal-grid"></div>
+<p class="cal-note">Sirf in dinon ka edition hai. Baaki din band hain.</p>
+</div></dialog>
 <section class="search" id="search" hidden aria-label="Search all editions"><div class="wrap">
   <div class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search news, e.g. Sensex, Gukesh" autocomplete="off" enterkeyhint="search" aria-label="Search all editions"><button type="button" class="sclose" id="sclose" aria-label="Close search">&times;</button></div>
   <p class="shint" id="shint" aria-live="polite"></p>
@@ -881,18 +905,40 @@ document.addEventListener('click',function(e){
 });
 
 /* ---------- date picker (previous editions) ---------- */
-function renderChips(){
-  var ds=allDates(), cur=viewing||LATEST_DATE;
-  document.getElementById('chips').innerHTML=ds.map(function(d){
-    return '<button type="button" class="chip'+(d===cur?' cur':'')+'" data-d="'+d+'" aria-label="'+longDate(d)+' ka edition"'+(d===cur?' aria-current="true"':'')+'>'+chipLabel(d)+'</button>';
-  }).join('');
+var calMonth='';   // 'YYYY-MM' shown in the calendar
+function renderChips(){   // the calendar: only days that have an edition can be tapped
+  var ds=allDates(), cur=viewing||LATEST_DATE, has={};
+  ds.forEach(function(d){ has[d]=1; });
+  if(!calMonth) calMonth=cur.slice(0,7);
+  var y=+calMonth.slice(0,4), m=+calMonth.slice(5,7)-1;
+  var first=new Date(Date.UTC(y,m,1)).getUTCDay(), n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  var h=['S','M','T','W','T','F','S'].map(function(w){ return '<div class="cal-wd" aria-hidden="true">'+w+'</div>'; }).join('');
+  for(var i=0;i<first;i++) h+='<div></div>';
+  for(var d=1;d<=n;d++){
+    var iso=calMonth+'-'+(d<10?'0':'')+d, ok=!!has[iso];
+    h+='<button type="button" class="cal-d'+(ok?' has':'')+(iso===cur?' on':'')+(iso===LATEST_DATE?' today':'')+'"'+
+       (ok?' data-d="'+iso+'" aria-label="'+longDate(iso)+' ka edition'+(iso===LATEST_DATE?' (aaj)':'')+'"'+(iso===cur?' aria-current="date"':''):' disabled aria-hidden="true" tabindex="-1"')+'>'+d+'</button>';
+  }
+  document.getElementById('cal-grid').innerHTML=h;
+  document.getElementById('cal-m').textContent=MONTHS[m]+' '+y;
+  var months=ds.map(function(x){ return x.slice(0,7); });
+  document.getElementById('cal-prev').disabled=!months.some(function(x){ return x<calMonth; });
+  document.getElementById('cal-next').disabled=!months.some(function(x){ return x>calMonth; });
+  document.querySelector('.cal-nav').hidden=document.getElementById('cal-prev').disabled && document.getElementById('cal-next').disabled;
   var b=document.getElementById('stamp');
   b.disabled=ds.length<2;
   b.classList.toggle('single',ds.length<2);
 }
+function calStep(dir){   // jump to the nearest earlier or later month that has an edition
+  var months=allDates().map(function(x){ return x.slice(0,7); }).filter(function(x){ return dir<0?x<calMonth:x>calMonth; }).sort();
+  if(!months.length) return;
+  calMonth=dir<0?months[months.length-1]:months[0]; renderChips();
+}
 function togglePanel(open){
   var p=document.getElementById('dates'), b=document.getElementById('stamp');
-  p.hidden=!open; b.setAttribute('aria-expanded',String(open));
+  if(open){ calMonth=(viewing||LATEST_DATE).slice(0,7); renderChips(); if(!p.open){ if(p.showModal) p.showModal(); else p.setAttribute('open',''); } }
+  else if(p.open){ if(p.close) p.close(); else p.removeAttribute('open'); }
+  b.setAttribute('aria-expanded',String(!!p.open));
 }
 function setUrl(target){
   try{ history.pushState(null,'',location.pathname+(target?'?d='+target:'')+location.hash); }catch(e){}
@@ -914,14 +960,19 @@ function goTo(iso,push,after){
 }
 document.getElementById('stamp').addEventListener('click',function(){
   if(this.disabled) return;
-  togglePanel(document.getElementById('dates').hidden);
+  togglePanel(!document.getElementById('dates').open);
 });
-document.getElementById('chips').addEventListener('click',function(e){
-  var c=e.target.closest('.chip'); if(!c) return;
+document.getElementById('cal-grid').addEventListener('click',function(e){
+  var c=e.target.closest('.cal-d.has'); if(!c) return;
   togglePanel(false);
   goTo(c.getAttribute('data-d'),true);
   window.scrollTo(0,0);
 });
+document.getElementById('cal-x').addEventListener('click',function(){ togglePanel(false); });
+document.getElementById('cal-prev').addEventListener('click',function(){ calStep(-1); });
+document.getElementById('cal-next').addEventListener('click',function(){ calStep(1); });
+document.getElementById('dates').addEventListener('click',function(e){ if(e.target===this) togglePanel(false); });   // tap outside the card
+document.getElementById('dates').addEventListener('close',function(){ document.getElementById('stamp').setAttribute('aria-expanded','false'); });
 document.getElementById('arc-back').addEventListener('click',function(){ goTo('',true); window.scrollTo(0,0); });
 window.addEventListener('popstate',function(){
   var q=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);
