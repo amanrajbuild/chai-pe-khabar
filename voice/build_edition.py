@@ -6,7 +6,7 @@
 Writes audio/<date>/<story>-NN.mp3 and data/audio/<date>.js, which the page loads.
 Chunks already made (same text and settings) come from the cache, so re-runs are quick.
 Audio older than --keep-days is deleted so the repo stays small."""
-import argparse, json, os, re, shutil, subprocess, sys, time
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -63,6 +63,12 @@ def set_title(text):
             ctypes.windll.kernel32.SetConsoleTitleW(text)
         except Exception:
             pass
+
+
+def versioned(rel):
+    """URL with a content hash, so browsers never replay an older file that had the same name."""
+    h = hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]
+    return f'{rel}?v={h}'
 
 
 def say(msg):
@@ -132,7 +138,7 @@ def main():
                 if model != 'cache':
                     made += 1
                     made_sec += time.time() - t
-                manifest['stories'][s['id']] = {'chunks': [rel], 'tone': tone, 'script': 'talk', 'text': text,
+                manifest['stories'][s['id']] = {'chunks': [versioned(rel)], 'tone': tone, 'script': 'talk', 'text': text,
                                                 'voice': 'gemini', 'model': model}
                 pct = round(100 * done / total) if total else 100
                 say(f'  {bar(done, total)} {pct:3d}%  {done}/{total} pieces | story {k}/{len(plan)}: {s["id"]} | Gemini two-voice ({model})')
@@ -146,7 +152,7 @@ def main():
             mp3, st = eng.synth(ch, tone, tone_int, a.speed, opts=opts)
             rel = f'audio/{date}/{s["id"]}-{i:02d}.mp3'
             E.copy_to(mp3, os.path.join(ROOT, rel))
-            files.append(rel)
+            files.append(versioned(rel))
             done += 1
             if not st.get('cached'):
                 made += 1

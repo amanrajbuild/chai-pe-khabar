@@ -1133,7 +1133,7 @@ function markAI(){
 function loadAudio(d){
   if(window.AUDIO&&window.AUDIO[d]){ markAI(); return; }
   if(audTried[d]) return; audTried[d]=1;
-  var sc=document.createElement('script'); sc.src='data/audio/'+d+'.js';
+  var sc=document.createElement('script'); sc.src='data/audio/'+d+'.js?t='+Math.floor(Date.now()/300000);   // new list within 5 minutes of a voice run
   sc.onload=markAI; sc.onerror=function(){}; document.head.appendChild(sc);
 }
 function audNext(){

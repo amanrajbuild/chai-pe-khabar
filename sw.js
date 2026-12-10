@@ -35,7 +35,7 @@ self.addEventListener('fetch', (e) => {
   if (same) {
     e.respondWith(
       fetch(req).then((r) => put(req, r)).catch(() =>
-        caches.match(req, { ignoreSearch: req.mode === 'navigate' })
+        caches.match(req, { ignoreSearch: req.mode === 'navigate' || /\/(data\/audio|audio)\//.test(url.pathname) })
           .then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : undefined))
       )
     );

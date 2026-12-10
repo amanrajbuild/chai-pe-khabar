@@ -8,7 +8,7 @@ window.AUDIO["2026-12-10"] = {
  "stories": {
   "odisha-hooch": {
    "chunks": [
-    "audio/2026-12-10/odisha-hooch-00.mp3"
+    "audio/2026-12-10/odisha-hooch-00.mp3?v=659296d4"
    ],
    "tone": "serious",
    "script": "talk",
@@ -18,8 +18,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "ganga-treaty": {
    "chunks": [
-    "audio/2026-12-10/ganga-treaty-00.mp3",
-    "audio/2026-12-10/ganga-treaty-01.mp3"
+    "audio/2026-12-10/ganga-treaty-00.mp3?v=c2a5c6b8",
+    "audio/2026-12-10/ganga-treaty-01.mp3?v=df8d1c87"
    ],
    "tone": "gossip",
    "script": "story",
@@ -27,8 +27,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "cabinet-northeast": {
    "chunks": [
-    "audio/2026-12-10/cabinet-northeast-00.mp3",
-    "audio/2026-12-10/cabinet-northeast-01.mp3"
+    "audio/2026-12-10/cabinet-northeast-00.mp3?v=8efd832e",
+    "audio/2026-12-10/cabinet-northeast-01.mp3?v=1208305f"
    ],
    "tone": "gossip",
    "script": "story",
@@ -36,8 +36,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "heritage-ppp": {
    "chunks": [
-    "audio/2026-12-10/heritage-ppp-00.mp3",
-    "audio/2026-12-10/heritage-ppp-01.mp3"
+    "audio/2026-12-10/heritage-ppp-00.mp3?v=4a1386c3",
+    "audio/2026-12-10/heritage-ppp-01.mp3?v=0e607f7e"
    ],
    "tone": "gossip",
    "script": "story",
@@ -45,8 +45,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "houthi-riyadh": {
    "chunks": [
-    "audio/2026-12-10/houthi-riyadh-00.mp3",
-    "audio/2026-12-10/houthi-riyadh-01.mp3"
+    "audio/2026-12-10/houthi-riyadh-00.mp3?v=c9a277da",
+    "audio/2026-12-10/houthi-riyadh-01.mp3?v=bc5c2afa"
    ],
    "tone": "gossip",
    "script": "story",
@@ -54,7 +54,7 @@ window.AUDIO["2026-12-10"] = {
   },
   "israel-eisenkot": {
    "chunks": [
-    "audio/2026-12-10/israel-eisenkot-00.mp3"
+    "audio/2026-12-10/israel-eisenkot-00.mp3?v=2e17bc9a"
    ],
    "tone": "gossip",
    "script": "talk",
@@ -64,8 +64,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "pak-afg": {
    "chunks": [
-    "audio/2026-12-10/pak-afg-00.mp3",
-    "audio/2026-12-10/pak-afg-01.mp3"
+    "audio/2026-12-10/pak-afg-00.mp3?v=ccc2a00a",
+    "audio/2026-12-10/pak-afg-01.mp3?v=82431860"
    ],
    "tone": "gossip",
    "script": "story",
@@ -73,7 +73,7 @@ window.AUDIO["2026-12-10"] = {
   },
   "fed-hike": {
    "chunks": [
-    "audio/2026-12-10/fed-hike-00.mp3"
+    "audio/2026-12-10/fed-hike-00.mp3?v=efa85b98"
    ],
    "tone": "explain",
    "script": "talk",
@@ -83,8 +83,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "india-us-trade": {
    "chunks": [
-    "audio/2026-12-10/india-us-trade-00.mp3",
-    "audio/2026-12-10/india-us-trade-01.mp3"
+    "audio/2026-12-10/india-us-trade-00.mp3?v=7dacae97",
+    "audio/2026-12-10/india-us-trade-01.mp3?v=6cd06a6c"
    ],
    "tone": "explain",
    "script": "story",
@@ -92,8 +92,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "tesla-spacex": {
    "chunks": [
-    "audio/2026-12-10/tesla-spacex-00.mp3",
-    "audio/2026-12-10/tesla-spacex-01.mp3"
+    "audio/2026-12-10/tesla-spacex-00.mp3?v=9619b2f4",
+    "audio/2026-12-10/tesla-spacex-01.mp3?v=b7f69d25"
    ],
    "tone": "explain",
    "script": "story",
@@ -101,7 +101,7 @@ window.AUDIO["2026-12-10"] = {
   },
   "us-chip-curbs": {
    "chunks": [
-    "audio/2026-12-10/us-chip-curbs-00.mp3"
+    "audio/2026-12-10/us-chip-curbs-00.mp3?v=ef43d3c6"
    ],
    "tone": "explain",
    "script": "talk",
@@ -111,8 +111,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "tiktok-australia": {
    "chunks": [
-    "audio/2026-12-10/tiktok-australia-00.mp3",
-    "audio/2026-12-10/tiktok-australia-01.mp3"
+    "audio/2026-12-10/tiktok-australia-00.mp3?v=8799d614",
+    "audio/2026-12-10/tiktok-australia-01.mp3?v=34297a17"
    ],
    "tone": "explain",
    "script": "story",
@@ -120,7 +120,7 @@ window.AUDIO["2026-12-10"] = {
   },
   "chess-wcc": {
    "chunks": [
-    "audio/2026-12-10/chess-wcc-00.mp3"
+    "audio/2026-12-10/chess-wcc-00.mp3?v=51eee1de"
    ],
    "tone": "excited",
    "script": "talk",
@@ -130,8 +130,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "sa-test-women": {
    "chunks": [
-    "audio/2026-12-10/sa-test-women-00.mp3",
-    "audio/2026-12-10/sa-test-women-01.mp3"
+    "audio/2026-12-10/sa-test-women-00.mp3?v=567a1d5c",
+    "audio/2026-12-10/sa-test-women-01.mp3?v=202d8c05"
    ],
    "tone": "excited",
    "script": "story",
@@ -139,8 +139,8 @@ window.AUDIO["2026-12-10"] = {
   },
   "bwf-finals": {
    "chunks": [
-    "audio/2026-12-10/bwf-finals-00.mp3",
-    "audio/2026-12-10/bwf-finals-01.mp3"
+    "audio/2026-12-10/bwf-finals-00.mp3?v=41ceb102",
+    "audio/2026-12-10/bwf-finals-01.mp3?v=9537e76f"
    ],
    "tone": "excited",
    "script": "story",
