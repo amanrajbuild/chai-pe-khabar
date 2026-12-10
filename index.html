@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}
+</style>
 <title>Chai Pe Khabar</title>
 <meta name="description" content="Roz ki khabrein, simple Hinglish mein. Sab samajh aaye, bina sir khujaaye.">
 <meta name="theme-color" content="#FFB400">
@@ -493,6 +494,23 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
   .steam{opacity:.75}
   .ship{transform:translateX(280px)}
 }
+/* card top row: one line; Listen is an icon; read time gives way first on crowded cards */
+.meta{flex-wrap:nowrap;gap:6px;white-space:nowrap;min-width:0}
+.meta>*{flex:none}
+.meta .pill,.meta .upd-tag,.meta .tone{font-size:10.5px;letter-spacing:.05em;padding:3px 8px}
+.meta .rt{display:inline-flex;flex:0 1 auto;min-width:0;overflow:hidden;font-size:11.5px}
+.meta .rt.no-w .rtw,.meta .rt.no-rt{display:none}
+.listen{width:34px;height:34px;padding:0;justify-content:center;margin-left:auto}
+.listen svg{width:16px;height:16px}
+.listen[data-ai]::after{content:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* source footnotes */
+.sst{font-size:.72em;margin-left:1px;color:var(--ink-2);font-weight:700}
+.card .note{border:0;padding:0;margin:12px 0 0;font-size:12.5px;font-style:italic;color:var(--ink-2)}
+.fc a{margin-left:auto}
+.fc .fc-d{flex-basis:100%}
+@media (max-width:340px){.meta{flex-wrap:wrap}}
+@media (max-width:380px){.meta{gap:5px}.meta .pill,.meta .upd-tag,.meta .tone{padding:3px 6px;letter-spacing:.03em}.listen{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -674,7 +692,7 @@ function vStrait(v){
 }
 var RENDER={bars:vBars,meter:vMeter,diverge:vDiverge,facts:vFacts,timeline:vTimeline,ring:vRing,toggles:vToggles,pizza:vPizza,strait:vStrait};
 
-function hl(t){ return String(t).replace(/\*\*(.+?)\*\*/g,'<strong class="hl">$1</strong>'); }
+function hl(t){ return String(t).replace(/\*\*(.+?)\*\*/g,'<strong class="hl">$1</strong>').replace(/([A-Za-z0-9.)])\*(?![\w*])/g,'$1<sup class="sst">*</sup>'); }
 function wordCount(s){
   var txt=[s.h,s.gist||''].concat(s.parts.filter(function(p){return typeof p==='string';})).join(' ').replace(/\*\*/g,'');
   return txt.split(/\s+/).filter(Boolean).length;
@@ -702,7 +720,7 @@ function factCheck(s){
   else if(n>=2 || r>0) lvl=['fair','Fair'];
   else lvl=['weak','Weak'];
   var detail=n+(n===1?' outlet':' outlets')+' \u00b7 '+(best?'best: '+best.name.split(' (')[0]+' '+(best.trust==='official'?'(official)':best.trust+'/5'):'none from our trusted list');
-  return '<div class="fc fc-'+lvl[0]+'"><span class="fc-k">Fact check</span><span class="lvl">'+lvl[1]+'</span><span>'+detail+'</span><a href="sources.html">How we rate &rarr;</a></div>';
+  return '<div class="fc fc-'+lvl[0]+'"><span class="fc-k">Fact check</span><span class="lvl">'+lvl[1]+'</span><a href="sources.html">How we rate &rarr;</a><span class="fc-d">'+detail+'</span></div>';
 }
 function readMins(s){
   var txt=[s.h,s.gist||''].concat(s.parts.filter(function(p){return typeof p==='string';})).join(' ').replace(/\*\*/g,'');
@@ -717,12 +735,13 @@ function card(s){
     if(typeof p==='string') return '<p>'+hl(p)+'</p>';
     return '<figure class="viz v-'+p.type+'">'+RENDER[p.type](p)+(p.cap?'<figcaption>'+p.cap+'</figcaption>':'')+'</figure>';
   }).join('');
-  var tone = s.mood==='live' ? '<span class="live">'+(viewing?'Us din ka live mudda':'Aaj ka live mudda')+'</span>' : (s.mood==='serious' ? '<span class="tone">Gambhir khabar</span>' : '');
+  var tone = s.mood==='live' ? '<span class="live">'+(viewing?'Us din ka live mudda':'Aaj ka live mudda')+'</span>' : (s.mood==='serious' ? '<span class="tone">Serious</span>' : '');
   var gist = s.gist ? '<div class="gist"><b>Seedhi baat</b>'+hl(s.gist)+'</div>' : '';
   var note = s.note ? '<p class="note">'+s.note+'</p>' : '';
+  var bodyTxt = s.parts.filter(function(p){return typeof p==='string';}).join(' ');
   var jargon = s.jargon && s.jargon.length ? '<details class="jargon"><summary>Difficult words ('+s.jargon.length+')</summary><dl>'+s.jargon.map(function(j){return '<dt>'+j[0]+'</dt><dd>'+j[1]+'</dd>';}).join('')+'</dl></details>' : '';
-  var src = factCheck(s)+'<div class="src"><span>Source:</span>'+s.src.map(function(x){var o=matchSource(x);return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>'+(o?'<a class="tb" href="sources.html" title="Our trust score for '+o.name+'">'+(o.trust==='official'?'Official':o.trust+'/5')+'</a>':'<span class="tb nr" title="Not on our trusted list">not rated</span>');}).join('')+(s.src.length===1?'<span class="one">Ek hi source</span>':'')+'<button type="button" class="share" data-share="'+s.id+'">'+SHARE_ICO+'Share</button></div>';
-  return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+(s.update?'<span class="upd-tag">Update</span>':'')+tone+'<span class="rt">'+wordCount(s)+' words \u00b7 '+readMins(s)+' min read</span>'+((CAN_SPEAK||audioFor(s.id))?'<button type="button" class="listen" data-listen="'+s.id+'" aria-pressed="false"'+(audioFor(s.id)?' data-ai="1" title="AI voice (Chai)"':'')+'>'+LISTEN_ICO+'<span>Listen</span></button>':'')+'</div><h3>'+s.h+'</h3>'+note+parts+gist+jargon+src+'</article>';
+  var src = factCheck(s)+'<div class="src"><span>Source:</span>'+s.src.map(function(x){var o=matchSource(x);var star=x[0].split(/[,(]/).concat((x[0].match(/\(([^)]+)\)/)||[,''])[1]).some(function(n){n=n.trim();return n&&bodyTxt.indexOf(n+'*')>-1;});return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+(star?'<sup class="sst">*</sup>':'')+'</a>'+(o?'<a class="tb" href="sources.html" title="Our trust score for '+o.name+'">'+(o.trust==='official'?'Official':o.trust+'/5')+'</a>':'<span class="tb nr" title="Not on our trusted list">not rated</span>');}).join('')+'<button type="button" class="share" data-share="'+s.id+'">'+SHARE_ICO+'Share</button></div>';
+  return '<article class="card'+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'"><div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+(s.update?'<span class="upd-tag">Update</span>':'')+tone+'<span class="rt"><span>'+readMins(s)+' min</span><span class="rtw">&nbsp;\u00b7 '+wordCount(s)+' words</span></span>'+((CAN_SPEAK||audioFor(s.id))?'<button type="button" class="listen" data-listen="'+s.id+'" aria-pressed="false"'+(audioFor(s.id)?' data-ai="1" title="AI voice (Chai)"':'')+'>'+LISTEN_ICO+'<span class="vh">Listen</span></button>':'')+'</div><h3>'+s.h+'</h3>'+parts+gist+jargon+note+src+'</article>';
 }
 
 /* ---------- build page ---------- */
@@ -948,6 +967,11 @@ document.getElementById('themebtn').addEventListener('click',function(){
 });
 if(window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintThemeBtn); }catch(e){} }
 paintThemeBtn();
+
+/* keep each card's top row on one line: drop word count, then read time, if they don't fit */
+function fitMeta(){ document.querySelectorAll('.meta .rt').forEach(function(e){ e.classList.remove('no-w','no-rt'); if(e.scrollWidth>e.clientWidth+1) e.classList.add('no-w'); if(e.scrollWidth>e.clientWidth+1) e.classList.add('no-rt'); }); }
+new MutationObserver(function(){ clearTimeout(fitMeta.t); fitMeta.t=setTimeout(fitMeta,30); }).observe(document.getElementById('feed'),{childList:true,subtree:true});
+window.addEventListener('resize',function(){ clearTimeout(fitMeta.t); fitMeta.t=setTimeout(fitMeta,100); });
 
 /* ---------- install as app ---------- */
 /* One Install button for every phone and computer. Where the browser can install by itself (Chrome, Edge,
