@@ -9,6 +9,8 @@ Kinds: Mind, Science, Philosophy, Spiritual, Money, Society.
 
 ## Where to read up (all free, nothing to subscribe)
 
+Never pay for anything. If a page is paywalled or needs a login, skip it and use another free source.
+
 Use these to get the idea right, then write our own story and explanation. Never copy their sentences; link them in `src`.
 
 | Source | Good for |

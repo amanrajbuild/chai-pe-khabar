@@ -195,6 +195,8 @@ Mix: no two days in a row of the same kind, Spiritual at most once a week, nothi
 
 Free sites, no subscription needed: Aeon, Psyche, The Marginalian, Arts & Letters Daily (for what thinkers are discussing this week), Reader's Digest, Farnam Street, The Decision Lab, Simply Psychology, Stanford Encyclopedia of Philosophy, Britannica, Investopedia, NASA, Scientific American. Read them for the idea and the fact, then write our own story and explanation. Never copy their sentences. At least one source in `src`; two is better.
 
+Zero cost, always: never pay for anything and never sign up for a paid plan. If a page is behind a paywall or asks for a login, skip it and use another free source. A free email newsletter is fine only if Aman asks for one; the daily run reads the websites directly, so it doesn't need any.
+
 ### Schema (in `data/stories.js`, after `DIGEST`)
 
 ```js
