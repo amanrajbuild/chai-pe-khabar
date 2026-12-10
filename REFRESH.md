@@ -102,7 +102,13 @@ Visual parts (`{type: ..., cap: 'caption'}`):
 - Use only numbers and dates that are in the story's own text. If a story has no numbers, use a `timeline` of its dates or `facts` with short text values (`sm:true`).
 - Sad or tragic news (deaths, accidents, disasters, `mood:'serious'`): exactly one calm visual, a `timeline` or plain `facts` with no `k:'bad'` colouring. No meters, no counters racing up to a death toll.
 - Show money and figures exactly as the text writes them. A foreign amount (A$364,000) goes in as a string, since numeric `n` counts up in Indian grouping.
-- Good fits: a vote or majority → `meter` with `th`; a split budget → `meter` with segments; before vs after or a ranking → `bars`; upcoming dates → `timeline`; two to three key numbers → `facts`.
+- **Prefer a story-moment visual** (these are the engaging ones):
+  - `seats` `{total, have, need, l}`: a parliament fills seat by seat (confidence votes, majorities).
+  - `gauge` `{min, max, from, to, band:[a,b], ticks, unit, label, sub}`: a needle jumps from the old to the new value (rates, prices, scores).
+  - `units` `{icon:'stump'|'dot', groups:[{l, n, faint?, hideN?}], cols?}`: one icon per thing (wickets, monuments, seats won). `faint` shows a target that isn't reached yet.
+  - `stamp` `{k, big, sub, doc, tone?:'neutral'}`: an official stamp slams down (fines, bans, deals called off, court orders). Never for deaths.
+  - `race` `{items:[{l, v}], max, finish:{v, l}}`: who is closer to a finish line (match scores, targets).
+- Older fits: a vote or majority → `meter` with `th`; a split budget → `meter` with segments; before vs after or a ranking → `bars`; upcoming dates → `timeline`; two to three key numbers → `facts`.
 
 - `bars`: `items:[{l,v,t}]` label, number, text shown.
 - `meter`: `total`, `segs:[{v,c,l,t,o?}]`, `th:{v,l}` threshold line. Segments must sum to at most `total`.

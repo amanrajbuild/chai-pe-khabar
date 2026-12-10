@@ -200,7 +200,7 @@ var STORIES = [
   "h": "Monuments mein private company? 144 se 500 jagah ticket ka plan",
   "parts": [
    "Taj Mahal pe ticket lagta hai, par aapke shehar ke purane monument pe? Abhi sirf **144 monuments** pe ticket hai. Ye number **500 tak** jaane wala hai.",
-   {"type": "bars", "items": [{"l": "Abhi", "v": 144, "t": "144"}, {"l": "Plan", "v": 500, "t": "500"}], "cap": "Kitne monuments pe ticket lagega"},
+   {"type": "units", "icon": "dot", "cols": 25, "groups": [{"l": "Abhi ticket wale", "n": 144}, {"l": "Plan: kul 500 tak", "n": 356, "faint": true, "hideN": true}], "aria": "144 monuments pe abhi ticket, plan 500 tak", "cap": "Har dot ek monument."},
    "Northlines* ki report hai ki Cabinet ne **heritage PPP policy** ko haan kar di. Seedha samjho: **jaise railway station sarkar ka rehta hai par stall private wale chalate hain**, waise hi monument sarkar ke rahenge, aur private company **15 saal** tak ticket aur commercial kamaai se apna paisa wapas nikalegi.",
    "Target bada hai: teen saal mein **Rs 10,000 crore ka private investment** aur **80,000 jobs**. ASI mein ek naya Heritage Investment Cell bhi banega.",
    "Aage kya? Kaunse monuments pehle, aur kab se, ye abhi report mein nahi tha."
@@ -316,7 +316,7 @@ var STORIES = [
   "parts": [
    "Aaj raat Israel mein ek-ek vote ginaa jayega. Gadi Eisenkot apni nayi \"emergency government\" ko Knesset ke **confidence vote** mein le ja rahe hain. 120 seat mein se **kam se kam 61** chahiye.",
    "October ke election mein kisi ko majority nahi mili thi. Eisenkot ke Change bloc ke paas **47 members** hain, aur unhe Arab-led parties aur shayad UTJ ke support ki ummeed hai. Al Jazeera* ki report kehti hai vote **ek member pe bhi atak** sakta hai.",
-   {"type": "meter", "total": 120, "segs": [{"v": 47, "c": "var(--c)", "l": "Eisenkot ka Change bloc", "t": "47"}], "th": {"v": 61, "l": "Bahumat: 61"}, "cap": "120 seat ki Knesset. Baaki support Arab-led parties aur shayad UTJ se aana hai."},
+   {"type": "seats", "total": 120, "have": 47, "need": 61, "l": "Eisenkot ka Change bloc", "cap": "Har dot Knesset ki ek seat. Baaki support Arab-led parties aur shayad UTJ se aana hai."},
    "Netanyahu ne ise \"government of destruction\" kaha. Defence Minister Israel Katz ka aarop hai ki Eisenkot Iran pe ek aur US-Israel hamla rokne ki jaldi mein hain, jise Eisenkot ka camp nakaarta hai.",
    "Kab? Vote **lagbhag raat 9 baje IST**. Result **abhi pending** hai."
   ],
@@ -418,7 +418,7 @@ var STORIES = [
   "parts": [
    "Socho aapka bank achanak message kare: **\"EMI thodi badhegi.\"** America mein aaj kuch aisa hi hua.",
    "US Federal Reserve ne interest rate **0.25% badhakar 4–4.25%** kar diya. Is saal ki ye **doosri hike** hai, aur vote 12-0 raha, yaani kamre mein sab ek raay pe the.",
-   {"type": "facts", "items": [{"n": 0.25, "d": 2, "pre": "+", "suf": "%", "u": "is baar ki hike"}, {"n": "4–4.25%", "u": "nayi rate range", "sm": true}, {"n": "12-0", "u": "vote, sab ek raay", "sm": true}]},
+   {"type": "gauge", "min": 3.5, "max": 4.5, "from": 3.875, "to": 4.125, "band": [4, 4.25], "ticks": [3.5, 4, 4.5], "unit": "%", "label": "4–4.25%", "sub": "+0.25% · pehle 3.75–4%", "aria": "Fed ki rate range 3.75–4% se badhkar 4–4.25%", "cap": "Fed ki rate ek jhatke mein upar. Faisla 12-0 vote se."},
    "Kyun? Fed kehta hai economy **tez daud rahi hai** aur mehngai abhi bhi zyada hai. Ye wahi purani dawai hai: **loan mehnga, toh kharcha kam, toh daam thande.**",
    "Masaledaar hissa: President Trump ne **\"giant\" rate cut** maanga tha, Fed ne ulta rate badha diya. Chair Kevin Warsh bole Fed \"independent\" hai, aur White House ke ek official ka jawab tha: \"The Fed is totally political.\"",
    "Aapke liye kya? RBI bhi 4 December ko **repo rate 6%** kar chuka hai. Sensex, Nifty aur rupee pe Fed ka asar aaj market khulne ke baad dikhega, **abhi pending**. Aage ka andaza: 2027 ke end tak rate **4.6%** tak ja sakta hai. Ye andaza hai, faisla nahi."
@@ -502,7 +502,7 @@ var STORIES = [
   "h": "Tesla aur SpaceX ka merger tooti, wajah: daam pe sahmati nahi",
   "parts": [
    "Dono companies ke boss ek hi, Elon Musk, phir bhi deal nahi bani. TechCrunch* ki report hai ki **Tesla aur SpaceX ke merger ki baat tooti**, kyunki dono ki committees **valuation**, yaani company ki keemat, pe agree nahi ho payi.",
-   {"type": "facts", "items": [{"n": 9, "pre": "~", "suf": "%", "u": "Tesla share neeche khulne ke aasaar", "k": "bad"}, {"n": "Tooti", "u": "merger ki baat, valuation pe", "sm": true}, {"n": "Dissolved", "u": "Tesla ki Special Committee", "sm": true}]},
+   {"type": "stamp", "k": "MERGER", "big": "DEAL OFF", "sub": "Valuation pe sahmati nahi", "doc": "TESLA × SPACEX", "tone": "neutral", "cap": "Tesla ki Special Committee dissolved. Tesla share lagbhag 9% neeche khulne ke aasaar."},
    "Tesla ki Special Committee ab **\"has been dissolved\"**. Us din Tesla ka share **lagbhag 9% neeche** khulne ke aasaar the, jabki SpaceX halka upar tha. Musk ya SpaceX ka seedha jawab abhi nahi aaya."
   ],
   "jargon": [
@@ -602,7 +602,7 @@ var STORIES = [
   "h": "Australia ka under-16 social media ban: pehla fine TikTok pe",
   "parts": [
    "Australia mein **16 saal se chhote bachche social media nahi chala sakte**. Ab is kanoon ka pehla fine laga hai, aur woh bhi **TikTok** pe: **A$364,000**, jo maximum hai.",
-   {"type": "facts", "items": [{"n": "A$364,000", "u": "TikTok pe pehla fine (maximum)", "k": "bad", "sm": true}, {"n": 16, "u": "saal se kam: social media band"}]},
+   {"type": "stamp", "k": "FINE", "big": "A$364,000", "sub": "Maximum fine · documents na dene pe", "doc": "eSAFETY COMMISSIONER → TIKTOK", "cap": "Under-16 social media kanoon ka pehla fine."},
    "Fine ban todne ka nahi, balki **documents na dene** ka hai. eSafety Commissioner jaanch rahe hain ki Meta, Snapchat, TikTok aur YouTube chhote users ko rokne ke liye theek kadam utha rahe hain ya nahi. TikTok kehta hai woh regulator ke saath kaam kar raha hai.",
    "Aage kya? Fine nahi bhara to **legal action** ho sakta hai."
   ],
@@ -680,25 +680,7 @@ var STORIES = [
   "parts": [
    "Abhi-abhi **21 saal** ke hue, aur **queen kurbaan** kar di. Ab title lagbhag haath mein.",
    "Game 12 mein **Javokhir Sindarov** ne move 33 pe apni queen sacrifice ki aur **D Gukesh** ko haraya. Score ab **Sindarov 7, Gukesh 5**.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "7-5",
-      "u": "Sindarov aage, 12 game ke baad",
-      "sm": true
-     },
-     {
-      "n": 2,
-      "u": "game baaki (13, 14)"
-     },
-     {
-      "n": "7:30 PM",
-      "u": "Game 13, aaj (IST)",
-      "sm": true
-     }
-    ]
-   },
+   {"type": "race", "items": [{"l": "Sindarov", "v": 7}, {"l": "Gukesh", "v": 5}], "max": 7.5, "finish": {"v": 7.5, "l": "Title: 7.5"}, "cap": "14 games ka match, 2 baaki. Sindarov ko bas ek draw (aadha point) chahiye."},
    "Cricket mein samjho: **2 over bache hain aur saamne wali team ko bas 1 run chahiye.** Sindarov ko title ke liye sirf **ek draw** chahiye, Gukesh ko **dono game jeetne** honge.",
    "Sindarov bole, \"Today is the best day of my life.\" Gukesh ka jawab seedha tha: \"If I play like this, I guess I deserve it.\"",
    "Aaj dekhna: game 13 **shaam 7:30 IST**. Game 14 kal, aur zaroorat padi toh tiebreak 12 December ko."
@@ -740,7 +722,7 @@ var STORIES = [
   "parts": [
    "Pehle din ka scorecard dekh ke Indian fans khush honge. Gqeberha ke akele Test mein **South Africa Women 276 pe all out** ho gayi, 98.5 over mein.",
    "Hero rahi **Sayali Satghare: 4/52**. Saath mein **Sneh Rana 3/75** aur **Deepti Sharma 2/46**. Aur Jintimani Kalita ko mila apna **pehla Test wicket**.",
-   {"type": "bars", "items": [{"l": "Sayali Satghare", "v": 4, "t": "4/52"}, {"l": "Sneh Rana", "v": 3, "t": "3/75"}, {"l": "Deepti Sharma", "v": 2, "t": "2/46"}, {"l": "Jintimani Kalita", "v": 1, "t": "1"}], "cap": "India ke wicket. South Africa 276 all out, 98.5 over mein"},
+   {"type": "units", "icon": "stump", "groups": [{"l": "Sayali Satghare (4/52)", "n": 4, "hideN": true}, {"l": "Sneh Rana (3/75)", "n": 3, "hideN": true}, {"l": "Deepti Sharma (2/46)", "n": 2, "hideN": true}, {"l": "Jintimani Kalita (pehla Test wicket)", "n": 1, "hideN": true}], "aria": "10 wicket: Satghare 4, Rana 3, Deepti 2, Kalita 1", "cap": "Har stump ek wicket. South Africa 276 all out, 98.5 over mein."},
    "South Africa ke liye Marizanne Kapp ne 60, Sune Luus ne 51 aur Alexandra Candler ne 41 banaye. Aage kya? India ki batting ka score abhi nahi aaya, aur **Day 2 aaj dopahar 1:30 IST** ke aas-paas shuru hoga."
   ],
   "jargon": [
