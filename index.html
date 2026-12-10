@@ -147,9 +147,15 @@ a{color:var(--ink);text-underline-offset:3px}
 .dg .ckb-cup{width:30px;height:30px}
 .dg .ckb-k{display:block;font:700 18px/1.05 Caveat,cursive;color:#B26A00}
 .dg li.ckb-li .pill{--c:#E09C00;background:rgba(255,180,0,.22);color:#1A1738}
-.ckb{--ckb:#1A1738;--ckb-card:#262160;--ckb-soft:#36317A;--ckb-ink:#F2F0FF;--ckb-2:#C9C5EE;background:var(--ckb);color:var(--ckb-ink);margin-top:36px;padding-block:28px 36px;border-radius:28px 28px 0 0}
+.ckb{--ckb:#1A1738;--ckb-card:#262160;--ckb-soft:#36317A;--ckb-ink:#F2F0FF;--ckb-2:#C9C5EE;background:var(--ckb);color:var(--ckb-ink);margin-top:36px;padding-block:0 36px;border-radius:28px 28px 0 0}
+.ckb-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:var(--ckb);border-radius:28px 28px 0 0;padding-block:10px 4px}
+.ckb-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;margin-left:-10px;border:0;border-radius:99px;background:none;color:var(--ckb-2);font:600 14px/1 var(--font-body);cursor:pointer}
+.ckb-back:hover{color:var(--ckb-ink);background:rgba(255,255,255,.06)}
+.ckb-back svg{width:16px;height:16px}
+body.in-ckb .tabs{visibility:hidden}
+body.in-ckb .fs{visibility:hidden!important;opacity:0!important}
 .ckb[hidden]{display:none}
-.ckb{scroll-margin-top:62px}
+.ckb{scroll-margin-top:0}
 .ckb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .ckb-head h2{font:800 clamp(36px,9.5vw,52px)/1 var(--font-display);letter-spacing:-.03em;margin:0}
 .ckb-tl{font:700 28px/1 Caveat,cursive;color:var(--accent);margin:4px 0 0}
@@ -1178,10 +1184,10 @@ function ckbParas(a){ return (a||[]).map(function(p){ return '<p>'+hl(p)+'</p>';
 function renderConcept(C){
   var sec=document.getElementById('chai-ke-baad');
   CKB=C||null;
-  if(!C){ sec.hidden=true; sec.innerHTML=''; return ''; }
+  if(!C){ sec.hidden=true; sec.innerHTML=''; document.body.classList.remove('in-ckb'); return ''; }
   var kind=CKB_KINDS[C.kind]?C.kind:'mind';
   var mins=Math.max(1,Math.round(JSON.stringify([C.story,C.gist,C.fact,C.chat]).split(/\s+/).length/170));
-  sec.innerHTML='<div class="wrap">'+
+  sec.innerHTML='<div class="ckb-top"><div class="wrap"><button type="button" class="ckb-back" data-ckb-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Chai Pe Khabar</button></div></div><div class="wrap">'+
     '<div class="ckb-head"><div><h2>Chai Ke Baad</h2><p class="ckb-tl">Gyaan Ki Chuski</p></div><button type="button" class="share ckb-share" data-ckb-share>'+SHARE_ICO+'Share</button></div>'+
     '<ul class="ckb-kinds" aria-label="Topic type">'+Object.keys(CKB_KINDS).map(function(k){ return '<li'+(k===kind?' class="on"':'')+'>'+CKB_KINDS[k]+'</li>'; }).join('')+'</ul>'+
     '<article class="ckb-card">'+
@@ -1196,12 +1202,19 @@ function renderConcept(C){
     (C.next&&C.next.name?'<div class="ckb-next"><div><small>Kal ki chuski</small><b>'+C.next.name+'</b></div><span>'+(CKB_KINDS[C.next.kind]||'')+'</span></div>':'')+
   '</div>';
   sec.hidden=false;
+  setTimeout(ckbWatch,0);
   return '<li class="ckb-li"><a href="#chai-ke-baad" data-ckb-go>'+CKB_CUP+'<span class="tx"><span class="ckb-k">Chai Ke Baad</span>'+C.name+'</span><span class="pill">'+CKB_KINDS[kind]+'</span></a></li>';
 }
+function ckbWatch(){ var sec=document.getElementById('chai-ke-baad'); document.body.classList.toggle('in-ckb', !!sec && !sec.hidden && sec.getBoundingClientRect().top<=60); }
+window.addEventListener('scroll',ckbWatch,{passive:true});
 function ckbScroll(){ var el=document.getElementById('chai-ke-baad'); if(el&&!el.hidden) el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); }
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-ckb-go]');
   if(g){ e.preventDefault(); ckbScroll(); return; }
+  if(e.target.closest('[data-ckb-back]')){
+    if(location.hash==='#chai-ke-baad') history.replaceState(null,'',location.pathname+location.search);
+    window.scrollTo({top:0,behavior:RM?'auto':'smooth'}); return;
+  }
   var b=e.target.closest('[data-ckb-share]'); if(!b||!CKB) return;
   var url=location.origin+location.pathname+'?d='+(viewing||LATEST_DATE)+'#chai-ke-baad';
   var head=CKB.name+': '+String(CKB.one||'').replace(/\*\*/g,'');
