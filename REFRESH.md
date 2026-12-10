@@ -11,6 +11,19 @@ The page is a personal news explainer for Aman (India). Every day, a run rewrite
 - Make stories easy to skim: in each paragraph, wrap the 1 or 2 most important facts (the main number, who did what, or "pending") in `**double stars**`. The page shows them bold with a hand-drawn yellow marker. Don't bold whole paragraphs, and keep it to short phrases.
 - No cursing, no hype, no clickbait. Serious stories (deaths, accidents) get `mood:'serious'` and a plain tone.
 
+## How a story is told (not like a wire report)
+
+The reader should feel a friend is telling them the news, like the "pizza slices = seats" delimitation story. Every story follows this shape, in this order, with the facts unchanged:
+
+1. **Headline that hooks**: the human or surprising angle, not the official name of the policy. "Queen kurbaan, title ek draw door: Sindarov 7, Gukesh 5", not "Chess World Championship: Sindarov ne game 12 jeeta".
+2. **First line hooks**: a question, a "socho...", or the most striking fact. Never start with a source name.
+3. **What happened**: 1 or 2 lines with the key numbers.
+4. **One everyday Indian example** that makes it click: cricket, EMI, a railway stall, a society WhatsApp group, pizza slices. One per story, and it must fit the facts.
+5. **"Aapke liye kya?"**: what it means for India or the reader's pocket, when there is a real link.
+6. **"Aage kya?" / "Aaj dekhna"**: the next date, vote, match or decision. Say "pending" when it is.
+
+Rules: say "mutabiq" at most once per story; otherwise vary it ("X ki report hai ki", "X bata raha hai", "X ne likha", "report mein hai", or just state the fact, since the source is listed below). Short sentences. A witty line is welcome in politics, money, tech and sports, never on deaths, accidents or disasters: those stay calm and plain. Politics stays neutral: give both sides' words, no jokes at anyone's expense.
+
 ## Categories (keys are fixed)
 
 `india`, `duniya` (world), `paisa` (markets, banks, business), `tech`, `khel` (sports). The keys stay as they are; the page shows them in English as India, World, Business, Tech and Sports. Aim for 5 to 10 well-sourced stories each. If fewer than 5 are properly sourced that day, publish fewer and say so. Never pad.
@@ -28,7 +41,7 @@ The page is a personal news explainer for Aman (India). Every day, a run rewrite
 ## Honesty rules (these matter more than length)
 
 1. Only write what a source in the story's `src` says. If the source does not give a detail, leave it out, or say "source mein nahi tha".
-2. Prefer two sources. A story with one source gets the "Ek hi source" tag automatically, and its text must hedge ("ek source ke mutabiq", "dobara check kar lena").
+2. Prefer two sources. The Fact check box already shows how many outlets a story has, so do not write "Ek hi source" or "dobara check kar lena" in the text. When a claim rests on one outlet, name it in the text with a star, like "Northlines* ki report hai ki...". The page then stars that outlet in the Sources list too. No links inside the story text; links live only in `src`.
 3. Claims and allegations are written as claims ("aarop hai", "Opposition ka dawa hai"). Give the government or other side where the sources have it.
 4. Numbers: copy from the source, label the date. If today's close or result is not available, show the last available one and label it. Do the arithmetic in code, not in your head.
 5. If a result is pending (a vote, a match), say it is pending. Do not guess.
@@ -60,7 +73,7 @@ A story:
 | `src` | `[[label, https url], ...]` | at least one |
 | `hero` | bool, optional | big bordered card (one per day, top story) |
 | `mood` | `'live'` or `'serious'`, optional | adds a tag |
-| `note` | string, optional | dashed caution box |
+| `note` | string, optional | one short caveat shown in small italics at the end of the card, under 10 words, neutral, never telling the reader what to do. Good: "Report ka kuch hissa hi khul paya." Bad: "Ek source, official release khud dekh lena." |
 | `update` | bool, optional | `true` when the story continues one from the previous edition (shows an "Update" tag). Leave it out for fresh stories. |
 | `say` | string | what the AI voice reads aloud (see "Spoken script" below). Write one for every story. |
 | `tone` | string, optional | voice mood: `gossip`, `explain`, `excited`, `light`, `serious`, `secret`. Leave it out to use the default (sad news serious, India/World gossip, Business/Tech explain, Sports excited). |
