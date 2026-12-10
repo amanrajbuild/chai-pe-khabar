@@ -42,10 +42,16 @@ def available():
     return True, ''
 
 
+_CLIENT = []
+
+
 def _client():
-    from google import genai
-    from google.genai import types
-    return genai.Client(api_key=api_key(), http_options=types.HttpOptions(api_version='v1beta'))
+    """One client kept for the whole run: newer google-genai closes a client as soon as nothing holds it."""
+    if not _CLIENT:
+        from google import genai
+        from google.genai import types
+        _CLIENT.append(genai.Client(api_key=api_key(), http_options=types.HttpOptions(api_version='v1beta')))
+    return _CLIENT[0]
 
 
 def _meta(types, speaker, style):
@@ -84,7 +90,8 @@ def _request(model, talk):
     if wait > 0:
         time.sleep(wait)
     _last[0] = time.time()
-    r = _client().models.generate_content(model=model, contents=[types.Content(role='user', parts=parts)], config=cfg)
+    client = _client()
+    r = client.models.generate_content(model=model, contents=[types.Content(role='user', parts=parts)], config=cfg)
     pcm, mime = bytearray(), ''
     for c in (r.candidates or []):
         for p in ((c.content and c.content.parts) or []):
@@ -144,7 +151,8 @@ def check():
         print('  NOT OK:', why)
         return 1
     try:
-        m = _client().models.get(model=MODELS[0])
+        client = _client()
+        m = client.models.get(model=MODELS[0])
         print(f'  OK: the Gemini key works and {getattr(m, "name", MODELS[0])} is available.')
         return 0
     except Exception as e:
