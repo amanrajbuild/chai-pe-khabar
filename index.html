@@ -1321,8 +1321,6 @@ function findStory(id){
 }
 function apply(k,scroll){
   Array.prototype.forEach.call(document.querySelectorAll('.cat'),function(sec){ sec.hidden = !(k==='sab' || sec.getAttribute('data-cat')===k); });
-  document.getElementById('digest').hidden = (k!=='sab');
-  var ck=document.getElementById('chai-ke-baad'); if(ck) ck.hidden = (k!=='sab' || !CKB);
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){ t.setAttribute('aria-current', String(t.getAttribute('data-k')===k)); });
   if(scroll){
     var target = k==='sab' ? document.getElementById('digest') : document.getElementById('feed');
@@ -1350,6 +1348,9 @@ document.getElementById('dg').addEventListener('click',function(e){
   var a=e.target.closest('a[data-go]'); if(!a) return;
   e.preventDefault();
   var el=document.getElementById('s-'+a.getAttribute('data-go'));
+  if(el && el.closest('.cat') && el.closest('.cat').hidden){
+    history.replaceState(null,'',location.pathname+location.search); apply('sab',false);
+  }
   if(el) el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
 });
 
