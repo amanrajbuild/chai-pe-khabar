@@ -62,7 +62,7 @@ var STORIES = [
   "h": "Odisha mein zehreeli sharab se 42 maut, aur ab sadkon pe BJD ka bandh",
   "parts": [
    "Balasore ke Simulia ilaake mein 3 December ko nakli sharab peene se **kam se kam 42 log** nahi rahe. 7 December tak **76 log hospital** mein the.",
-   {"type": "timeline", "items": [{"d": "2026-12-03", "t": "Simulia mein nakli sharab, kam se kam 42 log nahi rahe"}, {"d": "2026-12-07", "t": "76 log hospital mein"}, {"d": "2026-12-09", "t": "BJD ka 8 ghante ka Odisha bandh"}], "cap": "Ek hafte mein kya kya hua"},
+   {"type": "timeline", "calm": true, "items": [{"d": "2026-12-03", "t": "Simulia mein nakli sharab, kam se kam 42 log nahi rahe"}, {"d": "2026-12-07", "t": "76 log hospital mein"}, {"d": "2026-12-09", "t": "BJD ka 8 ghante ka Odisha bandh"}], "cap": "Ek hafte mein kya kya hua"},
    "Iske baad 9 December ko BJD ne **8 ghante ka Odisha bandh** kiya. Cuttack mein buses nahi chali, dukaane aur petrol pump band rahe, aur Bhubaneswar station pe trains rokni padi. Police ka kehna hai kahin badi hinsa nahi hui.",
    "BJD ki teen maangein hain: Excise Minister Prithviraj Harichandan hatein, har parivar ko **Rs 25 lakh** mile, aur nishpaksh jaanch ho. Party ka daawa hai ki maut \"nearly 50\" hain, par official aankda **42** hai.",
    "Doosri taraf BJP ke Biranchi Narayan Tripathy kehte hain logon ne bandh ko nakaar diya. Minister ne **resign nahi kiya** hai. Giraftaari ya compensation pe sarkar ki taraf se pakki jaankari abhi nahi aayi."
@@ -129,7 +129,7 @@ var STORIES = [
   "h": "Ganga ke paani ka 30 saal purana samjhauta 12 December ko khatam: ab aage kya?",
   "parts": [
    "Socho do padosi 30 saal se ek hi tanki ka paani ek tay formula se baant rahe hon, aur formula ki **expiry date 12 December** ho. India aur Bangladesh ke beech **1996 ka Ganga Water Treaty** bilkul yahi hai.",
-   {"type": "facts", "items": [{"n": 30, "u": "saal purana treaty (1996 ka)"}, {"n": "12 Dec", "u": "expiry date", "sm": true}, {"n": "Pakki nahi", "u": "nayi deal", "sm": true}]},
+   {"type": "river", "src": "Ganga", "node": "FARAKKA", "a": "Hooghly · Kolkata", "b": "Padma · Bangladesh", "until": "2026-12-12", "untilL": "Treaty khatam hone mein", "aria": "Ganga ka paani Farakka barrage pe do raaston mein bantta hai: Hooghly ki taraf Kolkata, aur Padma ki taraf Bangladesh", "cap": "Schematic, naksha nahi. 1996 ka treaty sookhe mausam mein Farakka pe isi paani ka bantwara tay karta hai. Nayi deal abhi pakki nahi."},
    "Ye treaty batata hai ki **Farakka** pe Ganga ka paani dono desh kaise baantenge. Ab **Dhaka chahta hai renew**, aur **Delhi chahta hai review**. Jal Shakti ministry ke sources naye 30 saal ke pact ke khilaaf hain, aur chahte hain Bihar aur West Bengal ki zaroorat bhi gini jaye.",
    "MEA ke Randhir Jaiswal ne kaha paani \"an important development issue\" hai. Bangladesh ke adviser Zahed Ur Rahman bole baat chal rahi hai, par 12 December se pehle deal ki **\"no certainty\"** hai, aur unhone Sheikh Hasina ko, jo abhi India mein exile mein hain, ek \"key factor\" bataya.",
    "Aage kya? Abhi **koi nayi deal pakki nahi**. Treaty khatam hone ke baad dono desh kya karte hain, ye dekhna hoga."
@@ -170,7 +170,7 @@ var STORIES = [
   "parts": [
    "Northeast ke aathon states ke liye ek badi khabar. IANS* ki report hai ki Union Cabinet ne 9 December ko DoNER ministry ki schemes ko **2030-31 tak** chalate rehne ki haan kar di.",
    "Kul paisa **Rs 30,000 crore**. Pehle **Rs 20,000 crore** milenge (jisme Rs 10,000 crore pehle se chal rahe kaam ke hain), aur baaki **Rs 10,000 crore teesre saal**, kaam ki raftaar dekh kar. Jaise ghar ki renovation mein pehle aadha budget, phir kaam dekh ke baaki.",
-   {"type": "meter", "total": 30000, "segs": [{"v": 10000, "c": "var(--c)", "l": "Pehle se chal raha kaam", "t": "Rs 10,000 cr"}, {"v": 10000, "c": "var(--c)", "o": 0.6, "l": "Nayi pehli kisht", "t": "Rs 10,000 cr"}, {"v": 10000, "c": "var(--c)", "o": 0.3, "l": "Teesre saal, kaam dekh kar", "t": "Rs 10,000 cr"}], "th": {"v": 20000, "l": "Pehle Rs 20,000 cr"}, "cap": "Kul Rs 30,000 crore, 2030-31 tak"},
+   {"type": "states", "cols": 4, "items": [{"k": "SK", "l": "Sikkim", "r": 1, "c": 1}, {"k": "AR", "l": "Arunachal", "r": 1, "c": 3, "w": 2}, {"k": "AS", "l": "Assam", "r": 2, "c": 2, "w": 2}, {"k": "NL", "l": "Nagaland", "r": 2, "c": 4}, {"k": "ML", "l": "Meghalaya", "r": 3, "c": 2}, {"k": "MN", "l": "Manipur", "r": 3, "c": 4}, {"k": "TR", "l": "Tripura", "r": 4, "c": 2}, {"k": "MZ", "l": "Mizoram", "r": 4, "c": 3}], "total": {"n": 30000, "pre": "Rs ", "suf": " cr", "l": "8 states · 2030-31 tak · 100% Centre ka paisa"}, "aria": "Northeast ke 8 states, kul Rs 30,000 crore", "cap": "Schematic tiles, naksha nahi. Rs 20,000 crore shuru mein; baaki Rs 10,000 crore teesre saal, kharch dekh kar."},
    "Isme PM-DevINE 2.0, SoNEC aur Special Development Packages hain, aur **saara paisa Centre** dega. Opposition ka koi response abhi nahi aaya."
   ],
   "jargon": [
@@ -257,7 +257,7 @@ var STORIES = [
   "h": "Riyadh ka mashhoor Kingdom Tower Houthi hamle mein damage, 13 ghayal",
   "parts": [
    "Riyadh ka mashhoor **302 metre ka Kingdom Tower** Houthi hamle mein damage ho gaya. **13 log ghayal** hue: 7 Saudi aur 6 videshi.",
-   {"type": "facts", "items": [{"n": 302, "u": "metre ooncha Kingdom Tower"}, {"n": 13, "u": "ghayal: 7 Saudi, 6 videshi", "k": "bad"}, {"n": 2, "u": "missile giraane ka Saudi daawa"}]},
+   {"type": "timeline", "calm": true, "items": [{"d": "2026-12-03", "t": "Ek office tower ke paas shrapnel, kam se kam 4 ghayal"}, {"d": "2026-12-06", "t": "Faisaliah Tower pe drone, koi ghayal nahi"}, {"d": "2026-12-08", "to": "2026-12-09", "t": "Kingdom Tower ko damage, 13 ghayal"}], "cap": "Riyadh mein ek hafte mein kya kya hua"},
    "Saudi-led coalition ka kehna hai ki unke air defence ne Riyadh ki taraf aayi **do ballistic missiles giraayi**, phir bhi tower ko \"material damage\" hua. Houthis ne pehle hi **tower khaali karne ki warning** di thi.",
    "Ye **ek hafte mein doosra tower** hai: Sunday ko Faisaliah Tower pe drone hamla hua tha. Is tower mein IMF ka regional office bhi hai. Prince Alwaleed bin Talal kehte hain repair turant shuru hoga. Kitna nuksaan hua, **abhi saaf nahi**."
   ],
@@ -352,7 +352,7 @@ var STORIES = [
   "h": "Afghanistan bola 'Balochistan mein hamla kiya', Pakistan ne kaha 'galat'",
   "parts": [
    "Afghanistan ka daawa hai ki uske hamlon mein Pakistan ke Balochistan mein **24 Pakistani personnel maare gaye ya ghayal** hue. Pakistan ne ise **\"baseless\"** bata kar nakaar diya, aur kaha ki ek drone giraaya gaya, bina kisi nuksaan ke.",
-   {"type": "facts", "items": [{"n": 24, "u": "personnel maare ya ghayal: Afghanistan ka daawa"}, {"n": "Nakaara", "u": "Pakistan ka jawab", "sm": true}, {"n": "Nahi", "u": "independent confirmation", "sm": true}]},
+   {"type": "split", "a": {"k": "Afghanistan ka daawa", "big": "24", "t": "Pakistani personnel maare gaye ya ghayal"}, "b": {"k": "Pakistan ka jawab", "big": "Baseless", "t": "Ek drone giraaya, koi nuksaan nahi"}, "foot": "Independent confirmation: abhi nahi"},
    "Yaani abhi do alag kahaniyan hain, aur **kisi independent confirmation** ka zikr nahi hai. Jagah aur poori detail bhi abhi saamne nahi aayi."
   ],
   "note": "Ye khabar ek short digest se hai.",
@@ -472,7 +472,7 @@ var STORIES = [
   "parts": [
    "Shaadi ki baat pakki hone jaisi feeling hai, par card abhi chhape nahi. US Secretary of State Marco Rubio ne 9 December ko kaha deal **\"very close\"** hai, par abhi India ke saath trade deal ka **announcement tay nahi**.",
    "Rubio ke hisaab se bachi rukaawatein \"not insurmountable\" hain. Pichhli baar Foreign Secretary Vikram Misri ne bhi kaha tha baat **\"final stage\"** mein hai.",
-   {"type": "timeline", "items": [{"d": "2026-12-09", "t": "Rubio: deal \"very close\""}, {"d": "2026-12-14", "t": "PM Modi G20 ke liye US pahunchenge"}], "cap": "Deal abhi sign nahi hui"},
+   {"type": "steps", "items": [{"l": "Baatcheet", "s": "done", "d": "Zyaadatar poori (Misri)"}, {"l": "Very close", "s": "now", "d": "Rubio, 9 Dec"}, {"l": "Sign", "s": "next", "d": "Abhi tay nahi"}], "chips": ["14 Dec: Modi G20 ke liye US", "Deal hui to tariff cap 17%"], "cap": "Rubio ke mutabiq G20 mein deal announce karne ka plan nahi; \"kuch hafte\" aur lagenge."},
    "Aage kya? PM Modi **14 December** ko G20 ke liye US pahunchne wale hain. Ek USTR report mein **tariff 17% pe cap** karne ki baat bhi aayi hai. Deal abhi **sign nahi hui**."
   ],
   "jargon": [
@@ -563,7 +563,7 @@ var STORIES = [
   "h": "America ka naya bill: China tak AI chips pahunchna aur mushkil, Nvidia pe asar",
   "parts": [
    "4,000 se zyada page ka bill, par sabki nazar ek hisse pe hai: **AI chips**. House Armed Services Committee ke chair Mike Rogers ka **annual defence bill** China ki **US AI chips tak pahunch** kam karega.",
-   {"type": "facts", "items": [{"n": 4000, "suf": "+", "u": "page ka defence bill"}, {"n": 18, "u": "mahine Blackwell export ruk sakta (expert ka andaza)"}, {"n": "2042", "u": "tak US mein Chinese gaadiyon pe ban", "sm": true}]},
+   {"type": "lock", "chip": "BLACKWELL", "big": "18 mahine", "t": "tak China ko Nvidia Blackwell ka export ruk sakta hai. Ye ek expert ka andaza hai.", "aria": "AI chip pe taala, 18 mahine ka ghera", "cap": "Bill abhi law nahi bana. Isme Chinese gaadiyon pe 2042 tak ban bhi hai."},
    "Isme advanced chip exports pe **Congress ko power** milegi aur companies ko chips track karne honge. Former NSC official Chris McGuire kehte hain ye **Nvidia ke Blackwell chips** ka China ko export **18 mahine** ke liye rok dega. Bill mein Chinese gaadiyon pe US mein **2042 tak ban** bhi hai.",
    "China ka jawab: trade aur tech ko \"weaponizing\" karna kisi ke hit mein nahi. Aage kya? House ka vote isi hafte ho sakta hai, par Senate ka version alag hai, isliye **ye abhi law nahi** hai. Nvidia CEO Jensen Huang aaj band kamre mein House Intelligence Committee ke saamne bolenge."
   ],
@@ -775,7 +775,7 @@ var STORIES = [
   "h": "Lakshya Sen ne World No. 1 ko 35 minute mein haraya, Sindhu ki haar",
   "parts": [
    "35 minute, do game, aur samne **World No. 1**. **Lakshya Sen** ne Kunlavut Vitidsarn ko **21-10, 21-12** se haraya. IANS* ki report hai ki 2023 ke baad Kunlavut pe ye unki **pehli jeet** hai.",
-   {"type": "facts", "items": [{"n": 35, "u": "minute mein jeet", "k": "good"}, {"n": "21-10, 21-12", "u": "Lakshya vs World No. 1 Kunlavut", "sm": true}]},
+   {"type": "score", "boards": [{"t": "Lakshya vs Kunlavut", "meta": "35 min", "rows": [{"l": "Lakshya Sen", "g": [21, 21], "win": true}, {"l": "Kunlavut V.", "g": [10, 12]}]}, {"t": "Sindhu vs Chen Yu Fei", "rows": [{"l": "PV Sindhu", "g": [19, 18]}, {"l": "Chen Yu Fei", "g": [21, 21], "win": true}]}]},
    "Par **PV Sindhu** ke liye din achha nahi raha: Chen Yu Fei se **19-21, 18-21** se haar gayi. Har group ke **top 2 semifinal** mein jaate hain, toh abhi sab khula hai.",
    "Aaj dekhna: Lakshya vs Denmark ke **Anders Antonsen**, aur Sindhu vs Japan ki **Akane Yamaguchi**. Event 13 December tak Hangzhou mein hai."
   ],

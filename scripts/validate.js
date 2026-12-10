@@ -16,7 +16,8 @@ const PART_TYPES = {
   bars: ['items'], meter: ['total', 'segs', 'th'], diverge: ['left', 'right', 'items'],
   facts: ['items'], timeline: ['items'], ring: ['p', 'label', 'text'],
   toggles: ['items'], pizza: [], strait: [],
-  seats: ['total', 'have', 'need', 'l'], gauge: ['min', 'max', 'from', 'to', 'label'], units: ['icon', 'groups'], stamp: ['k', 'big'], race: ['items', 'max', 'finish']
+  seats: ['total', 'have', 'need', 'l'], gauge: ['min', 'max', 'from', 'to', 'label'], units: ['icon', 'groups'], stamp: ['k', 'big'], race: ['items', 'max', 'finish'],
+  split: ['a', 'b'], steps: ['items'], score: ['boards'], river: ['node', 'src', 'a', 'b'], states: ['items'], lock: ['big', 't']
 };
 const errs = [], warns = [];
 const err = (m) => errs.push(m);

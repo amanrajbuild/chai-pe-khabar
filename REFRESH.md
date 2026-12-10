@@ -100,7 +100,7 @@ Visual parts (`{type: ..., cap: 'caption'}`):
 **Every story gets at least one visual part** (Aman's rule from 10 Dec 2026: pictures pull people into the news). Put it after the first or second paragraph. All of them animate when the card scrolls into view.
 
 - Use only numbers and dates that are in the story's own text. If a story has no numbers, use a `timeline` of its dates or `facts` with short text values (`sm:true`).
-- Sad or tragic news (deaths, accidents, disasters, `mood:'serious'`): exactly one calm visual, a `timeline` or plain `facts` with no `k:'bad'` colouring. No meters, no counters racing up to a death toll.
+- Sad or tragic news (deaths, accidents, disasters, attacks with casualties, `mood:'serious'`): exactly one calm visual, a `timeline` with `calm:true` (slow fade, no pulse) or plain `facts` with no `k:'bad'` colouring. No meters, no counters racing up to a death toll.
 - Show money and figures exactly as the text writes them. A foreign amount (A$364,000) goes in as a string, since numeric `n` counts up in Indian grouping.
 - **Prefer a story-moment visual** (these are the engaging ones):
   - `seats` `{total, have, need, l}`: a parliament fills seat by seat (confidence votes, majorities).
@@ -108,6 +108,12 @@ Visual parts (`{type: ..., cap: 'caption'}`):
   - `units` `{icon:'stump'|'dot', groups:[{l, n, faint?, hideN?}], cols?}`: one icon per thing (wickets, monuments, seats won). `faint` shows a target that isn't reached yet.
   - `stamp` `{k, big, sub, doc, tone?:'neutral'}`: an official stamp slams down (fines, bans, deals called off, court orders). Never for deaths.
   - `race` `{items:[{l, v}], max, finish:{v, l}}`: who is closer to a finish line (match scores, targets).
+  - `split` `{a:{k, big, t}, b:{k, big, t}, foot}`: one side's claim vs the other side's answer (claims and denials). `big` short, ideally under 9 letters.
+  - `steps` `{items:[{l, s:'done'|'now'|'next', d}], chips?:[...]}`: how far a process has got (deals, bills, cases). The first chip is highlighted.
+  - `score` `{boards:[{t, meta?, rows:[{l, g:[...], win?}]}]}`: a scoreboard whose points tick up (badminton, tennis, set or game scores).
+  - `river` `{src, node, a:'Name · sub', b:'Name · sub', until?, untilL?}`: water reaching a dam and splitting two ways, plus a countdown to `until` (water-sharing, rivers). Caption it "Schematic, naksha nahi".
+  - `states` `{cols, items:[{k, l, r, c, w?}], total?:{n, pre, suf, l}}`: tiles light up one by one, then the total counts up (schemes for a set of states). Caption it "Schematic tiles, naksha nahi".
+  - `lock` `{chip, big, t}`: a lock snaps onto a chip and a ring draws round it (export bans, curbs, freezes with a time span).
 - Older fits: a vote or majority → `meter` with `th`; a split budget → `meter` with segments; before vs after or a ranking → `bars`; upcoming dates → `timeline`; two to three key numbers → `facts`.
 
 - `bars`: `items:[{l,v,t}]` label, number, text shown.
@@ -132,9 +138,9 @@ The Listen button plays an AI voice (Kokoro, Hindi) made on Aman's PC after each
 
 ## Detail page (`detail`), every story
 
-Every story gets `detail` (Aman, 10 Dec 2026: all articles, not just the top 5): the calmer, fuller version that opens from the card's "Poori khabar padho" pill (link `?s=<id>`). The card stays short and Gen Z; the detail page is for readers who want the whole thing.
+Every story gets `detail` (Aman, 10 Dec 2026: all articles, not just the top 5): the calmer, fuller version that opens from the card's "Read full article" pill (link `?s=<id>`). The card stays short and Gen Z; the detail page is for readers who want the whole thing.
 
-- Shape: `{h, dek, glance:[3 lines], secs:[[heading, text], ...]}`. `h` is a plain, serious headline (no jokes). `dek` is 1 to 2 sentences. `glance` = 3 key facts with `**bold**` numbers. `secs` = 4 to 5 sections, e.g. "Kya hua", "Kyun", "Dono taraf ki baat" (both sides, for politics), "India pe asar" where it applies, and always "Aage kya" last.
+- Shape: `{h, dek, glance:[3 lines], secs:[[heading, text], ...]}`. `h` is a plain, serious headline (no jokes). `dek` is 1 to 2 sentences. `glance` = 3 key facts with `**bold**` numbers. `secs` = 5 to 7 sections (Aman, 10 Dec: "even more descriptive": background, the numbers, who said what with short quotes, what it means), e.g. "Kya hua", "Kyun", "Dono taraf ki baat" (both sides, for politics), "India pe asar" where it applies, and always "Aage kya" last.
 - Only facts from the story's sources; more context is welcome if a source says it, nothing guessed. Same hedges: claims stay claims, pending stays pending, single source says so.
 - Tone: calm, clear Hinglish, full sentences, no slang. Sad news stays plain and respectful.
 
