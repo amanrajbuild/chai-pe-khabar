@@ -92,6 +92,7 @@ a{color:var(--ink);text-underline-offset:3px}
 .instbar{padding:8px 0 32px;font-size:14px;font-weight:600}
 .instbar .instcard{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .instbar span{flex:1;min-width:0}
+.insthow{margin:8px 2px 0;font-weight:500;color:var(--ink-2);line-height:1.5}
 .instbar .ios-share{display:inline-flex;vertical-align:-3px;margin:0 2px}.instbar .ios-share svg{width:16px;height:16px}
 /* text size */
 :root[data-size="l"] .card p,:root[data-size="l"] .gist{font-size:18.5px}
@@ -545,7 +546,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
     <p>Asli photos ki jagah har khabar ke liye original graphics banaye hain. Naksha ya chitra jahan 'schematic' likha hai, wo sirf samajhne ke liye hai, scale pe nahi.</p>
   </div>
 </footer>
-<div class="instbar" id="instbar" hidden><div class="wrap"><div class="instcard"><span>Add Chai Pe Khabar to your home screen</span><button type="button" class="arc-back" id="installbtn">Install</button><button type="button" class="sclose" id="instx" aria-label="Not now">&times;</button></div></div></div>
+<div class="instbar" id="instbar" hidden><div class="wrap"><div class="instcard"><span>Get Chai Pe Khabar on your phone like an app</span><button type="button" class="arc-back" id="installbtn" aria-expanded="false">Install</button><button type="button" class="sclose" id="instx" aria-label="Not now">&times;</button></div><p class="insthow" id="insthow" hidden></p></div></div>
 <noscript><div class="wrap"><p>Ye page dekhne ke liye JavaScript chalu karna padega.</p></div></noscript>
 
 <div id="st" hidden role="dialog" aria-modal="true" aria-label="Aaj ki stories">
@@ -949,30 +950,33 @@ if(window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme: dark)').ad
 paintThemeBtn();
 
 /* ---------- install as app ---------- */
+/* One Install button for every phone and computer. Where the browser can install by itself (Chrome, Edge,
+   Samsung Internet on Android) it opens the real install prompt; elsewhere it shows the 2 steps for that device. */
 var deferredInstall=null;
-window.addEventListener('beforeinstallprompt',function(e){
-  e.preventDefault(); deferredInstall=e;
-  var x=false; try{ x=localStorage.getItem('cpk-inst-x')==='1'; }catch(err){}
-  if(!x) document.getElementById('instbar').hidden=false;
-});
-document.getElementById('installbtn').addEventListener('click',function(){
-  if(!deferredInstall) return;
-  deferredInstall.prompt();
-  deferredInstall.userChoice.then(function(){ deferredInstall=null; document.getElementById('instbar').hidden=true; });
-});
-window.addEventListener('appinstalled',function(){ document.getElementById('instbar').hidden=true; });
-/* iPhone and iPad never fire beforeinstallprompt: installing is Share > Add to Home Screen, so say that. */
 (function(){
-  var ua=navigator.userAgent||'', ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var bar=document.getElementById('instbar'), btn=document.getElementById('installbtn'), how=document.getElementById('insthow');
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var android=/Android/i.test(ua);
   var installed=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
   var x=false; try{ x=localStorage.getItem('cpk-inst-x')==='1'; }catch(err){}
-  if(!ios||installed||x) return;
-  var bar=document.getElementById('instbar');
-  bar.querySelector('span').innerHTML='Install on iPhone: tap <b class="ios-share" aria-label="Share">'+SHARE_ICO+'</b> Share (it may be under <b>⋯</b>), then <b>Add to Home Screen</b>';
-  document.getElementById('installbtn').hidden=true;
-  bar.hidden=false;
+  var steps = ios ? 'Tap <b class="ios-share" aria-label="Share">'+SHARE_ICO+'</b> <b>Share</b> (in Safari it may be under <b>\u22EF</b>), then <b>Add to Home Screen</b>.'
+    : android ? 'Tap the <b>\u22EE</b> menu at the top right, then <b>Install app</b> or <b>Add to Home screen</b>.'
+    : 'Open your browser menu and choose <b>Install</b> or <b>Add to Home screen</b> (in Chrome or Edge, look for the install icon in the address bar).';
+  if(!installed&&!x) bar.hidden=false;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredInstall=e; });
+  btn.addEventListener('click',function(){
+    if(deferredInstall){
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function(){ deferredInstall=null; });
+      return;
+    }
+    how.innerHTML=steps; how.hidden=!how.hidden;
+    btn.setAttribute('aria-expanded', String(!how.hidden));
+  });
+  window.addEventListener('appinstalled',function(){ bar.hidden=true; });
+  document.getElementById('instx').addEventListener('click',function(){ bar.hidden=true; try{ localStorage.setItem('cpk-inst-x','1'); }catch(e){} });
 })();
-document.getElementById('instx').addEventListener('click',function(){ document.getElementById('instbar').hidden=true; try{ localStorage.setItem('cpk-inst-x','1'); }catch(e){} });
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
