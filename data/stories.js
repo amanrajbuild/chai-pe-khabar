@@ -101,6 +101,7 @@ var STORIES = [
  {
   "id": "ganga-treaty",
   "say": "India और Bangladesh के बीच Ganga के पानी का 30 साल पुराना treaty 12 December को ख़त्म हो रहा है. यही treaty तय करता था कि Farakka पे Ganga का पानी दोनों देशों में कैसे बँटेगा. Bangladesh इसे renew करना चाहता है, जबकि India इसका review चाहता है, ताकि Bihar और West Bengal की ज़रूरत भी गिनी जाए. बात चल रही है, लेकिन 12 December से पहले कोई नई deal पक्की नहीं है.",
+  "detail": {"h": "Ganga Water Treaty 12 December ko khatam: India aur Bangladesh ke beech nayi deal pakki nahi", "dek": "1996 ka samjhauta tay karta hai ki Farakka pe Ganga ka paani dono desh kaise baantenge. Expiry 12 December ko hai, aur abhi koi nayi deal nahi.", "glance": ["**1996** ka treaty, **30 saal** ke liye", "Expiry: **12 December**", "Nayi deal: **pakki nahi**"], "secs": [["Treaty kya hai", "India aur Bangladesh ke beech 1996 ka Ganga Water Treaty batata hai ki Farakka pe Ganga ka paani dono desh kis formula se baantenge. Ye 30 saal ke liye tha, aur 12 December ko khatam ho raha hai."], ["Dono desh kya chahte hain", "Dhaka treaty ko renew karna chahta hai, jabki Delhi review chahta hai. Jal Shakti ministry ke sources naye 30 saal ke pact ke khilaaf hain, aur chahte hain ki Bihar aur West Bengal ki zaroorat bhi gini jaye."], ["Dono taraf ki baat", "MEA ke spokesperson Randhir Jaiswal ne kaha ki paani \"an important development issue\" hai. Bangladesh ke adviser Zahed Ur Rahman ne kaha ki baat chal rahi hai, par 12 December se pehle deal ki \"no certainty\" hai. Unhone Sheikh Hasina ko, jo abhi India mein exile mein hain, ek \"key factor\" bataya."], ["Aage kya", "Abhi koi nayi deal pakki nahi hai. Treaty khatam hone ke baad dono desh kya karte hain, ye dekhna hoga."]]},
   "card": {
    "style": "qa",
    "qa": [
@@ -162,6 +163,7 @@ var STORIES = [
  {
   "id": "cabinet-northeast",
   "say": "एक source के मुताबिक, Union Cabinet ने Northeast के लिए 30,000 करोड़ रुपये की schemes को 2030-31 तक बढ़ा दिया है. इसमें PM-DevINE 2.0 और कुछ special packages हैं. पहले 20,000 करोड़ मिलेंगे, और बाकी 10,000 करोड़ तीसरे साल, काम की रफ़्तार देख कर. सारा पैसा Centre देगा, और ये आठों Northeast states के लिए है.",
+  "detail": {"h": "Northeast ke liye Rs 30,000 crore: DoNER ki schemes 2030-31 tak chalengi", "dek": "IANS ki report ke mutabiq Union Cabinet ne 9 December ko Northeast ke aath states ke liye DoNER ministry ki schemes ko 2030-31 tak badhane ki manzoori di.", "glance": ["Kul **Rs 30,000 crore**, 2030-31 tak", "Pehle **Rs 20,000 crore**, baaki **Rs 10,000 crore** teesre saal", "Saara paisa **Centre** dega"], "secs": [["Faisla kya hai", "IANS ki report ke mutabiq Union Cabinet ne 9 December ko DoNER (Ministry of Development of North Eastern Region) ki schemes ko 2030-31 tak chalate rehne ki manzoori di. Ye aath Northeast states ke liye hai."], ["Paisa kaise milega", "Kul raashi Rs 30,000 crore hai. Pehle Rs 20,000 crore milenge, jisme Rs 10,000 crore pehle se chal rahe kaam ke hain. Baaki Rs 10,000 crore teesre saal, kaam ki raftaar dekh kar diye jaayenge."], ["Kaunsi schemes", "Isme PM-DevINE 2.0, SoNEC aur Special Development Packages shamil hain, aur saara paisa Centre dega."], ["Aage kya", "Ye khabar abhi ek hi report pe based hai. Opposition ki taraf se koi response abhi nahi aaya."]]},
   "cat": "india",
   "day": "9 Dec",
   "h": "Northeast ke liye Rs 30,000 crore: Cabinet ne schemes 2031 tak badhaayi",
@@ -192,6 +194,7 @@ var STORIES = [
  {
   "id": "heritage-ppp",
   "say": "एक source के मुताबिक, Cabinet ने heritage monuments के लिए एक नई policy को हाँ कहा है, जिसमें private companies भी जुड़ेंगी. अभी 144 monuments पे ticket लगता है, जो धीरे-धीरे 500 तक जाएगा. Target है तीन साल में करीब 10,000 करोड़ का private investment और करीब 80,000 jobs. Company 15 साल तक ticket और दूसरी कमाई से अपना पैसा वापस निकालेगी.",
+  "detail": {"h": "Heritage PPP policy: monuments pe private companies, ticket wale monuments 144 se 500 tak", "dek": "Northlines ki report ke mutabiq Cabinet ne heritage PPP policy ko manzoori di. Monuments sarkar ke rahenge, par private companies ticket aur commercial kamaai se apna nivesh wapas le sakengi.", "glance": ["Ticket wale monuments: **144** se **500**", "Private company ka contract **15 saal**", "Target: **Rs 10,000 crore** nivesh, **80,000** jobs, teen saal mein"], "secs": [["Policy kya hai", "Northlines ki report ke mutabiq Cabinet ne heritage PPP (public-private partnership) policy ko haan kar di. Monuments ki malkiyat sarkar ke paas rahegi, aur private company 15 saal tak ticket aur commercial kamaai se apna paisa wapas nikalegi."], ["Kitna bada plan", "Abhi sirf 144 monuments pe ticket lagta hai; ye number 500 tak jaane wala hai. Target hai teen saal mein Rs 10,000 crore ka private investment aur 80,000 jobs. ASI mein ek naya Heritage Investment Cell bhi banega."], ["Ek misaal se samjho", "Jaise railway station sarkar ka rehta hai par stall private wale chalate hain, waise hi monuments sarkari rahenge aur kuch kaam private companies sambhaalengi."], ["Aage kya", "Kaunse monuments pehle aayenge aur ye kab se lagu hoga, ye report mein nahi tha. Ye khabar abhi ek hi report pe based hai."]]},
   "cat": "india",
   "day": "9 Dec",
   "h": "Monuments mein private company? 144 se 500 jagah ticket ka plan",
@@ -227,6 +230,7 @@ var STORIES = [
  {
   "id": "houthi-riyadh",
   "say": "Saudi Arabia की राजधानी Riyadh में Houthi हमले से मशहूर Kingdom Tower को नुकसान पहुँचा, और 13 लोग घायल हुए. इनमें 7 Saudi और 6 विदेशी हैं. Saudi का कहना है कि उनके air defence ने दो missiles गिरा दीं. Houthis ने पहले ही tower ख़ाली करने की warning दी थी. एक हफ़्ते में ये दूसरा tower है जिस पे हमला हुआ. कितना नुकसान हुआ, ये अभी साफ़ नहीं है.",
+  "detail": {"h": "Riyadh ka Kingdom Tower Houthi hamle mein damage, 13 log ghayal", "dek": "302 metre ooncha Kingdom Tower hamle mein kshatigrast hua. Ghayalon mein 7 Saudi aur 6 videshi hain. Ek hafte mein ye doosra tower hai jis pe hamla hua.", "glance": ["**302 metre** ooncha Kingdom Tower", "**13** ghayal: 7 Saudi, 6 videshi", "Saudi daawa: **2** ballistic missiles giraayi"], "secs": [["Kya hua", "Riyadh ka 302 metre ooncha Kingdom Tower Houthi hamle mein damage ho gaya. 13 log ghayal hue, jinme 7 Saudi aur 6 videshi naagrik hain."], ["Saudi ka paksh", "Saudi-led coalition ka kehna hai ki unke air defence ne Riyadh ki taraf aayi do ballistic missiles giraayi, phir bhi tower ko \"material damage\" hua. Houthis ne pehle hi tower khaali karne ki warning di thi."], ["Ek hafte mein doosra hamla", "Sunday ko Faisaliah Tower pe drone hamla hua tha. Kingdom Tower mein IMF ka regional office bhi hai. Prince Alwaleed bin Talal ka kehna hai ki repair turant shuru hoga."], ["Aage kya", "Kitna nuksaan hua, ye abhi saaf nahi hai."]]},
   "card": {
    "style": "cinema",
    "place": "RIYADH · KINGDOM TOWER",
@@ -341,6 +345,7 @@ var STORIES = [
  {
   "id": "pak-afg",
   "say": "एक ही source के मुताबिक, Afghanistan ने दावा किया है कि उसके हमलों में Pakistan के Balochistan में 24 personnel घायल हुए. Pakistan ने इस दावे को नकार दिया है. इसकी पूरी detail या कोई independent confirmation अभी नहीं है, इसलिए इसे दावा ही समझिए.",
+  "detail": {"h": "Balochistan hamla: Afghanistan ka daawa, Pakistan ka inkaar", "dek": "Afghanistan kehta hai uske hamlon mein Pakistan ke Balochistan mein 24 personnel ghayal hue. Pakistan ne ye daawa nakaar diya. Kisi independent confirmation ka zikr nahi hai.", "glance": ["Afghanistan ka daawa: **24** personnel ghayal", "Pakistan: daawa **galat**", "Independent confirmation: **nahi**"], "secs": [["Afghanistan ka daawa", "Afghanistan ka kehna hai ki uske hamlon mein Pakistan ke Balochistan province mein 24 personnel ghayal hue."], ["Pakistan ka jawab", "Pakistan ne ye daawa seedha nakaar diya hai."], ["Kya pata nahi", "Abhi do alag kahaniyan hain. Jagah aur poori detail saamne nahi aayi, aur kisi independent confirmation ka zikr nahi hai. Ye khabar ek hi report (Reuters ke hawale se) pe based hai."], ["Aage kya", "Jab tak kisi teesre source se pushti nahi hoti, dono daawe sirf daawe hain."]]},
   "cat": "duniya",
   "update": true,
   "day": "8-9 Dec",
@@ -451,6 +456,7 @@ var STORIES = [
  {
   "id": "india-us-trade",
   "say": "India और America की trade deal पे एक source के मुताबिक, US Secretary of State Marco Rubio ने कहा है कि deal very close है, यानी बहुत क़रीब. लेकिन अभी इसका announcement तय नहीं है. PM Modi 14 December को G20 summit के लिए America जाने वाले हैं. Deal अभी sign नहीं हुई है, और final शर्तें अभी बाकी हैं.",
+  "detail": {"h": "India-US trade deal: Rubio ne kaha \"very close\", par announcement ki date tay nahi", "dek": "US Secretary of State Marco Rubio ne 9 December ko kaha ki India ke saath trade deal bahut kareeb hai, par abhi announcement tay nahi hua.", "glance": ["Rubio: deal **\"very close\"**", "Bachi rukaawatein **\"not insurmountable\"**", "PM Modi **14 December** ko G20 ke liye US"], "secs": [["Kya kaha gaya", "US Secretary of State Marco Rubio ne 9 December ko kaha ki India ke saath trade deal \"very close\" hai, aur bachi rukaawatein \"not insurmountable\" hain. Lekin announcement ki date abhi tay nahi hai."], ["Pehle kya hua", "Pichhli baar Foreign Secretary Vikram Misri ne bhi kaha tha ki baat \"final stage\" mein hai."], ["Deal mein kya ho sakta hai", "Ek USTR report mein tariff ko 17% pe cap karne ki baat aayi hai. Deal ki poori sharten abhi saamne nahi aayi hain."], ["Aage kya", "PM Modi 14 December ko G20 ke liye US pahunchne wale hain. Deal abhi sign nahi hui hai. Ye khabar ek hi report (The Hindu ke hawale se) pe based hai."]]},
   "card": {
    "style": "quote",
    "quote": "We have made significant progress. I think we are very close and it's possible.",
@@ -490,6 +496,7 @@ var STORIES = [
  {
   "id": "tesla-spacex",
   "say": "एक source के मुताबिक, Tesla और SpaceX के merger की बात टूट गई है. दोनों companies की price, यानी valuation, पे सहमति नहीं बनी. इस ख़बर के बाद उस दिन Tesla का share करीब 9 percent नीचे खुलने के आसार थे. Elon Musk की तरफ़ से अभी कोई सीधा जवाब नहीं आया है.",
+  "detail": {"h": "Tesla aur SpaceX ke merger ki baat tooti: valuation pe sahmati nahi bani", "dek": "TechCrunch ki report ke mutabiq dono companies ki committees company ki keemat pe agree nahi ho payi. Tesla ki Special Committee ab bhang kar di gayi hai.", "glance": ["Wajah: **valuation** pe sahmati nahi", "Tesla ki Special Committee: **dissolved**", "Tesla share lagbhag **9%** neeche khulne ke aasaar"], "secs": [["Kya hua", "TechCrunch ki report ke mutabiq Tesla aur SpaceX ke merger ki baat tooti. Dono companies ke CEO Elon Musk hain, phir bhi dono ki committees valuation, yaani company ki keemat, pe agree nahi ho payi."], ["Committee ka kya hua", "Tesla ki Special Committee ab \"has been dissolved\", yaani use bhang kar diya gaya hai."], ["Market ka reaction", "Us din Tesla ka share lagbhag 9% neeche khulne ke aasaar the, jabki SpaceX halka upar tha."], ["Aage kya", "Musk ya SpaceX ki taraf se seedha jawab abhi nahi aaya hai. Ye khabar ek hi report pe based hai."]]},
   "cat": "paisa",
   "day": "7 Dec",
   "h": "Tesla aur SpaceX ka merger tooti, wajah: daam pe sahmati nahi",
@@ -581,6 +588,7 @@ var STORIES = [
  {
   "id": "tiktok-australia",
   "say": "Australia में 16 साल से छोटे बच्चों के लिए social media ban है. उसी के तहत पहला fine TikTok पे लगा है, 3 लाख 64 हज़ार Australian dollar का. ये fine इसलिए है क्योंकि TikTok ने कथित तौर पे माँगे गए documents नहीं दिए. TikTok का कहना है कि वो regulator के साथ काम कर रहा है.",
+  "detail": {"h": "Australia ke under-16 social media kanoon mein pehla fine TikTok pe: A$364,000", "dek": "Fine ban todne ke liye nahi, balki regulator ko documents na dene ke liye laga hai. Ye is kanoon ke tahat pehla fine hai, aur maximum raashi hai.", "glance": ["Fine: **A$364,000**, jo maximum hai", "Wajah: **documents na dena**, ban todna nahi", "**16 saal** se kam: social media band"], "secs": [["Kanoon kya hai", "Australia mein 16 saal se chhote bachche social media nahi chala sakte. Ab is kanoon ke tahat pehla fine laga hai, TikTok pe: A$364,000, jo maximum raashi hai."], ["Fine kis baat ka", "Ye fine ban todne ka nahi, balki documents na dene ka hai. eSafety Commissioner jaanch rahe hain ki Meta, Snapchat, TikTok aur YouTube chhote users ko rokne ke liye theek kadam utha rahe hain ya nahi."], ["TikTok ka paksh", "TikTok ka kehna hai ki woh regulator ke saath kaam kar raha hai."], ["Aage kya", "Fine nahi bhara gaya to legal action ho sakta hai."]]},
   "card": {
    "style": "quote",
    "quote": "This is the first time our laws have been used to hold big tech to account for failing to act.",
@@ -724,6 +732,7 @@ var STORIES = [
  {
   "id": "sa-test-women",
   "say": "Women's Test में India की bowlers ने कमाल किया! पहले दिन South Africa 276 पे all out हो गई. Sayali Satghare ने 4 wickets लिए, Sneh Rana ने 3, और Deepti Sharma ने 2. South Africa के लिए Marizanne Kapp ने 60 runs बनाए. Day 2 आज दोपहर करीब 1:30 बजे शुरू होगा, और result अभी pending है.",
+  "detail": {"h": "Women's Test, Day 1: Sayali Satghare ke 4 wicket, South Africa 276 pe all out", "dek": "Gqeberha mein akele Test ke pehle din South Africa Women 98.5 over mein 276 pe simat gayi. India ki taraf se Sayali Satghare sabse kaamyaab rahi.", "glance": ["South Africa: **276** all out, **98.5** over", "Sayali Satghare: **4/52**", "Day 2 aaj **1:30 PM IST** ke aas-paas"], "secs": [["Pehla din", "Gqeberha mein India aur South Africa Women ke beech akele Test ke pehle din South Africa 276 pe all out ho gayi. Unki innings 98.5 over chali."], ["India ki bowling", "Sayali Satghare ne 52 run dekar 4 wicket liye. Sneh Rana ne 3/75 aur Deepti Sharma ne 2/46 ka yogdaan diya. Jintimani Kalita ko apna pehla Test wicket mila."], ["South Africa ki batting", "Marizanne Kapp ne 60, Sune Luus ne 51 aur Alexandra Candler ne 41 run banaye."], ["Aage kya", "India ki batting ka score abhi nahi aaya hai. Day 2 aaj dopahar lagbhag 1:30 IST pe shuru hoga."]]},
   "cat": "khel",
   "update": true,
   "day": "9-10 Dec",
@@ -758,6 +767,7 @@ var STORIES = [
  {
   "id": "bwf-finals",
   "say": "Badminton से अच्छी ख़बर! BWF World Tour Finals में Lakshya Sen ने World Number 1 Kunlavut को 21-10, 21-12 से हरा दिया, सिर्फ़ 35 minute में. लेकिन PV Sindhu Chen Yu Fei से हार गईं. आज Lakshya का match Denmark के Anders Antonsen से है, और Sindhu का Japan की Akane Yamaguchi से.",
+  "detail": {"h": "BWF World Tour Finals: Lakshya Sen ne World No. 1 ko haraya, Sindhu haari", "dek": "Lakshya Sen ne Kunlavut Vitidsarn ko 35 minute mein 21-10, 21-12 se haraya. PV Sindhu Chen Yu Fei se 19-21, 18-21 se haar gayi.", "glance": ["Lakshya: **21-10, 21-12**, **35 minute** mein", "2023 ke baad Kunlavut pe **pehli** jeet (IANS)", "Sindhu: **19-21, 18-21** se haar"], "secs": [["Lakshya ki jeet", "Lakshya Sen ne World No. 1 Kunlavut Vitidsarn ko 21-10, 21-12 se haraya, sirf 35 minute mein. IANS ki report ke mutabiq 2023 ke baad Kunlavut pe ye unki pehli jeet hai."], ["Sindhu ki haar", "PV Sindhu ka din achha nahi raha: Chen Yu Fei ne unhe 19-21, 18-21 se haraya."], ["Format kya hai", "Har group ke top 2 khiladi semifinal mein jaate hain, isliye dono ke liye abhi raasta khula hai."], ["Aage kya", "Aaj Lakshya ka mukabla Denmark ke Anders Antonsen se hai, aur Sindhu ka Japan ki Akane Yamaguchi se. Event 13 December tak Hangzhou mein chalega."]]},
   "card": {
    "style": "deck",
    "vs": [

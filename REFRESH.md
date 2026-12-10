@@ -124,9 +124,9 @@ The Listen button plays an AI voice (Kokoro, Hindi) made on Aman's PC after each
 - Tone follows the news: calm and plain for deaths and accidents, friendly for politics, clear for money, bright for good sports news. Use "!" only where it fits.
 - Address the listener politely (आप). Never तू or तेरा.
 
-## Detail page (`detail`), top 5 only
+## Detail page (`detail`), every story
 
-The 5 `DIGEST` stories also get `detail`: the calmer, fuller version that opens from the card's "Poori khabar padho" pill (link `?s=<id>`). The card stays short and Gen Z; the detail page is for readers who want the whole thing.
+Every story gets `detail` (Aman, 10 Dec 2026: all articles, not just the top 5): the calmer, fuller version that opens from the card's "Poori khabar padho" pill (link `?s=<id>`). The card stays short and Gen Z; the detail page is for readers who want the whole thing.
 
 - Shape: `{h, dek, glance:[3 lines], secs:[[heading, text], ...]}`. `h` is a plain, serious headline (no jokes). `dek` is 1 to 2 sentences. `glance` = 3 key facts with `**bold**` numbers. `secs` = 4 to 5 sections, e.g. "Kya hua", "Kyun", "Dono taraf ki baat" (both sides, for politics), "India pe asar" where it applies, and always "Aage kya" last.
 - Only facts from the story's sources; more context is welcome if a source says it, nothing guessed. Same hedges: claims stay claims, pending stays pending, single source says so.
