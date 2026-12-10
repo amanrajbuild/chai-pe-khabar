@@ -101,9 +101,11 @@ def spice(text, tone):
 
 
 def script_for(story, use_ollama=None, model='qwen2.5:7b', add_spice=True):
-    """Returns (text, tone, source)."""
+    """Returns (text, tone, source). Digits become spoken Hindi words (numbers.speakable)."""
     tone = tone_for(story)
-    sp = spice if add_spice else (lambda t, _tone: t.strip())
+    from numbers_hi import speakable
+    base = spice if add_spice else (lambda t, _tone: t.strip())
+    sp = lambda t, _tone: speakable(base(t, _tone))
     if story.get('say'):
         return sp(story['say'], tone), tone, 'story'
     if use_ollama is None:
