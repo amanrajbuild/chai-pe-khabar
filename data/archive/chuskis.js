@@ -1,0 +1,1 @@
+window.CHUSKIS = [{"d":"2026-12-11","name":"Schrödinger's Cat","kind":"science","one":"Jab tak dibba nahi khula, billi zinda bhi hai aur nahi bhi: ek ajeeb sawaal jo physics ka mazaak udaane ke liye bana tha."},{"d":"2026-12-10","name":"Imposter Syndrome","kind":"mind","one":"Jab mehnat se kuch mila ho, par andar se lage ki \"main iske laayak nahi hoon.\""}];

@@ -75,19 +75,55 @@ a{color:inherit}
 .next span{font:700 22px/1 Caveat,cursive;color:#B26A00}
 :root[data-theme="dark"] .next span{color:var(--accent)}
 .empty{margin-top:24px;color:var(--ink-2)}
+.tr{display:flex;gap:8px;align-items:center}
+.menu{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--on-accent);background:transparent;color:var(--on-accent);display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.menu svg{width:18px;height:18px}
+.kindtag{display:inline-block;font:700 12px/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--accent);color:#1A1738;border:0;cursor:pointer}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pn a,.pn div{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:18px;text-decoration:none;min-height:86px}
+.pn .prev{border:1.5px solid var(--line);background:color-mix(in srgb,var(--card) 6%,transparent)}
+.pn .nxt{border:1.5px dashed var(--line);text-align:right;align-items:flex-end}
+.pn a.nxt{border-style:solid}
+.pn small{font-size:12.5px;color:var(--ink-2)}
+.pn b{font:700 17px/1.2 var(--font-display)}
+.pn i{font:700 20px/1 Caveat,cursive;font-style:normal;color:#B26A00}
+:root[data-theme="dark"] .pn i{color:var(--accent)}
+.pn .solo{grid-column:1/-1}
+.scrim{position:fixed;inset:0;background:rgba(16,14,38,.45);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(88vw,380px);background:var(--bg);z-index:21;box-shadow:-12px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);animation:din .22s ease-out}
+@keyframes din{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh b{font:800 22px/1.1 var(--font-display)}
+.dx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.chips button{font:600 13px/1 var(--font-body);padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#1A1738;font-weight:700}
+.list{list-style:none;margin:6px 0 0;padding:0;overflow:auto;flex:1}
+.list li{border-top:1px solid var(--line)}
+.list a,.list .lock{display:flex;gap:12px;align-items:center;padding:12px 2px;text-decoration:none}
+.list img,.list .dot{width:48px;height:48px;border-radius:12px;flex:none;object-fit:cover;border:1px solid var(--line);background:#2E2A6E}
+.list .t{display:flex;flex-direction:column;min-width:0}
+.list .t b{font:700 16px/1.25 var(--font-display)}
+.list .t small{font-size:12.5px;color:var(--ink-2)}
+.list li.cur a{background:color-mix(in srgb,var(--accent) 18%,transparent);border-radius:12px;padding-inline:8px}
+.list .lock{opacity:.7}
+.list .lock .dot{display:grid;place-items:center;font-size:20px;background:transparent;border-style:dashed}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:9}
 </style>
 </head>
 <body>
 <header class="mast"><div class="wrap">
-  <div class="top"><a class="back" href="./" id="back">&larr; Back to the news</a><button type="button" class="share" id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4M6 12v7h12v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></div>
+  <div class="top"><a class="back" href="./" id="back">&larr; Back to the news</a><div class="tr"><button type="button" class="share" id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4M6 12v7h12v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button><button type="button" class="menu" id="menu" aria-label="All chuskis" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
   <h1>Chai Ke Baad</h1>
   <p class="tl">Gyaan Ki Chuski</p>
   <p class="date" id="date"></p>
 </div></header>
 <main class="wrap" id="main"></main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Saari chuskiyan"><div class="dh"><b>Saari chuskiyan</b><button type="button" class="dx" id="dx" aria-label="Close">&times;</button></div><div class="chips" id="chips"></div><ol class="list" id="list"></ol></aside>
 <script src="data/stories.js"></script>
 <script src="data/concept-images.js"></script>
+<script src="data/archive/chuskis.js"></script>
 <script>
 (function(){
 var KINDS={mind:'Mind',science:'Science',philosophy:'Philosophy',spiritual:'Spiritual',money:'Money',society:'Society'};
@@ -118,20 +154,57 @@ function render(c,iso){
   var art=pic?'<div class="art pic"><img src="'+pic+'" alt="Illustration: '+c.name+'" width="720" height="720"></div>'
     :'<div class="art" aria-hidden="true"><svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMax slice"><rect width="320" height="140" fill="#2E2A6E"/>'+ART[k]+'</svg></div>';
   main.innerHTML=
-    '<ul class="kinds" aria-label="Topic type">'+Object.keys(KINDS).map(function(x){ return '<li'+(x===k?' class="on"':'')+'>'+KINDS[x]+'</li>'; }).join('')+'</ul>'+
     '<article class="card">'+art+
-    '<div class="body"><h2>'+c.name+'</h2>'+(c.one?'<p class="one">'+hl(c.one)+'</p>':'')+'<div class="meta">'+KINDS[k]+' · '+mins+' min ki chuski</div>'+
+    '<div class="body"><h2>'+c.name+'</h2>'+(c.one?'<p class="one">'+hl(c.one)+'</p>':'')+'<div class="meta"><button type="button" class="kindtag" data-kind="'+k+'">'+KINDS[k]+'</button> &nbsp;'+mins+' min ki chuski</div>'+
     (c.story&&c.story.length?'<div class="blk story"><h3>Ek chhoti kahaani</h3>'+paras(c.story)+'</div>':'')+
     (c.gist&&c.gist.length?'<div class="blk"><h3>Seedhi baat</h3>'+paras(c.gist)+'</div>':'')+
     (c.fact?'<div class="blk fact"><b>'+c.fact.big+'</b><p>'+hl(c.fact.t)+'</p></div>':'')+
     (c.chat&&c.chat.length?'<div class="blk"><h3>Baaton baaton mein</h3><div class="chat">'+c.chat.map(function(x,i){ return '<div class="b'+(i%2?' you':'')+'"><i>'+x[0]+'</i>'+hl(x[1])+'</div>'; }).join('')+'</div></div>':'')+
     (c.src&&c.src.length?'<p class="src">Source: '+c.src.map(function(x){ return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>'; }).join(', ')+'</p>':'')+
     '</div></article>'+
-    (c.next&&c.next.name&&iso===LATEST?'<div class="next"><div class="nx">'+(npic?'<img class="thumb" src="'+npic+'" alt="" width="56" height="56" loading="lazy">':'')+'<div><small>Kal ki chuski</small><b>'+c.next.name+'</b></div></div><span>'+(KINDS[c.next.kind]||'')+'</span></div>':'');
+    prevNext(c,iso);
   document.getElementById('share').hidden=false;
 }
 
 var LATEST=(typeof EDITION!=='undefined'&&EDITION.date)||'';
+var ALL=(window.CHUSKIS||[]).slice();               // newest first
+var IMGS=window.CONCEPT_IMAGES||{};
+function short(iso){ var p=iso.split('-'); return (+p[2])+' '+MON[+p[1]-1]; }
+
+/* bottom: previous chuski (link) and next one (link if it is out, else a teaser for tomorrow) */
+function prevNext(c,iso){
+  var i=-1; ALL.forEach(function(x,j){ if(x.d===iso) i=j; });
+  var older=i>-1?ALL[i+1]:null, newer=i>0?ALL[i-1]:null;
+  var prev=older?'<a class="prev" href="?d='+older.d+'"><small>&larr; Pichhli chuski · '+short(older.d)+'</small><b>'+older.name+'</b></a>':'';
+  var next='';
+  if(newer) next='<a class="nxt" href="'+(newer.d===LATEST?'chai-ke-baad.html':'?d='+newer.d)+'"><small>Agli chuski · '+short(newer.d)+' &rarr;</small><b>'+newer.name+'</b></a>';
+  else if(c.next&&c.next.name) next='<div class="nxt"><small>&#128274; Kal subah aayegi</small><b>'+c.next.name+'</b><i>'+(KINDS[c.next.kind]||'')+'</i></div>';
+  var html=prev+next;
+  return html?'<nav class="pn" aria-label="Aur chuskiyan">'+html.replace(/class="(prev|nxt)"/,(prev&&next)?'class="$1"':'class="$1 solo"')+'</nav>':'';
+}
+
+/* menu: every chuski so far, filter by kind, tomorrow's one locked at the top */
+var drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim'), FILTER='';
+function drawList(){
+  var kinds=[]; ALL.forEach(function(x){ if(kinds.indexOf(x.kind)<0&&KINDS[x.kind]) kinds.push(x.kind); });
+  document.getElementById('chips').innerHTML='<button type="button" data-f=""'+(FILTER?'':' class="on"')+'>Sab ('+ALL.length+')</button>'+
+    kinds.map(function(k){ var n=ALL.filter(function(x){return x.kind===k;}).length; return '<button type="button" data-f="'+k+'"'+(FILTER===k?' class="on"':'')+'>'+KINDS[k]+' ('+n+')</button>'; }).join('');
+  var up=(typeof CONCEPT!=='undefined'&&CONCEPT&&CONCEPT.next&&CONCEPT.next.name&&(!FILTER||CONCEPT.next.kind===FILTER))?
+    '<li><div class="lock"><span class="dot">&#128274;</span><span class="t"><b>'+CONCEPT.next.name+'</b><small>Kal subah · '+(KINDS[CONCEPT.next.kind]||'')+'</small></span></div></li>':'';
+  document.getElementById('list').innerHTML=up+ALL.filter(function(x){ return !FILTER||x.kind===FILTER; }).map(function(x){
+    var pic=IMGS[x.name];
+    return '<li'+(x.d===ISO?' class="cur"':'')+'><a href="'+(x.d===LATEST?'chai-ke-baad.html':'?d='+x.d)+'">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'<span class="dot"></span>')+
+      '<span class="t"><b>'+x.name+'</b><small>'+(KINDS[x.kind]||'')+' · '+short(x.d)+(x.d===ISO?' · abhi padh rahe':'')+'</small></span></a></li>';
+  }).join('');
+}
+function openMenu(f){ if(typeof f==='string') FILTER=f; drawList(); drawer.hidden=scrim.hidden=false; document.getElementById('menu').setAttribute('aria-expanded','true'); document.getElementById('dx').focus(); }
+function closeMenu(){ drawer.hidden=scrim.hidden=true; document.getElementById('menu').setAttribute('aria-expanded','false'); }
+document.getElementById('menu').addEventListener('click',function(){ openMenu(); });
+document.getElementById('dx').addEventListener('click',closeMenu);
+scrim.addEventListener('click',closeMenu);
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!drawer.hidden) closeMenu(); });
+document.getElementById('chips').addEventListener('click',function(e){ var b=e.target.closest('[data-f]'); if(b){ FILTER=b.dataset.f; drawList(); } });
+main.addEventListener('click',function(e){ var t=e.target.closest('.kindtag'); if(t) openMenu(t.dataset.kind); });
 var want=(new URLSearchParams(location.search).get('d')||'').trim();
 if(!/^\d{4}-\d{2}-\d{2}$/.test(want)) want='';
 if(!want||want===LATEST){ render(typeof CONCEPT!=='undefined'?CONCEPT:null, LATEST); }

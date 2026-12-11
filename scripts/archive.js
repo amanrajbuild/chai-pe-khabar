@@ -35,11 +35,13 @@ fs.writeFileSync(path.join(dir, 'index.js'), 'var ARCHIVE_DATES = ' + JSON.strin
 // Search index for every saved edition (loaded by the page only when someone searches).
 const plain = (x) => String(x || '').replace(/\*\*/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const index = [];
+const chuskis = [];
 dates.slice().reverse().forEach((d) => {
   const c = {}; c.window = c; vm.createContext(c);
   vm.runInContext(fs.readFileSync(path.join(dir, d + '.js'), 'utf8'), c);
   const ed = c.EDITIONS && c.EDITIONS[d];
   if (!ed) return;
+  if (ed.CONCEPT && ed.CONCEPT.name) chuskis.push({ d, name: ed.CONCEPT.name, kind: ed.CONCEPT.kind || '', one: plain(ed.CONCEPT.one) });
   ed.STORIES.forEach((st) => {
     const body = plain([st.gist || ''].concat((st.parts || []).filter((p) => typeof p === 'string')).join(' '));
     const terms = (st.jargon || []).map((j) => j[0]).join(' ');
@@ -47,4 +49,6 @@ dates.slice().reverse().forEach((d) => {
   });
 });
 fs.writeFileSync(path.join(dir, 'search.js'), 'window.SEARCH_INDEX = ' + JSON.stringify(index) + ';\n');
+// Every Gyaan Ki Chuski so far, newest first (the menu and previous/next on chai-ke-baad.html).
+fs.writeFileSync(path.join(dir, 'chuskis.js'), 'window.CHUSKIS = ' + JSON.stringify(chuskis) + ';\n');
 console.log('archived ' + EDITION.date + ' (' + STORIES.length + ' stories); dates: ' + dates.join(', ') + '; search index: ' + index.length + ' stories');
