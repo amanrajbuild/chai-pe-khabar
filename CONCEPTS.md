@@ -35,7 +35,7 @@ For Spiritual topics: describe what each tradition itself says, side by side whe
 | # | Concept | Kind | Trend | Why people will relate (the hook) | Used on |
 |---|---|---|---|---|---|
 | 1 | Imposter Syndrome | Mind | | Promotion mila, par lagta hai "galti se mila hai" | 2026-12-10 |
-| 2 | Schrödinger's Cat | Science | | Billi zinda bhi aur nahi bhi, jab tak dibba na khulo | |
+| 2 | Schrödinger's Cat | Science | | Billi zinda bhi aur nahi bhi, jab tak dibba na khulo | 2026-12-11 |
 | 3 | Dunning-Kruger Effect | Mind | | Jo kam jaanta hai, wahi sabse zyada confident kyun hota hai | |
 | 4 | Confirmation Bias | Mind | | Hum wahi news padhte hain jo humari baat sahi saabit kare | |
 | 5 | Sunk Cost Fallacy | Money | | Bekaar movie bhi poori dekhte hain kyunki ticket le liya | |
