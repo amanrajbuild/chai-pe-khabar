@@ -1,0 +1,32 @@
+// Chai Ke Baad pictures, one per topic in CONCEPTS.md, keyed by the concept name.
+// Made with ChatGPT image generation (original illustrations, no real people). Add a line when a new picture is ready.
+window.CONCEPT_IMAGES = {
+ "Imposter Syndrome": "images/concepts/01-imposter-syndrome.webp",
+ "Schrödinger's Cat": "images/concepts/02-schrodingers-cat.webp",
+ "Dunning-Kruger Effect": "images/concepts/03-dunning-kruger-effect.webp",
+ "Confirmation Bias": "images/concepts/04-confirmation-bias.webp",
+ "Sunk Cost Fallacy": "images/concepts/05-sunk-cost-fallacy.webp",
+ "Compound Interest": "images/concepts/06-compound-interest.webp",
+ "Ship of Theseus": "images/concepts/07-ship-of-theseus.webp",
+ "Karma": "images/concepts/08-karma.webp",
+ "Bystander Effect": "images/concepts/09-bystander-effect.webp",
+ "FOMO": "images/concepts/10-fomo.webp",
+ "Butterfly Effect": "images/concepts/11-butterfly-effect.webp",
+ "Opportunity Cost": "images/concepts/12-opportunity-cost.webp",
+ "Trolley Problem": "images/concepts/13-trolley-problem.webp",
+ "Cobra Effect": "images/concepts/14-cobra-effect.webp",
+ "Spotlight Effect": "images/concepts/15-spotlight-effect.webp",
+ "Placebo Effect": "images/concepts/16-placebo-effect.webp",
+ "Mindfulness": "images/concepts/17-mindfulness.webp",
+ "Inflation": "images/concepts/18-inflation.webp",
+ "Occam's Razor": "images/concepts/19-occams-razor.webp",
+ "Doomscrolling": "images/concepts/20-doomscrolling.webp",
+ "Parkinson's Law": "images/concepts/21-parkinsons-law.webp",
+ "Survivorship Bias": "images/concepts/22-survivorship-bias.webp",
+ "Stoicism": "images/concepts/23-stoicism.webp",
+ "Ahimsa": "images/concepts/24-ahimsa.webp",
+ "Loss Aversion": "images/concepts/25-loss-aversion.webp",
+ "Black Hole": "images/concepts/26-black-hole.webp",
+ "Decision Fatigue": "images/concepts/27-decision-fatigue.webp",
+ "Prisoner's Dilemma": "images/concepts/28-prisoners-dilemma.webp"
+};

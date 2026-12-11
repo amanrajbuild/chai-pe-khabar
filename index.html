@@ -145,6 +145,7 @@ a{color:var(--ink);text-underline-offset:3px}
 .dg li.ckb-li a{background:#FFF6DC;border:1.5px solid var(--accent);color:#1A1738;margin-top:4px}
 .dg li.ckb-li a:hover{border-color:#1A1738}
 .dg .ckb-cup{width:30px;height:30px}
+.dg .ckb-pic{width:52px;height:52px;flex:none;border-radius:12px;object-fit:cover;border:1px solid rgba(26,23,56,.15);background:#F3F2FA}
 .dg .ckb-k{display:block;font:700 18px/1.05 Caveat,cursive;color:#B26A00}
 .dg li.ckb-li .pill{--c:#E09C00;background:rgba(255,180,0,.22);color:#1A1738}
 
@@ -835,6 +836,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 <div class="dpage" id="dpage" role="dialog" aria-modal="true" aria-labelledby="dp-h" hidden></div>
 <script src="data/sources.js"></script>
 <script src="data/stories.js"></script>
+<script src="data/concept-images.js"></script>
 <script src="data/archive/index.js"></script>
 <script>
 (function(){
@@ -1129,7 +1131,9 @@ var CKB_CUP='<svg class="ckb-cup" viewBox="0 0 64 64" aria-hidden="true"><path d
 function renderConcept(C){
   if(!C) return '';
   var kind=CKB_KINDS[C.kind]?C.kind:'mind';
-  return '<li class="ckb-li"><a href="chai-ke-baad.html'+(viewing?'?d='+viewing:'')+'">'+CKB_CUP+'<span class="tx"><span class="ckb-k">Chai Ke Baad</span>'+C.name+'</span><span class="pill">'+CKB_KINDS[kind]+'</span></a></li>';
+  var pic=window.CONCEPT_IMAGES&&CONCEPT_IMAGES[C.name];
+  var icon=pic?'<img class="ckb-pic" src="'+pic+'" alt="" width="52" height="52" loading="lazy">':CKB_CUP;
+  return '<li class="ckb-li"><a href="chai-ke-baad.html'+(viewing?'?d='+viewing:'')+'">'+icon+'<span class="tx"><span class="ckb-k">Chai Ke Baad</span>'+C.name+'</span><span class="pill">'+CKB_KINDS[kind]+'</span></a></li>';
 }
 
 /* ---------- build page ---------- */

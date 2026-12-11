@@ -43,6 +43,10 @@ a{color:inherit}
 .card{background:var(--card);color:var(--cink);border-radius:22px;margin-top:16px;overflow:hidden}
 .art{position:relative;aspect-ratio:16/7;background:#2E2A6E}
 .art svg{position:absolute;inset:0;width:100%;height:100%}
+.art.pic{aspect-ratio:1/1;background:#F3F2FA}
+.art.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.next .thumb{width:56px;height:56px;flex:none;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#F3F2FA}
+.next .nx{display:flex;align-items:center;gap:12px}
 .body{padding:20px 18px 22px}
 .body h2{font:800 clamp(28px,7.5vw,38px)/1.05 var(--font-display);letter-spacing:-.02em;margin:0}
 .one{font-size:18px;line-height:1.4;color:#DAD7F5;margin:8px 0 0}
@@ -83,6 +87,7 @@ a{color:inherit}
 </div></header>
 <main class="wrap" id="main"></main>
 <script src="data/stories.js"></script>
+<script src="data/concept-images.js"></script>
 <script>
 (function(){
 var KINDS={mind:'Mind',science:'Science',philosophy:'Philosophy',spiritual:'Spiritual',money:'Money',society:'Society'};
@@ -109,9 +114,12 @@ function render(c,iso){
   var k=KINDS[c.kind]?c.kind:'mind';
   var mins=Math.max(1,Math.round(JSON.stringify([c.story,c.gist,c.fact,c.chat]).split(/\s+/).length/170));
   document.title=c.name+' · Chai Ke Baad';
+  var IMG=window.CONCEPT_IMAGES||{}, pic=IMG[c.name], npic=c.next&&IMG[c.next.name];
+  var art=pic?'<div class="art pic"><img src="'+pic+'" alt="Illustration: '+c.name+'" width="720" height="720"></div>'
+    :'<div class="art" aria-hidden="true"><svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMax slice"><rect width="320" height="140" fill="#2E2A6E"/>'+ART[k]+'</svg></div>';
   main.innerHTML=
     '<ul class="kinds" aria-label="Topic type">'+Object.keys(KINDS).map(function(x){ return '<li'+(x===k?' class="on"':'')+'>'+KINDS[x]+'</li>'; }).join('')+'</ul>'+
-    '<article class="card"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMax slice"><rect width="320" height="140" fill="#2E2A6E"/>'+ART[k]+'</svg></div>'+
+    '<article class="card">'+art+
     '<div class="body"><h2>'+c.name+'</h2>'+(c.one?'<p class="one">'+hl(c.one)+'</p>':'')+'<div class="meta">'+KINDS[k]+' · '+mins+' min ki chuski</div>'+
     (c.story&&c.story.length?'<div class="blk story"><h3>Ek chhoti kahaani</h3>'+paras(c.story)+'</div>':'')+
     (c.gist&&c.gist.length?'<div class="blk"><h3>Seedhi baat</h3>'+paras(c.gist)+'</div>':'')+
@@ -119,7 +127,7 @@ function render(c,iso){
     (c.chat&&c.chat.length?'<div class="blk"><h3>Baaton baaton mein</h3><div class="chat">'+c.chat.map(function(x,i){ return '<div class="b'+(i%2?' you':'')+'"><i>'+x[0]+'</i>'+hl(x[1])+'</div>'; }).join('')+'</div></div>':'')+
     (c.src&&c.src.length?'<p class="src">Source: '+c.src.map(function(x){ return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>'; }).join(', ')+'</p>':'')+
     '</div></article>'+
-    (c.next&&c.next.name&&iso===LATEST?'<div class="next"><div><small>Kal ki chuski</small><b>'+c.next.name+'</b></div><span>'+(KINDS[c.next.kind]||'')+'</span></div>':'');
+    (c.next&&c.next.name&&iso===LATEST?'<div class="next"><div class="nx">'+(npic?'<img class="thumb" src="'+npic+'" alt="" width="56" height="56" loading="lazy">':'')+'<div><small>Kal ki chuski</small><b>'+c.next.name+'</b></div></div><span>'+(KINDS[c.next.kind]||'')+'</span></div>':'');
   document.getElementById('share').hidden=false;
 }
 
