@@ -297,7 +297,21 @@ class Svara:
         streams = [x[:, 0].reshape(1, -1), x[:, [1, 4]].reshape(1, -1), x[:, [2, 3, 5, 6]].reshape(1, -1)]
         with torch.inference_mode():
             audio = self.snac.decode(streams)
-        return audio.squeeze().float().cpu().numpy()
+        return self._trim(audio.squeeze().float().cpu().numpy())
+
+    def _trim(self, a, keep=0.03):
+        """Cut the quiet the model leaves before and after a line, so lines flow into each other."""
+        import numpy as np
+        if len(a) < self.sr // 10:
+            return a
+        hop = int(self.sr * 0.01)
+        n = len(a) // hop
+        rms = np.sqrt((a[:n * hop].reshape(n, hop) ** 2).mean(axis=1))
+        loud = np.where(rms > max(rms.max() * 0.06, 1e-4))[0]
+        if not len(loud):
+            return a
+        pad = int(self.sr * keep)
+        return a[max(0, loud[0] * hop - pad): min(len(a), (loud[-1] + 1) * hop + pad)]
 
     def synth(self, text, tone, intensity, speed, out, opts=None):
         import numpy as np
@@ -306,7 +320,7 @@ class Svara:
         speaker = o.get('speaker', 'Hindi (Female)')
         temp = 0.6 + 0.3 * max(0.0, min(1.0, intensity))     # a little more life at higher emotion
         sil = lambda sec: np.zeros(int(self.sr * sec), dtype='float32')
-        parts, mood = [sil(0.06)], tone if tone in Kokoro.MOODS else 'explain'
+        parts, mood = [sil(0.03)], tone if tone in Kokoro.MOODS else 'explain'
         sents = [x.strip() for x in re.findall(r'[^.!?।…]+(?:[.!?।…]+|$)', text) if x.strip()]
         for i, sent in enumerate(sents):
             m = Kokoro.TAG.match(sent)
@@ -320,7 +334,8 @@ class Svara:
             pk = float(np.max(np.abs(a))) if len(a) else 0
             parts.append(a * (0.89 * Kokoro.MOODS[mood][3] / pk) if pk > 0 else a)
             if i < len(sents) - 1:
-                parts.append(sil(Kokoro.MOODS[mood][2] * (1.5 if sent.endswith(('?', '…', '...')) else 1.0)))
+                # a breath between lines, not a stop: about half of Kokoro's pause, a bit longer after ? or ...
+                parts.append(sil(Kokoro.MOODS[mood][2] * 0.5 * (1.4 if sent.endswith(('?', '…', '...')) else 1.0)))
         return write_wav(out, np.concatenate(parts), self.sr)
 
 

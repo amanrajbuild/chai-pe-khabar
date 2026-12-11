@@ -42,11 +42,25 @@ def cache_key(engine, text, tone, intensity, speed, opts=None):
 
 
 def to_mp3(wav, mp3, speed):
-    filters = ['apad=pad_dur=0.18']
+    filters = ['apad=pad_dur=0.12']
     if abs(speed - 1.0) > 0.01:
         filters.append('atempo=%.3f' % max(0.5, min(2.0, speed)))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-af', ','.join(filters),
                     '-ac', '1', '-b:a', '64k', mp3], check=True)
+
+
+def join_mp3(parts, dest):
+    """One file per story: the player no longer pauses while it loads the next piece."""
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    if len(parts) == 1:
+        shutil.copyfile(parts[0], dest)
+        return
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error']
+    for p in parts:
+        cmd += ['-i', p]
+    cmd += ['-filter_complex', ''.join(f'[{i}:a]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1',
+            '-ac', '1', '-b:a', '64k', dest]
+    subprocess.run(cmd, check=True)
 
 
 class Engine:

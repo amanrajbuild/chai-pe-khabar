@@ -147,12 +147,11 @@ def main():
             except Exception as e:
                 say(f'  Gemini failed for {s["id"]}, using the local voice: {str(e)[:300]}')
                 total += len(pieces) - 1
+        pieces_mp3 = []
         for i, ch in enumerate(pieces):
             t = time.time()
             mp3, st = eng.synth(ch, tone, tone_int, a.speed, opts=opts)
-            rel = f'audio/{date}/{s["id"]}-{i:02d}.mp3'
-            E.copy_to(mp3, os.path.join(ROOT, rel))
-            files.append(versioned(rel))
+            pieces_mp3.append(mp3)
             done += 1
             if not st.get('cached'):
                 made += 1
@@ -168,6 +167,9 @@ def main():
                 eta = 'working out the time left'
             say(f'  {bar(done, total)} {pct:3d}%  {done}/{total} pieces | story {k}/{len(plan)}: {s["id"]} | {eta}')
             set_title(f'Chai voice {pct}% ({done}/{total}) - {eta}')
+        rel = f'audio/{date}/{s["id"]}.mp3'
+        E.join_mp3(pieces_mp3, os.path.join(ROOT, rel))      # one smooth file per story
+        files.append(versioned(rel))
         manifest['stories'][s['id']] = {'chunks': files, 'tone': tone, 'script': src, 'text': text}
     eng.close()
     os.makedirs(os.path.join(ROOT, 'data', 'audio'), exist_ok=True)
