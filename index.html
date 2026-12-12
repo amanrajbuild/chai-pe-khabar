@@ -141,13 +141,28 @@ a{color:var(--ink);text-underline-offset:3px}
 .dg a:hover{border-color:var(--ink)}
 .dg .no{font:800 24px/1 var(--font-display)}
 .dg .tx{font-weight:600;line-height:1.3}
-/* ---------- Chai Ke Baad (one concept a day, after the news) ---------- */
-.dg li.ckb-li a{background:#FFF6DC;border:1.5px solid var(--accent);color:#1A1738;margin-top:4px}
-.dg li.ckb-li a:hover{border-color:#1A1738}
-.dg .ckb-cup{width:30px;height:30px}
-.dg .ckb-pic{width:52px;height:52px;flex:none;border-radius:12px;object-fit:cover;border:1px solid rgba(26,23,56,.15);background:#F3F2FA}
-.dg .ckb-k{display:block;font:700 18px/1.05 Caveat,cursive;color:#B26A00}
-.dg li.ckb-li .pill{--c:#E09C00;background:rgba(255,180,0,.22);color:#1A1738}
+/* ---------- Chai Ke Baad + Quiz: one row under the top 5 (70 / 30) ---------- */
+.ckq{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:8px;margin-top:12px;align-items:stretch}
+.ckq.solo{grid-template-columns:minmax(0,1fr)}
+.ckq a{text-decoration:none;border-radius:16px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.ckq a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ckb-card{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 10px;background:#FFF6DC;border:1.5px solid var(--accent);color:#1A1738}
+.ckb-card:hover{border-color:#1A1738}
+.ckb-card .ckb-pic{width:56px;height:56px;flex:none;border-radius:12px;object-fit:cover;border:1px solid rgba(26,23,56,.15);background:#F3F2FA}
+.ckb-card .ckb-cup{width:34px;height:34px;flex:none;margin-inline:11px}
+.ckb-card .tx{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.ckb-card .ckb-k{font:700 18px/1.05 Caveat,cursive;color:#B26A00}
+.ckb-card .ckb-n{font:700 15.5px/1.2 var(--font-display);overflow-wrap:anywhere}
+.ckb-card .ckb-s{font-size:12px;color:#4A466E;margin-top:2px}
+.qz-pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px;background:#1A1738;color:#F2F0FF;border:1.5px solid #1A1738;border-radius:999px;text-align:center}
+.qz-pill:hover{box-shadow:0 4px 14px rgba(26,23,56,.28);transform:translateY(-1px)}
+.qz-pill .qz-t{font:800 21px/1 var(--font-display);letter-spacing:-.01em;display:inline-flex;align-items:center;gap:6px}
+.qz-pill .qz-t svg{width:17px;height:17px;flex:none}
+:root[data-theme="dark"] .qz-pill{border-color:var(--accent)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .qz-pill{border-color:var(--accent)} }
+:root[data-size="l"] .ckb-card .ckb-n{font-size:17px}
+:root[data-size="xl"] .ckb-card .ckb-n{font-size:18.5px}
+@media (prefers-reduced-motion: reduce){ .ckq a{transition:none} .qz-pill:hover{transform:none} }
 
 /* tabs */
 .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line);margin-top:22px}
@@ -807,6 +822,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
       <div class="short-row"><b id="shortlab">Short mode</b><button type="button" class="sw-btn" id="shortbtn" role="switch" aria-checked="false" aria-labelledby="shortlab" aria-describedby="shortdesc"><i></i></button><span class="vh" id="shortdesc">Sirf top 5 khabrein dikhao</span></div>
     </div>
     <ol class="dg" id="dg"></ol>
+    <div class="ckq" id="ckq" hidden></div>
   </div>
 </section>
 
@@ -837,6 +853,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 <script src="data/sources.js"></script>
 <script src="data/stories.js"></script>
 <script src="data/concept-images.js"></script>
+<script src="data/quiz.js"></script>
 <script src="data/archive/index.js"></script>
 <script>
 (function(){
@@ -1128,12 +1145,22 @@ function card(s){
 /* ---------- Chai Ke Baad (its own page: chai-ke-baad.html) ---------- */
 var CKB_KINDS={mind:'Mind',science:'Science',philosophy:'Philosophy',spiritual:'Spiritual',money:'Money',society:'Society'};
 var CKB_CUP='<svg class="ckb-cup" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 6c-4 4 4 6 0 10M36 4c-4 4 4 6 0 10" stroke="#E09C00" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 24h36l-4 30a4 4 0 0 1-4 3H22a4 4 0 0 1-4-3z" fill="#C8642A"/><path d="M14 24h36l-1 6H15z" fill="#E08A4A"/><ellipse cx="32" cy="24" rx="18" ry="3" fill="#7A3A14"/></svg>';
+var QZ_ICO='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 8.2l2 2 3.8-4" fill="none" stroke="#FFB400" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function quizFor(iso){ var q=window.QUIZ&&window.QUIZ[iso]; return (q&&q.length)?q:null; }
 function renderConcept(C){
   if(!C) return '';
   var kind=CKB_KINDS[C.kind]?C.kind:'mind';
   var pic=window.CONCEPT_IMAGES&&CONCEPT_IMAGES[C.name];
-  var icon=pic?'<img class="ckb-pic" src="'+pic+'" alt="" width="52" height="52" loading="lazy">':CKB_CUP;
-  return '<li class="ckb-li"><a href="chai-ke-baad.html'+(viewing?'?d='+viewing:'')+'">'+icon+'<span class="tx"><span class="ckb-k">Chai Ke Baad</span>'+C.name+'</span><span class="pill">'+CKB_KINDS[kind]+'</span></a></li>';
+  var icon=pic?'<img class="ckb-pic" src="'+pic+'" alt="" width="56" height="56" loading="lazy">':CKB_CUP;
+  return '<a class="ckb-card" href="chai-ke-baad.html'+(viewing?'?d='+viewing:'')+'">'+icon+'<span class="tx"><span class="ckb-k">Chai Ke Baad</span><span class="ckb-n">'+C.name+'</span><span class="ckb-s">Gyaan Ki Chuski &middot; '+CKB_KINDS[kind]+'</span></span></a>';
+}
+function renderQuiz(iso){
+  var q=quizFor(iso); if(!q) return '';
+  return '<a class="qz-pill" href="quiz.html'+(viewing?'?d='+viewing:'')+'" aria-label="Quiz: aaj ki khabron pe"><span class="qz-t">'+QZ_ICO+'Quiz</span></a>';
+}
+function paintCkq(C,iso){
+  var el=document.getElementById('ckq'), a=renderConcept(C), b=renderQuiz(iso);
+  el.innerHTML=a+b; el.hidden=!(a||b); el.classList.toggle('solo',!(a&&b));
 }
 
 /* ---------- build page ---------- */
@@ -1184,7 +1211,8 @@ function show(data,iso){
   }).join('');
   document.getElementById('dg').innerHTML = D.map(function(d,i){
     return '<li><a href="#s-'+d[0]+'" data-go="'+d[0]+'" data-cat="'+d[1]+'"><span class="no">'+(i+1)+'</span><span class="tx">'+d[2]+'</span><span class="pill">'+CATS[d[1]].name+'</span></a></li>';
-  }).join('') + renderConcept(data.CONCEPT);
+  }).join('');
+  paintCkq(data.CONCEPT, viewing||E.date||LATEST_DATE);
   document.getElementById('tabrow').innerHTML = '<button type="button" class="tab" data-k="sab"><span>All</span><small>'+S.length+'</small></button>' + ORDER.map(function(k){
     var n=S.filter(function(s){return s.cat===k;}).length;
     return '<button type="button" class="tab" data-k="'+k+'" data-cat="'+k+'"><span class="dot"></span><span>'+CATS[k].name+'</span><small>'+n+'</small></button>';

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<title>Quiz · Chai Pe Khabar</title>
+<meta name="description" content="Quiz: aaj ki top 5 khabron pe chhote sawaal, har jawab ke baad seedhi Hinglish explanation. Chai Pe Khabar.">
+<meta name="theme-color" content="#FFB400">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<script>try{var t=localStorage.getItem('cpk-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@700&display=swap">
+<style>
+:root{
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F3F2FA; --ink:#1A1738; --ink-2:#4A466E; --line:#D8D5EB;
+  --accent:#FFB400; --on-accent:#1A1738;
+  --card:#1A1738; --soft:#36317A; --cink:#F2F0FF; --c2:#C9C5EE;
+  --good:#3DDBA6; --bad:#FF8A7A;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#100E26; --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A; --card:#1F1B4D; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#100E26; --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A; --card:#1F1B4D; color-scheme:dark; }
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body);padding-bottom:56px}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mast{background:var(--accent);color:var(--on-accent);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px}
+.back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;font:700 13px/1 var(--font-body);text-decoration:none;background:var(--on-accent);color:var(--accent)}
+.mast h1{font:800 clamp(38px,10vw,56px)/1 var(--font-display);letter-spacing:-.03em;margin:20px 0 4px}
+.tlrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tl{font:700 clamp(24px,6.6vw,30px)/1.05 Caveat,cursive;margin:0}
+.date{font-size:11.5px;margin:0;opacity:.75;white-space:nowrap}
+a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mast a:focus-visible{outline-color:var(--on-accent)}
+
+.prog{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 10px}
+.prog b{font:700 15px/1 var(--font-display)}
+.prog small{font-size:13px;color:var(--ink-2)}
+.bar{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:5px;margin:0 0 12px;padding:0;list-style:none}
+.bar li{height:7px;border-radius:99px;background:var(--line);transition:background .25s ease}
+.bar li.now{background:var(--ink)}
+.bar li.ok{background:var(--good)}
+.bar li.no{background:var(--bad)}
+
+.card{background:var(--card);color:var(--cink);border-radius:22px;padding:20px 18px 22px}
+.card.in{animation:qin .26s ease-out}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font:700 12px/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--accent);color:#1A1738}
+.card h2{font:800 clamp(22px,6vw,28px)/1.18 var(--font-display);letter-spacing:-.015em;margin:12px 0 16px}
+.card h2:focus{outline:none}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid #4A4596;background:#2A2662;color:var(--cink);font:600 16px/1.35 var(--font-body);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.opt:hover:not([aria-disabled="true"]){border-color:var(--accent)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#3B3680;font:700 14px/1 var(--font-display)}
+.opt .t{flex:1}
+.opt .m{flex:none;font:700 12px/1.2 var(--font-body);text-align:right}
+.opt[aria-disabled="true"]{cursor:default}
+.opt.right{border-color:var(--good);background:#174A47}
+.opt.right .k{background:var(--good);color:#0E2B29}
+.opt.wrong{border-color:var(--bad);background:#4E2340}
+.opt.wrong .k{background:var(--bad);color:#3A0F12}
+.opt.dim{opacity:.6}
+
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;background:#FFF6DC;color:#2A2440;animation:fin .22s ease-out}
+.fb:focus{outline:3px solid var(--accent);outline-offset:3px}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.fb h3{font:700 18px/1.2 var(--font-display);margin:0 0 6px;color:#1A1738}
+.fb h3 .ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-right:6px;font-size:13px;vertical-align:2px;color:#fff}
+.fb.ok h3 .ic{background:#159A72}
+.fb.no h3 .ic{background:#C2412F}
+.fb p{margin:0 0 8px;font-size:15.5px;line-height:1.55}
+.fb .hl{font-weight:700;padding:0 4px;border-radius:.6em .3em;background:rgba(255,180,0,.45)}
+.fb a{font:700 14px/1.4 var(--font-body);color:#1A1738}
+.next{display:flex;justify-content:flex-end;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:700 15px/1 var(--font-body);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--accent);color:#1A1738}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+.res{text-align:center}
+.res .big{font:800 clamp(64px,20vw,96px)/1 var(--font-display);letter-spacing:-.04em;color:var(--accent);margin:8px 0 2px}
+.res .big small{font-size:.42em;color:var(--c2);letter-spacing:0}
+.res .msg{font:700 clamp(22px,6vw,26px)/1.2 Caveat,cursive;color:var(--cink);margin:0 0 14px}
+.rev{list-style:none;margin:16px 0 0;padding:0;text-align:left;display:grid;gap:8px}
+.rev li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:#2A2662;font-size:14.5px;line-height:1.4}
+.rev .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--font-body)}
+.rev .ok .ic{background:var(--good);color:#0E2B29}
+.rev .no .ic{background:var(--bad);color:#3A0F12}
+.rev a{color:var(--cink);text-decoration-color:rgba(242,240,255,.4)}
+.rev small{display:block;color:var(--c2);font-size:12.5px;margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.acts .sec{color:var(--cink);border-color:var(--cink)}
+.empty{margin-top:24px;color:var(--ink-2)}
+.foot{margin-top:16px;font-size:12.5px;color:var(--ink-2)}
+
+@media (prefers-reduced-motion: reduce){
+  .card.in,.fb{animation:none}
+  .bar li,.opt{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="back" href="./" id="back">&larr; Khabron pe wapas</a>
+  <h1>Quiz</h1>
+  <div class="tlrow"><p class="tl">Aaj ki khabron se</p><p class="date" id="date"></p></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<script src="data/stories.js"></script>
+<script src="data/quiz.js"></script>
+<script>
+(function(){
+'use strict';
+var CATS={india:'India',duniya:'World',paisa:'Business',tech:'Tech',khel:'Sports'};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var LATEST=(typeof EDITION!=='undefined'&&EDITION.date)||'';
+var m=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+var ISO=m?m[1]:LATEST;
+var Q=(window.QUIZ&&window.QUIZ[ISO])||null;
+var CATOF={};
+if(ISO===LATEST && typeof DIGEST!=='undefined') DIGEST.forEach(function(d){ CATOF[d[0]]=d[1]; });
+var main=document.getElementById('main');
+var home='./'+(ISO&&ISO!==LATEST?'?d='+ISO:'');
+var i=0, picks=[];
+
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function hl(t){ return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong class="hl">$1</strong>'); }
+function plain(t){ return String(t).replace(/\*\*/g,''); }
+function nice(iso){ var p=iso.split('-'), d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); return DAYS[d.getUTCDay()]+', '+d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear(); }
+function storyHref(id){ return home+'#s-'+id; }
+var L=['A','B','C','D'];
+
+/* Back: return to where the reader was on the news page (keeps their scroll), else open it fresh */
+var back=document.getElementById('back');
+back.href=home+'#digest';
+function goBack(e){
+  var r=document.referrer;
+  if(r && r.indexOf(location.origin)===0 && !/quiz\.html/.test(r) && history.length>1){ e.preventDefault(); history.back(); }
+}
+back.addEventListener('click',goBack);
+document.getElementById('date').textContent=ISO?nice(ISO):'';
+
+function bar(){
+  return '<ol class="bar" style="--n:'+Q.length+'" aria-hidden="true">'+Q.map(function(_,k){
+    var c=k<picks.length?(picks[k]===Q[k].a?'ok':'no'):(k===i?'now':'');
+    return '<li class="'+c+'"></li>';
+  }).join('')+'</ol>';
+}
+function score(){ return picks.filter(function(p,k){ return p===Q[k].a; }).length; }
+
+function ask(focus){
+  var q=Q[i], cat=CATOF[q.id];
+  main.innerHTML=
+    '<div class="prog"><b>Sawaal '+(i+1)+' / '+Q.length+'</b><small>Score: '+score()+'</small></div>'+bar()+
+    '<section class="card in" aria-labelledby="qh">'+
+      (cat?'<span class="tag">'+CATS[cat]+'</span>':'')+
+      '<h2 id="qh" tabindex="-1"><span class="vh">Sawaal '+(i+1)+' of '+Q.length+'. </span>'+esc(q.q)+'</h2>'+
+      '<div class="opts" role="group" aria-labelledby="qh">'+q.o.map(function(o,k){
+        return '<button type="button" class="opt" data-k="'+k+'"><span class="k" aria-hidden="true">'+L[k]+'</span><span class="t">'+esc(o)+'</span><span class="m"></span></button>';
+      }).join('')+'</div>'+
+      '<div id="fbox"></div>'+
+    '</section>';
+  if(focus) document.getElementById('qh').focus();
+}
+
+function answer(k){
+  if(picks.length>i) return;
+  var q=Q[i], ok=k===q.a;
+  picks.push(k);
+  Array.prototype.forEach.call(main.querySelectorAll('.opt'),function(b){
+    var n=+b.getAttribute('data-k'), mk=b.querySelector('.m');
+    b.setAttribute('aria-disabled','true');
+    if(n===q.a){ b.classList.add('right'); mk.textContent='Sahi jawab'; }
+    else if(n===k){ b.classList.add('wrong'); mk.textContent='Aapka jawab'; }
+    else b.classList.add('dim');
+    if(n===k) b.setAttribute('aria-pressed','true');
+  });
+  var last=i===Q.length-1;
+  document.getElementById('fbox').innerHTML=
+    '<div class="fb '+(ok?'ok':'no')+'" id="fb" tabindex="-1">'+
+      '<h3><span class="ic" aria-hidden="true">'+(ok?'&#10003;':'&#10007;')+'</span>'+(ok?'Sahi pakde!':'Is baar nahi. Sahi jawab: '+esc(q.o[q.a]))+'</h3>'+
+      '<p>'+hl(q.why)+'</p>'+
+      '<a href="'+storyHref(q.id)+'">Poori khabar padho &rarr;</a>'+
+    '</div>'+
+    '<div class="next"><button type="button" class="btn pri" id="nx">'+(last?'Score dekho':'Agla sawaal')+' &rarr;</button></div>';
+  main.querySelector('.prog small').textContent='Score: '+score();
+  var b=main.querySelector('.bar'); b.outerHTML=bar();
+  document.getElementById('fb').focus();
+}
+
+function result(){
+  var s=score(), n=Q.length;
+  var msg = s===n ? 'Full marks! Aaj ki chai poori vasool.' : s>=n-2 ? 'Badhiya! Khabron pe achhi pakad hai.' : 'Koi baat nahi, khabrein page pe hi hain.';
+  main.innerHTML=
+    '<div class="prog"><b>Quiz poora</b><small>Score: '+s+' / '+n+'</small></div>'+bar()+
+    '<section class="card in res" aria-labelledby="rh">'+
+      '<h2 id="rh" tabindex="-1" class="vh">Aapka score: '+s+' out of '+n+'</h2>'+
+      '<p class="big" aria-hidden="true">'+s+'<small> / '+n+'</small></p>'+
+      '<p class="msg">'+msg+'</p>'+
+      '<ol class="rev">'+Q.map(function(q,k){
+        var ok=picks[k]===q.a;
+        return '<li class="'+(ok?'ok':'no')+'"><span class="ic" aria-hidden="true">'+(ok?'&#10003;':'&#10007;')+'</span><span><span class="vh">'+(ok?'Sahi. ':'Galat. ')+'</span><a href="'+storyHref(q.id)+'">'+esc(q.q)+'</a><small>Jawab: '+esc(q.o[q.a])+'</small></span></li>';
+      }).join('')+'</ol>'+
+      '<div class="acts"><button type="button" class="btn pri" id="retry">Dobara khelo</button><a class="btn sec" href="'+back.href+'" id="home">Khabron pe wapas</a></div>'+
+    '</section>';
+  document.getElementById('home').addEventListener('click',function(e){ back.click(); if(e.defaultPrevented===false){} });
+  document.getElementById('rh').focus();
+}
+
+main.addEventListener('click',function(e){
+  var o=e.target.closest('.opt'); if(o){ answer(+o.getAttribute('data-k')); return; }
+  if(e.target.closest('#nx')){ i++; if(i<Q.length) ask(true); else result(); return; }
+  if(e.target.closest('#retry')){ i=0; picks=[]; ask(true); window.scrollTo(0,0); }
+});
+
+if(!Q){
+  main.innerHTML='<p class="empty">Is din ka Quiz nahi hai. <a href="'+home+'">Khabron pe wapas jaao</a>.</p>';
+} else {
+  ask(false);
+}
+})();
+</script>
+</body>
+</html>
