@@ -1156,7 +1156,7 @@ function renderConcept(C){
 }
 function renderQuiz(iso){
   var q=quizFor(iso); if(!q) return '';
-  return '<a class="qz-pill" href="quiz.html'+(viewing?'?d='+viewing:'')+'" aria-label="Quiz: aaj ki khabron pe"><span class="qz-t">'+QZ_ICO+'Quiz</span></a>';
+  return '<a class="qz-pill" href="quiz.html'+(viewing?'?d='+viewing:'')+'" aria-label="Quiz on today\'s top stories"><span class="qz-t">'+QZ_ICO+'Quiz</span></a>';
 }
 function paintCkq(C,iso){
   var el=document.getElementById('ckq'), a=renderConcept(C), b=renderQuiz(iso);
