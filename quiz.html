@@ -44,13 +44,23 @@ a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
 .prog small{font-size:13px;color:var(--ink-2)}
 .bar{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:5px;margin:0 0 12px;padding:0;list-style:none}
 .bar li{height:7px;border-radius:99px;background:var(--line);transition:background .25s ease}
-.bar li.now{background:var(--ink)}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #3B3680}
+.qn{font:700 13px/1 var(--font-body);color:var(--c2)}
+.nb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4A4596;background:transparent;color:var(--cink);font:700 14.5px/1 var(--font-body);cursor:pointer}
+.nb svg{width:16px;height:16px;flex:none}
+.nb:hover:not(:disabled){border-color:var(--accent)}
+.nb:disabled{opacity:.35;cursor:default}
+.nb.go{background:var(--accent);border-color:var(--accent);color:#1A1738}
+.bar li.cur{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.bar li.cur:not(.ok):not(.no){background:var(--ink)}
+.card.in.frombk{animation-name:qback}
+@keyframes qback{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 .bar li.ok{background:var(--good)}
 .bar li.no{background:var(--bad)}
 
 .card{background:var(--card);color:var(--cink);border-radius:22px;padding:20px 18px 22px}
 .card.in{animation:qin .26s ease-out}
-@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes qin{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
 .tag{display:inline-block;font:700 12px/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--accent);color:#1A1738}
 .card h2{font:800 clamp(22px,6vw,28px)/1.18 var(--font-display);letter-spacing:-.015em;margin:12px 0 16px}
 .card h2:focus{outline:none}
@@ -77,7 +87,6 @@ a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
 .fb p{margin:0 0 8px;font-size:15.5px;line-height:1.55}
 .fb .hl{font-weight:700;padding:0 4px;border-radius:.6em .3em;background:rgba(255,180,0,.45)}
 .fb a{font:700 14px/1.4 var(--font-body);color:#1A1738}
-.next{display:flex;justify-content:flex-end;margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:700 15px/1 var(--font-body);cursor:pointer;text-decoration:none}
 .btn.pri{background:var(--accent);color:#1A1738}
 .btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
@@ -101,12 +110,13 @@ a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
 @media (prefers-reduced-motion: reduce){
   .card.in,.fb{animation:none}
   .bar li,.opt{transition:none}
+  .card.in.frombk{animation:none}
 }
 </style>
 </head>
 <body>
 <header class="mast"><div class="wrap">
-  <a class="back" href="./" id="back">&larr; Khabron pe wapas</a>
+  <a class="back" href="./" id="back">&larr; Back to the news</a>
   <h1>Quiz</h1>
   <div class="tlrow"><p class="tl">Aaj ki khabron se</p><p class="date" id="date"></p></div>
 </div></header>
@@ -145,57 +155,66 @@ function goBack(e){
 back.addEventListener('click',goBack);
 document.getElementById('date').textContent=ISO?nice(ISO):'';
 
+function done(){ var c=0; for(var k=0;k<Q.length;k++) if(picks[k]!==undefined) c++; return c; }
 function bar(){
   return '<ol class="bar" style="--n:'+Q.length+'" aria-hidden="true">'+Q.map(function(_,k){
-    var c=k<picks.length?(picks[k]===Q[k].a?'ok':'no'):(k===i?'now':'');
-    return '<li class="'+c+'"></li>';
+    var c=picks[k]!==undefined?(picks[k]===Q[k].a?'ok':'no'):'';
+    return '<li class="'+c+(k===i?' cur':'')+'"></li>';
   }).join('')+'</ol>';
 }
 function score(){ return picks.filter(function(p,k){ return p===Q[k].a; }).length; }
-
-function ask(focus){
-  var q=Q[i], cat=CATOF[q.id];
-  main.innerHTML=
-    '<div class="prog"><b>Sawaal '+(i+1)+' / '+Q.length+'</b><small>Score: '+score()+'</small></div>'+bar()+
-    '<section class="card in" aria-labelledby="qh">'+
-      (cat?'<span class="tag">'+CATS[cat]+'</span>':'')+
-      '<h2 id="qh" tabindex="-1"><span class="vh">Sawaal '+(i+1)+' of '+Q.length+'. </span>'+esc(q.q)+'</h2>'+
-      '<div class="opts" role="group" aria-labelledby="qh">'+q.o.map(function(o,k){
-        return '<button type="button" class="opt" data-k="'+k+'"><span class="k" aria-hidden="true">'+L[k]+'</span><span class="t">'+esc(o)+'</span><span class="m"></span></button>';
-      }).join('')+'</div>'+
-      '<div id="fbox"></div>'+
-    '</section>';
-  if(focus) document.getElementById('qh').focus();
+var ARL='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function nav(){
+  var answered=picks[i]!==undefined, last=i===Q.length-1;
+  return '<nav class="qnav" aria-label="Sawaalon mein aage-peeche">'+
+    '<button type="button" class="nb prev" id="pv"'+(i===0?' disabled':'')+'>'+ARL+'<span>Pichhla</span></button>'+
+    '<span class="qn" aria-hidden="true">'+(i+1)+' / '+Q.length+'</span>'+
+    '<button type="button" class="nb nxt'+(answered?' go':'')+'" id="nx"'+(answered?'':' disabled')+(answered?'':' title="Pehle jawab chuno"')+'><span>'+(last?'Score dekho':'Agla')+'</span>'+ARR+'</button>'+
+  '</nav>';
 }
-
-function answer(k){
-  if(picks.length>i) return;
-  var q=Q[i], ok=k===q.a;
-  picks.push(k);
-  Array.prototype.forEach.call(main.querySelectorAll('.opt'),function(b){
-    var n=+b.getAttribute('data-k'), mk=b.querySelector('.m');
-    b.setAttribute('aria-disabled','true');
-    if(n===q.a){ b.classList.add('right'); mk.textContent='Sahi jawab'; }
-    else if(n===k){ b.classList.add('wrong'); mk.textContent='Aapka jawab'; }
-    else b.classList.add('dim');
-    if(n===k) b.setAttribute('aria-pressed','true');
-  });
-  var last=i===Q.length-1;
-  document.getElementById('fbox').innerHTML=
-    '<div class="fb '+(ok?'ok':'no')+'" id="fb" tabindex="-1">'+
+function feedback(){
+  var q=Q[i], k=picks[i], ok=k===q.a;
+  return '<div class="fb '+(ok?'ok':'no')+'" id="fb" tabindex="-1">'+
       '<h3><span class="ic" aria-hidden="true">'+(ok?'&#10003;':'&#10007;')+'</span>'+(ok?'Sahi pakde!':'Is baar nahi. Sahi jawab: '+esc(q.o[q.a]))+'</h3>'+
       '<p>'+hl(q.why)+'</p>'+
       '<a href="'+storyHref(q.id)+'">Poori khabar padho &rarr;</a>'+
-    '</div>'+
-    '<div class="next"><button type="button" class="btn pri" id="nx">'+(last?'Score dekho':'Agla sawaal')+' &rarr;</button></div>';
-  main.querySelector('.prog small').textContent='Score: '+score();
-  var b=main.querySelector('.bar'); b.outerHTML=bar();
+    '</div>';
+}
+function ask(focus,dir){
+  var q=Q[i], cat=CATOF[q.id], k=picks[i], answered=k!==undefined;
+  main.innerHTML=
+    '<div class="prog"><b>Sawaal '+(i+1)+' / '+Q.length+'</b><small>Score: '+score()+'</small></div>'+bar()+
+    '<section class="card in'+(dir<0?' frombk':'')+'" aria-labelledby="qh">'+
+      (cat?'<span class="tag">'+CATS[cat]+'</span>':'')+
+      '<h2 id="qh" tabindex="-1"><span class="vh">Sawaal '+(i+1)+' of '+Q.length+'. </span>'+esc(q.q)+'</h2>'+
+      '<div class="opts" role="group" aria-labelledby="qh">'+q.o.map(function(o,n){
+        var cls='', mk='';
+        if(answered){ if(n===q.a){ cls=' right'; mk='Sahi jawab'; } else if(n===k){ cls=' wrong'; mk='Aapka jawab'; } else cls=' dim'; }
+        return '<button type="button" class="opt'+cls+'" data-k="'+n+'"'+(answered?' aria-disabled="true"':'')+(answered&&n===k?' aria-pressed="true"':'')+'><span class="k" aria-hidden="true">'+L[n]+'</span><span class="t">'+esc(o)+'</span><span class="m">'+mk+'</span></button>';
+      }).join('')+'</div>'+
+      '<div id="fbox">'+(answered?feedback():'')+'</div>'+
+      nav()+
+    '</section>';
+  if(focus) document.getElementById('qh').focus();
+}
+function answer(k){
+  if(picks[i]!==undefined) return;
+  picks[i]=k;
+  ask(false,0);
+  main.querySelector('.card').classList.remove('in');
   document.getElementById('fb').focus();
+}
+function go(d){
+  if(d<0){ if(i>0){ i--; ask(true,-1); } return; }
+  if(picks[i]===undefined) return;
+  if(i<Q.length-1){ i++; ask(true,1); } else result();
 }
 
 function result(){
   var s=score(), n=Q.length;
   var msg = s===n ? 'Full marks! Aaj ki chai poori vasool.' : s>=n-2 ? 'Badhiya! Khabron pe achhi pakad hai.' : 'Koi baat nahi, khabrein page pe hi hain.';
+  i=n;
   main.innerHTML=
     '<div class="prog"><b>Quiz poora</b><small>Score: '+s+' / '+n+'</small></div>'+bar()+
     '<section class="card in res" aria-labelledby="rh">'+
@@ -206,22 +225,38 @@ function result(){
         var ok=picks[k]===q.a;
         return '<li class="'+(ok?'ok':'no')+'"><span class="ic" aria-hidden="true">'+(ok?'&#10003;':'&#10007;')+'</span><span><span class="vh">'+(ok?'Sahi. ':'Galat. ')+'</span><a href="'+storyHref(q.id)+'">'+esc(q.q)+'</a><small>Jawab: '+esc(q.o[q.a])+'</small></span></li>';
       }).join('')+'</ol>'+
-      '<div class="acts"><button type="button" class="btn pri" id="retry">Dobara khelo</button><a class="btn sec" href="'+back.href+'" id="home">Khabron pe wapas</a></div>'+
+      '<div class="acts"><button type="button" class="btn pri" id="retry">Dobara khelo</button><a class="btn sec" href="'+back.href+'" id="home">&larr; Back to the news</a></div>'+
+      '<nav class="qnav" aria-label="Sawaalon mein aage-peeche"><button type="button" class="nb prev" id="pv">'+ARL+'<span>Pichhla sawaal</span></button><span></span></nav>'+
     '</section>';
-  document.getElementById('home').addEventListener('click',function(e){ back.click(); if(e.defaultPrevented===false){} });
+  document.getElementById('home').addEventListener('click',goBack);
   document.getElementById('rh').focus();
 }
 
 main.addEventListener('click',function(e){
   var o=e.target.closest('.opt'); if(o){ answer(+o.getAttribute('data-k')); return; }
-  if(e.target.closest('#nx')){ i++; if(i<Q.length) ask(true); else result(); return; }
-  if(e.target.closest('#retry')){ i=0; picks=[]; ask(true); window.scrollTo(0,0); }
+  if(e.target.closest('#nx')){ go(1); return; }
+  if(e.target.closest('#pv')){ if(i>=Q.length){ i=Q.length-1; ask(true,-1); } else go(-1); return; }
+  if(e.target.closest('#retry')){ i=0; picks=[]; ask(true,0); window.scrollTo(0,0); }
 });
+/* story-style: arrow keys and a sideways swipe move between questions */
+document.addEventListener('keydown',function(e){
+  if(!Q || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.key==='ArrowRight' && i<Q.length){ e.preventDefault(); go(1); }
+  else if(e.key==='ArrowLeft'){ if(i>=Q.length){ i=Q.length-1; ask(true,-1); e.preventDefault(); } else if(i>0){ e.preventDefault(); go(-1); } }
+});
+var tx=null, ty=0;
+main.addEventListener('touchstart',function(e){ var t=e.touches[0]; tx=t.clientX; ty=t.clientY; },{passive:true});
+main.addEventListener('touchend',function(e){
+  if(tx===null) return;
+  var t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty; tx=null;
+  if(Math.abs(dx)<60 || Math.abs(dx)<Math.abs(dy)*1.5) return;
+  if(dx<0){ if(i<Q.length) go(1); } else { if(i>=Q.length){ i=Q.length-1; ask(true,-1); } else go(-1); }
+},{passive:true});
 
 if(!Q){
-  main.innerHTML='<p class="empty">Is din ka Quiz nahi hai. <a href="'+home+'">Khabron pe wapas jaao</a>.</p>';
+  main.innerHTML='<p class="empty">Is din ka Quiz nahi hai. <a href="'+home+'">Back to the news</a>.</p>';
 } else {
-  ask(false);
+  ask(false,0);
 }
 })();
 </script>
