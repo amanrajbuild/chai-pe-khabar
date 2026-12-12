@@ -36,7 +36,7 @@ For Spiritual topics: describe what each tradition itself says, side by side whe
 |---|---|---|---|---|---|
 | 1 | Imposter Syndrome | Mind | | Promotion mila, par lagta hai "galti se mila hai" | 2026-12-10 |
 | 2 | Schrödinger's Cat | Science | | Billi zinda bhi aur nahi bhi, jab tak dibba na khulo | 2026-12-11 |
-| 3 | Dunning-Kruger Effect | Mind | | Jo kam jaanta hai, wahi sabse zyada confident kyun hota hai | |
+| 3 | Dunning-Kruger Effect | Mind | | Jo kam jaanta hai, wahi sabse zyada confident kyun hota hai | 2026-12-12 |
 | 4 | Confirmation Bias | Mind | | Hum wahi news padhte hain jo humari baat sahi saabit kare | |
 | 5 | Sunk Cost Fallacy | Money | | Bekaar movie bhi poori dekhte hain kyunki ticket le liya | |
 | 6 | Compound Interest | Money | | Chhoti SIP, lamba time, bada paisa | |

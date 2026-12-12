@@ -1,142 +1,134 @@
 /* Daily content for Chai Pe Khabar. The layout in index.html never changes;
    a daily refresh rewrites ONLY this file. See REFRESH.md for the schema and rules. */
 var EDITION = {
- "date": "2026-12-11",
- "updated": "6:45 AM",
- "stamp": "Shukravaar, 11 December 2026 · aakhri check subah 6:45 baje (IST)",
- "note": "Ye 11 December 2026 ki subah ki edition hai, 10 December ki khabron ke saath. Aaj Lakshya Sen ka group match aur women's Test ka day 3 pending hain. Aaj har section mein 5 se kam pakki khabrein mili, isliye kam stories hain; bharne ke liye kuch nahi joda."
+ "date": "2026-12-12",
+ "updated": "6:50 AM",
+ "stamp": "Shanivaar, 12 December 2026 · aakhri check subah 6:50 baje (IST)",
+ "note": "Ye 12 December 2026 ki subah ki edition hai, 11 December ki khabron ke saath. Aaj Lakshya Sen ka semi-final, women's Test ka day 4 aur Ganga treaty ki last date pending hain. Kuch sites ke pages khul nahi paye aur har section mein 5 se kam pakki khabrein mili, isliye kam stories hain; bharne ke liye kuch nahi joda."
 };
 
 var U = {};
 
 var STORIES = [
  {
-  "id": "chess-wcc",
+  "id": "lakshya-sf",
   "cat": "khel",
   "update": true,
   "hero": true,
-  "day": "10 Dec",
-  "h": "Ek draw, aur 21 saal ka Sindarov World Champion: Gukesh ka title gaya",
+  "day": "11 Dec",
+  "h": "Teen match, teen jeet: \"Group of Death\" mein Lakshya Sen ne world champion ko bhi 21-12, 21-13 se haraaya",
   "parts": [
-   "Socho, final over mein bas ek run chahiye tha, aur wo bhi aaram se aa gaya. Geneva mein kal yahi hua.",
-   "Game 13 **69 moves** ke baad **draw** hua, aur **Javokhir Sindarov** ne match **7.5-5.5** se jeet liya. Game 14 khelna hi nahi pada.",
+   "Socho, aapke group mein world No. 1, world No. 3 aur world champion teeno hon, aur aap teeno ko haraa do. Hangzhou mein Lakshya Sen ne yahi kiya.",
+   "Kal Lakshya ne world champion **Alex Lanier** ko **21-12, 21-13** se sirf **45 minute** mein haraaya. Group B mein wo **unbeaten** rahe aur **semi-final** mein pahunch gaye. Ye unka **2021 ke baad pehla semi-final** hai.",
    {
-    "type": "race",
+    "type": "facts",
     "items": [
      {
-      "l": "Sindarov",
-      "v": 7.5
+      "n": 3,
+      "u": "group match, teeno jeete",
+      "k": "good"
      },
      {
-      "l": "Gukesh",
-      "v": 5.5
+      "n": "21-12, 21-13",
+      "u": "Lanier ke khilaaf, 45 minute",
+      "sm": true
+     },
+     {
+      "n": "2021",
+      "u": "ke baad pehla semi-final"
      }
     ],
-    "max": 7.5,
-    "finish": {
-     "v": 7.5,
-     "l": "Title: 7.5"
-    },
-    "cap": "14 games ka match, 13 mein hi faisla. Game 14 cancel."
+    "cap": "Group B, 9 se 11 December, Hangzhou."
    },
-   "Gukesh ne aakhri tak ladai ki. Unhone game mein **doosri queen** bhi bana li thi, par Sindarov ne apna knight dekar game barabar kar diya. Gukesh bole, \"if I was about to go down, I was going to go down with a fight.\"",
-   "Sindarov **21 saal** ke hain aur **Uzbekistan** se pehle undisputed World Champion. The Hawk (IANS) ke hisaab se wo classical chess ke **19ve** undisputed champion hain.",
-   "Aage kya? Match khatam. Gukesh ab **former champion** hain; agla title match kab hoga, source mein nahi tha."
+   "Pehle unhone **world No. 1 Kunlavut Vitidsarn** ko 21-10, 21-12 se haraaya, phir **Anders Antonsen** ko 18-21, 21-19, 21-15 se (81 minute). Jaise society cricket mein teeno league match jeetkar seedha semi-final: group mein kisi ko jagah hi nahi di.",
+   "PV Sindhu pehle hi bahar thi. Unhone aakhri group match mein Pornpawee Chochuwong ko **21-12, 21-9** se haraaya.",
+   "Aaj dekhna: **semi-final** pending hai. IANS ki headline ke hisaab se muqabla Antonsen se hoga; semi-final ka time sources mein nahi tha."
   ],
-  "gist": "Game 13 draw, Sindarov 7.5-5.5 se World Champion. Gukesh ka title gaya.",
+  "gist": "Lakshya teeno group match jeete, Group B ke top pe. 2021 ke baad pehla semi-final.",
   "jargon": [
    [
-    "Undisputed champion",
-    "Woh champion jiske title pe koi doosra daawa nahi, ek hi official World Champion."
+    "Group stage",
+    "Pehla round: group ke sab players ek-doosre se khelte hain, top 2 aage jaate hain."
    ],
    [
-    "Queen ending",
-    "Jab board pe dono taraf mainly queen aur pawn bache hon."
+    "Semi-final",
+    "Final se pehle ka match."
+   ],
+   [
+    "World No.",
+    "BWF ranking mein player ka sthaan."
    ]
   ],
   "src": [
    [
-    "The Hawk (IANS), 11 Dec",
-    "https://www.thehawk.in/news/sports/cricket/world-chess-championship-gukesh-comes-out-fighting-as-sindarov-wins-title-with-draw"
+    "Deccan Herald (PTI), 11 Dec",
+    "https://www.deccanherald.com/sports/badminton/bwf-world-tour-finals-lakshya-sen-storms-into-last-four-crushes-world-champion-lanier-4250690"
    ],
    [
-    "World Chess, 10 Dec",
-    "https://worldchess.com/news/javokhir-sindarov-wins-world-chess-championship-2026"
+    "IANS Live, 11 Dec",
+    "https://ianslive.in/lakshya-sen-beats-world-champion-alex-lanier-reaches-semis-at-bwf-world-tour-finals--20261211181137"
    ],
    [
-    "ESPN, 10 Dec",
-    "https://www.espn.com/chess/story/_/id/50740555/gukesh-sindarov-live-fide-world-chess-championship-2026-game-13-latest-updates"
-   ],
-   [
-    "ChessBotBuddies, 10 Dec",
-    "https://stochastrack.org/news/sindarov-gukesh-2026-game13"
+    "Outlook India (PTI), 9 Dec",
+    "https://www.outlookindia.com/sports/badminton/lakshya-sen-vs-kunlavut-vitidsarn-pv-sindhu-vs-chen-yufei-world-tour-finals-2026-results"
    ]
   ],
-  "say": "Chess में नया World Champion मिल गया है. Geneva में game 13, 69 moves के बाद draw हुआ, और Javokhir Sindarov ने match साढ़े सात, साढ़े पांच से जीत लिया. Game 14 खेलना ही नहीं पड़ा. Gukesh ने आख़िर तक लड़ाई की, एक दूसरी queen भी बनाई, पर game बराबर रहा. Sindarov इक्कीस साल के हैं और Uzbekistan से पहले undisputed World Champion हैं. Gukesh अब former champion हैं.",
+  "say": "Badminton से अच्छी ख़बर! BWF World Tour Finals में Lakshya Sen ने world champion Alex Lanier को इक्कीस-बारह, इक्कीस-तेरह से हरा दिया. ये match सिर्फ़ पैंतालीस minute चला. Lakshya अपने group के तीनों match जीतकर पहले नंबर पे रहे और semi-final में पहुँच गए. 2021 के बाद ये उनका पहला semi-final है. PV Sindhu पहले ही बाहर हो चुकी थीं. Semi-final अभी बाक़ी है.",
   "talk": [
    [
     "A",
     "excited",
-    "Guddu, chess में नया World Champion मिल गया!"
+    "Guddu, Lakshya Sen ने कमाल कर दिया!"
    ],
    [
     "B",
-    "surprised",
-    "<gasp> क्या? Gukesh हार गए?"
+    "excited",
+    "क्या हुआ दीदी?"
    ],
    [
     "A",
     "",
-    "Game 13, 69 moves के बाद draw हुआ, और Sindarov ने match साढ़े सात, साढ़े पांच से जीत लिया. Game 14 की ज़रूरत ही नहीं पड़ी."
+    "उन्होंने world champion Alex Lanier को इक्कीस-बारह, इक्कीस-तेरह से हराया, सिर्फ़ पैंतालीस minute में."
    ],
    [
     "B",
-    "curious",
-    "Gukesh ने कुछ कोशिश की या नहीं?"
+    "amazed",
+    "<gasp> तो आगे क्या?"
    ],
    [
     "A",
     "",
-    "पूरी कोशिश की! एक दूसरी queen भी बना ली थी, पर Sindarov ने बचा लिया. <short pause> Sindarov सिर्फ़ इक्कीस साल के हैं, Uzbekistan के पहले undisputed champion."
-   ],
-   [
-    "B",
-    "calm",
-    "Gukesh के लिए बुरा लगा, पर fight तो ज़बरदस्त थी."
+    "वो अपने group में unbeaten रहे और 2021 के बाद पहली बार semi-final में पहुँचे हैं. <short pause> Semi-final अभी बाक़ी है."
    ]
   ],
   "detail": {
-   "h": "World Chess Championship: Javokhir Sindarov ne Gukesh ko 7.5-5.5 se haraya",
-   "dek": "Geneva mein game 13 draw rahne ke baad Uzbekistan ke Javokhir Sindarov naye World Champion bane. Defending champion D Gukesh ka title chala gaya.",
+   "h": "BWF World Tour Finals: Lakshya Sen ne Lanier ko haraakar semi-final mein jagah banayi",
+   "dek": "Hangzhou mein Lakshya Sen ne Group B ke teeno match jeete. Aakhri match mein unhone world champion Alex Lanier ko seedhe games mein haraaya.",
    "glance": [
-    "Final score: Sindarov **7.5**, Gukesh **5.5**",
-    "Game 13 **69 moves** mein draw, game 14 cancel",
-    "Sindarov **21 saal**, Uzbekistan ke pehle undisputed champion"
+    "Lanier ko **21-12, 21-13**, **45 minute** mein",
+    "Group B mein **3 mein se 3** jeet",
+    "**2021** ke baad pehla semi-final"
    ],
    "secs": [
     [
      "Kya hua",
-     "Game 12 ke baad Sindarov 7-5 aage the aur unhe title ke liye bas aadha point chahiye tha. Game 13 mein Sindarov White se khele, aur 69 moves ke baad game draw pe khatam hua. Isse unke 7.5 point ho gaye."
+     "PTI ki report ke hisaab se 7th seed aur world No. 11 Lakshya Sen ne world No. 6 aur reigning world champion Alex Lanier ko 21-12, 21-13 se 45 minute mein haraaya. Isse wo apne group mein pehle number pe rahe."
     ],
     [
-     "Game ka bada moment",
-     "Gukesh ne Sicilian opening chuni aur aakhri tak jeet ki koshish ki. Game mein unhone doosri queen bhi bana li thi. Sindarov ne apna knight dekar teen pawn liye aur queen ending barabar kar di. FIDE broadcast pe commentator Peter Svidler ne Sindarov ki defence ko \"Superhuman defence\" kaha."
+     "Teen match ka safar",
+     "Pehle match mein Lakshya ne world No. 1 Kunlavut Vitidsarn ko 21-10, 21-12 se haraaya; wo head-to-head mein 5-8 se peeche the. Doosre match mein Anders Antonsen ke saamne pehla game 18-21 se haare, phir 21-19, 21-15 se jeete. Match 81 minute chala."
     ],
     [
-     "Poora match",
-     "Sindarov ne game 5, 6 aur 12 jeete. Gukesh ne game 11 jeeta. Baaki nau game draw rahe. Sindarov poore match mein kabhi peeche nahi hue."
+     "Semi-final ka matlab",
+     "IANS ke hisaab se ye Lakshya ka 2021 ke baad pehla World Tour Finals semi-final hai. 2021 mein wo semi-final mein Viktor Axelsen se haare the. IANS ke mutabiq wo is saal Hylo Open aur Kumamoto Japan Masters jeetkar yahan tak pahunche."
     ],
     [
-     "Khiladiyon ne kya kaha",
-     "Gukesh ne Sindarov ko badhaai di aur kaha, \"I've always fought till the very end in my career.\" Sindarov ne kaha, \"Gukesh played a fantastic game.\""
-    ],
-    [
-     "Kyun bada hai",
-     "ESPN ke hisaab se Sindarov Uzbekistan se pehle undisputed World Champion hain. The Hawk (IANS) unhe classical chess ka 19va undisputed champion bata raha hai."
+     "Sindhu ka safar",
+     "PV Sindhu Chen Yu Fei aur Akane Yamaguchi se haarkar pehle hi group se bahar ho chuki thi. Aakhri match mein unhone Pornpawee Chochuwong ko 21-12, 21-9 se haraaya."
     ],
     [
      "Aage kya",
-     "Match khatam ho gaya; game 14 aur 12 December ka tiebreak dono cancel. Agla World Championship match kab hoga, ye sources mein nahi tha."
+     "Semi-final pending hai. IANS ki headline ke hisaab se Lakshya ka muqabla Antonsen se hoga. Match ka time sources mein nahi tha. Event 9 se 13 December tak chal raha hai."
     ]
    ]
   },
@@ -145,382 +137,860 @@ var STORIES = [
    "style": "deck",
    "vs": [
     [
-     "Gukesh",
-     5.5
+     "Lakshya",
+     2
     ],
     [
-     "Sindarov",
-     7.5
+     "Lanier",
+     0
     ]
    ],
    "lines": [
-    "Game 13: 69 moves ke baad draw",
-    "Sindarov 21 saal ke, Uzbekistan ke pehle undisputed champion",
-    "Game 14 cancel, match khatam"
+    "21-12, 21-13, sirf 45 minute",
+    "Group B mein teeno match jeete",
+    "2021 ke baad pehla semi-final"
    ],
    "guess": {
-    "q": "Final score kya raha?",
+    "q": "Lakshya ne Lanier ko kitne minute mein haraaya?",
     "o": [
-     "7-7, tiebreak",
-     "Sindarov 7.5-5.5",
-     "Gukesh 7.5-5.5"
+     "25",
+     "45",
+     "81"
     ],
     "a": 1
    }
   }
  },
  {
-  "id": "israel-eisenkot",
-  "cat": "duniya",
-  "update": true,
-  "day": "10 Dec",
-  "h": "Sirf 8 vote ka farak, aur Netanyahu ki kursi gayi: Eisenkot Israel ke naye PM",
+  "id": "reliance-kg",
+  "cat": "paisa",
+  "day": "11 Dec",
+  "h": "Ek dashak se lambi ladai khatam: Reliance Centre ko ₹16,371 crore dega",
   "parts": [
-   "Kal tak jo sawaal tha, uska jawab aa gaya. Israel ki Knesset ne **58-50** se Gadi Eisenkot ki sarkar ko haan bol di.",
+   "Socho, ek purana jhagda jo saalon se court mein atka ho, aur ek mediator ke saamne do hafte mein sulajh jaaye. KG-D6 gas ke case mein kuch aisa hi hua.",
+   "Reliance Industries Centre ko **₹16,371 crore** dega, taaki ONGC ke blocks se gas \"migrate\" hone wala dispute **settle** ho jaaye. Rakam **do barabar kisht** mein jayegi: **Dec 2026** aur **Apr 2027**.",
    {
-    "type": "bars",
+    "type": "steps",
     "items": [
      {
-      "l": "Haq mein",
-      "v": 58,
-      "t": "58"
+      "l": "30 Oct",
+      "s": "done",
+      "d": "SC ne Justice Ranjana Desai ko mediator chuna"
      },
      {
-      "l": "Khilaaf",
-      "v": 50,
-      "t": "50"
+      "l": "11 Dec",
+      "s": "done",
+      "d": "SC ne case settlement ke hisaab se nipta diya"
      },
      {
-      "l": "Abstain",
-      "v": 11,
-      "t": "11"
+      "l": "Dec 2026",
+      "s": "now",
+      "d": "Pehli kisht ₹8,185.50 crore"
+     },
+     {
+      "l": "Apr 2027",
+      "s": "next",
+      "d": "Doosri kisht"
      }
     ],
-    "cap": "120 seats wali Knesset, 10 Dec ka vote. Ek member absent (Al Jazeera)."
+    "chips": [
+     "₹16,371 crore",
+     "66.67% hissa"
+    ],
+    "cap": "Dates: Outlook Business (PTI), Deccan Chronicle (PTI)."
    },
-   "**66 saal** ke former army chief Eisenkot ne Knesset ke floor pe hi **PM ki shapath** li. Unki cabinet bhi turant sworn in hui. 77 saal ke **Benjamin Netanyahu** ab opposition mein.",
-   "Society ki committee election jaisa samjho: majority kisi ke paas nahi thi, par jo log \"abstain\" karke baith gaye, unki wajah se 58 vote kaafi pade.",
-   "Dono taraf ki baat: Eisenkot bole, \"The government is opening a new page today.\" Netanyahu ne nayi sarkar ko **\"lies\"** pe bani bataya aur kaha ki wo **wapas aayenge**.",
-   "Aage kya? Eisenkot ne kaha **pehle hafte** mein 7 October 2023 ke hamle ki independent inquiry banegi. Sarkar ke paas khud ki majority nahi, isliye ye coalition kamzor maani ja rahi hai."
+   "Ye settlement Reliance ke **66.67%** hisse ka hai. Supreme Court ne Reliance ki appeal settlement ke hisaab se nipta di; detailed order abhi aana baaki hai. Jaise society mein maintenance ka purana bakaya: mediator ke saamne tay hua aur ab do kisht mein chukega.",
+   "Reliance ki filing kehti hai ki rakam dene ke baad wo \"fully and finally discharged\" hogi, aur isme koi liability maanna nahi hai.",
+   "Aage kya? **BP**, jiska hissa **33.33%** hai, ki alag baat-cheet government aur mediator se chal rahi hai. Pehli kisht Dec 2026 mein due hai."
   ],
-  "gist": "Knesset ne 58-50 se Eisenkot ko PM chuna. Netanyahu opposition mein, wapas aane ka vaada.",
+  "gist": "Reliance Centre ko ₹16,371 crore do kisht mein dega: Dec 2026 aur Apr 2027. BP ki alag baat-cheet jaari.",
   "jargon": [
    [
-    "Confidence vote",
-    "Parliament mein vote jisse naya PM aur sarkar kaam shuru karte hain."
+    "Gas migration",
+    "Aarop ki ek block ki gas bahkar doosre block se nikali gayi."
    ],
    [
-    "Abstain",
-    "Na haan, na naa: vote mein hissa na lena."
+    "Mediator",
+    "Beech-bachaav karne wala, jo dono paksh ko baithakar sulah karwata hai."
    ],
    [
-    "Coalition",
-    "Kai partiyon ka milkar sarkar banana."
+    "Instalment",
+    "Kisht: poori rakam ke hisse jo alag-alag waqt pe chukaye jaate hain."
    ]
   ],
   "src": [
    [
-    "Spokesman-Review (Reuters), 10 Dec",
-    "https://www.spokesman.com/stories/2026/dec/09/israels-eisenkot-ousts-netanyahu-takes-power-with-/"
+    "Outlook Business (PTI), 11 Dec",
+    "https://www.outlookbusiness.com/corporate/reliance-to-pay-16371-cr-to-settle-decade-long-kg-d6-gas-migration-dispute"
    ],
    [
-    "Al Jazeera, 10 Dec",
-    "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+    "Deccan Chronicle (PTI), 11 Dec",
+    "https://www.deccanchronicle.com/business/reliance-to-pay-16371-cr-to-settle-decade-long-kg-d6-gas-migration-dispute-2012882"
    ],
    [
-    "Times of Israel, 10 Dec",
-    "https://www.timesofisrael.com/liveblog_entry/gadi-eisenkot-voted-in-as-israels-15th-prime-minister-ousting-benjamin-netanyahu/"
+    "Free Press Journal, 11 Dec",
+    "https://www.freepressjournal.in/business/reliance-settles-kg-d6-gas-migration-dispute-to-pay-centre-16371-crore"
    ]
   ],
-  "say": "Israel में सरकार बदल गई है. Knesset ने 58 के मुक़ाबले 50 votes से Gadi Eisenkot की सरकार को मंज़ूरी दी, 11 members ने vote नहीं किया. 66 साल के Eisenkot ने वहीं PM की शपथ ली. Benjamin Netanyahu अब opposition में हैं और उन्होंने कहा है कि वो वापस आएंगे. Eisenkot का कहना है कि पहले हफ़्ते में 7 October हमले की जांच शुरू होगी. नई coalition के पास अपनी majority नहीं है.",
+  "say": "Reliance और सरकार के बीच KG-D6 gas वाला पुराना dispute अब सुलझ गया है. Reliance Centre को सोलह हज़ार तीन सौ इकहत्तर करोड़ रुपये देगी. ये पैसा दो बराबर किश्तों में जाएगा, एक December 2026 में और दूसरी April 2027 में. Supreme Court ने Reliance की appeal इस settlement के हिसाब से निपटा दी, पर detailed order अभी आना बाक़ी है. BP की सरकार से अलग बातचीत अभी चल रही है.",
   "talk": [
    [
     "A",
     "",
-    "Guddu, Israel में सरकार बदल गई."
-   ],
-   [
-    "B",
-    "surprised",
-    "सच में? Netanyahu हट गए?"
-   ],
-   [
-    "A",
-    "",
-    "हां. Knesset ने 58 के मुक़ाबले 50 votes से Gadi Eisenkot को PM चुना. 11 members ने vote ही नहीं किया."
+    "Guddu, Reliance और सरकार का KG-D6 gas वाला पुराना झगड़ा अब निपट गया."
    ],
    [
     "B",
     "curious",
-    "तो Netanyahu ने क्या कहा?"
+    "कितना पैसा देना पड़ेगा?"
    ],
    [
     "A",
     "",
-    "उन्होंने कहा नई सरकार झूठ पर बनी है, और वो वापस आएंगे. <short pause> Eisenkot ने कहा आज नया पन्ना खुल रहा है."
+    "सोलह हज़ार तीन सौ इकहत्तर करोड़ रुपये, दो बराबर किश्तों में. एक December 2026 में, दूसरी April 2027 में."
    ],
    [
     "B",
-    "thoughtful",
-    "Majority तो नहीं है, फिर चलेगी कैसे?"
+    "curious",
+    "और Supreme Court?"
    ],
    [
     "A",
-    "calm",
-    "यही बड़ा सवाल है. ये coalition कमज़ोर मानी जा रही है."
+    "",
+    "Court ने appeal settlement के हिसाब से निपटा दी. <short pause> Detailed order आना बाक़ी है, और BP की अलग बात चल रही है."
    ]
   ],
   "detail": {
-   "h": "Israel: Gadi Eisenkot ne Knesset vote jeeta, Netanyahu satta se bahar",
-   "dek": "Former army chief Gadi Eisenkot 58-50 ke vote ke baad Israel ke Prime Minister bane. Benjamin Netanyahu ab opposition mein hain.",
+   "h": "Reliance KG-D6 gas migration dispute settle karegi, Centre ko ₹16,371 crore dega",
+   "dek": "Reliance Industries ne KG-D6 gas migration dispute mein government ko ₹16,371 crore dene ka settlement kiya hai. Supreme Court ne uski appeal settlement ke hisaab se nipta di.",
    "glance": [
-    "Vote: **58** haq mein, **50** khilaaf, **11** abstain",
-    "Eisenkot **66 saal**, Knesset ke floor pe shapath",
-    "7 October inquiry **pehle hafte** mein, Eisenkot ka vaada"
+    "Rakam **₹16,371 crore**, do kisht mein",
+    "Kisht: **Dec 2026** aur **Apr 2027**",
+    "BP ki alag baat-cheet **jaari**"
    ],
    "secs": [
     [
      "Kya hua",
-     "10 December ko 120 seats wali Knesset mein Eisenkot ki sarkar pe vote hua. Reuters ke hisaab se 58 ne haan, 50 ne naa kaha aur 11 ne abstain kiya. Al Jazeera ke mutabiq ek member absent tha. Eisenkot aur unki cabinet ne vote ke turant baad shapath li."
+     "PTI ki report ke hisaab se Reliance ne apni regulatory filing mein bataya ki wo ONGC ke blocks se gas migration ke dispute mein Centre ko ₹16,371 crore degi. Free Press Journal ke hisaab se har kisht ₹8,185.50 crore ki hogi."
     ],
     [
-     "Coalition mein kaun",
-     "Reuters ke hisaab se coalition mein right-wing, centrist, left-wing aur religious partiyan hain. United Torah Judaism ne Wednesday ko judne ki haami bhari. Ra'am ke leader Mansour Abbas ne kaha unki party haq mein vote karegi. Times of Israel ke mutabiq Joint List ne abstain kiya."
+     "Mediation ka raasta",
+     "Supreme Court ne 30 October 2026 ko former judge Ranjana Prakash Desai ko akela mediator chuna tha. Settlement Reliance ke 66.67% participating interest ke liye hai."
     ],
     [
-     "Bade mantri",
-     "Avigdor Lieberman defence minister aur Yair Lapid foreign minister. Reuters ke hisaab se Liran Avisar Ben-Horin pehli mahila finance minister banengi. Al Jazeera ke mutabiq Eisenkot khud interior minister bhi rahenge."
+     "Court ka kadam",
+     "Supreme Court ne Reliance ki special leave petition settlement ke hisaab se nipta di. Ye petition Delhi High Court ke 14 February 2025 ke faisle ke khilaaf thi, jisne Reliance ke paksh mein aaya arbitral award rad kar diya tha. Detailed order abhi baaki hai."
     ],
     [
-     "Dono taraf ki baat",
-     "Eisenkot ne kaha, \"The government is opening a new page today.\" Unhone duniya se kaha, \"judge us by our actions.\" Netanyahu ne Al Jazeera ke hisaab se nayi sarkar ko \"lies\" pe bani bataya aur wapas aane ka vaada kiya. Unka kehna tha ki Iran, Lebanon, Syria aur Gaza mein operations ne Israel ko surakshit rakha."
+     "Purani kahani",
+     "Government ne November 2016 mein notice bhejkar lagbhag USD 1.55 billion (tab ke hisaab se ₹12,800 crore) maange the. July 2018 mein arbitral tribunal ne 2:1 se consortium ke paksh mein faisla diya tha."
     ],
     [
-     "Kyun kamzor hai sarkar",
-     "Times of Israel ke mutabiq sarkar ke paas 120 mein se apni majority nahi hai. Wo kuch partiyon ke bahar se support aur abstain pe tiki hai."
+     "Reliance ka paksh",
+     "Reliance ki filing ne rakam ko \"restoration of all that is due to the Government of India\" bataya. Reliance ke hisaab se paisa dene ke baad wo \"fully and finally discharged\" hogi, bina kisi liability maane."
     ],
     [
      "Aage kya",
-     "Eisenkot ne kaha 7 October 2023 ke Hamas hamle ki independent inquiry pehle hafte mein banegi. Likud opposition mein baithegi aur Netanyahu ne kadi opposition ka vaada kiya hai."
+     "Pehli kisht Dec 2026 mein, doosri Apr 2027 mein. BP ka 33.33% hissa alag baat-cheet mein hai. Supreme Court ka detailed order pending hai."
     ]
    ]
   },
   "card": {
    "n": 2,
-   "style": "colour",
-   "big": "58-50",
-   "label": "Knesset ne Eisenkot sarkar ko haan bola",
-   "bar": {
-    "a": 58,
-    "b": 50,
-    "al": "Haq mein",
-    "bl": "Khilaaf"
-   },
-   "points": [
-    "11 members ne abstain kiya",
-    "Eisenkot ne turant PM ki shapath li",
-    "Netanyahu opposition mein, wapas aane ka vaada"
-   ],
-   "guess": {
-    "q": "Eisenkot ke haq mein kitne vote pade?",
-    "o": [
-     "61",
-     "58",
-     "70"
+   "style": "bill",
+   "title": "KG-D6 settlement",
+   "rows": [
+    [
+     "Kul rakam",
+     "₹16,371 crore"
     ],
-    "a": 1
-   },
-   "ix": {
-    "type": "bars",
-    "title": "Knesset vote, 10 Dec",
-    "unit": "vote",
-    "items": [
-     [
-      "Haq mein",
-      58,
-      "Reuters, Al Jazeera"
-     ],
-     [
-      "Khilaaf",
-      50,
-      "Reuters, Al Jazeera"
-     ],
-     [
-      "Abstain",
-      11,
-      "Al Jazeera"
-     ]
+    [
+     "Pehli kisht (Dec 2026)",
+     "₹8,185.50 crore"
+    ],
+    [
+     "Doosri kisht (Apr 2027)",
+     "₹8,185.50 crore"
     ]
-   }
+   ],
+   "total": [
+    "Reliance ka hissa",
+    "66.67%"
+   ],
+   "foot": "BP ka 33.33% hissa alag baat-cheet mein. Ye investment advice nahi hai."
   }
  },
  {
-  "id": "sensex-fed",
-  "cat": "paisa",
-  "day": "10 Dec",
-  "h": "America ne rate badhaaya, Dalal Street pe 673 point ki girawat",
+  "id": "ganga-treaty",
+  "cat": "india",
+  "update": true,
+  "day": "12 Dec",
+  "h": "Aaj Ganga ke paani ka 30 saal purana samjhauta khatam ho raha hai, nayi deal abhi nahi",
   "parts": [
-   "America mein loan mehenga hua, aur jhatka Mumbai ke market ko laga. Sensex kal **672.68 point** gira.",
+   "Socho, mobile plan ki validity aaj raat khatam ho rahi hai aur recharge ka option abhi tak pakka nahi. India aur Bangladesh ke Ganga treaty ka haal kuch aisa hi hai.",
+   "**12 December 1996** ko sign hua **Ganges Water Treaty** aaj, **12 December 2026** ko khatam ho raha hai. Dhaka Tribune ke hisaab se **Article 12** mein renewal **dono desh ki sahmati** se hota hai.",
    {
-    "type": "facts",
+    "type": "timeline",
     "items": [
      {
-      "n": "83,839.77",
-      "u": "Sensex close (-0.80%)",
-      "k": "bad"
+      "d": "1996-12-12",
+      "t": "Treaty sign hua"
      },
      {
-      "n": "25,719.45",
-      "u": "Nifty close (-0.94%)",
-      "k": "bad"
+      "d": "2026-12-07",
+      "t": "India ne Bangladesh ki chitthi ka jawab diya"
      },
      {
-      "n": "3%+",
-      "u": "Reliance ki girawat",
-      "k": "bad"
+      "d": "2026-12-12",
+      "t": "Treaty khatam"
      }
     ],
-    "cap": "10 December ka close. Nifty ki chaar din ki badhat ruki."
+    "cap": "Dates: Dhaka Tribune, SCMP."
    },
-   "Wajah: US Fed ne rate **0.25%** badhaakar **4-4.25%** kiya aur 2027 mein aur hike ka ishaara diya. HDFC Sky ke hisaab se **saare 16 sector** laal mein band hue; IT sabse zyada, **1.9%**, gira.",
-   "Samjho jaise society ke sabse bade flat wale ne maintenance dena band kar diya: **Reliance** akela 3% se zyada gira aur poore index ko neeche kheench le gaya.",
-   "Aapke liye kya? Agar aapka SIP ya mutual fund hai to kal NAV thoda kam dikh sakta hai. Ek din ki girawat lambi kahani nahi hoti. Ye investment advice nahi hai.",
-   "Aaj dekhna: Friday ka market, aur rupee. HDFC Securities ke analyst ke hisaab se dollar ke mukable rupee ke liye **93** ka level ahem hai."
+   "Dhaka Tribune ke sources ke hisaab se **7 December** ko Jal Shakti Minister CR Patil ne partnership ka bharosa jataya, par koi official elaan nahi hua. SCMP likhta hai ki New Delhi \"yet to commit\" to renewal talks. Dono report ek-doosre se thodi alag baat kehti hain.",
+   "Dhaka ne June mein high-level committee banayi aur India se do mahine mein aisi hi committee maangi. 4 December ke roundtable mein **1982 jaisa temporary arrangement** sujhaya gaya. Bangladesh ke Asif Nazrul bole, \"If there is no treaty, Bangladesh's situation regarding receiving water may become worse.\"",
+   "Aage kya? Dhaka Tribune ke hisaab se nayi deal na hui to **Farakka ke provisions 2027 ke dry season** ke liye lapse ho jaayenge. Abhi koi renewal ya temporary deal confirm nahi hai."
   ],
-  "gist": "Fed hike ke baad Sensex 673 point gira, Nifty 25,719 pe. Saare sector laal.",
+  "gist": "Ganga treaty aaj khatam. Renewal ya temporary deal abhi confirm nahi.",
   "jargon": [
    [
-    "Sensex / Nifty",
-    "BSE ke 30 aur NSE ke 50 bade shares ka index; market ka thermometer."
+    "Ganges Water Treaty",
+    "1996 ka India-Bangladesh samjhauta: Farakka pe Ganga ka paani kaise bantega."
    ],
    [
-    "Fed",
-    "America ka central bank, jaise hamara RBI."
+    "Farakka",
+    "Ganga pe India ka barrage jahan se paani ka batwara hota hai."
    ],
    [
-    "NAV",
-    "Mutual fund ke ek unit ka daam."
+    "Interim arrangement",
+    "Naya treaty banne tak ka temporary intezaam."
    ]
   ],
   "src": [
    [
-    "Daily Pioneer (PTI), 10 Dec",
-    "https://dailypioneer.com/business/sensex-tumbles-673-points-nifty-falls-244-as-markets-snap-winning-streak"
+    "Dhaka Tribune, 8 Dec",
+    "https://www.dhakatribune.com/bangladesh/426950/ganges-treaty-expiry-leaves-bangladesh-s"
    ],
    [
-    "HDFC Sky, 10 Dec",
-    "https://hdfcsky.com/news/market-close-report-today-december-10-2026-nifty-sensex-slide-as-fed-fear-grips-markets"
+    "South China Morning Post, 8 Dec",
+    "https://www.scmp.com/week-asia/politics/article/3377310/ganges-water-deadlock-adds-india-bangladesh-friction-over-hasina"
+   ],
+   [
+    "Khaleej Times (AFP), 29 Oct",
+    "https://www.khaleejtimes.com/world/asia/bangladesh-india-new-deal-request-ganges-water-treaty-expiration"
    ]
   ],
-  "say": "America में Fed ने interest rate बढ़ाया, और उसका असर हमारे market पे दिखा. 10 December को Sensex करीब 673 points गिरकर 83 हज़ार 840 के पास बंद हुआ. Nifty करीब 244 points गिरकर 25 हज़ार 719 पे बंद हुआ. सारे sectors नीचे रहे, IT सबसे ज़्यादा गिरा. Reliance अकेले तीन percent से ज़्यादा गिरा. Fed ने 2027 में और hike का इशारा दिया है, इसलिए आज भी rupee और market पे नज़र रहेगी.",
+  "note": "Reports 8 December tak ki hain.",
+  "say": "India और Bangladesh के बीच Ganga के पानी वाला 1996 का treaty आज, 12 December को ख़त्म हो रहा है. Dhaka Tribune के हिसाब से renewal दोनों देशों की सहमति से होता है. एक report कहती है कि India ने Bangladesh की चिट्ठी का जवाब दिया है, और दूसरी कहती है कि Delhi ने अभी talks के लिए हाँ नहीं की. Experts 1982 जैसे temporary arrangement की बात कर रहे हैं. अभी कोई नई deal पक्की नहीं है.",
   "talk": [
    [
     "A",
     "",
-    "Guddu, कल share market में अच्छी-ख़ासी गिरावट आई."
-   ],
-   [
-    "B",
-    "worried",
-    "कितनी? मेरा SIP ठीक है ना?"
-   ],
-   [
-    "A",
-    "calm",
-    "Sensex करीब 673 points गिरा और Nifty 25 हज़ार 719 पे बंद हुआ. सारे sectors नीचे रहे."
+    "Guddu, Ganga के पानी वाला India-Bangladesh treaty आज ख़त्म हो रहा है."
    ],
    [
     "B",
     "curious",
-    "अचानक क्यों?"
+    "अपने आप renew नहीं होगा?"
    ],
    [
     "A",
     "",
-    "America के Fed ने rate बढ़ाया और 2027 में और hike का इशारा दिया. <short pause> Reliance अकेले तीन percent से ज़्यादा गिरा."
+    "नहीं, उसके लिए दोनों देशों की सहमति चाहिए. एक report कहती है India ने जवाब दिया है, दूसरी कहती है Delhi ने अभी हाँ नहीं की."
    ],
    [
     "B",
-    "relieved",
-    "मतलब एक दिन की बात है, घबराना नहीं है."
+    "worried",
+    "तो आगे क्या?"
    ],
    [
     "A",
-    "",
-    "आज rupee और market पे नज़र रखना."
+    "calm",
+    "Experts 1982 जैसे temporary arrangement की बात कर रहे हैं. <short pause> अभी कोई नई deal पक्की नहीं है."
    ]
   ],
   "detail": {
-   "h": "Sensex 673 point gira, Nifty 25,719 pe: US Fed ke rate hike ka asar",
-   "dek": "US Federal Reserve ke rate badhaane ke agle din, 10 December ko, Indian share market mein chaaron taraf bikwaali dikhi.",
+   "h": "Ganges Water Treaty 12 December ko khatam, renewal pe abhi sahmati nahi",
+   "dek": "1996 mein sign hua India-Bangladesh Ganga paani samjhauta aaj khatam ho raha hai. Renewal ya temporary arrangement ki khabar abhi confirm nahi hui.",
    "glance": [
-    "Sensex **672.68** point gira, **83,839.77** pe band",
-    "Nifty **243.90** point gira, **25,719.45** pe band",
-    "Saare **16** sector index laal, IT **1.9%** neeche"
+    "Treaty **12 Dec 1996** se **12 Dec 2026**",
+    "Renewal ke liye **dono desh ki sahmati**",
+    "Koi nayi deal abhi **pending**"
    ],
    "secs": [
     [
-     "Kya hua",
-     "PTI ke hisaab se Sensex 672.68 point (0.80%) girkar 83,839.77 pe aur Nifty 243.90 point (0.94%) girkar 25,719.45 pe band hua. Nifty ki chaar din ki badhat ruk gayi."
+     "Kya hai treaty",
+     "Dhaka Tribune ke hisaab se 30 saal ka ye treaty 12 December 1996 ko sign hua. Article 12 kehta hai ki renewal dono paksh ki sahmati se hoga. Khaleej Times (AFP) ke hisaab se isme apne aap extend hone ka clause nahi hai."
     ],
     [
-     "Kyun gira",
-     "US Fed ne rate 0.25% badhaakar 4-4.25% kar diya. HDFC Sky ke mutabiq Fed ke naye andaaze 2027 mein kam se kam 0.50% aur hike ki taraf ishaara karte hain. Geojit ke Vinod Nair ne PTI se kaha, \"Indian equities extended their decline after the US Fed raised rates by 25 basis points, as expected\"."
+     "Bangladesh ki taraf se",
+     "Bangladesh ne June 2026 mein high-level committee banakar India ko bataya aur do mahine mein aisi hi committee maangi. Adviser Asif Nazrul ne minimum-flow guarantee ki baat kahi."
     ],
     [
-     "Kaun gira, kaun badha",
-     "Reliance Industries 3% se zyada gira aur sabse bada bojh raha. HCL Tech, Infosys, Trent, Power Grid bhi neeche rahe. Bharat Electronics, Mahindra & Mahindra, Eternal, Maruti aur Titan upar band hue."
+     "India ki taraf se",
+     "Dhaka Tribune ke sources ke hisaab se 7 December ko Jal Shakti Minister CR Patil ne partnership ka bharosa jataya, par koi official announcement nahi hua. SCMP ke hisaab se New Delhi ne renewal talks ke liye abhi commit nahi kiya. Khaleej Times (29 October) mein India ke foreign ministry ne kaha tha ki nadi ke mudde Joint Rivers Commission ke hain."
     ],
     [
-     "Chhote shares",
-     "HDFC Sky ke hisaab se Nifty Midcap aur Smallcap dono 0.9% gire. SBI Securities ke Sunny Agrawal ne kaha bikwaali \"fairly broad-based\" thi."
-    ],
-    [
-     "Rupee",
-     "Rupee ka closing level sources mein nahi tha. HDFC Securities ke Dilip Parmar ke mutabiq dollar index badhne se rupee kamzor hua; unhone USD/INR ke liye 92.20 pe support aur 93.00 pe resistance bataya."
+     "Aur kya jud gaya hai",
+     "SCMP ke hisaab se Dhaka Sheikh Hasina ke extradition ki maang kar raha hai, jisse tanav bana hua hai. Analysts ka kehna hai ki paani ka mudda ek aur flashpoint ban sakta hai."
     ],
     [
      "Aage kya",
-     "Aaj Friday ka session. Fed ke 2027 ke ishaaron ki wajah se rupee aur foreign investors ki chaal pe nazar rahegi. Ye investment advice nahi hai."
+     "4 December ke Dhaka roundtable mein 1982 jaisa interim arrangement sujhaya gaya. Dhaka Tribune ke hisaab se deal na hui to Farakka ke provisions 2027 ke dry season ke liye lapse ho jaayenge. Abhi kuch confirm nahi hai."
     ]
    ]
   },
   "card": {
    "n": 3,
+   "style": "qa",
+   "qa": [
+    [
+     "Kya ho raha hai?",
+     "1996 ka India-Bangladesh Ganga paani treaty aaj, 12 December ko khatam."
+    ],
+    [
+     "Renew kaise hota hai?",
+     "Article 12: dono desh ki sahmati se."
+    ],
+    [
+     "Atka kahan hai?",
+     "Ek report kehti hai India ne jawab diya; doosri kehti hai Delhi ne talks pe abhi commit nahi kiya."
+    ],
+    [
+     "Aage?",
+     "Experts ek temporary arrangement sujha rahe hain. Koi deal pending."
+    ]
+   ]
+  }
+ },
+ {
+  "id": "nvidia-huang",
+  "cat": "tech",
+  "update": true,
+  "day": "3-11 Dec",
+  "h": "Boss ne maafi maangi, aur board ne uski base salary sirf $1 kar di: Nvidia pe chip smuggling ka dabaav",
+  "parts": [
+   "Socho, company ka boss khud apni salary ek dollar kar le. Nvidia ke Jensen Huang ke saath ye ho gaya hai.",
+   "Deseret News ke hisaab se **3 December** ko Senate Banking Committee ke saamne Huang ne kaha, \"I take full responsibility for these mistakes, and I'm deeply sorry.\" Democracy Now* ki report hai ki board ne unki **base salary $1** kar di aur **bonus 2028 tak freeze** kiye.",
+   {
+    "type": "facts",
+    "items": [
+     {
+      "n": "$1",
+      "u": "Huang ki base salary",
+      "k": "bad"
+     },
+     {
+      "n": "2028",
+      "u": "tak bonus freeze"
+     },
+     {
+      "n": 3,
+      "u": "federal agencies ki probes: SEC, DOJ, Commerce"
+     }
+    ],
+    "cap": "Salary aur probes: Democracy Now* (11 Dec)."
+   },
+   "Huang ne kaha ki unhe lagta tha Nvidia chips wale computers **China** mein smuggle ho rahe hain. Company ne naye compliance roles, ek **board committee** (national security aur export controls) aur chip smuggling pakadne wala **Fleet Intelligence** system banane ki baat kahi. Jaise society secretary ne galti maan kar hisaab ka naya register shuru kiya.",
+   "Headlines Briefing (Engadget) ke hisaab se Nvidia apne systems ki ownership khud rakhega, taaki wo China na pahunchein. Chip curbs pe House vote ki taaza khabar aaj ke sources mein nahi mili.",
+   "Aage kya? Committee ne follow-up sawaal 10 December tak allow kiye the; Huang ne changes pe \"report back\" karne ka vaada kiya. Probes ke nateeje pending hain."
+  ],
+  "gist": "Nvidia ke Huang ne Senate ke saamne maafi maangi; board ne salary $1 aur bonus freeze kiye.",
+  "jargon": [
+   [
+    "Export controls",
+    "Kuch chips ko kuch deshon ko bechne pe sarkari rok."
+   ],
+   [
+    "Probe",
+    "Sarkari agency ki jaanch."
+   ],
+   [
+    "Compliance",
+    "Niyam-kanoon ka paalan pakka karne ka kaam."
+   ]
+  ],
+  "src": [
+   [
+    "Deseret News, 3 Dec",
+    "https://www.deseret.com/politics/2026/12/03/huangs-apology-meets-a-tougher-test-on-national-security/"
+   ],
+   [
+    "Democracy Now, 11 Dec",
+    "https://www.democracynow.org/2026/12/11/headlines/nvidias_board_reveals_pending_federal_probes_as_ceo_jensen_huang_apologizes_to_lawmakers"
+   ],
+   [
+    "Headlines Briefing (Engadget), 11 Dec",
+    "https://headlinesbriefing.com/mobi/engadget/nvidia-to-retain-gpu-ownership-to-prevent-china-diversion-0037aa20"
+   ]
+  ],
+  "note": "Salary aur probes sirf Democracy Now* se.",
+  "say": "Nvidia के CEO Jensen Huang ने 3 December को Senate Banking Committee के सामने अपनी ग़लतियों के लिए माफ़ी मांगी. Democracy Now की report है कि board ने उनकी base salary एक dollar कर दी है और bonus 2028 तक रोक दिए हैं. Company ने chip smuggling पकड़ने के लिए नया system और board committee बनाने की बात कही है. SEC, DOJ और Commerce की probes की बात भी सामने आई है. Probes के नतीजे अभी बाक़ी हैं.",
+  "talk": [
+   [
+    "A",
+    "serious",
+    "Guddu, Nvidia के CEO Jensen Huang ने Senate के सामने माफ़ी मांगी है."
+   ],
+   [
+    "B",
+    "surprised",
+    "<gasp> और board ने क्या किया?"
+   ],
+   [
+    "A",
+    "",
+    "Democracy Now की report है कि उनकी base salary एक dollar कर दी गई और bonus 2028 तक रोक दिए गए."
+   ],
+   [
+    "B",
+    "curious",
+    "ये सब हुआ क्यों?"
+   ],
+   [
+    "A",
+    "",
+    "chips के China में smuggle होने के डर से. Company नया system और board committee बना रही है. <short pause> Probes के नतीजे अभी बाक़ी हैं."
+   ]
+  ],
+  "detail": {
+   "h": "Nvidia: Jensen Huang ki maafi, salary $1, aur export controls pe board committee",
+   "dek": "Nvidia ke CEO Jensen Huang ne Senate Banking Committee ke saamne maafi maangi. Democracy Now ke hisaab se board ne unki base salary $1 kar di.",
+   "glance": [
+    "Huang ki base salary **$1**, bonus **2028** tak freeze",
+    "Senate Banking hearing **3 December** ko",
+    "**SEC, DOJ, Commerce** probes ki baat"
+   ],
+   "secs": [
+    [
+     "Kya hua",
+     "Deseret News ke hisaab se 3 December ko hui hearing mein Huang ne apni ghalatiyon ki zimmedaari li. Unhone kaha ki unhone Nvidia ki geopolitics mein jagah ko \"clearly enough\" nahi dekha tha."
+    ],
+    [
+     "Smuggling ka mudda",
+     "Huang ne kaha ki unhe lagta tha Nvidia chips wale computers China mein smuggle ho rahe hain. Unhone ye bhi kaha, \"Knowing our customers of our customer is harder to do.\""
+    ],
+    [
+     "Company kya badal rahi hai",
+     "Deseret News ke hisaab se naye compliance aur intelligence roles, national security aur export controls ke liye board committee, aur Fleet Intelligence naam ka system aaya hai. Chief security officer ab seedhe Huang ko report karega. Senator Hagerty ne is structure ko \"significant key man risk\" kaha."
+    ],
+    [
+     "Board ka kadam",
+     "Democracy Now* ke hisaab se board ne Huang ki base salary $1 kar di aur bonus 2028 tak freeze kiye. Board ne SEC, DOJ aur Commerce ki pending probes bhi disclose kiye. Ye details sirf is ek outlet se hain."
+    ],
+    [
+     "Senators ne kya kaha",
+     "Chairman Tim Scott ne kaha, \"Success does not immunize you from responsibility.\" Senator Katie Britt ne bhi company ke rawaiye pe sawaal uthaye."
+    ],
+    [
+     "Aage kya",
+     "Committee ne follow-up sawaal 10 December tak allow kiye the. Huang ne changes pe \"report back\" karne ka vaada kiya. Chip curbs pe House vote ki taaza khabar aaj ke sources mein nahi thi."
+    ]
+   ]
+  },
+  "card": {
+   "n": 4,
+   "style": "chat",
+   "chat": [
+    [
+     "c",
+     "Nvidia ke boss ne Senate ke saamne maafi maangi."
+    ],
+    [
+     "u",
+     "Phir board ne kya kiya?"
+    ],
+    [
+     "c",
+     "Democracy Now* ke hisaab se base salary $1 aur bonus 2028 tak freeze."
+    ],
+    [
+     "u",
+     "Aur chip smuggling?"
+    ],
+    [
+     "c",
+     "Naya Fleet Intelligence system aur board committee ka vaada. Probes ke nateeje pending."
+    ]
+   ]
+  }
+ },
+ {
+  "id": "tps-venezuela",
+  "cat": "duniya",
+  "day": "10-11 Dec",
+  "h": "Court ne kaha: 6 lakh Venezuelan logon ka TPS khatam karna galat tha",
+  "parts": [
+   "Socho, aapko temporary permit mila ho aur sarkar use achanak cancel kar de. America mein TPS ke saath kuch aisa hi chal raha hai.",
+   "Democracy Now* ki report hai ki **9th Circuit** court ne **ekmat se** kaha ki lagbhag **6 lakh Venezuelan** logon ka **TPS khatam karna** gair-kanooni tha. Officials ke **Supreme Court** mein appeal karne ki ummeed hai.",
+   {
+    "type": "facts",
+    "items": [
+     {
+      "n": "~6 lakh",
+      "u": "Venezuelan, TPS khatam karne ka order",
+      "sm": true
+     },
+     {
+      "n": "Ekmat",
+      "u": "9th Circuit ka faisla",
+      "sm": true
+     },
+     {
+      "n": "11,000",
+      "u": "Lebanese logon ka TPS Feb mein khatam"
+     }
+    ],
+    "cap": "Source: Democracy Now* (11 Dec). Appeal pending."
+   },
+   "Jaise hostel mein temporary room mila ho, warden ne allotment cancel kiya, aur committee ne kaha ki ye niyam ke khilaaf tha. TPS ka matlab hai Temporary Protected Status.",
+   "Usi report ke hisaab se Homeland Security Secretary Markwayne Mullin ne bataya ki lagbhag **11,000 Lebanese** logon ka TPS **February** mein khatam hoga. Sarkar ka paksh sources mein nahi tha.",
+   "Aage kya? Supreme Court mein appeal ki ummeed hai; ye abhi pending hai."
+  ],
+  "gist": "9th Circuit: 6 lakh Venezuelans ka TPS khatam karna galat. Appeal ki ummeed.",
+  "jargon": [
+   [
+    "TPS",
+    "Temporary Protected Status: America mein rehne aur kaam karne ka temporary adhikaar, aise deshon ke logon ko jahan halaat kharab hon."
+   ],
+   [
+    "9th Circuit",
+    "America ki ek bada appeals court, Supreme Court se ek seedhi neeche."
+   ],
+   [
+    "Appeal",
+    "Faisle ko upar ki adalat mein chunauti dena."
+   ]
+  ],
+  "src": [
+   [
+    "Democracy Now, 11 Dec",
+    "https://www.democracynow.org/2026/12/11/headlines/court_rules_trump_unlawfully_ended_tps_for_some_600_000_venezuelans"
+   ],
+   [
+    "Democracy Now (Lebanon TPS), 11 Dec",
+    "https://www.democracynow.org/2026/12/11/headlines/trump_ends_tps_for_11_000_immigrants_from_lebanon_despite_ongoing_israeli_attacks"
+   ]
+  ],
+  "note": "Sirf Democracy Now* ki headlines padhi gayi.",
+  "say": "America से एक immigration की ख़बर. Democracy Now की report है कि 9th Circuit court ने सर्वसम्मति से कहा कि क़रीब छह लाख Venezuelan लोगों का TPS ख़त्म करना ग़ैर-क़ानूनी था. TPS का मतलब है temporary protected status. अधिकारियों के Supreme Court में appeal करने की उम्मीद है. उसी report के मुताबिक़ क़रीब ग्यारह हज़ार Lebanese लोगों का TPS February में ख़त्म होगा. सरकार का पक्ष report में नहीं था.",
+  "talk": [
+   [
+    "A",
+    "",
+    "Guddu, America में एक court ने सरकार के एक फ़ैसले को ग़लत बताया है."
+   ],
+   [
+    "B",
+    "curious",
+    "कौन सा फ़ैसला?"
+   ],
+   [
+    "A",
+    "",
+    "Democracy Now की report है कि 9th Circuit ने कहा, क़रीब छह लाख Venezuelan लोगों का TPS ख़त्म करना ग़ैर-क़ानूनी था."
+   ],
+   [
+    "B",
+    "curious",
+    "TPS क्या होता है?"
+   ],
+   [
+    "A",
+    "",
+    "Temporary protected status, यानी रहने का temporary अधिकार. <short pause> Supreme Court में appeal की उम्मीद है, तो मामला अभी बाक़ी है."
+   ]
+  ],
+  "detail": {
+   "h": "America: 9th Circuit ne Venezuelans ka TPS khatam karna gair-kanooni bataya",
+   "dek": "Democracy Now* ki report hai ki 9th Circuit court ne ekmat se kaha ki lagbhag 6 lakh Venezuelan logon ka TPS khatam karna gair-kanooni tha.",
+   "glance": [
+    "Faisla **ekmat** se, ~**6 lakh** logon pe",
+    "**Supreme Court** mein appeal ki ummeed",
+    "Lebanese ~**11,000** ka TPS **Feb** mein khatam"
+   ],
+   "secs": [
+    [
+     "Kya hua",
+     "Democracy Now* ke hisaab se 9th Circuit ne ekmat se kaha ki lagbhag 6 lakh Venezuelan logon ka TPS khatam karna unlawful tha."
+    ],
+    [
+     "TPS kya hai",
+     "Temporary Protected Status America ka ek temporary protection hai, jo un deshon ke logon ko milta hai jahan halaat kharab hon. Ye source mein samjhaya nahi gaya, ye general jaankari hai."
+    ],
+    [
+     "Sarkar ki taraf se",
+     "Report ke hisaab se officials ke Supreme Court mein appeal karne ki ummeed hai. Sarkar ka apna tark sources mein nahi tha."
+    ],
+    [
+     "Lebanon ka maamla",
+     "Usi report ke hisaab se Homeland Security Secretary Markwayne Mullin ne bataya ki lagbhag 11,000 Lebanese logon ka TPS February mein khatam hoga."
+    ],
+    [
+     "Aage kya",
+     "Supreme Court mein appeal pending hai. Ye khabar sirf ek outlet ke headline se hai."
+    ]
+   ]
+  },
+  "card": {
+   "n": 5,
+   "style": "qa",
+   "qa": [
+    [
+     "Kya hua?",
+     "9th Circuit ne kaha ~6 lakh Venezuelans ka TPS khatam karna gair-kanooni tha."
+    ],
+    [
+     "TPS kya hai?",
+     "Temporary Protected Status: rehne ka temporary adhikaar."
+    ],
+    [
+     "Aage?",
+     "Supreme Court mein appeal ki ummeed. Pending."
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modi-canada",
+  "cat": "india",
+  "day": "11-12 Dec",
+  "h": "10 saal baad pehli baar: Modi Canada mein, aur trade deal par nazar",
+  "parts": [
+   "Socho, do purane doston ne saalon ki khatas ke baad dobara chai pe baithkar dukaan saajha karne ki baat shuru ki. India aur Canada ke beech abhi kuch aisa hi chal raha hai.",
+   "Canada sarkar ke hisaab se PM Modi **11 December** ko Toronto aur **12 December** ko Ottawa mein hain. Ye kisi Indian PM ki **2015 ke baad pehli** bilateral Canada visit hai.",
+   {
+    "type": "bars",
+    "items": [
+     {
+      "l": "2025 ka trade",
+      "v": 30.3,
+      "t": "$30.3 billion"
+     },
+     {
+      "l": "2030 ka target",
+      "v": 70,
+      "t": "$70 billion"
+     }
+    ],
+    "cap": "Source: Government of Canada, 4 Dec."
+   },
+   "Maqsad hai **CEPA** (comprehensive economic partnership agreement) ko **finalise** karna aur do-tarfa trade **$70 billion** tak le jaana. March 2026 mein Carney ki India visit mein **$5.5 billion** se zyada ke commercial agreements hue the.",
+   "Boston Globe (AP) ke hisaab se Carney Toronto ke Rogers Centre wali Modi rally mein nahi jaayenge, aur Sikhs for Justice ne protest ki yojana batayi. Background: October 2024 mein diplomats nikaale gaye the.",
+   "Aaj dekhna: **Ottawa** mein Carney ke saath din bhar ke events. CEPA final hua ya nahi, ye sources mein nahi tha."
+  ],
+  "gist": "Modi Toronto (11 Dec) aur Ottawa (12 Dec) mein. CEPA finalise karne ka lakshya; nateeja pending.",
+  "jargon": [
+   [
+    "CEPA",
+    "Comprehensive Economic Partnership Agreement: do deshon ke beech bada trade samjhauta."
+   ],
+   [
+    "Bilateral",
+    "Do deshon ke beech seedhi mulaqat ya samjhauta."
+   ]
+  ],
+  "src": [
+   [
+    "Boston Globe (Associated Press), 9 Dec",
+    "https://www.bostonglobe.com/2026/12/09/world/carney-modi-canada-india-trade-agreement/"
+   ],
+   [
+    "Government of Canada (official), 4 Dec",
+    "https://www.pm.gc.ca/en/news/news-releases/2026/12/04/prime-minister-carney-welcome-prime-minister-india-narendra-modi"
+   ]
+  ],
+  "note": "Reports 9 December tak ki hain.",
+  "say": "PM Modi 11 December को Toronto और 12 December को Ottawa में हैं. Canada सरकार के मुताबिक़ 2015 के बाद ये किसी Indian PM की पहली bilateral Canada visit है. मक़सद है CEPA यानी बड़े trade समझौते को पक्का करना, और दोनों देशों का trade 2030 तक सत्तर billion dollar तक ले जाना. 2025 में ये करीब तीस billion dollar था. समझौता हुआ या नहीं, ये sources में नहीं था.",
+  "detail": {
+   "h": "PM Modi ki Canada visit: Toronto aur Ottawa, trade deal ka lakshya",
+   "dek": "PM Modi 11 aur 12 December ko Canada mein hain. Dono deshon ka lakshya CEPA finalise karna aur 2030 tak trade $70 billion karna hai.",
+   "glance": [
+    "Toronto **11 Dec**, Ottawa **12 Dec**",
+    "Trade **$30.3 billion** (2025) se **$70 billion** (2030)",
+    "Deal ka nateeja **pending**"
+   ],
+   "secs": [
+    [
+     "Kya hai plan",
+     "Government of Canada ke hisaab se Modi 11 December ko Toronto aur 12 December ko Ottawa jayenge. Ye 2015 ke baad kisi Indian PM ki pehli bilateral Canada visit hai."
+    ],
+    [
+     "Trade ke numbers",
+     "Canada sarkar ke hisaab se 2025 mein do-tarfa trade $30.3 billion tha aur lakshya 2030 tak $70 billion hai."
+    ],
+    [
+     "Pichhli mulaqat",
+     "March 2026 mein Carney ki India visit mein CEPA talks isi saal poore karne ka commitment hua. $5.5 billion se zyada ke commercial agreements aur ek $2.6 billion (2027-2035) ka Cameco uranium deal hua."
+    ],
+    [
+     "Rally aur protest",
+     "AP ke hisaab se Carney Toronto ke Rogers Centre wali Modi rally mein nahi jayenge. Carney ne kaha, \"We have a whole day of events here in Ottawa on Saturday.\" Ontario ke Premier Doug Ford ke spokesperson ne kaha ki Ford bhi rally skip karenge. Sikhs for Justice ne protest ki yojana batayi."
+    ],
+    [
+     "Aage kya",
+     "Ottawa mein Saturday ko Carney ke saath din bhar ke events hain. CEPA ka final hona ya na hona sources mein nahi tha."
+    ]
+   ]
+  },
+  "card": {
+   "n": 6,
+   "style": "number",
+   "big": "$70 billion",
+   "label": "2030 tak ka India-Canada trade target",
+   "points": [
+    "2025 mein trade $30.3 billion",
+    "Modi: Toronto 11 Dec, Ottawa 12 Dec",
+    "CEPA finalise karne ka lakshya, pending"
+   ],
+   "guess": {
+    "q": "2025 mein India-Canada trade kitna tha?",
+    "o": [
+     "$3.03 billion",
+     "$30.3 billion",
+     "$303 billion"
+    ],
+    "a": 1
+   }
+  }
+ },
+ {
+  "id": "sensex-rebound",
+  "cat": "paisa",
+  "update": true,
+  "day": "11 Dec",
+  "h": "Ek din 673 point girawat, agle din 765 point ki chhalaang: Sensex 84,605 pe band",
+  "parts": [
+   "Socho, kal ka collapse aaj ke chase mein bhar gaya. Fed ke jhatke ke agle din market ne waapsi kar li.",
+   "Business Standard ke hisaab se **11 December** ko Sensex **765 point** chadha. HDFC Sky aur Kotak Neo ke mutabiq Sensex **84,605.19** aur Nifty **25,921.80** pe band hua. Nifty lagbhag **0.79%** upar raha.",
+   {
+    "type": "bars",
+    "items": [
+     {
+      "l": "10 Dec",
+      "v": 83839.77,
+      "t": "83,839.77"
+     },
+     {
+      "l": "11 Dec",
+      "v": 84605.19,
+      "t": "84,605.19"
+     }
+    ],
+    "cap": "Sensex close, 10 aur 11 December."
+   },
+   "Kharidari **banks, autos aur realty** mein rahi. Tata Motors PV (**+3.18%**), Axis Bank (+2.89%) aur IndiGo (+2.44%) upar rahe. **Dr Reddy's (-2.97%)** aur Infosys (-1.63%) neeche; Nifty IT -0.88% raha. Kotak Neo ke hisaab se foreign institutions ki kharidari ne bhi saath diya.",
+   "HDFC Sky ke hisaab se Brent crude **4.5%** girkar lagbhag **$86** par aaya, jo teen mahine se zyada ka sabse neecha level bataya gaya.",
+   "Aapke liye kya? Agar aapka SIP ya mutual fund hai, to kal ki girawat ka kuch hissa NAV mein wapas dikh sakta hai. Ye investment advice nahi hai.",
+   "Aage kya? Aaj Saturday hai, market band hai. Agla session **Monday, 14 December**."
+  ],
+  "gist": "Sensex 765 point chadhkar 84,605.19 pe band. Nifty 25,921.80. Agla session Monday.",
+  "jargon": [
+   [
+    "Sensex / Nifty",
+    "BSE ke 30 aur NSE ke 50 bade shares ka index."
+   ],
+   [
+    "Brent crude",
+    "Kacche tel ka global daam."
+   ],
+   [
+    "FII",
+    "Foreign institutional investor: videshi bade investors."
+   ]
+  ],
+  "src": [
+   [
+    "Business Standard, 11 Dec",
+    "https://www.business-standard.com/amp/markets/news/stock-market-live-december-11-nse-bse-sensex-today-nifty50-gift-nifty-rupee-today-126121100095_1.html"
+   ],
+   [
+    "HDFC Sky, 11 Dec",
+    "https://hdfcsky.com/news/market-close-report-today-december-11-2026-sensex-nifty-stage-strong-recovery-amid-ai-rotation-oil-slide"
+   ],
+   [
+    "Kotak Neo, 11 Dec",
+    "https://www.kotakneo.com/news/market-news/closing-bell-11-december-2026-benchmarks-recover-from-early-selling-pressure-close-in-positive-territory/"
+   ]
+  ],
+  "say": "Share market में 11 December को अच्छी वापसी हुई. Sensex करीब सात सौ पैंसठ points चढ़कर चौरासी हज़ार छह सौ पाँच के पास बंद हुआ. Nifty पच्चीस हज़ार नौ सौ बाईस के पास रहा. Banks, autos और realty में ख़रीदारी रही, जबकि IT और metal नीचे रहे. Brent crude भी गिरकर क़रीब छियासी dollar पे आया. आज Saturday है, market बंद है. अगला session Monday को होगा. ये investment advice नहीं है.",
+  "detail": {
+   "h": "Sensex 765 point chadha, Nifty 25,921.80 pe band: banks aur autos ne sambhala",
+   "dek": "Fed ke rate hike ke agle din ki girawat ke baad 11 December ko Indian market ne waapsi ki. Banks, autos aur realty mein kharidari rahi.",
+   "glance": [
+    "Sensex **+765** point, **84,605.19** pe band",
+    "Nifty **25,921.80** (**+0.79%**)",
+    "Brent lagbhag **$86**, 3 mahine ka neecha"
+   ],
+   "secs": [
+    [
+     "Kya hua",
+     "Business Standard ki headline ke hisaab se Sensex 765 point chadha. HDFC Sky aur Kotak Neo ke hisaab se Sensex 84,605.19 aur Nifty 25,921.80 pe band hua. Midcap 100 lagbhag flat raha aur Smallcap 100 0.40% neeche raha."
+    ],
+    [
+     "Kyun chadha",
+     "HDFC Sky ke hisaab se banking, auto aur realty ki kharidari ne hawkish Federal Reserve ke asar ko paar kar liya. Kotak Neo ke hisaab se value buying aur FII ki kharidari ne benchmarks ko upar kheencha."
+    ],
+    [
+     "Kaun upar, kaun neeche",
+     "HDFC Sky ke hisaab se Tata Motors PV +3.18%, Axis Bank +2.89%, IndiGo +2.44%, Bajaj Auto +2.34%, Mahindra +2.18%. Dr Reddy's -2.97%, Infosys -1.63%, HCL Tech -1.39% neeche rahe. Kotak ke hisaab se Nifty IT -0.88% aur Nifty Metal -0.87%."
+    ],
+    [
+     "Kacha tel",
+     "HDFC Sky ke hisaab se Brent futures 4.5% girkar lagbhag $86 par aaye, jo teen mahine se zyada ka sabse neecha level hai. Kotak Neo ne Brent Feb 2027 ko $86.11 bataya."
+    ],
+    [
+     "Global cues",
+     "Subah ke Business Standard live blog ke hisaab se AI capex, inflation aur high interest rates ki chinta se global stocks gire the. Rupee ka closing level aur FII ke aankde in sources mein nahi the."
+    ],
+    [
+     "Aage kya",
+     "Aaj market band hai. Agla session Monday, 14 December ko. Ye investment advice nahi hai."
+    ]
+   ]
+  },
+  "card": {
+   "n": 7,
    "style": "board",
    "rows": [
     [
      "Sensex",
-     "83,839.77",
-     "-0.80%",
-     "down"
+     "84,605.19",
+     "+765 pts",
+     "up"
     ],
     [
      "Nifty 50",
-     "25,719.45",
-     "-0.94%",
-     "down"
+     "25,921.80",
+     "+0.79%",
+     "up"
+    ],
+    [
+     "Tata Motors PV",
+     "",
+     "+3.18%",
+     "up"
     ],
     [
      "Nifty IT",
      "",
-     "-1.9%",
+     "-0.88%",
      "down"
     ],
     [
-     "Reliance",
+     "Dr Reddy's",
      "",
-     "-3%+",
+     "-2.97%",
      "down"
     ]
    ],
-   "note": "10 Dec ka close. US Fed ne rate 4-4.25% kiya.",
+   "note": "11 Dec ka close. Agla session Monday.",
    "guess": {
-    "q": "Sensex kitne point gira?",
+    "q": "Sensex kitne point chadha?",
     "o": [
-     "73",
-     "673",
-     "1,673"
+     "65",
+     "765",
+     "1,765"
     ],
     "a": 1
    },
@@ -530,874 +1000,407 @@ var STORIES = [
     "unit": "point",
     "items": [
      [
-      "9 Dec",
-      84512.45,
-      "PTI"
-     ],
-     [
       "10 Dec",
       83839.77,
       "PTI"
+     ],
+     [
+      "11 Dec",
+      84605.19,
+      "HDFC Sky, Kotak Neo"
      ]
     ]
    }
   }
  },
  {
-  "id": "sa-test-women",
+  "id": "sa-test-day4",
   "cat": "khel",
   "update": true,
-  "day": "10 Dec",
-  "h": "37 saal ki umar, 9va Test, aur pehli century: Harmanpreet ne India ko 112 aage kiya",
+  "day": "11 Dec",
+  "h": "India 181 aage, South Africa 159/2: Gqeberha Test ka faisla aaj day 4 par",
   "parts": [
-   "Kehte hain der aaye, durust aaye. Harmanpreet Kaur ki **pehli Test century** 37 saal ki umar mein aayi.",
-   "Gqeberha mein day 2 ke stumps pe India **388/6**, yaani South Africa ke 276 se **112 run aage**. Harmanpreet **122 not out** hain.",
+   "Socho, aakhri din ka match aur dono teams ke paas ab bhi mauka. Gqeberha Test mein yahi haal hai.",
+   "Day 3 ke stumps tak India ne pehli pari mein **457** banaye, **181** ki lead. South Africa ki doosri pari **159/2**, yaani abhi **22 run peeche**.",
    {
-    "type": "facts",
+    "type": "race",
     "items": [
      {
-      "n": 122,
-      "u": "Harmanpreet not out",
-      "k": "good",
-      "suf": "*"
+      "l": "South Africa (2nd inns)",
+      "v": 159
      },
      {
-      "n": 88,
-      "u": "Richa Ghosh"
-     },
-     {
-      "n": 160,
-      "u": "6th wicket stand",
-      "k": "good"
+      "l": "India ki lead",
+      "v": 181
      }
     ],
-    "cap": "Day 2, 10 Dec. India 388/6, lead 112."
+    "max": 181,
+    "finish": {
+     "v": 181,
+     "l": "Lead barabar: 181"
+    },
+    "cap": "Day 3 stumps ka score, 11 Dec."
    },
-   "Harmanpreet aur **Richa Ghosh (88)** ne 6th wicket ke liye **160 run** jode. PTI ke hisaab se ye women's Test mein India ki is wicket ki sabse badi partnership hai; purana record 1984 ka 93 tha.",
-   "Captain **Smriti Mandhana 95** pe out huin, century se 5 run door. Jaise train platform pe pahunche aur darwaza band ho jaaye.",
-   "Aaj dekhna: **day 3**. South Africa ko jaldi wicket chahiye, India badi lead dhoondhega. Result pending."
+   "**Harmanpreet Kaur** 131 pe out huin (unki pehli Test century). South Africa ki debutant **Caitlin Wyngaard** ne **5/77** liye. Openers **Wolvaardt (70)** aur **Candler (54)** ne pehle wicket ke liye lagbhag 119 jode; Deepti Sharma aur Sneh Rana ko ek-ek wicket mila.",
+   "Jaise Sunday ki society match: dono taraf ke paas jeetne ka mauka aur aakhri din ka dabaav.",
+   "Aaj dekhna: **day 4**, aakhri din. South Africa ke 8 wicket bache hain. **Result pending**."
   ],
-  "gist": "Harmanpreet 122*, India 388/6, lead 112. Aaj day 3.",
+  "gist": "India 457 (lead 181), South Africa 159/2. Day 4 mein faisla. Result pending.",
   "jargon": [
-   [
-    "Stumps",
-    "Din ka khel khatam."
-   ],
    [
     "Lead",
     "Doosri team ke score se kitne run aage."
    ],
    [
-    "Partnership",
-    "Do batters ne saath milkar kitne run banaye."
+    "Stumps",
+    "Din ka khel khatam."
+   ],
+   [
+    "Debutant",
+    "Pehla international match khelne wala player."
    ]
   ],
   "src": [
    [
-    "Deccan Herald (PTI), 10 Dec",
-    "https://www.deccanherald.com/sports/cricket/harmanpreet-kaur-maiden-test-ton-record-stand-with-richa-put-india-in-command-vs-south-africa-4249799"
+    "Outlook India, 11 Dec",
+    "https://www.outlookindia.com/sports/cricket/south-africa-women-vs-india-women-only-test-day-3-live-score-sa-w-vs-ind-w-scorecard-commentary-latest"
    ],
    [
-    "Millennium Post (PTI), 11 Dec",
-    "https://www.millenniumpost.in/sports/harmanpreet-kaur-scores-maiden-test-century-on-2nd-day-in-gqeberha-686538"
-   ],
-   [
-    "Cricket Times, 10 Dec",
-    "https://crickettimes.com/2026/12/india-takes-112-runs-lead-over-south-africa-after-harmanpreet-kaur-slams-maiden-test-century/"
+    "Dainik Prabhat, 11 Dec",
+    "https://www.dainikprabhat.com/ind-w-vs-sa-w-test-day-3-south-africa-159-2-laura-wolvaardt-fifty-caitlyn-wyngaard-five-wickets"
    ]
   ],
-  "say": "Women's cricket से अच्छी ख़बर! Gqeberha Test के दूसरे दिन Harmanpreet Kaur ने अपनी पहली Test century लगाई. वो 122 पे not out हैं. दिन ख़त्म होने पे India का score 388 पे 6 था, यानी South Africa से 112 runs आगे. Harmanpreet और Richa Ghosh ने 160 runs की partnership की. Smriti Mandhana 95 पे out हुईं. आज तीसरे दिन India बड़ी lead की कोशिश करेगा.",
+  "note": "Score day 3 stumps ka hai; day 4 pending.",
+  "say": "Women's Test में India और South Africa का match आख़िरी दिन में पहुँच गया है. India ने पहली innings में चार सौ सत्तावन runs बनाए और एक सौ इक्यासी की lead ली. South Africa का दूसरी innings में score एक सौ उनसठ पे दो wicket है, यानी वो अभी बाईस runs पीछे है. Harmanpreet Kaur ने एक सौ इकतीस runs बनाए थे. आज चौथे दिन नतीजा तय होगा, अभी result बाक़ी है.",
   "detail": {
-   "h": "Gqeberha Test day 2: Harmanpreet Kaur ki pehli Test century, India 112 run aage",
-   "dek": "India women ne South Africa ke khilaaf one-off Test ke doosre din 388/6 banaye. Harmanpreet Kaur 122 pe not out hain.",
+   "h": "SA-W vs IND-W Test day 3: India ki lead 181, South Africa 159/2",
+   "dek": "Gqeberha ke one-off Test mein India ne pehli pari 457 pe khatam ki. South Africa ne day 3 ke stumps tak 2 wicket pe 159 banaye.",
    "glance": [
-    "India **388/6**, lead **112**",
-    "Harmanpreet **122***, 9ve Test mein pehli century",
-    "Harmanpreet-Richa ki **160** run ki partnership"
+    "India **457**, lead **181**",
+    "South Africa **159/2**, **22 peeche**",
+    "Day 4 mein **result pending**"
    ],
    "secs": [
     [
      "Kya hua",
-     "South Africa pehle din 276 pe all out hua tha. PTI ke hisaab se India ne day 2 ke stumps tak 95 overs mein 388/6 banaye aur 112 run ki lead le li."
+     "Outlook India aur Dainik Prabhat ke hisaab se South Africa pehli pari mein 276 pe out hua tha. India 388/6 se aage khelte hue 457 pe all out hua aur 181 ki lead li."
     ],
     [
      "Harmanpreet ki pari",
-     "Harmanpreet Kaur 190 gend pe 122 run bana kar not out hain, 13 chauke ke saath. 37 saal ki Harmanpreet ki ye apne 9ve Test mein pehli century hai."
+     "Harmanpreet Kaur 131 pe Wyngaard ki gend pe out huin, 402/8 pe. Ye unki pehli Test century thi, jo unhone day 2 mein banayi."
     ],
     [
-     "Record partnership",
-     "Harmanpreet aur Richa Ghosh ne 6th wicket ke liye 160 run jode. PTI ke mutabiq ye women's Test mein India ki is wicket ki sabse badi partnership hai; pichla record 93 ka tha, jo 1984 mein Australia ke khilaaf bana tha. Richa 88 pe out huin."
+     "South Africa ki batting",
+     "Laura Wolvaardt 70 (140 gend) pe Deepti Sharma ki gend pe caught behind huin. Alexandra Candler 54 pe Sneh Rana ki gend pe out huin. Stumps pe Nondumiso Shangase 19* aur Sune Luus 12* khel rahi hain."
     ],
     [
-     "Baaki batters",
-     "Smriti Mandhana 145 gend pe 95 bana kar Sune Luus ki gend pe out huin. Yastika Bhatia ne 46 banaye. Shafali Verma 7 aur Jemimah Rodrigues 1 pe out huin. South Africa ki Caitlin Wyngaard ne 3 wicket liye."
-    ],
-    [
-     "Aage kya",
-     "Aaj day 3 hai. Day 3 ka start time sources mein nahi tha. South Africa ko jaldi wicket chahiye. Result pending."
-    ]
-   ]
-  },
-  "card": {
-   "n": 4,
-   "style": "deck",
-   "vs": [
-    [
-     "India",
-     388
-    ],
-    [
-     "South Africa",
-     276
-    ]
-   ],
-   "lines": [
-    "Harmanpreet 122*, pehli Test century",
-    "Richa ke saath 160 run ki record partnership",
-    "India 112 aage, aaj day 3"
-   ],
-   "guess": {
-    "q": "Harmanpreet ne kitne Test mein pehli century lagayi?",
-    "o": [
-     "3ra",
-     "9va",
-     "25va"
-    ],
-    "a": 1
-   }
-  }
- },
- {
-  "id": "bwf-finals",
-  "cat": "khel",
-  "update": true,
-  "day": "10 Dec",
-  "h": "Pehla game haare, phir World No. 3 ko pachhaada: Lakshya semis ke darwaze pe",
-  "parts": [
-   "Ek game peeche, saamne world No. 3. Lakshya Sen ne phir bhi match palat diya.",
-   "Hangzhou mein **Lakshya Sen** ne **Anders Antonsen** ko **18-21, 21-19, 21-15** se haraya. Match **1 ghanta 21 minute** chala.",
-   {
-    "type": "score",
-    "boards": [
-     {
-      "t": "Lakshya vs Antonsen",
-      "meta": "Group B",
-      "rows": [
-       {
-        "l": "Lakshya Sen",
-        "g": [
-         18,
-         21,
-         21
-        ],
-        "win": true
-       },
-       {
-        "l": "Anders Antonsen",
-        "g": [
-         21,
-         19,
-         15
-        ]
-       }
-      ]
-     },
-     {
-      "t": "Sindhu vs Yamaguchi",
-      "meta": "Group A",
-      "rows": [
-       {
-        "l": "Akane Yamaguchi",
-        "g": [
-         21,
-         21
-        ],
-        "win": true
-       },
-       {
-        "l": "PV Sindhu",
-        "g": [
-         17,
-         12
-        ]
-       }
-      ]
-     }
-    ],
-    "cap": "World Tour Finals, 10 Dec."
-   },
-   "Cricket mein jaise pehla over maiden jaaye aur phir batter chakke maar de. Lakshya ka group mein ye **doosri jeet** hai.",
-   "**PV Sindhu** ko Akane Yamaguchi ne **17-21, 12-21** se haraya. Ye unki doosri haar thi, aur wo **semis ki race se bahar** hain.",
-   "Aaj dekhna: Lakshya vs **Alex Lanier**. Onmanorama ke hisaab se jeet = **semis pakka**; haare to bhi doosre match ke result pe chance hai. Result pending."
-  ],
-  "gist": "Lakshya ne Antonsen ko 3 game mein haraya, aaj Lanier se. Sindhu bahar.",
-  "jargon": [
-   [
-    "World Tour Finals",
-    "Saal ke top 8 players ka aakhri bada tournament."
-   ],
-   [
-    "Group stage",
-    "Chaar-chaar ke group; top 2 semis mein."
-   ]
-  ],
-  "src": [
-   [
-    "Millennium Post (PTI), 11 Dec",
-    "https://www.millenniumpost.in/sports/lakshya-sen-closes-in-on-sf-spot-686519"
-   ],
-   [
-    "The Hans India (IANS), 10 Dec",
-    "https://www.thehansindia.com/sports/world-tour-finals-lakshya-beats-antonsen-in-thriller-moves-closer-to-sf-berth-1150222"
-   ],
-   [
-    "Onmanorama, 10 Dec",
-    "https://www.onmanorama.com/sports/other-sports/2026/12/10/lakshya-stuns-world-no-3-antonsen-moves-closer-to-world-tour-finals-semis-sindhu-bows-out.html"
-   ],
-   [
-    "Sportsline, 9 Dec",
-    "https://sportsline.news/news/lakshya-sen-stuns-world-no-1-kunlavut-as-pv-sindhu-falls-to-chen-yu-fei-at-bwf-finals"
-   ]
-  ],
-  "say": "Badminton से अच्छी ख़बर! World Tour Finals में Lakshya Sen ने world number 3 Anders Antonsen को तीन games में हराया. पहला game हारने के बाद उन्होंने 21-19 और 21-15 से वापसी की. Group में ये उनकी दूसरी जीत है. आज उनका मुक़ाबला Alex Lanier से है, जीत गए तो semis पक्का. वहीं PV Sindhu Akane Yamaguchi से सीधे games में हार गईं और semis की race से बाहर हैं.",
-  "detail": {
-   "h": "World Tour Finals: Lakshya Sen ne Antonsen ko haraya, Sindhu semis ki race se bahar",
-   "dek": "Hangzhou mein Lakshya Sen ne world No. 3 Anders Antonsen ko teen game mein haraya. PV Sindhu Akane Yamaguchi se haar gayi.",
-   "glance": [
-    "Lakshya ne Antonsen ko **18-21, 21-19, 21-15** se haraya",
-    "Group mein Lakshya ki **doosri jeet**",
-    "Sindhu **17-21, 12-21** se haari, semis ki race se bahar"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "PTI ke hisaab se world No. 11 Lakshya Sen ne Group B mein world No. 3 Anders Antonsen ko 1 ghante 21 minute mein haraya. Pehla game 18-21 se haarne ke baad unhone agle do game 21-19, 21-15 se jeete."
-    ],
-    [
-     "Group ka hisaab",
-     "Lakshya ne pehle match mein world No. 1 Kunlavut Vitidsarn ko haraya tha. Archysport ke hisaab se Alex Lanier Kunlavut se 21-16, 21-19 se haar gaye. PTI ke mutabiq Lakshya ki semis seat abhi pakki nahi hai."
-    ],
-    [
-     "Aaj kya chahiye",
-     "Onmanorama ke mutabiq Lanier ko harane pe Lakshya semis mein pahunch jaayenge. Haarne pe bhi chance hai agar Antonsen Kunlavut ko hara dein; teen players barabar hue to games aur points se faisla hoga."
-    ],
-    [
-     "Sindhu",
-     "PV Sindhu ko Japan ki Akane Yamaguchi ne 37 minute mein 17-21, 12-21 se haraya. Group A mein ye unki lagatar doosri haar thi, aur wo top 2 mein nahi aa sakti."
+     "Bowling",
+     "Caitlin Wyngaard ne pehli pari mein 5/77 liye. Kuch chhote aankde sources mein alag hain (jaise Kalita ke run), isliye unhe nahi likha gaya."
     ],
     [
      "Aage kya",
-     "Aaj (11 December) group ke aakhri match. Semi-final 12 December ko aur final 13 December ko hai. Lakshya ke match ka time sources mein nahi tha."
-    ]
-   ]
-  },
-  "card": {
-   "n": 5,
-   "style": "deck",
-   "vs": [
-    [
-     "Lakshya",
-     2
-    ],
-    [
-     "Antonsen",
-     1
-    ]
-   ],
-   "lines": [
-    "Pehla game haara, phir 21-19, 21-15",
-    "Aaj Lanier se: jeet = semis pakka",
-    "Sindhu Yamaguchi se haar kar bahar"
-   ],
-   "guess": {
-    "q": "Antonsen world ranking mein kis number pe hain?",
-    "o": [
-     "No. 3",
-     "No. 30",
-     "No. 1"
-    ],
-    "a": 0
-   }
-  }
- },
- {
-  "id": "ganga-treaty",
-  "cat": "india",
-  "update": true,
-  "day": "8-10 Dec",
-  "h": "Kal khatam ho raha hai Ganga ka samjhauta, aur nayi deal pe baat tak shuru nahi",
-  "parts": [
-   "Socho, ghar ka rent agreement kal khatam ho raha hai aur naye pe baat tak shuru nahi hui. India aur Bangladesh ke beech Ganga ke paani ka haal kuch aisa hi hai.",
-   "**1996** ka **Ganga water treaty** **12 December** (kal) ko khatam ho raha hai. Isme apne aap renew hone ka clause **nahi** hai.",
-   {
-    "type": "timeline",
-    "items": [
-     {
-      "d": "2026-12-04",
-      "t": "India ki chitthi Dhaka pahunchi"
-     },
-     {
-      "d": "2026-12-12",
-      "t": "Treaty khatam"
-     },
-     {
-      "d": "2027-01-01",
-      "t": "Dry season ka paani baantna shuru"
-     }
-    ],
-    "cap": "Dates: Daily Jagran (PTI), Al Jazeera."
-   },
-   "Bangladesh \"guarantee clause\" ke saath naya treaty chahta hai aur diplomatic baat-cheet maang raha hai. India ka kehna hai ki ye baat **Joint Rivers Commission** mein ho. Bangladesh ke ek minister ne India ki chitthi pe kaha, \"There is no explicit mention of starting negotiations on water sharing.\"",
-   "Deccan Chronicle* ki report hai ki talks mein sahmati nahi bani, aur Bangladesh ki minister Shama Obaed Islam ne kaha ki treaty na bani to **India ko bhi nuksaan** hoga.",
-   "Aage kya? Al Jazeera ke hisaab se **1 January** se dry season ka paani baantna shuru hota hai. Experts ek **temporary arrangement** ki salah de rahe hain. Koi deal abhi pending hai."
-  ],
-  "gist": "Ganga treaty kal khatam, nayi deal pe talks shuru tak nahi. 1 January se paani ka season.",
-  "jargon": [
-   [
-    "Ganga water treaty",
-    "1996 ka India-Bangladesh samjhauta: Farakka pe sookhe mausam mein Ganga ka paani kaise bantega."
-   ],
-   [
-    "Joint Rivers Commission",
-    "India-Bangladesh ki nadi ke mudde wali saanjhi committee."
-   ],
-   [
-    "Dry season",
-    "January se May, jab nadi mein paani kam hota hai."
-   ]
-  ],
-  "src": [
-   [
-    "Daily Jagran (PTI), 9 Dec",
-    "https://www.thedailyjagran.com/world/news/india-bangladesh-ganga-water-treaty-to-expire-on-dec-12-why-is-dhaka-demanding-guarantee-clause-for-renewal-10339279"
-   ],
-   [
-    "Al Jazeera, 8 Dec",
-    "https://www.aljazeera.com/news/2026/12/8/bangladesh-and-india-face-a-ganges-dilemma-as-water-treaty-nears-expiry"
-   ],
-   [
-    "Deccan Chronicle, 10 Dec",
-    "https://www.deccanchronicle.com/nation/with-no-consensus-ganga-water-treaty-expires-on-dec-12-2012665"
-   ],
-   [
-    "Business Standard, 8 Dec",
-    "https://www.business-standard.com/external-affairs-defence-security/news/ganga-water-sharing-treaty-dhaka-seeks-renewal-new-delhi-favours-review-126120801497_1.html"
-   ]
-  ],
-  "say": "India और Bangladesh के बीच Ganga के पानी वाला 1996 का treaty कल, 12 December को ख़त्म हो रहा है. इसमें अपने आप renew होने का clause नहीं है. Bangladesh guarantee clause के साथ नया treaty चाहता है, और India चाहता है कि बात Joint Rivers Commission में हो. एक report के मुताबिक़ talks में सहमति नहीं बनी. एक January से सूखे मौसम में पानी बांटना शुरू होता है, इसलिए experts temporary arrangement की बात कर रहे हैं. Deal अभी pending है.",
-  "talk": [
-   [
-    "A",
-    "",
-    "Guddu, Ganga के पानी वाला India-Bangladesh treaty कल ख़त्म हो रहा है."
-   ],
-   [
-    "B",
-    "curious",
-    "अपने आप renew नहीं होता?"
-   ],
-   [
-    "A",
-    "",
-    "नहीं, 1996 के treaty में ऐसा clause ही नहीं है. Bangladesh guarantee clause वाला नया treaty चाहता है, और India चाहता है बात Joint Rivers Commission में हो."
-   ],
-   [
-    "B",
-    "worried",
-    "तो पानी का क्या होगा?"
-   ],
-   [
-    "A",
-    "calm",
-    "एक January से सूखे मौसम में पानी बांटना शुरू होता है. Experts temporary arrangement की बात कर रहे हैं. <short pause> Deal अभी pending है."
-   ]
-  ],
-  "detail": {
-   "h": "Ganga Water Treaty 12 December ko khatam, India-Bangladesh mein renewal pe sahmati nahi",
-   "dek": "1996 ka Ganga paani samjhauta kal khatam ho raha hai. Bangladesh naya treaty chahta hai, India review aur Joint Rivers Commission ke raaste ki baat kar raha hai.",
-   "glance": [
-    "Treaty **12 December 2026** ko khatam",
-    "**Auto-renewal** ka clause nahi",
-    "Dry season ka sharing **1 January** se"
-   ],
-   "secs": [
-    [
-     "Kya hai treaty",
-     "1996 ka ye samjhauta Farakka barrage pe sookhe mausam mein Ganga ka paani India aur Bangladesh ke beech 10-10 din ke schedule se baantta hai. Daily Jagran (PTI inputs) ke hisaab se isme apne aap renew hone ka clause nahi hai."
-    ],
-    [
-     "Bangladesh kya chahta hai",
-     "Water Resources Minister Shahid Uddin Chowdhury Anee ne kaha Bangladesh \"guarantee clause\" ke saath treaty sign karne ko taiyaar hai. Dhaka ka kehna hai ki Joint Rivers Commission binding treaty sign nahi kar sakta, isliye diplomatic talks honi chahiye. Zarurat padi to wo international mediation bhi dekh sakta hai."
-    ],
-    [
-     "India ka paksh",
-     "Al Jazeera ke mutabiq India kehta hai ki paani ke mudde Joint Rivers Commission se tay hote hain. India ke water resources minister ne ek chitthi mein \"cooperation in all areas\" pe bharosa jataya. Business Standard ki 8 December ki report ke hisaab se New Delhi review chahta hai. India ke hisaab se Farakka barrage mainly Kolkata Port ke navigation aur silt hataane ke liye hai."
-    ],
-    [
-     "Dono taraf ki baat",
-     "Bangladesh ke MoS Humayun Kabir ne kaha India ki 4 December wali chitthi mein talks shuru karne ki saaf baat nahi thi. Deccan Chronicle ke hisaab se Bihar ke JD(U) MP Sanjay Jha ne kaha India ko treaty khatam hone dena chahiye aur nayi shartein tay karni chahiye."
-    ],
-    [
-     "Experts kya kehte hain",
-     "Analyst Ashok Swain ne Al Jazeera se kaha ki sabse badi rukawat \"political rather than hydrological\" hai. Experts 1982 jaise temporary arrangement ya chhote extension ki salah de rahe hain."
-    ],
-    [
-     "Aage kya",
-     "Treaty kal raat khatam hoga. 1 January se dry season ka sharing shuru hota hai. Nayi deal ya temporary arrangement abhi pending hai."
-    ]
-   ]
-  },
-  "card": {
-   "n": 6,
-   "style": "qa",
-   "qa": [
-    [
-     "Kya ho raha hai?",
-     "India-Bangladesh ka 1996 wala Ganga paani treaty kal, 12 December ko khatam."
-    ],
-    [
-     "Apne aap renew nahi hota?",
-     "Nahi. Treaty mein auto-renewal clause nahi hai."
-    ],
-    [
-     "Atka kahan hai?",
-     "Bangladesh guarantee clause aur diplomatic talks chahta hai; India Joint Rivers Commission ka raasta."
-    ],
-    [
-     "Aage?",
-     "1 January se dry season ka sharing. Nayi deal pending."
-    ]
-   ]
-  }
- },
- {
-  "id": "keralam-delimitation",
-  "cat": "india",
-  "day": "10 Dec",
-  "h": "Keralam assembly ne delimitation wale amendment ko \"na\" bola, sirf 3 MLA haq mein",
-  "parts": [
-   "Ek state assembly ne Parliament se paas hua Constitution amendment ratify karne se mana kar diya. Ye hua kal **Keralam** mein.",
-   "Assembly ne delimitation se jude **Constitution Amendment Bill** ko ratify karne wala resolution **reject** kiya. Ruling **UDF** aur opposition **LDF** dono ek taraf the; sirf **3 BJP MLA** haq mein.",
-   {
-    "type": "split",
-    "a": {
-     "k": "Reject ke haq mein",
-     "big": "UDF+LDF",
-     "t": "Ruling aur opposition dono"
-    },
-    "b": {
-     "k": "Ratify ke haq mein",
-     "big": "3 BJP",
-     "t": "MLAs ne support kiya"
-    },
-    "foot": "Voice vote, 10 Dec (The Statesman*)."
-   },
-   "Ye bill seats ka naya batwara karta hai. The Statesman* ki report hai ki isse Lok Sabha aur assemblies ki seats **50% tak** badh sakti hain aur **33% women's reservation** isi se juda hai. Pizza wahi, par slice naye sire se kate.",
-   "Dono taraf ki baat: CM **V D Satheesan** ne kaha amendment federalism ko kamzor karta hai, aur jin states ne population control ki, unka hissa kam ho sakta hai. BJP MLA **V Muraleedharan** ne bill ka bachav kiya aur UDF-LDF pe women's reservation rokne ka aarop lagaya.",
-   "Aage kya? The Statesman* ke hisaab se ratification ke liye **kam se kam aadhe states** ki manzoori chahiye. Baaki states kya karenge, ye pending hai."
-  ],
-  "gist": "Keralam assembly ne delimitation-linked amendment ka ratification reject kiya. Baaki states pe nazar.",
-  "jargon": [
-   [
-    "Delimitation",
-    "Aabaadi ke hisaab se chunav kshetron (seats) ki seemayein naye sire se tay karna."
-   ],
-   [
-    "Ratify",
-    "Kisi faisle ko officially manzoori dena."
-   ],
-   [
-    "Voice vote",
-    "Haan ya naa bol kar vote, gin kar nahi."
-   ]
-  ],
-  "src": [
-   [
-    "Deccan Herald (PTI), 10 Dec",
-    "https://www.deccanherald.com/india/keralam/keralam-assembly-rejects-resolution-to-ratify-delimitation-linked-constitution-amendment-bill-4249090"
-   ],
-   [
-    "The Statesman, 10 Dec",
-    "https://www.thestatesman.com/india/keralam-becomes-first-state-to-reject-delimitation-linked-to-constitutional-amendment-1503673128.html"
-   ]
-  ],
-  "say": "Keralam assembly ने delimitation से जुड़े Constitution Amendment Bill को ratify करने वाला resolution reject कर दिया. Ruling UDF और opposition LDF दोनों इसके ख़िलाफ़ थे, सिर्फ़ तीन BJP MLAs इसके हक़ में थे. CM V D Satheesan ने कहा ये federalism को कमज़ोर करता है. BJP के V Muraleedharan ने bill का बचाव किया. एक report के मुताबिक़ इस amendment को कम से कम आधे states की मंज़ूरी चाहिए. बाकी states का फ़ैसला अभी pending है.",
-  "detail": {
-   "h": "Keralam assembly ne delimitation-linked Constitution Amendment Bill ka ratification reject kiya",
-   "dek": "Keralam vidhan sabha ne Parliament se paas hue delimitation-linked Constitution Amendment Bill ko ratify karne wala resolution thukra diya. Sirf teen BJP MLA iske haq mein the.",
-   "glance": [
-    "Resolution **reject**, voice vote se",
-    "UDF aur LDF dono khilaaf, **3 BJP MLA** haq mein",
-    "Ratification ke liye **aadhe states** ki manzoori zaroori"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "PTI ke hisaab se 10 December ko Keralam assembly ne wo statutory resolution reject kiya jo delimitation se jude Constitution Amendment Bill ko ratify karta. Ye bill Parliament ke dono sadan paas kar chuke hain."
-    ],
-    [
-     "Kisne kya kiya",
-     "CM V D Satheesan ne resolution sadan mein rakha aur kaha ki Centre ne ise constitutional provisions ke tahat bheja hai, aur state sarkar ise reject karne ke haq mein hai. Ruling UDF aur opposition LDF dono ne reject ka saath diya; teen BJP MLAs ne resolution ka support kiya."
-    ],
-    [
-     "Bill mein kya hai",
-     "The Statesman ke mutabiq ye \"Constitution (132nd Amendment) Bill, 2026\" hai. Ye seats ki seemayein naye sire se tay karta hai, Lok Sabha aur assemblies ki seats 50% tak badha sakta hai, aur 33% women's reservation ko delimitation se jodta hai."
-    ],
-    [
-     "Dono taraf ki baat",
-     "Satheesan ne kaha amendment federalism ko kamzor karta hai aur un states ka pratinidhitva kam kar sakta hai jinhone aabaadi kaabu ki. Opposition leader Pinarayi Vijayan ne bhi South ke states ke nuksaan ki chetavni di. BJP ke V Muraleedharan ne bill ka bachav kiya aur UDF-LDF pe women's reservation rokne ka aarop lagaya."
-    ],
-    [
-     "Kyun ahem hai",
-     "The Statesman ke hisaab se Keralam aisa karne wala pehla state hai. Ratification ke liye kam se kam aadhe state assemblies ki manzoori chahiye."
-    ],
-    [
-     "Aage kya",
-     "Baaki state assemblies ka faisla pending hai. Kitne states ne abhi tak ratify kiya hai, ye sources mein nahi tha."
-    ]
-   ]
-  },
-  "card": {
-   "n": 7,
-   "style": "qa",
-   "qa": [
-    [
-     "Kya hua?",
-     "Keralam assembly ne delimitation wale Constitution amendment ka ratification reject kiya."
-    ],
-    [
-     "Kaun kis taraf?",
-     "UDF aur LDF dono khilaaf; sirf 3 BJP MLA haq mein."
-    ],
-    [
-     "Bill kya karta hai?",
-     "Seats ka naya batwara, aur 33% women's reservation ko isse jodta hai."
-    ],
-    [
-     "Aage?",
-     "Kam se kam aadhe states ki manzoori chahiye. Baaki states pending."
-    ]
-   ]
-  }
- },
- {
-  "id": "putin-presser",
-  "cat": "duniya",
-  "day": "10 Dec",
-  "h": "4 ghante ki press conference: Putin ne nuclear power aur Ukraine pe badhat ka daawa kiya",
-  "parts": [
-   "Saal ke aakhir mein ek lambi baithak, aur Ukraine war pehle topic pe. Russia ke President Vladimir Putin ki kal ki press conference qareeb **4 ghante** chali.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "~4 ghante",
-      "u": "press conference",
-      "sm": true
-     },
-     {
-      "n": "1%",
-      "u": "Putin ka growth ka daawa"
-     },
-     {
-      "n": "1,000-2,000",
-      "u": "US andaza: Russia ke tactical nukes",
-      "sm": true
-     }
-    ],
-    "cap": "Dawe Putin ke; andaza US ka (AP*)."
-   },
-   "AP* ki report hai ki Putin ne kaha Russia ke paas NATO se **kahin zyada battlefield nuclear weapons** hain. US ka andaza hai ki Russia ke paas **1,000 se 2,000** aise weapon hain, aur US ke paas 230.",
-   "Ukraine pe Putin ne kaha Russia ke paas \"strategic initiative\" hai aur baaki Donetsk lena \"inevitable\" hai. Ukraine Donetsk se peeche hatne ki shart ko maanta nahi.",
-   "Economy pe unhone **qareeb 1% growth** maani aur budget deficit ko \"under control\" bataya. AP ke hisaab se deficit andaaze se zyada badha hai. Ghar ke budget jaisa samjho: kharcha kamaai se zyada ho, to jo fark bacha wahi deficit.",
-   "Aage kya? Putin ne Zelenskyy ko **Moscow** bulane ki baat doharaai; Zelenskyy is offer ko thukra chuke hain. Peace talks ki koi nayi date nahi."
-  ],
-  "gist": "Putin ne nuclear taakat aur Ukraine mein badhat ka daawa kiya; economy mein 1% growth maani.",
-  "jargon": [
-   [
-    "Tactical nuclear weapon",
-    "Chhote, battlefield pe istemaal ke liye bane nuclear hathiyar."
-   ],
-   [
-    "Budget deficit",
-    "Sarkar ka kharcha kamaai se kitna zyada hai."
-   ],
-   [
-    "Donetsk",
-    "Ukraine ka purvi ilaaka, jiska bada hissa Russia ke kabze mein hai."
-   ]
-  ],
-  "src": [
-   [
-    "PBS NewsHour (AP), 10 Dec",
-    "https://www.pbs.org/newshour/world/putin-boasts-about-russias-position-in-ukraine-and-nuclear-arsenal-in-his-year-end-news-conference"
-   ]
-  ],
-  "note": "Ek wire report par aadhaarit.",
-  "say": "Russia के President Putin की साल के आख़िर वाली press conference कल करीब चार घंटे चली. एक report के मुताबिक़ उन्होंने कहा कि Russia के पास NATO से कहीं ज़्यादा battlefield nuclear weapons हैं. Ukraine पे उन्होंने कहा कि Russia आगे है और बाकी Donetsk लेना तय है. Economy पे उन्होंने करीब एक percent growth मानी. Putin ने Zelenskyy को Moscow आने का offer फिर दिया, जिसे Zelenskyy पहले ही मना कर चुके हैं.",
-  "detail": {
-   "h": "Putin ki year-end press conference: nuclear arsenal aur Ukraine pe daawe",
-   "dek": "Russia ke President Vladimir Putin ne qareeb chaar ghante ki press conference mein Ukraine, nuclear hathiyaron aur economy pe baat ki. Report AP ki hai.",
-   "glance": [
-    "Qareeb **4 ghante** ki broadcast",
-    "Growth qareeb **1%**, Putin ka daawa",
-    "Zelenskyy ko **Moscow** bulane ka offer doharaya"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "AP ke mutabiq 10 December ko Putin ki saalana press conference qareeb chaar ghante chali aur economy ki jagah Ukraine se shuru hui."
-    ],
-    [
-     "Nuclear pe",
-     "Putin ne kaha Russia ke paas NATO se kahin zyada battlefield nuclear weapons hain. AP ke hisaab se US ka andaza hai ki Russia ke paas 1,000 se 2,000 tactical nuclear weapons hain, aur US ke paas 230, jinme se qareeb 100 paanch NATO deshon mein tainaat hain. Putin ne kaha, \"The French nuclear umbrella can't replace the U.S. one.\""
-    ],
-    [
-     "Ukraine pe",
-     "Putin ne kaha Russian forces ke paas \"strategic initiative\" hai aur baaki Donetsk lena \"inevitable\" hai. Crimea ki supply pe unhone kaha haalat aasaan nahi par critical nahi hogi. AP ke mutabiq Ukraine ne Kerch Bridge ko kaafi nuksaan pahunchaya hai."
-    ],
-    [
-     "Economy pe",
-     "Putin ne qareeb 1% ki \"modest growth\" maani, fuel ki kami ko \"small\" bataya aur budget deficit ko \"under control\" kaha. AP ke hisaab se deficit andaaze se zyada badha hai."
-    ],
-    [
-     "Peace talks",
-     "Putin ne Zelenskyy ko Moscow aane ka offer doharaaya. AP ke mutabiq Zelenskyy ye offer thukra chuke hain, aur Putin ki shart mein Ukraine ka Donetsk se hatna shaamil hai."
-    ],
-    [
-     "Aage kya",
-     "Peace talks ki koi nayi date ya jagah tay nahi hui. Ye story ek hi wire report (AP) par aadhaarit hai."
+     "Day 4 aakhri din hai. India ko 8 wicket chahiye; South Africa ko pehle 22 run se lead khatam karni hai. Result pending."
     ]
    ]
   },
   "card": {
    "n": 8,
-   "style": "quote",
-   "quote": "The French nuclear umbrella can't replace the U.S. one.",
-   "by": "Vladimir Putin, Russia ke President",
-   "ctx": "Saal ke aakhir ki qareeb 4 ghante ki press conference mein (AP).",
-   "more": "Putin ne Ukraine mein badhat aur NATO se zyada battlefield nukes ka daawa kiya."
+   "style": "deck",
+   "vs": [
+    [
+     "India lead",
+     181
+    ],
+    [
+     "SA 2nd inns",
+     159
+    ]
+   ],
+   "lines": [
+    "India 457, Harmanpreet 131",
+    "South Africa 159/2, 22 peeche",
+    "Aaj day 4, result pending"
+   ]
   }
  },
  {
-  "id": "us-chip-curbs",
-  "cat": "tech",
-  "update": true,
-  "day": "8-10 Dec",
-  "h": "Nvidia ke boss ki band kamre mein gawahi, aur China pe chip curbs ka vote ab bhi pending",
+  "id": "thailand-vote",
+  "cat": "duniya",
+  "day": "11 Dec",
+  "h": "Apni hi kursi ke vote mein PM ne apna vote \"haan\" se \"abstain\" kara diya, phir bhi 345-148 se bach gaye",
   "parts": [
-   "Duniya ki sabse badi AI chip company ke boss, aur band kamre ki hearing. Nvidia ke CEO **Jensen Huang** kal House Intelligence Committee ke saamne **band kamre** mein pesh hone wale the.",
+   "Socho, society ke election mein jis par vote ho raha ho, wahi apna vote badal le. Thailand ki sansad mein kuch aisa hi hua.",
+   "Taipei Times* ki report hai ki PM **Anutin Charnvirakul** chaar din ki behas ke baad **no-confidence motion** se bach gaye. Vote **345 haq mein, 148 khilaaf, 6 abstain**.",
    {
-    "type": "steps",
+    "type": "bars",
     "items": [
      {
-      "l": "Bill ka text aaya",
-      "s": "done",
-      "d": "8 Dec"
+      "l": "Haq mein",
+      "v": 345,
+      "t": "345"
      },
      {
-      "l": "Huang ki closed hearing",
-      "s": "done",
-      "d": "10 Dec (tay thi)"
+      "l": "Khilaaf",
+      "v": 148,
+      "t": "148"
      },
      {
-      "l": "House vote",
-      "s": "now",
-      "d": "pending"
-     },
-     {
-      "l": "Senate se taalmel",
-      "s": "next",
-      "d": "baad mein"
+      "l": "Hatane ke liye chahiye",
+      "v": 251,
+      "t": "251"
      }
     ],
-    "chips": [
-     "AI Overwatch",
-     "Chip Security Act",
-     "MATCH Act"
-    ],
-    "cap": "US defence bill (NDAA) mein chip curbs. Sources: Reuters, Yahoo Finance."
+    "cap": "Opposition ko 251 vote chahiye the. Source: Taipei Times*."
    },
-   "Saath hi **4,000 se zyada page** ke US defence bill (NDAA) mein **teen chip bills** jode gaye hain: AI Overwatch, Chip Security Act aur MATCH Act. Reuters ki report hai ki House \"as soon as this week\" vote kar sakta hai.",
-   "Ek expert ne Reuters se kaha ki isse Nvidia ke **Blackwell chips** China ko **18 mahine** nahi bik payenge. Chip Security Act mein chips ki **location tracking** jaisi shartein hain. Jaise courier ka parcel live track ho, waise hi chip ka.",
-   "Dono taraf ki baat: Senators Banks aur Warren kehte hain Congress ko \"decisive action\" lena chahiye. Huang ka kehna hai ki rok lagane se **Huawei** jaisi Chinese companies apne chips tez banayengi.",
-   "Aage kya? **House vote pending**. Senate ka apna version alag aaya hai, dono ko milana padega. 17 December ko Commerce Secretary Lutnick Senate Banking ke saamne honge."
+   "Opposition, jiski aguwai **People's Party** kar rahi thi, ko **251 vote** chahiye the. Report ke hisaab se tally tab badla jab Anutin ne Speaker se apna vote **\"for\" se abstain** karne ko kaha.",
+   "Jin **17 cabinet members** pe jaanch thi, wo bhi bach gaye.",
+   "Aage kya? Source mein agle kadam ki baat nahi thi."
   ],
-  "gist": "US defence bill mein China pe chip curbs; House vote pending. Huang ki closed hearing kal thi.",
+  "gist": "Thai PM Anutin no-confidence vote se bache: 345-148. Opposition ko 251 chahiye the.",
   "jargon": [
    [
-    "NDAA",
-    "America ka saalana defence bill; isme aksar doosre kanoon bhi jod diye jaate hain."
+    "No-confidence motion",
+    "Sansad mein PM ya sarkar ko hatane ke liye vote."
    ],
    [
-    "Export control",
-    "Kaunsa saamaan kis desh ko bech sakte hain, uspe sarkari rok."
-   ],
-   [
-    "Blackwell",
-    "Nvidia ki naye AI chips ki series."
+    "Abstain",
+    "Vote na dena; na haq mein, na khilaaf."
    ]
   ],
   "src": [
    [
-    "GV Wire (Reuters), 9 Dec",
-    "https://gvwire.com/2026/12/09/us-house-to-consider-bill-with-new-china-tech-curbs-amid-nvidia-scandal/"
-   ],
-   [
-    "Yahoo Finance (Reuters), 8 Dec",
-    "https://finance.yahoo.com/news/us-house-set-consider-defense-032538327.html"
-   ],
-   [
-    "Yahoo Finance, 9 Dec",
-    "https://ca.finance.yahoo.com/news/congress-moves-to-tighten-china-chip-export-controls-amid-mounting-scrutiny-of-nvidia-122704445.html"
-   ],
-   [
-    "Tech Times, 8 Dec",
-    "https://www.techtimes.com/articles/332349/20261208/chip-export-controls-vance-urges-congress-act-bill-renting-nvidia-chips-abroad-not-cleared.htm"
+    "Taipei Times (agency copy), 12 Dec",
+    "https://www.taipeitimes.com/News/world/archives/2026/12/12/2003869352"
    ]
   ],
-  "note": "Huang ki hearing mein kya hua, report nahi hua.",
-  "say": "America में China पे AI chips की रोक और कड़ी होने वाली है. चार हज़ार से ज़्यादा page के US defence bill में तीन chip bills जोड़े गए हैं. एक expert के मुताबिक़ इससे Nvidia के Blackwell chips China को 18 महीने नहीं बिक पाएंगे. Nvidia के CEO Jensen Huang कल बंद कमरे में एक House committee के सामने पेश होने वाले थे. Huang का कहना है कि रोक से Chinese companies अपने chips तेज़ी से बनाएंगी. House का vote अभी pending है.",
-  "talk": [
-   [
-    "A",
-    "",
-    "Guddu, America में China पे AI chips की रोक और कड़ी होने वाली है."
-   ],
-   [
-    "B",
-    "curious",
-    "कैसे? कोई नया कानून?"
-   ],
-   [
-    "A",
-    "",
-    "चार हज़ार से ज़्यादा page के defence bill में तीन chip bills जोड़े गए हैं. एक expert के मुताबिक़ Nvidia के Blackwell chips China को 18 महीने नहीं बिक पाएंगे."
-   ],
-   [
-    "B",
-    "surprised",
-    "<gasp> Nvidia क्या कह रहा है?"
-   ],
-   [
-    "A",
-    "",
-    "CEO Jensen Huang का कहना है कि रोक से Huawei जैसी companies अपने chips तेज़ी से बनाएंगी. <short pause> House का vote अभी pending है."
-   ]
-  ],
+  "say": "Thailand की संसद में PM Anutin Charnvirakul no-confidence motion से बच गए. Taipei Times की report है कि चार दिन की बहस के बाद vote तीन सौ पैंतालीस हक़ में, एक सौ अड़तालीस ख़िलाफ़ और छह abstain रहा. Opposition को हटाने के लिए दो सौ इक्यावन vote चाहिए थे. Report के हिसाब से Anutin ने Speaker से अपना vote बदलकर abstain करवाया. जिन सत्रह cabinet members की जाँच थी, वो भी बच गए.",
   "detail": {
-   "h": "US defence bill mein China pe naye chip export curbs; House vote pending",
-   "dek": "America ke 2027 defence bill (NDAA) mein teen chip export-control bills jode gaye hain. Nvidia CEO Jensen Huang ki 10 December ko closed-door hearing thi.",
+   "h": "Thailand: PM Anutin no-confidence vote se bache, 345-148",
+   "dek": "Taipei Times* ki report hai ki Thai PM Anutin Charnvirakul chaar din ki behas ke baad no-confidence motion se bach gaye.",
    "glance": [
-    "Defence bill **4,000+** page ka",
-    "**Teen** chip bills: AI Overwatch, Chip Security Act, MATCH Act",
-    "Blackwell chips pe **18 mahine** ki rok, ek expert ka andaza"
+    "Vote **345** haq mein, **148** khilaaf, **6** abstain",
+    "Opposition ko **251** vote chahiye the",
+    "**17** cabinet members bhi bache"
    ],
    "secs": [
     [
      "Kya hua",
-     "Reuters ke hisaab se 8 December ko ek senior House Republican ne 4,000 se zyada page ke defence bill ka text jaari kiya. Isme China ke liye AI chips aur chip banane ki machines pe naye curbs hain. House is hafte vote kar sakta hai."
+     "Taipei Times* ki agency copy ke hisaab se 11 December ko Anutin chaar din ki behas ke baad vote se bache."
     ],
     [
-     "Teen bills",
-     "AI Overwatch Act ke tahat Commerce Department ko kuch export license faisle Congress ko review ke liye bhejne honge. Chip Security Act videsh mein bike chips ki location verification jaisi shartein lagata hai. MATCH Act ASML ki DUV machines samet chip banane ke saamaan ki China ko bikri rokne ke liye allies pe dabaav dalta hai."
+     "Vote ka hisaab",
+     "345 vote haq mein, 148 khilaaf aur 6 abstain. People's Party ki aguwai wale opposition ko 251 vote chahiye the."
     ],
     [
-     "Nvidia pe asar",
-     "Biden ke former NSC official Chris McGuire ne Reuters se kaha ki isse Nvidia ke Blackwell chips China ko 18 mahine nahi bik payenge aur AI chips ke remote access ke liye license chahiye hoga."
+     "Vote badalne ki baat",
+     "Report ke hisaab se tally tab badla jab Anutin ne Speaker se apna vote for se abstain karne ko kaha."
     ],
     [
-     "Jensen Huang",
-     "Reuters ki report hai ki Huang ka ek former Megaspeed executive se affair tha, jis par US officials ne Chinese intelligence se link ka aarop lagaya hai; China is aarop ko nakarta hai. Huang ne Congress ke saamne sensitive jaankari share karne se inkaar kiya. 10 December ki unki closed-door House Intelligence hearing mein kya hua, ye report nahi hua."
-    ],
-    [
-     "Dono taraf ki baat",
-     "Senators Jim Banks aur Elizabeth Warren ne kaha Congress ko AI Overwatch Act jaise bill NDAA mein paas karne chahiye. Huang ka kehna hai ki chip bikri rokne se Huawei jaisi Chinese companies apne alternative tez banayengi."
+     "Cabinet",
+     "Jin 17 cabinet members pe jaanch thi, wo bhi bach gaye."
     ],
     [
      "Aage kya",
-     "House vote pending hai. Senate aides ke mutabiq House ka version dono sadan ki sahmati nahi hai; Senate ka alag version aaya hai jise milana hoga. 17 December ko Commerce Secretary Howard Lutnick Senate Banking ke saamne pesh honge."
+     "Agle kadam ki jaankari source mein nahi thi. Ye khabar sirf ek outlet se hai."
     ]
    ]
   },
   "card": {
    "n": 9,
-   "style": "chat",
-   "chat": [
+   "style": "colour",
+   "big": "345-148",
+   "label": "Thailand: Anutin no-confidence vote se bache",
+   "bar": {
+    "a": 345,
+    "b": 148,
+    "al": "Haq mein",
+    "bl": "Khilaaf",
+    "need": 251,
+    "needl": "Hatane ke liye chahiye"
+   },
+   "points": [
+    "6 abstain",
+    "17 cabinet members bhi bache",
+    "Anutin ne apna vote abstain karwaya"
+   ]
+  }
+ },
+ {
+  "id": "gemini-transcribe",
+  "cat": "tech",
+  "day": "10-11 Dec",
+  "h": "8 ghante ki recording ka transcript: Google ke naye Gemini Transcribe models",
+  "parts": [
+   "Socho, ghanto lambi meeting ya lecture ki recording ka transcript kuch hi der mein mil jaaye. Google ne yahi dikhane wale do naye models nikale hain.",
+   "The Verge ke hisaab se Google ne **Gemini Transcribe Live 1** (real-time) aur **Transcribe 1** (pehle se record kiya audio) launch kiye. Recording **8 ghante** tak ki ho sakti hai.",
+   {
+    "type": "facts",
+    "items": [
+     {
+      "n": 8,
+      "u": "ghante tak ki recording",
+      "k": "good"
+     },
+     {
+      "n": 1000,
+      "u": "custom words tak"
+     },
+     {
+      "n": 30,
+      "suf": "%",
+      "u": "tez (Google ka daawa)"
+     }
+    ],
+    "cap": "Source: The Verge, The Neuron."
+   },
+   "Aap **1,000 tak custom words** (naam, technical terms) jod sakte hain. Recording mein **word timestamps** milte hain, aur **15 minute se choti** recording mein **8 speakers** tak alag pehchaane ja sakte hain. Google ke hisaab se ye Gemini 3.5 Transcribe se lagbhag **30% tez** hai.",
+   "Jaise class ka lecture ya office meeting: jahan pehle koi baithkar notes likhta tha.",
+   "Aapke liye kya? Kaunsi bhasha support hoti hai, ye sources mein nahi tha. Aage kya? Rollout ki detail Google ke page pe dekhni hogi."
+  ],
+  "gist": "Google ke Gemini Transcribe models: 8 ghante ki recording, 1,000 custom words, 8 speakers.",
+  "jargon": [
+   [
+    "Transcribe",
+    "Bole hue audio ko likhit text mein badalna."
+   ],
+   [
+    "Real-time",
+    "Bolte hi saath-saath, bina intezaar ke."
+   ],
+   [
+    "Timestamp",
+    "Har shabd kis waqt bola gaya, uska time."
+   ]
+  ],
+  "src": [
+   [
+    "The Verge, 10 Dec",
+    "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model"
+   ],
+   [
+    "The Neuron, 11 Dec",
+    "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-11-2026/"
+   ]
+  ],
+  "note": "The Verge ka page khud nahi khul paya.",
+  "say": "Google ने दो नए transcription models निकाले हैं, Gemini Transcribe Live 1 और Transcribe 1. The Verge की report के हिसाब से ये आठ घंटे तक की recording को text में बदल सकते हैं. आप एक हज़ार तक अपने custom words जोड़ सकते हैं. पंद्रह minute से छोटी recording में आठ लोगों तक की आवाज़ें अलग पहचानी जा सकती हैं. Google का दावा है कि ये पुराने model से क़रीब तीस percent तेज़ है. कौन सी भाषाएँ चलेंगी, ये report में नहीं था.",
+  "detail": {
+   "h": "Google ne Gemini Transcribe Live 1 aur Transcribe 1 launch kiye",
+   "dek": "Google ke naye audio models real-time aur pehle se record ki hui audio, dono ko text mein badalte hain.",
+   "glance": [
+    "Recording **8 ghante** tak",
+    "**1,000** tak custom words",
+    "Google: lagbhag **30% tez**"
+   ],
+   "secs": [
     [
-     "c",
-     "US defence bill mein China ke liye teen naye chip bills jude hain."
+     "Kya hua",
+     "The Verge ke hisaab se Google ne do audio models launch kiye: Gemini Transcribe Live 1 real-time ke liye aur Transcribe 1 prerecorded audio ke liye."
     ],
     [
-     "u",
-     "Nvidia pe kya asar?"
+     "Kya kar sakte hain",
+     "Prerecorded audio 8 ghante tak, word timestamps ke saath. 15 minute se choti recording mein 8 speakers tak."
     ],
     [
-     "c",
-     "Ek expert ke mutabiq Blackwell chips China ko 18 mahine nahi bik payenge."
+     "Custom words",
+     "1,000 tak custom vocabulary terms joda ja sakta hai, jaise naam ya technical shabd."
     ],
     [
-     "u",
-     "Huang kya bole?"
+     "Speed ka daawa",
+     "Google ke hisaab se ye Gemini 3.5 Transcribe se lagbhag 30% tez hai. Ye company ka daawa hai."
     ],
     [
-     "c",
-     "Unka kehna hai rok se Huawei jaisi companies apne chips tez banayengi."
-    ],
-    [
-     "c",
-     "House ka vote abhi pending hai."
+     "Aage kya",
+     "Bhasha ki list aur India mein availability sources mein nahi thi. The Verge ka page khud nahi khul paya; details The Neuron ke summary se hain."
     ]
    ]
+  },
+  "card": {
+   "n": 10,
+   "style": "number",
+   "big": "8 ghante",
+   "label": "Gemini Transcribe: itni lambi recording ka transcript",
+   "points": [
+    "1,000 tak custom words",
+    "8 speakers (15 min se choti recording)",
+    "Google ka daawa: ~30% tez"
+   ],
+   "guess": {
+    "q": "Custom words kitne tak jod sakte hain?",
+    "o": [
+     "100",
+     "1,000",
+     "10,000"
+    ],
+    "a": 1
+   }
   }
  }
 ];
 
-var DIGEST = [["chess-wcc","khel","Game 13 draw, Sindarov 7.5-5.5 se World Champion"],["israel-eisenkot","duniya","Knesset ne 58-50 se Eisenkot ko PM chuna"],["sensex-fed","paisa","Fed hike ke baad Sensex 673 point gira"],["ganga-treaty","india","Ganga paani treaty kal khatam, deal pending"],["us-chip-curbs","tech","China pe chip curbs: House vote pending"]];
+var DIGEST = [
+ [
+  "lakshya-sf",
+  "khel",
+  "Lakshya Sen ne world champion ko haraaya, semi-final mein"
+ ],
+ [
+  "reliance-kg",
+  "paisa",
+  "Reliance Centre ko ₹16,371 crore dega"
+ ],
+ [
+  "ganga-treaty",
+  "india",
+  "Ganga treaty aaj khatam, nayi deal pending"
+ ],
+ [
+  "tps-venezuela",
+  "duniya",
+  "9th Circuit: 6 lakh Venezuelans ka TPS khatam karna galat"
+ ],
+ [
+  "nvidia-huang",
+  "tech",
+  "Nvidia ke Huang ki maafi, salary $1"
+ ]
+];
 
 var CONCEPT = {
- "name": "Schrödinger's Cat",
- "kind": "science",
- "one": "Jab tak dibba nahi khula, billi zinda bhi hai aur nahi bhi: ek ajeeb sawaal jo physics ka mazaak udaane ke liye bana tha.",
+ "name": "Dunning-Kruger Effect",
+ "kind": "mind",
+ "one": "Jo kam jaanta hai, wahi zyada confident kyun lagta hai: apni kami dekhne ke liye bhi thodi skill chahiye.",
  "story": [
-  "Rohan ne board exam ka result check karne ke liye website kholi, par link load hi nahi ho raha tha. Ghar mein sab poochh rahe the, \"Pass ya fail?\"",
-  "Rohan ki behen bole, \"Jab tak result khulta nahi, tum dono ho: pass bhi aur fail bhi.\" Sab hans pade.",
-  "Twist? Physics mein ye mazaak nahi, ek **asli sawaal** hai. Aur jis scientist ne ye sawaal poocha, wo khud ise **bekaar ki baat** saabit karna chahte the."
+  "Society ke WhatsApp group mein Sharma uncle ne do din YouTube dekhkar trading seekhi aur sabko tips dene lage. \"Bas ye wala share le lo, ekdum pakka!\"",
+  "Priya 10 saal se market follow karti hai. Wo chup rahi, kyunki use pata tha ki kitni cheezein abhi bhi samajh se bahar hain.",
+  "Twist? Uncle jhooth nahi bol rahe the. Unhe **sach mein lag raha tha** ki wo jaante hain. Kami dekhne ke liye bhi wahi skill chahiye thi jo abhi unmein aayi nahi thi."
  ],
  "gist": [
-  "Quantum physics kehti hai ki ek chhota kan (jaise atom) naape jaane tak kai haalaton ka \"mix\" ho sakta hai. Erwin Schrödinger ne socha: agar ye baat badi cheezon pe laagu karein to kya hoga? Ek band dibbe mein billi, ek radioactive atom, ek Geiger counter aur zeher ki shishi. Atom toota to zeher nikla, billi gayi.",
-  "Theory ke hisaab se dibba khulne tak billi **zinda aur mari dono** honi chahiye. Schrödinger ka point tha ki ye baat **absurd** lagti hai, isliye theory ki samajh mein kuch kami hai. Ye ek **thought experiment** hai: kisi billi ke saath asal mein kabhi nahi kiya gaya."
+  "Jab kisi kaam mein hum naye hote hain, to hamein ye bhi pata nahi hota ki **kitna kuch pata nahi hai**. Isliye shuru mein confidence zyada aur sach kam hota hai. Jaise-jaise seekhte hain, pata chalta hai ki raasta lamba hai, aur confidence sambhal jaata hai.",
+  "Ye kisi insaan ka label nahi, ek tendency hai. Har koi kisi na kisi cheez mein is mod se guzarta hai: gaadi chalana, cooking, ya cricket ki commentary."
  ],
  "fact": {
-  "big": "1935",
-  "t": "Schrödinger ne 1935 mein ek teen hisson wale lekh mein ye billi wala udaharan diya. Iske peeche Einstein ke saath unki chitthiyan thi. Schrödinger ko 1933 mein Paul Dirac ke saath Physics ka Nobel mil chuka tha."
+  "big": "1999",
+  "t": "Is effect ka naam Kruger aur Dunning ke 1999 ke research paper \"Unskilled and unaware of it\" se aaya, jo PubMed pe listed hai."
  },
  "chat": [
   [
    "Dost",
-   "Crush ne message \"seen\" nahi kiya. Pata nahi haan bolegi ya naa."
+   "Bhai maine do video dekhe, ab to main poora expert hoon."
   ],
   [
    "Aap",
-   "Abhi to Schrödinger's Cat wali situation hai: jab tak reply nahi khulta, dono jawaab zinda hain."
+   "Ye Dunning-Kruger effect lagta hai: jitna kam pata hota hai, kami utni kam dikhti hai."
   ]
  ],
  "src": [
   [
-   "APS News",
-   "https://www.aps.org/apsnews/2002/03/march-1935-schroedingers-paradoxical-cat"
-  ],
-  [
-   "Live Science",
-   "https://www.livescience.com/schrodingers-cat.html"
-  ],
-  [
-   "Aeon",
-   "https://aeon.co/essays/no-schrodingers-cat-is-not-alive-and-dead-at-the-same-time"
+   "PubMed: Unskilled and unaware of it",
+   "https://pubmed.ncbi.nlm.nih.gov/10626367/"
   ]
  ],
  "next": {
-  "name": "Dunning-Kruger Effect",
-  "kind": "mind"
+  "name": "Sunk Cost Fallacy",
+  "kind": "money"
  }
 };
