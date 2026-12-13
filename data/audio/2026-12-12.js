@@ -4,7 +4,7 @@ window.AUDIO["2026-12-12"] = {
  "engine": "svara",
  "engine_name": "Svara (with emotions)",
  "voice": "Chai",
- "made": "2026-12-12 13:41",
+ "made": "2026-12-13 13:26",
  "stories": {
   "lakshya-sf": {
    "chunks": [
@@ -14,7 +14,7 @@ window.AUDIO["2026-12-12"] = {
    "script": "talk",
    "text": "Badminton से अच्छी ख़बर! BWF World Tour Finals में Lakshya Sen ने world champion Alex Lanier को इक्कीस-बारह, इक्कीस-तेरह से हरा दिया. ये match सिर्फ़ पैंतालीस minute चला. Lakshya अपने group के तीनों match जीतकर पहले नंबर पे रहे और semi-final में पहुँच गए. दो हज़ार इक्कीस के बाद ये उनका पहला semi-final है. PV Sindhu पहले ही बाहर हो चुकी थीं. Semi-final अभी बाक़ी है.",
    "voice": "gemini",
-   "model": "gemini-3.8-flash-tts"
+   "model": "cache"
   },
   "reliance-kg": {
    "chunks": [
@@ -24,7 +24,7 @@ window.AUDIO["2026-12-12"] = {
    "script": "talk",
    "text": "Reliance और सरकार के बीच KG-D6 gas वाला पुराना dispute अब सुलझ गया है. Reliance Centre को सोलह हज़ार तीन सौ इकहत्तर करोड़ रुपये देगी. ये पैसा दो बराबर किश्तों में जाएगा, एक December दो हज़ार छब्बीस में और दूसरी April दो हज़ार सत्ताईस में. Supreme Court ने Reliance की appeal इस settlement के हिसाब से निपटा दी, पर detailed order अभी आना बाक़ी है. BP की सरकार से अलग बातचीत अभी चल रही है.",
    "voice": "gemini",
-   "model": "gemini-3.8-flash-tts"
+   "model": "cache"
   },
   "ganga-treaty": {
    "chunks": [
@@ -34,7 +34,7 @@ window.AUDIO["2026-12-12"] = {
    "script": "talk",
    "text": "India और Bangladesh के बीच Ganga के पानी वाला उन्नीस सौ छियानवे का treaty आज, बारह December को ख़त्म हो रहा है. Dhaka Tribune के हिसाब से renewal दोनों देशों की सहमति से होता है. एक report कहती है कि India ने Bangladesh की चिट्ठी का जवाब दिया है, और दूसरी कहती है कि Delhi ने अभी talks के लिए हाँ नहीं की. Experts उन्नीस सौ बयासी जैसे temporary arrangement की बात कर रहे हैं. अभी कोई नई deal पक्की नहीं है.",
    "voice": "gemini",
-   "model": "gemini-3.8-flash-tts"
+   "model": "cache"
   },
   "nvidia-huang": {
    "chunks": [
@@ -44,7 +44,7 @@ window.AUDIO["2026-12-12"] = {
    "script": "talk",
    "text": "Nvidia के CEO Jensen Huang ने तीन December को Senate Banking Committee के सामने अपनी ग़लतियों के लिए माफ़ी मांगी. Democracy Now की report है कि board ने उनकी base salary एक dollar कर दी है और bonus दो हज़ार अट्ठाईस तक रोक दिए हैं. Company ने chip smuggling पकड़ने के लिए नया system और board committee बनाने की बात कही है. SEC, DOJ और Commerce की probes की बात भी सामने आई है. Probes के नतीजे अभी बाक़ी हैं.",
    "voice": "gemini",
-   "model": "gemini-3.8-flash-tts"
+   "model": "cache"
   },
   "tps-venezuela": {
    "chunks": [
@@ -54,7 +54,7 @@ window.AUDIO["2026-12-12"] = {
    "script": "talk",
    "text": "America से एक immigration की ख़बर. Democracy Now की report है कि 9th Circuit court ने सर्वसम्मति से कहा कि क़रीब छह लाख Venezuelan लोगों का TPS ख़त्म करना ग़ैर-क़ानूनी था. TPS का मतलब है temporary protected status. अधिकारियों के Supreme Court में appeal करने की उम्मीद है. उसी report के मुताबिक़ क़रीब ग्यारह हज़ार Lebanese लोगों का TPS February में ख़त्म होगा. सरकार का पक्ष report में नहीं था.",
    "voice": "gemini",
-   "model": "gemini-3.8-flash-tts"
+   "model": "cache"
   },
   "modi-canada": {
    "chunks": [
