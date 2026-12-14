@@ -1,0 +1,121 @@
+name: Narrate daily Top 5
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/stories.js'
+      - '.github/workflows/narrate.yml'
+  schedule:
+    - cron: '37 1 * * *'
+concurrency:
+  group: daily-narration
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  narrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate and install speech dependencies
+        run: |
+          node scripts/validate.js
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python -m pip install --quiet google-genai
+      - name: Check access and narrate missing or revised dialogues
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY"
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,'voice')
+          import gemini_talk as speech
+          assert speech.available()[0], 'Gemini client unavailable'
+          PY
+          python - <<'PY'
+          import json, subprocess as sp, sys, os, time, re, hashlib
+          from pathlib import Path
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          def call(*args):
+              sp.run(args,check=True)
+          day=datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat()
+          index=Path('data/audio',day+'.js')
+          folder=Path('audio',day)
+          edition,stories,digest,old=json.loads(sp.check_output(['node','-e',"""
+          const fs=require('fs'),vm=require('vm'),c={window:{}};
+          for(const f of ['data/stories.js',process.argv[1]]) if(fs.existsSync(f))
+            vm.runInNewContext(fs.readFileSync(f,'utf8'),c,{timeout:3000});
+          console.log(JSON.stringify([c.EDITION.date,c.STORIES,c.DIGEST,c.window.AUDIO?.[c.EDITION.date]]))
+          """,str(index)]))
+          if edition!=day: sys.exit('Waiting for today’s edition')
+          if index.exists() and (not old or old.get('date')!=day): sys.exit('Incorrect manifest date')
+          doc=old or dict(date=day,engine='gemini',stories={})
+          lookup={s['id']:s for s in stories}
+          ids=[row[0] for row in digest]
+          assert len(set(ids))==len(ids)==5
+          todo=[]
+          def decode(path):
+              call('ffmpeg','-nostdin','-v','error','-xerror','-i',str(path),'-f','null','-')
+          for sid in ids:
+              assert re.fullmatch('[a-z0-9-]+',sid)
+              talk=lookup[sid].get('talk')
+              assert talk and all(len(t)==3 and t[0] in ('A','B') and t[2].strip() for t in talk)
+              text=' '.join(t[2] for t in talk)
+              h=hashlib.sha256(json.dumps(talk,ensure_ascii=False).encode()).hexdigest()
+              prev=doc['stories'].get(sid,{})
+              paths=[Path(p.split('?')[0]) for p in prev.get('chunks',[])]
+              if paths and prev.get('script')=='talk' and prev.get('text')==text and prev.get('hash',h)==h and all(p.parent==folder and p.suffix=='.mp3' and p.is_file() for p in paths):
+                  try:
+                      for p in paths: decode(p)
+                      print('Reused',sid)
+                      continue
+                  except sp.CalledProcessError: pass
+              todo.append((sid,talk,text,h))
+          if not todo:
+              print('All five tracks verified. No Gemini calls.')
+              sys.exit(0)
+          sys.path.insert(0,'voice')
+          import gemini_talk as speech
+          speech.GAP_SEC=23
+          assert speech.available()[0], 'Check GEMINI_API_KEY and google-genai'
+          folder.mkdir(parents=True,exist_ok=True)
+          index.parent.mkdir(parents=True,exist_ok=True)
+          def encode(wav,mp3,speed):
+              call('ffmpeg','-nostdin','-v','error','-y','-i',wav,'-af','atempo='+str(speed),'-b:a','96k',mp3)
+          for sid,talk,text,h in todo:
+              try: audio,model=speech.synth(talk,encode)
+              except Exception as err: sys.exit('Speech generation stopped: '+type(err).__name__)
+              decode(audio)
+              path=folder/(sid+'-00.mp3')
+              path.write_bytes(Path(audio).read_bytes())
+              doc['stories'][sid]=dict(chunks=[str(path)+'?v='+h[:10]],script='talk',voice='gemini',model=model,text=text,hash=h,tone=lookup[sid].get('tone','explain'))
+              call('git','add','-f','--',str(path))
+          index.write_text('window.AUDIO = window.AUDIO || {};\nwindow.AUDIO["'+day+'"] = '+json.dumps(doc,ensure_ascii=False,indent=2)+';\n')
+          call('git','add','--',str(index))
+          call('git','-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Narrate Top 5 for '+day)
+          PY
+      - name: Publish only complete Top 5 and verify public files
+        run: |
+          set -eu
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            git push origin HEAD:main
+          fi
+          day=$(TZ=Asia/Kolkata date +%F)
+          for attempt in 1 2 3 4 5 6; do
+            ok=1
+            for file in data/stories.js "data/audio/$day.js" audio/"$day"/*.mp3; do
+              if ! curl -fsSL --max-time 20 "https://chai-pe-khabar.pages.dev/$file?run=$GITHUB_RUN_ID-$attempt" -o /tmp/live || ! cmp -s "$file" /tmp/live; then
+                ok=0
+                break
+              fi
+            done
+            if [ "$ok" = 1 ]; then echo "Live files verified for $day"; exit 0; fi
+            sleep 20
+          done
+          exit 1
+
