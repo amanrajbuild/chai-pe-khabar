@@ -1,873 +1,674 @@
+// Art: flat navy outlines, lavender-white, yellow accents. No text. 4s loop, static reduced-motion frame.
+// delhi-hawa — Wind clears dots across a row of houses, leaving a few clusters. Avoid map precision.
+// hangzhou-finals — Two identical shuttle arcs land in adjacent court panels.
+// november-bill — A sack opens and one onion moves to a kitchen scale.
+// geminid-dust — A tiny particle draws a fading streak above rooftops. Stars stay fixed.
+// doral-talks — Two chairs face a calendar with an unfilled next page.
+// Black Hole — asymmetric gold ring around a dark shadow, gentle brightness shift. Schematic.
 var EDITION = {
- "date": "2026-12-13",
- "updated": "1:48 PM",
- "stamp": "Ravivaar, 13 December 2026 · dopahar 1:48 baje (IST)",
- "note": "12 December ki saat khabrein. Kal ke teen sawaalon ke jawaab aaj mil gaye. Ganga ki treaty ka kya hua, Lakshya final mein pahunche ya nahi aur India ne Test kaise bachaaya?"
+ "date": "2026-12-14",
+ "updated": "11:21 AM",
+ "stamp": "Somvaar, 14 December 2026 · subah 11:21 baje (IST)",
+ "note": "13 December ki reports se aaj paanch khabrein, har section mein ek. Baaki updates ka intezaar hai."
 };
 var U = {};
 var STORIES = [
  {
-  "id": "ganga-farakka",
+  "id": "delhi-hawa",
   "cat": "india",
-  "day": "12 Dec",
-  "h": "Ganga ka paani behta rahega, par bantwaare ka purana formula expire",
+  "h": "Delhi ka AQI 150, phir bhi 13 stations par hawa poor kyun?",
+  "day": "13 Dec",
   "hero": true,
-  "update": true,
   "parts": [
-   "**30 saal** ki India-Bangladesh Ganga treaty 12 December ko khatam hui. Kya ab paani ruk jaayega? Nahi.",
-   "**Farakka** par kam paani ke mausam mein kis taraf kitna hissa jaaye, ye samjhauta tay karta tha.",
+   "**13 December** ko Delhi ki hawa moderate category mein aayi. Par aapke ghar ke paas bhi waisa hi tha?",
+   "Delhi ka **24 ghante ka average AQI 150** raha. Uttar-pashchim se chali tez hawa ne pollution ko bikherne mein madad ki.",
    {
     "type": "facts",
     "items": [
      {
-      "n": "30 saal",
-      "u": "Purani treaty",
+      "n": "150",
+      "u": "Delhi ka average",
       "sm": true
      },
      {
-      "n": "Farakka",
-      "u": "Bantwaare ki jagah",
+      "n": "13",
+      "u": "Poor waale stations",
       "sm": true
      }
     ],
-    "cap": "Kam bahaav ka puraana hisaab"
+    "cap": "Ravivaar ki hawa"
    },
-   "Financial Express* ke mutabik **12 December 1996** ko sign hui treaty ka formula ab usi kanooni aadhaar par nahi chalega.",
-   "Sochiye, society ki tanki se **do blocks** ko paani milta hai. Supply kam ho toh kiski baari kab aayegi? Farakka mein yahi sawaal January se May ke beech aham hota hai.",
-   "**Bihar** ne bhi apne hisse ki baat uthayi hai. Bangladesh ke liye neeche pahunchne wala paani aham hai.",
-   "**January 2027** mein kam bahaav ke dauraan kaunsi vyavastha chalegi, iski pushti abhi baaki hai."
+   "The New Indian Express* ke hisaab se **59 stations** se data mila. Inmein 13 par hawa poor thi.",
+   "Jaise class ka average **70 marks** ho, toh zaroori thodi hai ki har bachche ke 70 hi aaye hon.",
+   "Apne ilaake ki tasveer ke liye **paas waale station** ki reading dekhiye. Shehar ka average alag ho sakta hai.",
+   "The New Indian Express* ne **15 December** se hawa phir poor hone ka anumaan bataya hai. Asli reading tabhi pata chalegi."
   ],
-  "gist": "**Farakka** par kam paani ke mausam mein kis taraf kitna hissa jaaye, ye samjhauta tay karta tha.",
+  "gist": "Delhi ka **24 ghante ka average AQI 150** raha. Uttar-pashchim se chali tez hawa ne pollution ko bikherne mein madad ki.",
   "jargon": [
    [
-    "Treaty",
-    "Do deshon ka likhit samjhauta"
+    "AQI",
+    "Hawa mein pollution ka level bataane wala index"
    ]
   ],
   "src": [
    [
-    "Financial Express",
-    "https://www.financialexpress.com/world-news/ganga-water-treaty-expires-what-is-at-stake-for-india-and-bangladesh/4408148/"
+    "The New Indian Express",
+    "https://www.newindianexpress.com/amp/story/cities/delhi/2026/Dec/13/delhis-aqi-improves-to-moderate-but-set-to-slip-back-to-poor-from-december-15"
    ],
    [
-    "Hindustan Times",
-    "https://www.hindustantimes.com/india-news/bihar-seeks-equitable-ganga-water-share-as-treaty-with-bangladesh-expires-101797088541226.html"
-   ],
-   [
-    "The Tribune",
-    "https://www.tribuneindia.com/news/india/india-bangladesh-ganga-water-sharing-treaty-expires-today-renewal-uncertain/"
+    "ThePrint (PTI)",
+    "https://theprint.in/india/aqi-improves-to-moderate-with-strong-winds-in-delhi-settles-at-150/3125505/"
    ]
   ],
-  "tone": "serious",
-  "say": "भारत और Bangladesh के बीच गंगा के पानी का तीस साल पुराना समझौता बारह दिसंबर को खत्म हो गया। नदी का पानी बहता रहेगा। समझौता फरक्का पर कम पानी के मौसम में दोनों देशों का हिस्सा तय करता था। बिहार ने भी अपने हिस्से की बात उठाई है। जनवरी से पानी कैसे बाँटा जाएगा, इसकी पुष्टि अभी बाकी है।",
+  "tone": "explain",
+  "say": "रविवार को दिल्ली की हवा में थोड़ा सुधार आया। चौबीस घंटे का औसत ए क्यू आई एक सौ पचास रहा। नहीं। तेज़ हवा ने प्रदूषण बिखेरा। एक रिपोर्ट के मुताबिक तेरह स्टेशनों पर हवा फिर भी खराब थी। अपने पास वाले स्टेशन की रीडिंग देखो। जैसे क्लास का औसत हर बच्चे के नंबर नहीं बताता।",
   "talk": [
    [
     "A",
     "calm",
-    "गुड्डू, भारत और Bangladesh के बीच गंगा के पानी का तीस साल पुराना समझौता बारह दिसंबर को खत्म हो गया।"
+    "गुड्डू, रविवार को दिल्ली की हवा में थोड़ा सुधार आया। चौबीस घंटे का औसत ए क्यू आई एक सौ पचास रहा।"
    ],
    [
     "B",
     "curious",
-    "तो दीदी, क्या पानी रुक जाएगा?"
+    "तो दीदी, पूरी दिल्ली में एक जैसा था?"
    ],
    [
     "A",
     "",
-    "नदी का पानी बहता रहेगा। समझौता फरक्का पर कम पानी के मौसम में दोनों देशों का हिस्सा तय करता था। बिहार ने भी अपने हिस्से की बात उठाई है।"
+    "नहीं। तेज़ हवा ने प्रदूषण बिखेरा। एक रिपोर्ट के मुताबिक तेरह स्टेशनों पर हवा फिर भी खराब थी।"
    ],
    [
     "B",
-    "surprised",
-    "और अगले महीने क्या होगा?"
+    "curious",
+    "फिर मैं क्या देखूँ?"
    ],
    [
     "A",
     "calm",
-    "जनवरी से पानी कैसे बाँटा जाएगा, इसकी पुष्टि अभी बाकी है।"
+    "अपने पास वाले स्टेशन की रीडिंग देखो। जैसे क्लास का औसत हर बच्चे के नंबर नहीं बताता।"
    ]
   ],
-  "detail": {
-   "h": "Farakka par Ganga jal bantwaare ki treaty ki avadhi poori",
-   "dek": "**Farakka** par kam paani ke mausam mein kis taraf kitna hissa jaaye, ye samjhauta tay karta tha.",
-   "glance": [
-    "30 saal · Purani treaty",
-    "Farakka · Bantwaare ki jagah",
-    "Farakka par kam paani ke mausam mein kis taraf kitna hissa jaaye, ye samjhauta tay karta tha."
-   ],
-   "secs": [
-    [
-     "Shuruaat",
-     "**30 saal** ki India-Bangladesh Ganga treaty 12 December ko khatam hui. Kya ab paani ruk jaayega? Nahi."
-    ],
-    [
-     "Kya hua",
-     "**Farakka** par kam paani ke mausam mein kis taraf kitna hissa jaaye, ye samjhauta tay karta tha."
-    ],
-    [
-     "Thoda aur samjho",
-     "Financial Express* ke mutabik **12 December 1996** ko sign hui treaty ka formula ab usi kanooni aadhaar par nahi chalega."
-    ],
-    [
-     "Ek misaal",
-     "Sochiye, society ki tanki se **do blocks** ko paani milta hai. Supply kam ho toh kiski baari kab aayegi? Farakka mein yahi sawaal January se May ke beech aham hota hai."
-    ],
-    [
-     "Ye kyun zaroori hai",
-     "**Bihar** ne bhi apne hisse ki baat uthayi hai. Bangladesh ke liye neeche pahunchne wala paani aham hai."
-    ],
-    [
-     "Aage kya",
-     "**January 2027** mein kam bahaav ke dauraan kaunsi vyavastha chalegi, iski pushti abhi baaki hai."
-    ]
-   ]
-  },
   "card": {
    "n": 1,
    "style": "qa",
    "qa": [
     [
      "Kya hua?",
-     "**Farakka** par kam paani ke mausam mein kis taraf kitna hissa jaaye, ye samjhauta tay karta tha."
+     "Delhi ka **24 ghante ka average AQI 150** raha. Uttar-pashchim se chali tez hawa ne pollution ko bikherne mein madad ki."
     ],
     [
-     "Zara detail mein?",
-     "Financial Express* ke mutabik **12 December 1996** ko sign hui treaty ka formula ab usi kanooni aadhaar par nahi chalega."
+     "Detail kya hai?",
+     "The New Indian Express* ke hisaab se **59 stations** se data mila. Inmein 13 par hawa poor thi."
     ],
     [
-     "Toh phir?",
-     "**Bihar** ne bhi apne hisse ki baat uthayi hai. Bangladesh ke liye neeche pahunchne wala paani aham hai."
+     "Aur phir?",
+     "Apne ilaake ki tasveer ke liye **paas waale station** ki reading dekhiye. Shehar ka average alag ho sakta hai."
+    ]
+   ]
+  },
+  "detail": {
+   "h": "Delhi mein Ravivaar ka average AQI 150 raha",
+   "dek": "Delhi ka **24 ghante ka average AQI 150** raha. Uttar-pashchim se chali tez hawa ne pollution ko bikherne mein madad ki.",
+   "glance": [
+    "**150** · Delhi ka average",
+    "**13** · Poor waale stations",
+    "Apne ilaake ki tasveer ke liye **paas waale station** ki reading dekhiye. Shehar ka average alag ho sakta hai."
+   ],
+   "secs": [
+    [
+     "Sawaal",
+     "**13 December** ko Delhi ki hawa moderate category mein aayi. Par aapke ghar ke paas bhi waisa hi tha?"
+    ],
+    [
+     "Kya hua",
+     "Delhi ka **24 ghante ka average AQI 150** raha. Uttar-pashchim se chali tez hawa ne pollution ko bikherne mein madad ki."
+    ],
+    [
+     "Thoda aur samjhein",
+     "The New Indian Express* ke hisaab se **59 stations** se data mila. Inmein 13 par hawa poor thi."
+    ],
+    [
+     "Ek misaal",
+     "Jaise class ka average **70 marks** ho, toh zaroori thodi hai ki har bachche ke 70 hi aaye hon."
+    ],
+    [
+     "Iska matlab",
+     "Apne ilaake ki tasveer ke liye **paas waale station** ki reading dekhiye. Shehar ka average alag ho sakta hai."
+    ],
+    [
+     "Aage kya",
+     "The New Indian Express* ne **15 December** se hawa phir poor hone ka anumaan bataya hai. Asli reading tabhi pata chalegi."
     ]
    ]
   }
  },
  {
-  "id": "canada-cepa",
-  "cat": "paisa",
-  "day": "12 Dec",
-  "h": "India aur Canada ki trade talks poori, duty kab ghategi?",
+  "id": "hangzhou-finals",
+  "cat": "khel",
+  "h": "Lakshya ko haraane waale Antonsen ne final mein dono game 21-9 se jeete",
+  "day": "13 Dec",
   "update": true,
   "parts": [
-   "Online order **confirm** ho jaana aur parcel milna alag baatein hain. India aur Canada ki trade deal mein bhi ek farq samajhiye.",
-   "Modi aur Carney ne **CEPA ki baatcheet poori** hone ka elaan kiya hai.",
+   "Scoreboard par **21-9** dobara dikha toh laga replay chal raha hai?",
+   "Hangzhou mein **Anders Antonsen** ne Indonesia ke Alwi Farhan ko haraakar World Tour Finals ka men’s singles title jeeta.",
    {
     "type": "facts",
     "items": [
      {
-      "n": "CEPA",
-      "u": "Baatcheet poori",
+      "n": "21-9",
+      "u": "Pehla game",
       "sm": true
      },
      {
-      "n": "95%+",
-      "u": "Trade ka hissa",
+      "n": "21-9",
+      "u": "Doosra game",
       "sm": true
      }
     ],
-    "cap": "Poora samjhauta lagu hone par"
+    "cap": "Men’s singles final"
    },
-   "Canada ke mutabik poori tarah lagu hone par **95% se zyada trade** par rukawatein kam hongi ya hatengi.",
-   "Maan lo aap Canada se **ek jacket** manga rahe hain. Bill badlega ya nahi, ye us jacket par lagne waali duty se pata chalega.",
-   "Ye **trade ka hissa** hai. Har cheez ke daam mein itni chhoot ka vaada nahi hai.",
-   "**Amal ki tareekh** aur alag products ki duty dekhne ke baad hi kisi ek item par asar samajh aayega."
+   "Reuters* ke hisaab se **43 minute** mein match khatam. Pehla game 21-9, doosra bhi 21-9.",
+   "Jaise cricket mein dono openers **ek hi score** par out ho jaayein. Yahaan dono game ka poora score hi same tha.",
+   "Women’s singles mein **Wang Zhiyi** ne Chen Yufei ko 21-19, 21-7 se haraaya. Pehle game mein sirf do points ka farq tha.",
+   "Reuters* ke hisaab se Antonsen ne **2020** mein bhi ye title jeeta tha. Agli ranking ka intezaar hai."
   ],
-  "gist": "Canada ke mutabik poori tarah lagu hone par **95% se zyada trade** par rukawatein kam hongi ya hatengi.",
+  "gist": "Hangzhou mein **Anders Antonsen** ne Indonesia ke Alwi Farhan ko haraakar World Tour Finals ka men’s singles title jeeta.",
   "jargon": [
    [
-    "Tariff",
-    "Baahar se aane wale maal par lagne wala tax"
-   ],
-   [
-    "CEPA",
-    "Do deshon ke beech maal aur services ka vyaapaar aasaan banaane ka samjhauta"
+    "Singles",
+    "Har taraf ek khilaadi"
    ]
   ],
   "src": [
    [
-    "Prime Minister of Canada",
-    "https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security"
+    "Reuters",
+    "https://www.reuters.com/world/china/chinas-wang-beats-chen-claim-world-tour-finals-title-2026-12-13/"
    ],
    [
-    "Associated Press",
-    "https://apnews.com/article/0c29d2d0c4c480d482257a476b321ade"
+    "AFP",
+    "https://www.afp.com/ar/node/3857709"
+   ],
+   [
+    "Times of India",
+    "https://timesofindia.indiatimes.com/sports/badminton/chinas-wang-zhiyi-beats-chen-yufei-to-win-second-world-tour-finals-badminton-title/articleshow/136698565.cms"
+   ],
+   [
+    "Chai Pe Khabar · 13 Dec",
+    "https://github.com/amanrajbuild/chai-pe-khabar/blob/main/data/archive/2026-12-13.js"
    ]
   ],
-  "tone": "explain",
-  "say": "India और Canada ने बड़े व्यापार समझौते पर बातचीत पूरी कर ली है। मोदी और कार्नी ने इसका ऐलान किया। Canada के मुताबिक पूरा समझौता लागू होने पर पचानवे फ़ीसदी से ज़्यादा कारोबार में रुकावटें कम होंगी या हटेंगी। ये कारोबार का हिस्सा है। इसका मतलब ये नहीं कि हर सामान आज से पचानवे फ़ीसदी सस्ता मिलेगा।",
+  "tone": "excited",
+  "say": "याद है लक्ष्य सेन को किसने हराया था? वही एंडर्स एंटनसन अब खिताब भी जीत गए। सामने थे इंडोनेशिया के अल्वी फ़रहान। एक रिपोर्ट के मुताबिक दोनों गेम इक्कीस नौ से खत्म हुए। हाँ। उधर महिलाओं में वांग जी यी ने चेन यू फ़ेई को इक्कीस उन्नीस और इक्कीस सात से हराया।",
   "talk": [
    [
     "A",
-    "calm",
-    "गुड्डू, India और Canada ने बड़े व्यापार समझौते पर बातचीत पूरी कर ली है। मोदी और कार्नी ने इसका ऐलान किया।"
+    "excited",
+    "गुड्डू, याद है लक्ष्य सेन को किसने हराया था? वही एंडर्स एंटनसन अब खिताब भी जीत गए।"
    ],
    [
     "B",
     "curious",
-    "दीदी, कितना कारोबार इसमें आएगा?"
+    "दीदी, फ़ाइनल में क्या हुआ?"
    ],
    [
     "A",
     "",
-    "Canada के मुताबिक पूरा समझौता लागू होने पर पचानवे फ़ीसदी से ज़्यादा कारोबार में रुकावटें कम होंगी या हटेंगी।"
+    "सामने थे इंडोनेशिया के अल्वी फ़रहान। एक रिपोर्ट के मुताबिक दोनों गेम इक्कीस नौ से खत्म हुए।"
    ],
    [
     "B",
-    "surprised",
-    "तो सामान अभी से सस्ता हो गया?"
+    "curious",
+    "दोनों बार बिल्कुल वही स्कोर?"
    ],
    [
     "A",
     "calm",
-    "ये कारोबार का हिस्सा है। इसका मतलब ये नहीं कि हर सामान आज से पचानवे फ़ीसदी सस्ता मिलेगा।"
+    "हाँ। उधर महिलाओं में वांग जी यी ने चेन यू फ़ेई को इक्कीस उन्नीस और इक्कीस सात से हराया।"
    ]
   ],
-  "detail": {
-   "h": "India aur Canada ki CEPA vaarta poori",
-   "dek": "Modi aur Carney ne **CEPA ki baatcheet poori** hone ka elaan kiya hai.",
-   "glance": [
-    "CEPA · Baatcheet poori",
-    "95%+ · Trade ka hissa",
-    "Modi aur Carney ne CEPA ki baatcheet poori hone ka elaan kiya hai."
-   ],
-   "secs": [
-    [
-     "Shuruaat",
-     "Online order **confirm** ho jaana aur parcel milna alag baatein hain. India aur Canada ki trade deal mein bhi ek farq samajhiye."
-    ],
-    [
-     "Kya hua",
-     "Modi aur Carney ne **CEPA ki baatcheet poori** hone ka elaan kiya hai."
-    ],
-    [
-     "Thoda aur samjho",
-     "Canada ke mutabik poori tarah lagu hone par **95% se zyada trade** par rukawatein kam hongi ya hatengi."
-    ],
-    [
-     "Ek misaal",
-     "Maan lo aap Canada se **ek jacket** manga rahe hain. Bill badlega ya nahi, ye us jacket par lagne waali duty se pata chalega."
-    ],
-    [
-     "Ye kyun zaroori hai",
-     "Ye **trade ka hissa** hai. Har cheez ke daam mein itni chhoot ka vaada nahi hai."
-    ],
-    [
-     "Aage kya",
-     "**Amal ki tareekh** aur alag products ki duty dekhne ke baad hi kisi ek item par asar samajh aayega."
-    ]
-   ]
-  },
   "card": {
    "n": 2,
    "style": "qa",
    "qa": [
     [
      "Kya hua?",
-     "Modi aur Carney ne **CEPA ki baatcheet poori** hone ka elaan kiya hai."
+     "Hangzhou mein **Anders Antonsen** ne Indonesia ke Alwi Farhan ko haraakar World Tour Finals ka men’s singles title jeeta."
     ],
     [
-     "Zara detail mein?",
-     "Canada ke mutabik poori tarah lagu hone par **95% se zyada trade** par rukawatein kam hongi ya hatengi."
+     "Detail kya hai?",
+     "Reuters* ke hisaab se **43 minute** mein match khatam. Pehla game 21-9, doosra bhi 21-9."
     ],
     [
-     "Toh phir?",
-     "Ye **trade ka hissa** hai. Har cheez ke daam mein itni chhoot ka vaada nahi hai."
+     "Aur phir?",
+     "Women’s singles mein **Wang Zhiyi** ne Chen Yufei ko 21-19, 21-7 se haraaya. Pehle game mein sirf do points ka farq tha."
+    ]
+   ]
+  },
+  "detail": {
+   "h": "Antonsen aur Wang ne Hangzhou mein singles title jeete",
+   "dek": "Hangzhou mein **Anders Antonsen** ne Indonesia ke Alwi Farhan ko haraakar World Tour Finals ka men’s singles title jeeta.",
+   "glance": [
+    "**21-9** · Pehla game",
+    "**21-9** · Doosra game",
+    "Women’s singles mein **Wang Zhiyi** ne Chen Yufei ko 21-19, 21-7 se haraaya. Pehle game mein sirf do points ka farq tha."
+   ],
+   "secs": [
+    [
+     "Sawaal",
+     "Scoreboard par **21-9** dobara dikha toh laga replay chal raha hai?"
+    ],
+    [
+     "Kya hua",
+     "Hangzhou mein **Anders Antonsen** ne Indonesia ke Alwi Farhan ko haraakar World Tour Finals ka men’s singles title jeeta."
+    ],
+    [
+     "Thoda aur samjhein",
+     "Reuters* ke hisaab se **43 minute** mein match khatam. Pehla game 21-9, doosra bhi 21-9."
+    ],
+    [
+     "Ek misaal",
+     "Jaise cricket mein dono openers **ek hi score** par out ho jaayein. Yahaan dono game ka poora score hi same tha."
+    ],
+    [
+     "Iska matlab",
+     "Women’s singles mein **Wang Zhiyi** ne Chen Yufei ko 21-19, 21-7 se haraaya. Pehle game mein sirf do points ka farq tha."
+    ],
+    [
+     "Aage kya",
+     "Reuters* ke hisaab se Antonsen ne **2020** mein bhi ye title jeeta tha. Agli ranking ka intezaar hai."
     ]
    ]
   }
  },
  {
-  "id": "lakshya-antonsen",
-  "cat": "khel",
-  "day": "12 Dec",
-  "h": "Group mein jise haraaya, usi Antonsen ne Lakshya ka raasta roka",
-  "update": true,
+  "id": "november-bill",
+  "cat": "paisa",
+  "h": "Sabzi mandi aur aapke bill ki mehngai alag kyun ho sakti hai?",
+  "day": "13 Dec",
   "parts": [
-   "Kal tak sawaal tha, **Lakshya Sen** final mein pahunchenge? Hangzhou se jawaab aa gaya hai.",
-   "**Anders Antonsen** ne World Tour Finals ka semi-final 21-11, 21-12 se jeeta.",
+   "**November** mein aapki sabzi mehngi hui. Kya poore desh ka bhi yahi haal tha?",
+   "Is hafte bazaar ki nazar **November ke inflation data** par hai. Moneycontrol* ne CPI aur WPI dono ka zikr kiya hai.",
    {
     "type": "facts",
     "items": [
      {
-      "n": "21-11",
-      "u": "Antonsen, pehla game",
+      "n": "CPI",
+      "u": "Graahak ke daam",
       "sm": true
      },
      {
-      "n": "21-12",
-      "u": "Antonsen, doosra game",
+      "n": "WPI",
+      "u": "Thok ke daam",
       "sm": true
      }
     ],
-    "cap": "Antonsen ki nazar se score"
+    "cap": "Do alag nazariye"
    },
-   "The Tribune (ANI)* ke mutabik Lakshya ne **Group B ke teeno match** jeete the, Antonsen ko bhi haraaya tha.",
-   "Cricket ki tarah samjho. League mein kisi team ko hara diya, par **semi-final** mein usi se haar gaye. Final ka ticket phir usi ko milega.",
-   "Indian Express* ne Antonsen ke **defence aur sabr** ko is baar ka bada farq bataya.",
-   "**Lakshya ka safar** yahin khatam hua. Group ki jeet semi-final ke score mein nahi judti."
+   "**CPI** mein graahak ki khareed ke daam dekhe jaate hain. **WPI** thok ke daamon ka badlaav naapta hai.",
+   "Sochiye, dukandaar ne **poori bori** li aur aapne ek kilo pyaaz. Dono ki rate list alag hai.",
+   "Aapka kharcha samajhne ke liye **retail** waala number zyada kareeb hai. Aapki apni shopping list phir bhi alag hogi.",
+   "**November ki dar** ka intezaar hai. Abhi koi andaaza actual number maan kar mat chaliye."
   ],
-  "gist": "**Anders Antonsen** ne World Tour Finals ka semi-final 21-11, 21-12 se jeeta.",
+  "gist": "**CPI** mein graahak ki khareed ke daam dekhe jaate hain. **WPI** thok ke daamon ka badlaav naapta hai.",
   "jargon": [
    [
-    "Knockout",
-    "Jahaan haarte hi tournament ka safar khatam"
+    "Inflation",
+    "Waqt ke saath daamon mein badhotri"
    ]
   ],
   "src": [
    [
-    "Indian Express",
-    "https://indianexpress.com/article/sports/badminton/lakshya-sen-badminton-antonsen-at-world-tour-finals-semifinal-11003204/"
+    "Moneycontrol",
+    "https://www.moneycontrol.com/news/business/markets/dalal-street-week-ahead-inflation-data-fii-activity-among-other-key-factors-to-watch-14102598.html"
    ],
    [
-    "The Tribune (ANI)",
-    "https://www.tribuneindia.com/news/sports/lakshya-sens-impressive-run-ends-in-semifinals-as-india-draw-blank-at-bwf-world-tour-finals/"
+    "Upstox",
+    "https://upstox.com/news/market-news/trading/week-ahead-india-inflation-rbi-minutes-us-tech-earnings-and-global-rate-decisions-in-focus/article-204952/"
    ]
   ],
-  "tone": "excited",
-  "say": "लक्ष्य सेन ने ग्रुप में जिस खिलाड़ी को हराया था, उसी ने सेमीफ़ाइनल में उनका रास्ता रोक दिया। डेनमार्क के एंडर्स एंटनसन ने दोनों गेम जीते। पहला इक्कीस ग्यारह और दूसरा इक्कीस बारह। लक्ष्य ने ग्रुप के तीनों मैच जीते थे। लेकिन सेमीफ़ाइनल हारने के साथ ही वर्ल्ड टूर फ़ाइनल्स में उनका सफ़र खत्म हो गया।",
+  "tone": "explain",
+  "say": "इस हफ़्ते नवंबर की महंगाई के आँकड़ों पर नज़र रहेगी। एक रिपोर्ट में दो नाम हैं, सी पी आई और डब्ल्यू पी आई। सोचो दुकानदार ने प्याज़ की पूरी बोरी खरीदी। आपने उसी से एक किलो लिया। थोक और खुदरा के दाम अलग हैं। आपके बिल के करीब है सी पी आई। लेकिन आपकी अपनी लिस्ट अलग हो सकती है। नवंबर का आँकड़ा अभी आना बाकी है।",
   "talk": [
    [
     "A",
-    "excited",
-    "गुड्डू, लक्ष्य सेन ने ग्रुप में जिस खिलाड़ी को हराया था, उसी ने सेमीफ़ाइनल में उनका रास्ता रोक दिया।"
+    "calm",
+    "गुड्डू, इस हफ़्ते नवंबर की महंगाई के आँकड़ों पर नज़र रहेगी। एक रिपोर्ट में दो नाम हैं, सी पी आई और डब्ल्यू पी आई।"
    ],
    [
     "B",
     "curious",
-    "दीदी, किस खिलाड़ी ने हराया?"
+    "दीदी, दो क्यों?"
    ],
    [
     "A",
     "",
-    "डेनमार्क के एंडर्स एंटनसन ने दोनों गेम जीते। पहला इक्कीस ग्यारह और दूसरा इक्कीस बारह।"
+    "सोचो दुकानदार ने प्याज़ की पूरी बोरी खरीदी। आपने उसी से एक किलो लिया। थोक और खुदरा के दाम अलग हैं।"
    ],
    [
     "B",
-    "surprised",
-    "तो ग्रुप में इतने अच्छे प्रदर्शन के बाद भी बाहर?"
+    "curious",
+    "मेरे बिल के करीब कौन सा है?"
    ],
    [
     "A",
     "calm",
-    "लक्ष्य ने ग्रुप के तीनों मैच जीते थे। लेकिन सेमीफ़ाइनल हारने के साथ ही वर्ल्ड टूर फ़ाइनल्स में उनका सफ़र खत्म हो गया।"
+    "सी पी आई। लेकिन आपकी अपनी लिस्ट अलग हो सकती है। नवंबर का आँकड़ा अभी आना बाकी है।"
    ]
   ],
-  "detail": {
-   "h": "World Tour Finals ke semi-final mein Lakshya Sen haare",
-   "dek": "**Anders Antonsen** ne World Tour Finals ka semi-final 21-11, 21-12 se jeeta.",
-   "glance": [
-    "21-11 · Antonsen, pehla game",
-    "21-12 · Antonsen, doosra game",
-    "Anders Antonsen ne World Tour Finals ka semi-final 21-11, 21-12 se jeeta."
-   ],
-   "secs": [
-    [
-     "Shuruaat",
-     "Kal tak sawaal tha, **Lakshya Sen** final mein pahunchenge? Hangzhou se jawaab aa gaya hai."
-    ],
-    [
-     "Kya hua",
-     "**Anders Antonsen** ne World Tour Finals ka semi-final 21-11, 21-12 se jeeta."
-    ],
-    [
-     "Thoda aur samjho",
-     "The Tribune (ANI)* ke mutabik Lakshya ne **Group B ke teeno match** jeete the, Antonsen ko bhi haraaya tha."
-    ],
-    [
-     "Ek misaal",
-     "Cricket ki tarah samjho. League mein kisi team ko hara diya, par **semi-final** mein usi se haar gaye. Final ka ticket phir usi ko milega."
-    ],
-    [
-     "Ye kyun zaroori hai",
-     "Indian Express* ne Antonsen ke **defence aur sabr** ko is baar ka bada farq bataya."
-    ],
-    [
-     "Aage kya",
-     "**Lakshya ka safar** yahin khatam hua. Group ki jeet semi-final ke score mein nahi judti."
-    ]
-   ]
-  },
   "card": {
    "n": 3,
    "style": "qa",
    "qa": [
     [
      "Kya hua?",
-     "**Anders Antonsen** ne World Tour Finals ka semi-final 21-11, 21-12 se jeeta."
+     "Is hafte bazaar ki nazar **November ke inflation data** par hai. Moneycontrol* ne CPI aur WPI dono ka zikr kiya hai."
     ],
     [
-     "Zara detail mein?",
-     "The Tribune (ANI)* ke mutabik Lakshya ne **Group B ke teeno match** jeete the, Antonsen ko bhi haraaya tha."
+     "Detail kya hai?",
+     "**CPI** mein graahak ki khareed ke daam dekhe jaate hain. **WPI** thok ke daamon ka badlaav naapta hai."
     ],
     [
-     "Toh phir?",
-     "Indian Express* ne Antonsen ke **defence aur sabr** ko is baar ka bada farq bataya."
+     "Aur phir?",
+     "Aapka kharcha samajhne ke liye **retail** waala number zyada kareeb hai. Aapki apni shopping list phir bhi alag hogi."
+    ]
+   ]
+  },
+  "detail": {
+   "h": "November ke retail aur wholesale inflation data ka intezaar",
+   "dek": "Is hafte bazaar ki nazar **November ke inflation data** par hai. Moneycontrol* ne CPI aur WPI dono ka zikr kiya hai.",
+   "glance": [
+    "**CPI** · Graahak ke daam",
+    "**WPI** · Thok ke daam",
+    "Aapka kharcha samajhne ke liye **retail** waala number zyada kareeb hai. Aapki apni shopping list phir bhi alag hogi."
+   ],
+   "secs": [
+    [
+     "Sawaal",
+     "**November** mein aapki sabzi mehngi hui. Kya poore desh ka bhi yahi haal tha?"
+    ],
+    [
+     "Kya hua",
+     "Is hafte bazaar ki nazar **November ke inflation data** par hai. Moneycontrol* ne CPI aur WPI dono ka zikr kiya hai."
+    ],
+    [
+     "Thoda aur samjhein",
+     "**CPI** mein graahak ki khareed ke daam dekhe jaate hain. **WPI** thok ke daamon ka badlaav naapta hai."
+    ],
+    [
+     "Ek misaal",
+     "Sochiye, dukandaar ne **poori bori** li aur aapne ek kilo pyaaz. Dono ki rate list alag hai."
+    ],
+    [
+     "Iska matlab",
+     "Aapka kharcha samajhne ke liye **retail** waala number zyada kareeb hai. Aapki apni shopping list phir bhi alag hogi."
+    ],
+    [
+     "Aage kya",
+     "**November ki dar** ka intezaar hai. Abhi koi andaaza actual number maan kar mat chaliye."
     ]
    ]
   }
  },
  {
-  "id": "dholavira-tourism",
-  "cat": "india",
-  "day": "12 Dec",
-  "h": "Kutch ka Dholavira ab UN Tourism ke Best Tourism Villages mein",
+  "id": "geminid-dust",
+  "cat": "tech",
+  "h": "Aaj raat aasmaan mein dikhegi asteroid ki dhool ki chamak?",
+  "day": "13 Dec",
   "parts": [
-   "**Dholavira** ka naam history ki kitaab mein padha tha? Ab wahi naam tourism ki list mein bhi hai.",
-   "Gujarat ke **Kutch** mein is gaon ko UN Tourism ne Best Tourism Village 2026 ki pehchaan di hai.",
+   "Kal raat jaldi so gaye? **14 December** ki raat bhi Geminids dekhne ka mauka hai.",
+   "Geminids ki activity ka **peak 14 December** ko expected hai. India se kya dikhega, ye aasman saaf hone par bhi depend karega.",
    {
     "type": "facts",
     "items": [
      {
-      "n": "Kutch",
-      "u": "Gujarat",
+      "n": "14 Dec",
+      "u": "Peak ka anumaan",
       "sm": true
      },
      {
-      "n": "2026",
-      "u": "UN Tourism ki pehchaan",
+      "n": "3200",
+      "u": "Phaethon ka number",
       "sm": true
      }
     ],
-    "cap": "Gaon aur uski pehchaan"
+    "cap": "Geminids"
    },
-   "Free Press Journal* ke mutabik yahan **Harappan sabhyata** ke avshesh hain. Recognition 10 December ko mili.",
-   "Jaise koi aapke shehar mein kila dekhne aaye, par ghar lautkar **wahaan ke logon** ki baatein bhi yaad rakhe.",
-   "**12 December** ko PM Modi ne viraasat sambhaalne aur mehmaan-nawaazi ke liye Kutch ke logon ko shrey diya.",
-   "Ye **list mein jagah** milne ki khabar hai. Isse kitne naye log ghoomne aayenge, abhi kehna jaldi hoga."
+   "NASA* ne dhool ka source **3200 Phaethon** bataaya hai. Ye ek asteroid hai.",
+   "Dhoop ki kiran mein kamre ki **dhool** dikh jaati hai na? Yahaan bhi kan chhote hain, par chamak ka tareeka alag hai.",
+   "Dhool ke kan **Earth ke atmosphere** mein ghuste hain toh roshni ki lakeer dikh sakti hai. Asli taara apni jagah hi hai.",
+   "Indian Express* ke hisaab se **15 December ki raat** bhi mauka hai. Kitni lakeerein dikhengi, pakka nahi."
   ],
-  "gist": "Gujarat ke **Kutch** mein is gaon ko UN Tourism ne Best Tourism Village 2026 ki pehchaan di hai.",
+  "gist": "Dhool ke kan **Earth ke atmosphere** mein ghuste hain toh roshni ki lakeer dikh sakti hai. Asli taara apni jagah hi hai.",
   "jargon": [
    [
-    "Viraasat",
-    "Pichhli peedhiyon se mili dharohar"
+    "Meteor",
+    "Vaayumandal mein ghuste kan se dikhne waali roshni"
    ]
   ],
   "src": [
    [
-    "PIB",
-    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348713&lang=1&reg=3"
+    "Indian Express",
+    "https://indianexpress.com/article/india/geminid-meteor-shower-2026-india-when-where-to-watch-how-best-time-11003988/"
    ],
    [
-    "Free Press Journal",
-    "https://www.freepressjournal.in/lifestyle/dholavira-makes-india-proud-gujarats-harappan-site-named-best-tourism-village-2026-what-makes-it-so-special"
+    "NASA",
+    "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/"
+   ],
+   [
+    "India Today",
+    "https://www.indiatoday.in/science/story/geminid-meteor-shower-india-peak-time-viewing-tips-phaethon-mystery-nasa-3059630-2026-12-12"
    ]
   ],
   "tone": "light",
-  "say": "गुजरात के कच्छ में धोलावीरा याद है? वही जगह जहाँ हड़प्पा सभ्यता के निशान मिलते हैं। यू एन टूरिज़्म ने धोलावीरा को इस साल के बेस्ट टूरिज़्म विलेजेज़ में जगह दी है। बारह दिसंबर को प्रधानमंत्री मोदी ने इस पहचान का श्रेय कच्छ के लोगों को दिया। उन्होंने खास तौर पर विरासत सँभालने और मेहमाननवाज़ी की बात की।",
+  "say": "आज रात आसमान साफ़ हुआ तो टूटते तारे दिख सकते हैं। आज जेमिनिड्स की सबसे ज़्यादा हलचल की उम्मीद है। नहीं। नासा के मुताबिक ये धूल फ़ेथॉन नाम के एक ऐस्टरॉइड से आई है। धरती के वायुमंडल में आते ही चमक दिख सकती है। एक रिपोर्ट के मुताबिक पंद्रह दिसंबर की रात भी देखने का मौका है।",
   "talk": [
    [
     "A",
     "calm",
-    "गुड्डू, गुजरात के कच्छ में धोलावीरा याद है? वही जगह जहाँ हड़प्पा सभ्यता के निशान मिलते हैं।"
+    "गुड्डू, आज रात आसमान साफ़ हुआ तो टूटते तारे दिख सकते हैं। आज जेमिनिड्स की सबसे ज़्यादा हलचल की उम्मीद है।"
    ],
    [
     "B",
     "curious",
-    "हाँ दीदी, अब क्या खास हुआ है?"
+    "दीदी, तारे सच में टूटते हैं?"
    ],
    [
     "A",
     "",
-    "यू एन टूरिज़्म ने धोलावीरा को इस साल के बेस्ट टूरिज़्म विलेजेज़ में जगह दी है।"
+    "नहीं। नासा के मुताबिक ये धूल फ़ेथॉन नाम के एक ऐस्टरॉइड से आई है। धरती के वायुमंडल में आते ही चमक दिख सकती है।"
    ],
    [
     "B",
-    "surprised",
-    "तो गाँव के लोगों की भी बात हुई?"
+    "curious",
+    "आज बादल हुए तो?"
    ],
    [
     "A",
     "calm",
-    "बारह दिसंबर को प्रधानमंत्री मोदी ने इस पहचान का श्रेय कच्छ के लोगों को दिया। उन्होंने खास तौर पर विरासत सँभालने और मेहमाननवाज़ी की बात की।"
+    "एक रिपोर्ट के मुताबिक पंद्रह दिसंबर की रात भी देखने का मौका है।"
    ]
   ],
-  "detail": {
-   "h": "Dholavira ko UN Tourism ki maanyata",
-   "dek": "Gujarat ke **Kutch** mein is gaon ko UN Tourism ne Best Tourism Village 2026 ki pehchaan di hai.",
-   "glance": [
-    "Kutch · Gujarat",
-    "2026 · UN Tourism ki pehchaan",
-    "Gujarat ke Kutch mein is gaon ko UN Tourism ne Best Tourism Village 2026 ki pehchaan di hai."
-   ],
-   "secs": [
-    [
-     "Shuruaat",
-     "**Dholavira** ka naam history ki kitaab mein padha tha? Ab wahi naam tourism ki list mein bhi hai."
-    ],
-    [
-     "Kya hua",
-     "Gujarat ke **Kutch** mein is gaon ko UN Tourism ne Best Tourism Village 2026 ki pehchaan di hai."
-    ],
-    [
-     "Thoda aur samjho",
-     "Free Press Journal* ke mutabik yahan **Harappan sabhyata** ke avshesh hain. Recognition 10 December ko mili."
-    ],
-    [
-     "Ek misaal",
-     "Jaise koi aapke shehar mein kila dekhne aaye, par ghar lautkar **wahaan ke logon** ki baatein bhi yaad rakhe."
-    ],
-    [
-     "Ye kyun zaroori hai",
-     "**12 December** ko PM Modi ne viraasat sambhaalne aur mehmaan-nawaazi ke liye Kutch ke logon ko shrey diya."
-    ],
-    [
-     "Aage kya",
-     "Ye **list mein jagah** milne ki khabar hai. Isse kitne naye log ghoomne aayenge, abhi kehna jaldi hoga."
-    ]
-   ]
-  },
   "card": {
    "n": 4,
    "style": "qa",
    "qa": [
     [
      "Kya hua?",
-     "Gujarat ke **Kutch** mein is gaon ko UN Tourism ne Best Tourism Village 2026 ki pehchaan di hai."
+     "Geminids ki activity ka **peak 14 December** ko expected hai. India se kya dikhega, ye aasman saaf hone par bhi depend karega."
     ],
     [
-     "Zara detail mein?",
-     "Free Press Journal* ke mutabik yahan **Harappan sabhyata** ke avshesh hain. Recognition 10 December ko mili."
+     "Detail kya hai?",
+     "NASA* ne dhool ka source **3200 Phaethon** bataaya hai. Ye ek asteroid hai."
     ],
     [
-     "Toh phir?",
-     "**12 December** ko PM Modi ne viraasat sambhaalne aur mehmaan-nawaazi ke liye Kutch ke logon ko shrey diya."
-    ]
-   ]
-  }
- },
- {
-  "id": "toronto-ai",
-  "cat": "tech",
-  "day": "12 Dec",
-  "h": "Toronto mein India aur Canada ke students ka diabetes waala AI prototype",
-  "parts": [
-   "School exhibition ka working model yaad hai? **Toronto** mein students ko health care ki dikkat ka chalne wala demo banana tha.",
-   "Canada ke PM office ke mutabik **10 aur 11 December** ko dono deshon ka AI hackathon hua.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "2 din",
-      "u": "Toronto hackathon",
-      "sm": true
-     },
-     {
-      "n": "Suraksha",
-      "u": "Prototype",
-      "sm": true
-     }
-    ],
-    "cap": "Idea se demo tak"
-   },
-   "South Asian Herald* ke mutabik **Suraksha** naam ke diabetes management prototype ko award mila.",
-   "Sochiye, doctor ke paas pahunchkar aap ek report **WhatsApp** mein, doosri email mein dhoondh rahe hain. Team isi bhaagdaud ko kam karna chahti thi.",
-   "Team ka idea tha ki **lab reports, puraani medical history aur dawaon** ki jaankaari ek saath dekhi ja sake.",
-   "**Prototype** pehla model hai. Hospitals mein istemaal ya mareezon ko kitna faayda hua, iski pushti nahi hai."
-  ],
-  "gist": "South Asian Herald* ke mutabik **Suraksha** naam ke diabetes management prototype ko award mila.",
-  "jargon": [
-   [
-    "Hackathon",
-    "Tay waqt mein team milkar kisi problem ka solution banati hai"
-   ]
-  ],
-  "src": [
-   [
-    "Prime Minister of Canada",
-    "https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security"
-   ],
-   [
-    "South Asian Herald",
-    "https://southasianherald.com/student-ai-tool-for-diabetes-care-wins-canada-india-hackathon-in-toronto/"
-   ]
-  ],
-  "tone": "gossip",
-  "say": "India और Canada के छात्रों ने टोरंटो में सेहत से जुड़ी दिक्कतों पर काम किया। ये दो दिन का AI हैकाथॉन था। साउथ एशियन हेरल्ड की रिपोर्ट के मुताबिक डायबिटीज़ से जुड़े सुरक्षा नाम के मॉडल को अवॉर्ड मिला। इसमें पुरानी रिपोर्ट और दवाओं की जानकारी साथ देखी जाती है। अभी ये शुरुआती मॉडल है। अस्पतालों में इस्तेमाल की पुष्टि नहीं है।",
-  "talk": [
-   [
-    "A",
-    "calm",
-    "गुड्डू, India और Canada के छात्रों ने टोरंटो में सेहत से जुड़ी दिक्कतों पर काम किया। ये दो दिन का AI हैकाथॉन था।"
-   ],
-   [
-    "B",
-    "curious",
-    "दीदी, किस आइडिया को अवॉर्ड मिला?"
-   ],
-   [
-    "A",
-    "",
-    "साउथ एशियन हेरल्ड की रिपोर्ट के मुताबिक डायबिटीज़ से जुड़े सुरक्षा नाम के मॉडल को अवॉर्ड मिला। इसमें पुरानी रिपोर्ट और दवाओं की जानकारी साथ देखी जाती है।"
-   ],
-   [
-    "B",
-    "surprised",
-    "तो ये अस्पतालों में चल रहा है?"
-   ],
-   [
-    "A",
-    "calm",
-    "अभी ये शुरुआती मॉडल है। अस्पतालों में इस्तेमाल की पुष्टि नहीं है।"
-   ]
-  ],
-  "detail": {
-   "h": "Toronto hackathon mein diabetes care ke liye Suraksha",
-   "dek": "Canada ke PM office ke mutabik **10 aur 11 December** ko dono deshon ka AI hackathon hua.",
-   "glance": [
-    "2 din · Toronto hackathon",
-    "Suraksha · Prototype",
-    "Canada ke PM office ke mutabik 10 aur 11 December ko dono deshon ka AI hackathon hua."
-   ],
-   "secs": [
-    [
-     "Shuruaat",
-     "School exhibition ka working model yaad hai? **Toronto** mein students ko health care ki dikkat ka chalne wala demo banana tha."
-    ],
-    [
-     "Kya hua",
-     "Canada ke PM office ke mutabik **10 aur 11 December** ko dono deshon ka AI hackathon hua."
-    ],
-    [
-     "Thoda aur samjho",
-     "South Asian Herald* ke mutabik **Suraksha** naam ke diabetes management prototype ko award mila."
-    ],
-    [
-     "Ek misaal",
-     "Sochiye, doctor ke paas pahunchkar aap ek report **WhatsApp** mein, doosri email mein dhoondh rahe hain. Team isi bhaagdaud ko kam karna chahti thi."
-    ],
-    [
-     "Ye kyun zaroori hai",
-     "Team ka idea tha ki **lab reports, puraani medical history aur dawaon** ki jaankaari ek saath dekhi ja sake."
-    ],
-    [
-     "Aage kya",
-     "**Prototype** pehla model hai. Hospitals mein istemaal ya mareezon ko kitna faayda hua, iski pushti nahi hai."
+     "Aur phir?",
+     "Dhool ke kan **Earth ke atmosphere** mein ghuste hain toh roshni ki lakeer dikh sakti hai. Asli taara apni jagah hi hai."
     ]
    ]
   },
-  "card": {
-   "n": 5,
-   "style": "qa",
-   "qa": [
+  "detail": {
+   "h": "Geminid meteor shower ka peak 14 December ko expected",
+   "dek": "Geminids ki activity ka **peak 14 December** ko expected hai. India se kya dikhega, ye aasman saaf hone par bhi depend karega.",
+   "glance": [
+    "**14 Dec** · Peak ka anumaan",
+    "**3200** · Phaethon ka number",
+    "Dhool ke kan **Earth ke atmosphere** mein ghuste hain toh roshni ki lakeer dikh sakti hai. Asli taara apni jagah hi hai."
+   ],
+   "secs": [
     [
-     "Kya hua?",
-     "Canada ke PM office ke mutabik **10 aur 11 December** ko dono deshon ka AI hackathon hua."
+     "Sawaal",
+     "Kal raat jaldi so gaye? **14 December** ki raat bhi Geminids dekhne ka mauka hai."
     ],
     [
-     "Zara detail mein?",
-     "South Asian Herald* ke mutabik **Suraksha** naam ke diabetes management prototype ko award mila."
+     "Kya hua",
+     "Geminids ki activity ka **peak 14 December** ko expected hai. India se kya dikhega, ye aasman saaf hone par bhi depend karega."
     ],
     [
-     "Toh phir?",
-     "Team ka idea tha ki **lab reports, puraani medical history aur dawaon** ki jaankaari ek saath dekhi ja sake."
+     "Thoda aur samjhein",
+     "NASA* ne dhool ka source **3200 Phaethon** bataaya hai. Ye ek asteroid hai."
+    ],
+    [
+     "Ek misaal",
+     "Dhoop ki kiran mein kamre ki **dhool** dikh jaati hai na? Yahaan bhi kan chhote hain, par chamak ka tareeka alag hai."
+    ],
+    [
+     "Iska matlab",
+     "Dhool ke kan **Earth ke atmosphere** mein ghuste hain toh roshni ki lakeer dikh sakti hai. Asli taara apni jagah hi hai."
+    ],
+    [
+     "Aage kya",
+     "Indian Express* ke hisaab se **15 December ki raat** bhi mauka hai. Kitni lakeerein dikhengi, pakka nahi."
     ]
    ]
   }
  },
  {
-  "id": "miami-g20",
+  "id": "doral-talks",
   "cat": "duniya",
-  "day": "12 Dec",
-  "h": "Miami mein G20 ki taiyaari, sab ek baat par raazi kaise honge?",
+  "h": "G20 mein aaj nazar Trump aur Xi ki mulaakaat par",
+  "day": "13 Dec",
+  "update": true,
   "parts": [
-   "Socho society ki meeting se pehle hi WhatsApp par **draft** ghoom raha hai. Har ghar ko koi alag line badalwaani hai.",
-   "**Miami** mein G20 ke liye leaders pahunchne lage hain. America is baar mezbaan hai.",
+   "Meeting **December** mein hai, phir January ki date kyun charcha mein hai?",
+   "**14 December** se Florida ke Doral mein G20 ki do din ki baithak honi hai.",
    {
     "type": "facts",
     "items": [
      {
-      "n": "Doral",
-      "u": "Florida",
+      "n": "2 din",
+      "u": "G20 ki baithak",
       "sm": true
      },
      {
-      "n": "2 din",
-      "u": "Summit",
+      "n": "10 Jan",
+      "u": "Sulah ki deadline",
       "sm": true
      }
     ],
-    "cap": "Baithak ek nazar mein"
+    "cap": "Florida mein agenda"
    },
-   "Florida ke **Doral** mein summit se pehle Friday ko adhikaari baatcheet ke liye baithe.",
-   "Jaise society ke group mein **parking** par baat karne ke liye sab raazi hain. Kaun si jagah kisko milegi, us par abhi bahas hai.",
-   "**AI aur energy** par charcha ho sakti hai. Kisi mudde ko agenda mein rakhne aur us par sabki haan milne mein farq hai.",
-   "**Somvaar** se do din ki meeting mein dekhenge ki kaun si baatein saanjhe bayaan tak pahunchti hain."
+   "Reuters* ke mutabik Trump aur Xi ki mulaakaat mein **10 January** ko khatam hone waali trade ki temporary sulah badhaane par baat honi hai.",
+   "Jaise rent agreement mein **tareekh badhaane** ki baat chal rahi ho. Jab tak dono haan na bolein, nayi date pakki nahi hoti.",
+   "**America aur China** ki aapas ki baat aur poore G20 ka faisla alag hain.",
+   "**Extension** mila ya nahi aur kitne waqt ka, is par bayaan ka intezaar hai."
   ],
-  "gist": "**Miami** mein G20 ke liye leaders pahunchne lage hain. America is baar mezbaan hai.",
+  "gist": "**America aur China** ki aapas ki baat aur poore G20 ka faisla alag hain.",
   "jargon": [
    [
-    "Summit",
-    "Deshon ke netaon ki badi baithak"
-   ],
-   [
-    "G20",
-    "Badi economies ka group, jahaan desh milkar duniya ki arthvyavastha par baat karte hain"
+    "Trade truce",
+    "Vyaapaar ke jhagde mein kuch waqt ke liye viraam"
    ]
   ],
   "src": [
    [
-    "The Guardian",
-    "https://www.theguardian.com/world/2026/dec/12/world-leaders-arrive-in-miami-for-g20-summit-hosted-by-an-embattled-trump"
+    "Reuters",
+    "https://www.investing.com/news/world-news/explainerwhat-to-expect-from-this-weeks-g20-summit-5083924"
    ],
    [
     "Associated Press",
     "https://apnews.com/article/2fae2c5c166e7c91132910f8aaa9356c"
    ]
   ],
-  "tone": "explain",
-  "say": "सोचो, सोसाइटी की मीटिंग सोमवार को है, लेकिन किस लाइन पर सब राज़ी होंगे, उस पर बहस शुक्रवार से ही चल रही है। मायामी में जी ट्वेंटी की कुछ ऐसी ही तैयारी है। अमेरिका मेज़बान है। अफ़सर पहले बैठे, अब नेता पहुँच रहे हैं। दो दिन की बैठक के बाद देखेंगे कि सब मिलकर कौन सी बात कह पाते हैं।",
-  "detail": {
-   "h": "Florida mein G20 summit ki taiyaari",
-   "dek": "**Miami** mein G20 ke liye leaders pahunchne lage hain. America is baar mezbaan hai.",
-   "glance": [
-    "Doral · Florida",
-    "2 din · Summit",
-    "Miami mein G20 ke liye leaders pahunchne lage hain. America is baar mezbaan hai."
+  "tone": "serious",
+  "say": "फ़्लोरिडा में आज से जी ट्वेंटी की दो दिन की बैठक होनी है। लेकिन चर्चा जनवरी की भी है। रॉयटर्स के मुताबिक अमेरिका और चीन के व्यापार की अस्थायी सुलह दस जनवरी तक है। ट्रंप और शी की बातचीत में इसे आगे बढ़ाने का मुद्दा है। अभी बातचीत होनी है। नई तारीख पक्की होने का इंतज़ार है।",
+  "talk": [
+   [
+    "A",
+    "calm",
+    "गुड्डू, फ़्लोरिडा में आज से जी ट्वेंटी की दो दिन की बैठक होनी है। लेकिन चर्चा जनवरी की भी है।"
    ],
-   "secs": [
-    [
-     "Shuruaat",
-     "Socho society ki meeting se pehle hi WhatsApp par **draft** ghoom raha hai. Har ghar ko koi alag line badalwaani hai."
-    ],
-    [
-     "Kya hua",
-     "**Miami** mein G20 ke liye leaders pahunchne lage hain. America is baar mezbaan hai."
-    ],
-    [
-     "Thoda aur samjho",
-     "Florida ke **Doral** mein summit se pehle Friday ko adhikaari baatcheet ke liye baithe."
-    ],
-    [
-     "Ek misaal",
-     "Jaise society ke group mein **parking** par baat karne ke liye sab raazi hain. Kaun si jagah kisko milegi, us par abhi bahas hai."
-    ],
-    [
-     "Ye kyun zaroori hai",
-     "**AI aur energy** par charcha ho sakti hai. Kisi mudde ko agenda mein rakhne aur us par sabki haan milne mein farq hai."
-    ],
-    [
-     "Aage kya",
-     "**Somvaar** se do din ki meeting mein dekhenge ki kaun si baatein saanjhe bayaan tak pahunchti hain."
-    ]
+   [
+    "B",
+    "curious",
+    "दीदी, जनवरी में क्या है?"
+   ],
+   [
+    "A",
+    "",
+    "रॉयटर्स के मुताबिक अमेरिका और चीन के व्यापार की अस्थायी सुलह दस जनवरी तक है। ट्रंप और शी की बातचीत में इसे आगे बढ़ाने का मुद्दा है।"
+   ],
+   [
+    "B",
+    "curious",
+    "तो तारीख बढ़ गई?"
+   ],
+   [
+    "A",
+    "calm",
+    "अभी बातचीत होनी है। नई तारीख पक्की होने का इंतज़ार है।"
    ]
-  },
+  ],
   "card": {
-   "n": 6,
+   "n": 5,
    "style": "qa",
    "qa": [
     [
      "Kya hua?",
-     "**Miami** mein G20 ke liye leaders pahunchne lage hain. America is baar mezbaan hai."
+     "**14 December** se Florida ke Doral mein G20 ki do din ki baithak honi hai."
     ],
     [
-     "Zara detail mein?",
-     "Florida ke **Doral** mein summit se pehle Friday ko adhikaari baatcheet ke liye baithe."
+     "Detail kya hai?",
+     "Reuters* ke mutabik Trump aur Xi ki mulaakaat mein **10 January** ko khatam hone waali trade ki temporary sulah badhaane par baat honi hai."
     ],
     [
-     "Toh phir?",
-     "**AI aur energy** par charcha ho sakti hai. Kisi mudde ko agenda mein rakhne aur us par sabki haan milne mein farq hai."
-    ]
-   ]
-  }
- },
- {
-  "id": "gqeberha-draw",
-  "cat": "khel",
-  "day": "12 Dec",
-  "h": "Chhe wicket gaye, phir Harmanpreet aur Sneh ne Test bacha liya",
-  "update": true,
-  "parts": [
-   "Kabhi kabhi **ball chhodne** par bhi taali bajti hai. Gqeberha mein India ki crease par khadi jodi ko bas waqt kaatna tha.",
-   "South Africa ne **358 par 6** wicket ke saath paari declare ki. India ko jeet ke liye 178 chahiye the.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "178",
-      "u": "India ka target",
-      "sm": true
-     },
-     {
-      "n": "6",
-      "u": "India ke wicket gire",
-      "sm": true
-     }
-    ],
-    "cap": "Aakhri paari ka hisaab"
-   },
-   "**Chhe wicket** girte hi run se zyada keemti ho gaya crease par tikna.",
-   "Sochiye, school mein last period ki **ghanti** bajne tak aapko apni baari bachaaye rakhni hai. Test mein bhi waqt khatam hote hi saamne waali team ka mauka nikal gaya.",
-   "**Harmanpreet Kaur aur Sneh Rana** ne baaki waqt nikaal diya. Women’s Test draw raha.",
-   "Agli baar **Test** ka score dekho toh runs ke saath bacha hua waqt bhi dekhna. Wahi bataata hai kis par pressure hai."
-  ],
-  "gist": "**Harmanpreet Kaur aur Sneh Rana** ne baaki waqt nikaal diya. Women’s Test draw raha.",
-  "jargon": [
-   [
-    "Declare",
-    "Khud paari rok kar doosri team ko batting dena"
-   ]
-  ],
-  "src": [
-   [
-    "India Tribune (IANS)",
-    "https://www.indiatribune.com/one-off-test-india-hold-onto-draw-in-gqeberha-after-late-collapse-against-south-africa"
-   ],
-   [
-    "India Today",
-    "https://www.indiatoday.in/sports/cricket/story/india-vs-south-africa-womens-test-dramatic-gqeberha-draw-smriti-mandhana-3060027-2026-12-12"
-   ]
-  ],
-  "tone": "excited",
-  "say": "एक गेंद खेली, रन नहीं लिया, फिर भी राहत मिली। दक्षिण अफ्रीका ने भारत को एक सौ अठहत्तर का लक्ष्य दिया था। छह विकेट गिर गए तो अब सवाल था, बचा हुआ वक़्त कौन निकालेगा? हरमनप्रीत कौर और स्नेह राणा क्रीज़ पर डटी रहीं। और इस तरह भारत ने महिलाओं का टेस्ट ड्रॉ करा लिया।",
-  "detail": {
-   "h": "India aur South Africa ka mahila Test draw",
-   "dek": "South Africa ne **358 par 6** wicket ke saath paari declare ki. India ko jeet ke liye 178 chahiye the.",
-   "glance": [
-    "178 · India ka target",
-    "6 · India ke wicket gire",
-    "South Africa ne 358 par 6 wicket ke saath paari declare ki. India ko jeet ke liye 178 chahiye the."
-   ],
-   "secs": [
-    [
-     "Shuruaat",
-     "Kabhi kabhi **ball chhodne** par bhi taali bajti hai. Gqeberha mein India ki crease par khadi jodi ko bas waqt kaatna tha."
-    ],
-    [
-     "Kya hua",
-     "South Africa ne **358 par 6** wicket ke saath paari declare ki. India ko jeet ke liye 178 chahiye the."
-    ],
-    [
-     "Thoda aur samjho",
-     "**Chhe wicket** girte hi run se zyada keemti ho gaya crease par tikna."
-    ],
-    [
-     "Ek misaal",
-     "Sochiye, school mein last period ki **ghanti** bajne tak aapko apni baari bachaaye rakhni hai. Test mein bhi waqt khatam hote hi saamne waali team ka mauka nikal gaya."
-    ],
-    [
-     "Ye kyun zaroori hai",
-     "**Harmanpreet Kaur aur Sneh Rana** ne baaki waqt nikaal diya. Women’s Test draw raha."
-    ],
-    [
-     "Aage kya",
-     "Agli baar **Test** ka score dekho toh runs ke saath bacha hua waqt bhi dekhna. Wahi bataata hai kis par pressure hai."
+     "Aur phir?",
+     "**America aur China** ki aapas ki baat aur poore G20 ka faisla alag hain."
     ]
    ]
   },
-  "card": {
-   "n": 7,
-   "style": "qa",
-   "qa": [
+  "detail": {
+   "h": "Florida mein G20 ki do din ki baithak",
+   "dek": "**14 December** se Florida ke Doral mein G20 ki do din ki baithak honi hai.",
+   "glance": [
+    "**2 din** · G20 ki baithak",
+    "**10 Jan** · Sulah ki deadline",
+    "**America aur China** ki aapas ki baat aur poore G20 ka faisla alag hain."
+   ],
+   "secs": [
     [
-     "Kya hua?",
-     "South Africa ne **358 par 6** wicket ke saath paari declare ki. India ko jeet ke liye 178 chahiye the."
+     "Sawaal",
+     "Meeting **December** mein hai, phir January ki date kyun charcha mein hai?"
     ],
     [
-     "Zara detail mein?",
-     "**Chhe wicket** girte hi run se zyada keemti ho gaya crease par tikna."
+     "Kya hua",
+     "**14 December** se Florida ke Doral mein G20 ki do din ki baithak honi hai."
     ],
     [
-     "Toh phir?",
-     "**Harmanpreet Kaur aur Sneh Rana** ne baaki waqt nikaal diya. Women’s Test draw raha."
+     "Thoda aur samjhein",
+     "Reuters* ke mutabik Trump aur Xi ki mulaakaat mein **10 January** ko khatam hone waali trade ki temporary sulah badhaane par baat honi hai."
+    ],
+    [
+     "Ek misaal",
+     "Jaise rent agreement mein **tareekh badhaane** ki baat chal rahi ho. Jab tak dono haan na bolein, nayi date pakki nahi hoti."
+    ],
+    [
+     "Iska matlab",
+     "**America aur China** ki aapas ki baat aur poore G20 ka faisla alag hain."
+    ],
+    [
+     "Aage kya",
+     "**Extension** mila ya nahi aur kitne waqt ka, is par bayaan ka intezaar hai."
     ]
    ]
   }
@@ -875,66 +676,70 @@ var STORIES = [
 ];
 var DIGEST = [
  [
-  "ganga-farakka",
+  "delhi-hawa",
   "india",
-  "Ganga ka paani behta rahega, par bantwaare ka purana formula expire"
+  "Delhi ka AQI 150, phir bhi 13 stations par hawa poor kyun?"
  ],
  [
-  "canada-cepa",
-  "paisa",
-  "India aur Canada ki trade talks poori, duty kab ghategi?"
- ],
- [
-  "lakshya-antonsen",
+  "hangzhou-finals",
   "khel",
-  "Group mein jise haraaya, usi Antonsen ne Lakshya ka raasta roka"
+  "Lakshya ko haraane waale Antonsen ne final mein dono game 21-9 se jeete"
  ],
  [
-  "dholavira-tourism",
-  "india",
-  "Kutch ka Dholavira ab UN Tourism ke Best Tourism Villages mein"
+  "november-bill",
+  "paisa",
+  "Sabzi mandi aur aapke bill ki mehngai alag kyun ho sakti hai?"
  ],
  [
-  "toronto-ai",
+  "geminid-dust",
   "tech",
-  "Toronto mein India aur Canada ke students ka diabetes waala AI prototype"
+  "Aaj raat aasmaan mein dikhegi asteroid ki dhool ki chamak?"
+ ],
+ [
+  "doral-talks",
+  "duniya",
+  "G20 mein aaj nazar Trump aur Xi ki mulaakaat par"
  ]
 ];
 var CONCEPT = {
- "name": "Sunk Cost Fallacy",
- "kind": "money",
- "one": "Ticket le liya hai toh boring film bhi poori dekhni padegi?",
+ "name": "Black Hole",
+ "kind": "science",
+ "one": "Jahaan se light bhi nahi nikalti, uski photo kaise mili?",
  "story": [
-  "Neha ne **300 rupaye** ki ticket li. Interval tak teen baar ghadi dekh chuki thi.",
-  "Dost bola, “Chal, baahar chai peete hain.” Neha boli, “Pagal hai? Teen sau diye hain!”",
-  "Dost ne poochha, “Achha, andar baithe rahenge toh paise waapas milenge?” Neha hansi. “Adrak waali piyega?”"
+  "Raat ko bijli gayi. Meera ne torch ke saamne **ek sikka** pakda. Deewaar par beech mein andhera tha, kinaare roshan.",
+  "Bhai bola, “Sikke ki shakal toh dikh rahi hai!” Meera hansi. “Haan, uske **aas-paas ki roshni** se.”",
+  "Black hole ki tasveer samajhne mein ye baat kaam aati hai. Bas wahaan **gravity** roshni ka raasta bhi mod deti hai."
  ],
  "gist": [
-  "Jo paisa ya waqt waapas nahi aa sakta, woh **sunk cost** hai. Sirf uski wajah se aur waqt ya paisa lagaate jaana ye galti hai.",
-  "Khud se poochho, **ab se** agla ghanta kahaan achha lagega? Kahaani ka end jaanne ka mann hai toh zaroor baitho."
+  "Black hole ki ek had hai, **event horizon**. Ise andar ki taraf paar karne ke baad light bhi baahar nahi aa sakti.",
+  "Baahar ki garam gas se roshni milti hai. Tasveer mein us chamak ke beech **shadow** dikhti hai. Ye andar ka photo nahi hai."
  ],
  "fact": {
-  "big": "1985",
-  "t": "Arkes aur Blumer ki study mein theatre season ticket ke poore paise dene waale log pehle chhe mahine discount waalon se zyada shows dekhne gaye."
+  "big": "2019",
+  "t": "10 April ko Event Horizon Telescope team ne M87 galaxy ke beech waale black hole ki pehli tasveer jaari ki."
  },
  "chat": [
   [
    "Dost",
-   "Gym ki fees bhar di, ab toh isi mein jaana padega."
+   "Toh camera ko andhera dikha?"
   ],
   [
    "Aap",
-   "Agar fees waapas nahi milegi, toh aaj soch ki roz jaa kahaan paayega?"
+   "Aas-paas ki chamak mili. Usi se beech ki shadow ka pata chala."
   ]
  ],
  "src": [
   [
-   "Arkes & Blumer (1985)",
-   "https://cognition.aau.at/bg/BA/Arkes%20%26%20Blumer%201985.pdf#page=1"
+   "NASA Anatomy",
+   "https://science.nasa.gov/universe/black-holes/anatomy/"
+  ],
+  [
+   "NASA M87",
+   "https://science.nasa.gov/resource/first-image-of-a-black-hole/"
   ]
  ],
  "next": {
-  "name": "Black Hole",
-  "kind": "science"
+  "name": "Decision Fatigue",
+  "kind": "mind"
  }
 };

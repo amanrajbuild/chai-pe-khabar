@@ -59,7 +59,7 @@ For Spiritual topics: describe what each tradition itself says, side by side whe
 | 23 | Stoicism | Philosophy | | Jo control mein nahi, uski tension kyun | |
 | 24 | Ahimsa | Spiritual | | Jain, Buddhist, Hindu soch aur Gandhi ji ka hathiyaar | |
 | 25 | Loss Aversion | Money | | ₹500 khone ka dukh, ₹500 milne ki khushi se zyada | |
-| 26 | Black Hole | Science | | Jahan se roshni bhi wapas nahi aa sakti | |
+| 26 | Black Hole | Science | | Jahan se roshni bhi wapas nahi aa sakti | 2026-12-14 |
 | 27 | Decision Fatigue | Mind | | Din bhar ke faislon ke baad raat ko "kya khaayein" bhi bhaari | |
 | 28 | Prisoner's Dilemma | Society | | Dono chup rahein toh fayda, par bharosa kaun kare | |
 | 29 | Plato's Cave | Philosophy | | Jo dikh raha hai, kya wahi sach hai? | |
