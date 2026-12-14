@@ -1,0 +1,52 @@
+name: One story narration check
+on:
+  push:
+    branches: [test/one-narration-20261214]
+    paths: ['.github/workflows/one-story.yml']
+permissions:
+  contents: read
+jobs:
+  sample:
+    if: github.run_attempt == 1 && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          node scripts/validate.js
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python -m pip install -q google-genai
+          node - <<'JS' > /tmp/story.json
+          const c={window:{}};
+          require('vm').runInNewContext(require('fs').readFileSync('data/stories.js','utf8'),c,{timeout:3000});
+          console.log(JSON.stringify(c.STORIES.find(s=>s.id===c.DIGEST[0][0])))
+          JS
+      - name: Generate one fresh dialogue without fallback
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json,sys,os,pathlib
+          sys.path.insert(0,'voice')
+          import gemini_talk as s
+          from google import genai
+          from google.genai import types
+          story=json.load(open('/tmp/story.json'))
+          print(story['id'],s.MODELS[0])
+          opts=types.HttpOptions(api_version='v1beta',retry_options=types.HttpRetryOptions(attempts=1))
+          with genai.Client(api_key=os.environ['GEMINI_API_KEY'],http_options=opts) as client:
+              s._client=lambda:client
+              try: data,mime=s._request(s.MODELS[0],story['talk'])
+              except Exception as e: sys.exit(type(e).__name__+' '+str(getattr(e,'code','')))
+          pathlib.Path('/tmp/sample.wav').write_bytes(s._to_wav(data,mime))
+          PY
+          ffmpeg -v error -i /tmp/sample.wav -b:a 96k sample.mp3
+          ffmpeg -v error -xerror -i sample.mp3 -f null -
+          ffprobe -v error -show_entries format=duration sample.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: one-story-preview
+          path: sample.mp3
+          retention-days: 1
