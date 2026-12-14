@@ -1,0 +1,74 @@
+name: Daily edition and audio check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 1 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/edition-check.yml'
+      - 'data/audio/*.js'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check today’s stories and audio in India
+        run: |
+          node scripts/validate.js
+          node <<'NODE'
+          // Run from repository root after narration. Only load trusted repository files.
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const assert = require('node:assert/strict');
+          const date = process.argv[2] || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date());
+          assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+          const ctx = { window: {} };
+          function read(file) {
+            assert(fs.existsSync(file), 'Missing ' + file);
+            vm.runInNewContext(fs.readFileSync(file, 'utf8'), ctx, { timeout: 2000 });
+          }
+          read('data/stories.js');
+          assert.equal(ctx.EDITION.date, date, 'Stale edition, expected ' + date);
+          read('data/audio/' + date + '.js');
+          const audio = ctx.window.AUDIO?.[date];
+          assert.equal(audio?.date, date, 'Wrong narration date');
+          assert(ctx.STORIES.length);
+          const files = new Set(['data/stories.js','data/audio/'+date+'.js']);
+          for (const {id} of ctx.STORIES) {
+            const chunks = audio.stories[id]?.chunks;
+            assert(Array.isArray(chunks) && chunks.length, 'Missing narration for ' + id);
+            for (const url of chunks) {
+              const file = url.split('?')[0];
+              assert(file.startsWith('audio/' + date + '/') && !file.includes('..') && file.endsWith('.mp3'), 'Wrong audio path ' + file);
+              files.add(file);
+              assert(fs.existsSync(file) && fs.statSync(file).size > 0, 'Empty or missing ' + file);
+            }
+          }
+          console.log(date, ctx.STORIES.length, 'stories with audio files');
+          
+          fs.writeFileSync('/tmp/edition-files', [...files].join('\n')+'\n');
+          NODE
+      - name: Compare live files with the committed edition
+        run: |
+          set -eu
+          for attempt in 1 2 3 4 5; do
+            failed=0
+            while IFS= read -r file; do
+              if ! curl -fsSL --max-time 25 "https://chai-pe-khabar.pages.dev/$file?check=$GITHUB_SHA" -o /tmp/live-item || ! cmp -s "$file" /tmp/live-item; then
+                echo "Missing or different on live site: $file"
+                failed=1
+                break
+              fi
+              echo "Verified $file"
+            done < /tmp/edition-files
+            if [ "$failed" = 0 ]; then exit 0; fi
+            sleep 20
+          done
+          exit 1
+
