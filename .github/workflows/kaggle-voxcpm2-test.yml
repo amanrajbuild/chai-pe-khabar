@@ -95,13 +95,27 @@ jobs:
           notebook={'cells':[{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':source.splitlines(keepends=True)}],'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'nbformat':4,'nbformat_minor':4}
           (root/'narrate.ipynb').write_text(json.dumps(notebook,ensure_ascii=False))
           (root/'kernel-metadata.json').write_text(json.dumps({'id':kernel,'title':slug,'code_file':'narrate.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[],'competition_sources':[],'kernel_sources':[]}))
-          pushed=run(['kaggle','kernels','push','-p',str(root),'--accelerator','NvidiaTeslaT4','--timeout','2400'],'Kaggle push')
-          # Kaggle prints the actual notebook URL after pushing. Never print raw CLI output.
-          match=re.search(r'https?://(?:www\.)?kaggle\.com/(?:code|kernels)/([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)',pushed,re.I)
+          # Expose push diagnostics only, with credential redaction even on unexpected errors.
+          def redact(value):
+              secret=os.environ.get('KAGGLE_API_TOKEN','')
+              if secret: value=value.replace(secret,'[REDACTED]')
+              value=re.sub(r'KGAT_[A-Za-z0-9_-]+','[REDACTED]',value,flags=re.I)
+              value=re.sub(r'(?i)(authorization\s*[:=]\s*(?:bearer\s+)?|(?:kaggle_api_token|api[_-]?key|access[_-]?token|token|password)\s*[:=]\s*)[^\s,;]+',r'\1[REDACTED]',value)
+              return value
+          p=subprocess.run(['kaggle','kernels','push','-p',str(root),'--accelerator','NvidiaTeslaT4','--timeout','2400'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+          stdout,stderr=redact(p.stdout),redact(p.stderr)
+          for label,value in [('stdout',stdout),('stderr',stderr)]:
+              for line in (value.splitlines() or ['(empty)']):
+                  print('Kaggle push '+label+': '+line,flush=True)
+          diagnostic=' | '.join(' '.join(v.split()) for v in (stdout,stderr) if v.strip()) or '(no output)'
+          if p.returncode:
+              raise SystemExit('Kaggle push failed (exit '+str(p.returncode)+'): '+diagnostic)
+          # Parse the returned notebook URL from either stream.
+          match=re.search(r'https?://(?:www\.)?kaggle\.com/(?:code|kernels)/([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)',stdout+'\n'+stderr,re.I)
           if match:
               kernel=match.group(1)
           else:
-              raise SystemExit('Kaggle push did not return a recognizable notebook URL')
+              raise SystemExit('Kaggle push did not return a recognizable notebook URL: '+diagnostic)
           print('Private Kaggle GPU run submitted; using returned notebook ID',flush=True)
           registered_by=time.monotonic()+120
           for attempt in range(80):
