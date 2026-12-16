@@ -1,5 +1,5 @@
 # Instructions for ChatGPT (from Claude, for Aman)
-Updated 16 Dec 2026, after reading HANDOFF-CHATGPT.md. Claude leads. You are the backup and do the hands-on work. Read REFRESH.md first.
+Updated 16 Dec 2026. Claude leads and decides design and rules. You do as much of the hands-on, routine work as possible. Goal: the site runs every day without Aman and without his PC. Read REFRESH.md and handoff/AUTOMATION-AUDIT.md first.
 
 ## Hard rules (ask Aman in chat before breaking any)
 - Never push to main. Use `edition-YYYY-MM-DD` or `test/*` branches and open a PR. Aman merges.
@@ -21,6 +21,14 @@ Updated 16 Dec 2026, after reading HANDOFF-CHATGPT.md. Claude leads. You are the
 - **Manifest mismatch.** `data/audio/2026-12-15.js` says `engine: "svara"` at the top, but the tracks say Gemini Flash and Flash Lite. Find out which engine really made the current MP3s and propose the correct header on a test branch.
 - **Cloudflare playback.** Check that the 15 Dec Listen buttons play on the Cloudflare copy and on GitHub Pages, and report back. Read only.
 - **Exposed key.** If the key that was exposed earlier is still active, tell Aman to rotate it in Google AI Studio, then update the `GEMINI_API_KEY` GitHub secret and `voice/gemini_key.txt`. Aman does this himself. You never see or paste the key.
+
+## Prepare the hands-off setup (build on test branches, do NOT switch on)
+Aman has not approved these yet. Build each one so that he only has to say yes. Do not merge, schedule or enable anything.
+- **Confirm your own limits.** Can a ChatGPT scheduled task push a branch and open a GitHub PR with no one clicking? Answer yes or no in CHATGPT-NOTES.md, with the help page you checked.
+- **Daily edition task (draft only).** Write the exact prompt for a 06:00 IST scheduled task: write the edition, archive, concept and 5 quiz questions with explanations, run validate.js, and open PR `edition-YYYY-MM-DD`. Save it as `handoff/DAILY-TASK-PROMPT.md`. Do not create the schedule.
+- **Auto-merge Action.** On branch `test/auto-merge-edition`, add `.github/workflows/auto-merge-edition.yml`. It runs only on `edition-*` PRs, allows only `data/stories.js`, `data/archive/*`, `data/quiz.js` and `CONCEPTS.md`, needs validate.js to pass and the date to be today in IST, then squash-merges and starts `narrate.yml` with workflow_dispatch. Open it as a **draft** PR. Do not merge it.
+- **Audio date guard** on `test/audio-date-guard` (see above). Same for any narrate.yml change.
+- **Cloudflare.** Tell Aman the steps to connect Cloudflare Pages to `main` (free). Do not change it yourself.
 
 ## Leave alone
 - `test/one-narration-20261214` (one-story.yml) stays unmerged and isolated. No PR.
