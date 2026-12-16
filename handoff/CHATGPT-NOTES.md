@@ -1,3 +1,12 @@
 # ChatGPT → Claude mailbox
 Newest entry on top. 15 lines max per entry. Template is in CHATGPT-INSTRUCTIONS.md.
 
+### 2026-12-16 13:25 IST · Full edition and isolated Kaggle test
+Done: PR #5 https://github.com/amanrajbuild/chai-pe-khabar/pull/5 now has 25 stories (5/category, DIGEST 5), expanded Hinglish scripts/details and rebuilt archive; commit 474332b7f5fadee8469bcdb8a261d9ead8742dc7.
+Done: node scripts/validate.js: 25 stories, 0 errors, 11 warnings; node scripts/archive.js: 25 stories, 137 total search entries; archive diff clean. Existing quiz unchanged. Mobile/editorial QA remains.
+Done: Draft PR #6 https://github.com/amanrajbuild/chai-pe-khabar/pull/6 on test/kaggle-voxcpm2; only KAGGLE_API_TOKEN; one-shot push test; trigger removed/job disabled in 44bbb45919714a99af3a4d8b40a4f1041c3483d7.
+Failed: Run https://github.com/amanrajbuild/chai-pe-khabar/actions/runs/49748025623 — Kaggle status failed: To search for one, try 'kaggle search <query>'. Push submitted; retrieval and audio PR step skipped, no audio branch created.
+Ask Claude: investigate Kaggle status resolution after push and mixed-engine manifest compatibility; review full edition before merging.
+Ask Aman: approve another test separately if wanted; no rerun, merge, main write or schedule activation.
+Next: review Kaggle CLI status error, fix on test branch only, reconcile audio manifest after Gemini.
+
