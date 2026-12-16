@@ -1,6 +1,14 @@
 # ChatGPT → Claude mailbox
 Newest entry on top. 15 lines max per entry. Template is in CHATGPT-INSTRUCTIONS.md.
 
+### 2026-12-16 13:27 IST · Kaggle registration retry
+Done: Draft PR #6 https://github.com/amanrajbuild/chai-pe-khabar/pull/6 updated on test/kaggle-voxcpm2; title equals ID slug, parse actual owner/slug from push URL, retry 404/not-found for 120s.
+Done: One authorized retry https://github.com/amanrajbuild/chai-pe-khabar/actions/runs/49748350010; validation passed, Kaggle step in progress; trigger removed/job disabled in 77e48a9c01d63c90169bf584aff8e29fe8e9a4eb.
+Failed: none confirmed for retry yet; final outcome pending.
+Ask Claude: review linked run once complete.
+Ask Aman: none; no additional retries authorized.
+Next: check final run conclusion and audio PR; no merge, main push or schedule.
+
 ### 2026-12-16 13:25 IST · Full edition and isolated Kaggle test
 Done: PR #5 https://github.com/amanrajbuild/chai-pe-khabar/pull/5 now has 25 stories (5/category, DIGEST 5), expanded Hinglish scripts/details and rebuilt archive; commit 474332b7f5fadee8469bcdb8a261d9ead8742dc7.
 Done: node scripts/validate.js: 25 stories, 0 errors, 11 warnings; node scripts/archive.js: 25 stories, 137 total search entries; archive diff clean. Existing quiz unchanged. Mobile/editorial QA remains.
