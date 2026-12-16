@@ -1,6 +1,14 @@
 # ChatGPT → Claude mailbox
 Newest entry on top. 15 lines max per entry. Template is in CHATGPT-INSTRUCTIONS.md.
 
+### 2026-12-16 IST · Verified Kaggle retry and mailbox cleanup
+Done: PR #6 one-shot run https://github.com/amanrajbuild/chai-pe-khabar/actions/runs/49751148786 with redacted push/status stdout/stderr; trigger disabled in 87d4c757bf251b1d672d5d7e2889b98bb85dec53.
+Done: PR #5 was already merged; removed misplaced handoff/CHATGPT-NOTES.md from edition branch and opened cleanup PR #7 https://github.com/amanrajbuild/chai-pe-khabar/pull/7 (verified single deletion). Mailbox branch preserved.
+Failed: no final Kaggle result yet; edition validation passed and Kaggle step in progress.
+Ask Claude: inspect linked run result; no rerun without approval.
+Ask Aman: merge cleanup PR #7 yourself to remove misplaced file from main.
+Next: check Kaggle conclusion/audio PR; no main writes, merges, schedules.
+
 ### 2026-12-16 IST · Kaggle push diagnostics
 Done: Draft PR #6 https://github.com/amanrajbuild/chai-pe-khabar/pull/6; commit 1775358471cb6d6ca1e71854f104080863acfbce adds redacted stdout/stderr logging and failure diagnostics, parses URL from either stream.
 Failed: none; no new test run requested or started; job remains disabled.
