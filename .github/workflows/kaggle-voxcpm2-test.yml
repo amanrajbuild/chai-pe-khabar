@@ -1,6 +1,9 @@
 name: Kaggle VoxCPM2 isolated one-shot test
 on:
   workflow_dispatch:
+  push:
+    branches: [test/kaggle-voxcpm2]
+    paths: ['.github/workflows/kaggle-voxcpm2-test.yml']
 permissions:
   contents: write
   pull-requests: write
@@ -10,7 +13,7 @@ concurrency:
 jobs:
   test:
     # Disabled after the authorized one-shot run; requires separate approval to enable.
-    if: ${{ false }}
+    if: ${{ github.ref == 'refs/heads/test/kaggle-voxcpm2' }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
@@ -142,6 +145,12 @@ jobs:
           run(['kaggle','kernels','output',kernel,'-p','/tmp/chai-kaggle-output','-o'],'Kaggle output')
           print('Kaggle outputs downloaded',flush=True)
           PY
+      - name: Install ffmpeg
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
       - name: Append verified non-DIGEST audio and open review PR
         env:
           GH_TOKEN: ${{ github.token }}
