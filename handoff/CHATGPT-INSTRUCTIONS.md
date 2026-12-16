@@ -9,6 +9,7 @@ Updated 16 Dec 2026. Claude leads and decides design and rules. You do as much o
 - Hinglish voice is for news content only. Buttons and navigation are plain English ("Next", "Previous", "Back to the news", "See score", "Try again"). The pill says only "Quiz".
 - Listen audio is made ahead of time. No browser voices and no ChatGPT at page runtime.
 - Never put a key or token in a file, commit, log or chat.
+- Kaggle: the GitHub secret is `KAGGLE_API_TOKEN` (the new KGAT token). Don't use `KAGGLE_KEY` and don't add `KAGGLE_USERNAME`. Aman adds it in GitHub Settings > Secrets. In a workflow, read it as `env: KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}`.
 
 ## Do now, in this order
 1. **Publish 16 Dec.** Take `Chai-2026-12-16-PRIVATE.js`, recheck the news and match times, run `node scripts/validate.js` (0 errors), and run `scripts/archive.js` the same way as 13 to 15 Dec. Put it on branch `edition-2026-12-16` and open a PR. Do not make audio for it yourself. GitHub `narrate.yml` makes it after Aman merges.
