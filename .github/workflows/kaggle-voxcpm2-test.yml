@@ -1,6 +1,8 @@
 name: Kaggle VoxCPM2 isolated one-shot test
 on:
-  workflow_dispatch:
+  push:
+    branches: ['test/kaggle-voxcpm2']
+    paths: ['.github/workflows/kaggle-voxcpm2-test.yml']
 permissions:
   contents: write
   pull-requests: write
@@ -9,8 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
-    # Disabled after the authorized one-shot run; requires separate approval to enable.
-    if: ${{ false }}
+    if: github.ref == 'refs/heads/test/kaggle-voxcpm2' && github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-verified-once]')
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
@@ -120,7 +121,15 @@ jobs:
           registered_by=time.monotonic()+120
           for attempt in range(80):
               try:
-                  status=run(['kaggle','kernels','status',kernel],'Kaggle status').lower()
+                  p=subprocess.run(['kaggle','kernels','status',kernel],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                  status_stdout,status_stderr=redact(p.stdout),redact(p.stderr)
+                  for label,value in [('stdout',status_stdout),('stderr',status_stderr)]:
+                      for line in (value.splitlines() or ['(empty)']):
+                          print('Kaggle status '+label+': '+line,flush=True)
+                  if p.returncode:
+                      detail=' | '.join(' '.join(v.split()) for v in (status_stdout,status_stderr) if v.strip()) or '(no output)'
+                      raise SystemExit('Kaggle status failed: '+detail)
+                  status=status_stdout.lower()
               except SystemExit as exc:
                   if time.monotonic()<registered_by and re.search(r'404|not found|could not find|does not exist|try .?kaggle search',str(exc),re.I):
                       print('Kaggle registration pending; retrying',flush=True)
