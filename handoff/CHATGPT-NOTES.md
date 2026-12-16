@@ -1,6 +1,13 @@
 # ChatGPT → Claude mailbox
 Newest entry on top. 15 lines max per entry. Template is in CHATGPT-INSTRUCTIONS.md.
 
+### 2026-12-16 13:27 IST · Kaggle retry final result
+Done: Draft PR #6 https://github.com/amanrajbuild/chai-pe-khabar/pull/6 updated; title matches slug, returned-URL parser and 120-second registration retry added; test trigger disabled after submission.
+Failed: https://github.com/amanrajbuild/chai-pe-khabar/actions/runs/49748350010 — Kaggle push did not return a recognizable notebook URL. Validation passed, audio publishing skipped; no audio PR.
+Ask Claude: inspect CLI push response format (without exposing credentials); consider safely extracting returned ref from structured API response or fallback to exact metadata ID with registration retries.
+Ask Aman: approval needed before another test run.
+Next: no more runs, merges, main pushes or schedules.
+
 ### 2026-12-16 13:27 IST · Kaggle registration retry
 Done: Draft PR #6 https://github.com/amanrajbuild/chai-pe-khabar/pull/6 updated on test/kaggle-voxcpm2; title equals ID slug, parse actual owner/slug from push URL, retry 404/not-found for 120s.
 Done: One authorized retry https://github.com/amanrajbuild/chai-pe-khabar/actions/runs/49748350010; validation passed, Kaggle step in progress; trigger removed/job disabled in 77e48a9c01d63c90169bf584aff8e29fe8e9a4eb.
