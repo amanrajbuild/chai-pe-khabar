@@ -1,8 +1,6 @@
 name: Kaggle VoxCPM2 isolated one-shot test
 on:
-  push:
-    branches: ['test/kaggle-voxcpm2']
-    paths: ['.github/workflows/kaggle-voxcpm2-test.yml']
+  workflow_dispatch:
 permissions:
   contents: write
   pull-requests: write
@@ -11,7 +9,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
-    if: github.ref == 'refs/heads/test/kaggle-voxcpm2' && github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-verified-once]')
+    # Disabled after the authorized one-shot run; requires separate approval to enable.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
