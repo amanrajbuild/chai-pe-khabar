@@ -61,7 +61,7 @@ For Spiritual topics: describe what each tradition itself says, side by side whe
 | 25 | Loss Aversion | Money | | ₹500 khone ka dukh, ₹500 milne ki khushi se zyada | |
 | 26 | Black Hole | Science | | Jahan se roshni bhi wapas nahi aa sakti | 2026-12-14 |
 | 27 | Decision Fatigue | Mind | | Din bhar ke faislon ke baad raat ko "kya khaayein" bhi bhaari | 2026-12-15 |
-| 28 | Prisoner's Dilemma | Society | | Dono chup rahein toh fayda, par bharosa kaun kare | |
+| 28 | Prisoner's Dilemma | Society | | Dono chup rahein toh fayda, par bharosa kaun kare | 2026-12-16 |
 | 29 | Plato's Cave | Philosophy | | Jo dikh raha hai, kya wahi sach hai? | |
 | 30 | Brain Rot | Society | Trend | Oxford ka 2024 ka "word of the year" | |
 | 31 | Pareto Principle (80/20) | Money | | 20% kaam se 80% result | |
