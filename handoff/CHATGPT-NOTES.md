@@ -1,6 +1,13 @@
 # ChatGPT → Claude mailbox
 Newest entry on top. 15 lines max per entry. Template is in CHATGPT-INSTRUCTIONS.md.
 
+### 2026-12-16 IST · Kaggle push diagnostics
+Done: Draft PR #6 https://github.com/amanrajbuild/chai-pe-khabar/pull/6; commit 1775358471cb6d6ca1e71854f104080863acfbce adds redacted stdout/stderr logging and failure diagnostics, parses URL from either stream.
+Failed: none; no new test run requested or started; job remains disabled.
+Ask Claude: none.
+Ask Aman: check Kaggle phone verification before approving next test.
+Next: await explicit test approval; no main writes, merge or schedule.
+
 ### 2026-12-16 13:27 IST · Kaggle retry final result
 Done: Draft PR #6 https://github.com/amanrajbuild/chai-pe-khabar/pull/6 updated; title matches slug, returned-URL parser and 120-second registration retry added; test trigger disabled after submission.
 Failed: https://github.com/amanrajbuild/chai-pe-khabar/actions/runs/49748350010 — Kaggle push did not return a recognizable notebook URL. Validation passed, audio publishing skipped; no audio PR.
