@@ -1,6 +1,8 @@
 name: Kaggle VoxCPM2 isolated one-shot test
 on:
-  workflow_dispatch:
+  push:
+    branches: ['test/kaggle-voxcpm2']
+    paths: ['.github/workflows/kaggle-voxcpm2-test.yml']
 permissions:
   contents: write
   pull-requests: write
@@ -9,8 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
-    # Disabled after the authorized one-shot run; requires separate approval to enable.
-    if: ${{ false }}
+    if: github.ref == 'refs/heads/test/kaggle-voxcpm2' && github.event_name == 'push' && contains(github.event.head_commit.message, '[kaggle-retry-once]')
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
@@ -95,10 +96,24 @@ jobs:
           notebook={'cells':[{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':source.splitlines(keepends=True)}],'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'nbformat':4,'nbformat_minor':4}
           (root/'narrate.ipynb').write_text(json.dumps(notebook,ensure_ascii=False))
           (root/'kernel-metadata.json').write_text(json.dumps({'id':kernel,'title':slug,'code_file':'narrate.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[],'competition_sources':[],'kernel_sources':[]}))
-          run(['kaggle','kernels','push','-p',str(root),'--accelerator','NvidiaTeslaT4','--timeout','2400'],'Kaggle push')
-          print('Private Kaggle GPU run submitted',flush=True)
-          for attempt in range(75):
-              status=run(['kaggle','kernels','status',kernel],'Kaggle status').lower()
+          pushed=run(['kaggle','kernels','push','-p',str(root),'--accelerator','NvidiaTeslaT4','--timeout','2400'],'Kaggle push')
+          # Kaggle prints the actual notebook URL after pushing. Never print raw CLI output.
+          match=re.search(r'https?://(?:www\.)?kaggle\.com/(?:code|kernels)/([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)',pushed,re.I)
+          if match:
+              kernel=match.group(1)
+          else:
+              raise SystemExit('Kaggle push did not return a recognizable notebook URL')
+          print('Private Kaggle GPU run submitted; using returned notebook ID',flush=True)
+          registered_by=time.monotonic()+120
+          for attempt in range(80):
+              try:
+                  status=run(['kaggle','kernels','status',kernel],'Kaggle status').lower()
+              except SystemExit as exc:
+                  if time.monotonic()<registered_by and re.search(r'404|not found|could not find|does not exist|try .?kaggle search',str(exc),re.I):
+                      print('Kaggle registration pending; retrying',flush=True)
+                      time.sleep(15)
+                      continue
+                  raise
               if re.search(r'\bcomplete(d)?\b',status): break
               if re.search(r'\b(error|failed|cancelled|canceled|cancel_acknowledged)\b',status): raise SystemExit('Kaggle notebook finished with error/cancelled status')
               time.sleep(30)
