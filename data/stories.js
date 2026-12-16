@@ -1,91 +1,96 @@
-// Flat navy outlines, lavender-white ground, yellow accents. No lettering. 4s loops, reduced motion still.
-// thok-bhaav — 12.29%|October|11.92%|November
-// hawa-chaubees — 150|Ravivaar|183|Somvaar
-// saitalees-baaki — 341|Target|47|Gendein baaki
-// cloud-bahi — 664|Pichhli timaahi, $bn|638|Is baar, $bn
-// tel-ki-baat — 14 Dec|Bayaan|G20|Manch
-// Decision Fatigue — Menu tiles fold into two plates, dal and dosa.
+// Schematic art briefs: flat navy outlines, lavender-white ground, yellow accents. No lettering. 4s loops, static reduced-motion frame.
+// series-ki-dor — Two wickets flank three ball slots. First ball settles left. Second hovers over the middle, never lands.
+// seat-ka-sawaal — Three chairs, one highlighted. A faint outline of a larger hall expands and recedes.
+// call-ke-baad — Phone dims while pencil moves on a separate sheet. Bell bobs once. No send animation.
+// do-ghaate — A crate leaves a gap in a ledger. A spanner fills part of it. Keep remaining gap visible.
+// dukaan-ki-file — Jar beside a stack of forms. Forms fold down to reveal a shop awning. No money changes hands.
+// Prisoner's Dilemma — Two tea stalls unfold matching blank posters. Both coin stacks shrink from three to two.
 var EDITION = {
-  "date": "2026-12-15",
-  "updated": "12:15 PM",
-  "stamp": "Mangalvaar, 15 December 2026 · dopahar 12:15 baje (IST)",
-  "note": "13 aur 14 December ki reports se har section ki ek khabar."
+  "date": "2026-12-16",
+  "updated": "12:46 PM",
+  "stamp": "Budhvaar, 16 December 2026 · dopahar 12:46 baje (IST)",
+  "note": "14–16 December ki reports se har section ki ek khabar. Match ka haal khel shuru hone se pehle ka hai."
 };
 var U = {};
 var STORIES = [
   {
-    "id": "thok-bhaav",
-    "cat": "paisa",
-    "h": "Mehngai ghati, phir bhi thok ke daam upar kaise?",
-    "day": "14 Dec",
+    "id": "series-ki-dor",
+    "cat": "khel",
+    "h": "Aaj India jeeta toh trophy milegi ya suspense badhega?",
+    "day": "16 Dec",
     "hero": true,
+    "update": true,
     "parts": [
-      "October mein saalana **12.29%**. November mein **11.92%**. Ab dukaan waale bhaiya se discount maang lein?",
-      "14 December ko sarkaar ne November ka **WPI** jaari kiya. Thok ke daam pichhle November se 11.92% zyada the.",
+      "Pehla match gaya. Ab doosre mein jeet bhi gaye toh trophy milegi? Arre, tab toh asli suspense shuru hoga!",
+      "Sri Lanka **1–0** se aage hai. Aaj India jeeta toh teesra match series ka faisla karega.",
       {
         "type": "facts",
         "items": [
           {
-            "n": "12.29%",
-            "u": "October",
+            "n": "1–0",
+            "u": "Sri Lanka aage",
             "sm": true
           },
           {
-            "n": "11.92%",
-            "u": "November",
+            "n": "2 PM",
+            "u": "Shuruaat, IST",
             "sm": true
           }
         ],
-        "cap": "Saalana thok mehngai"
+        "cap": "16 Dec · Bengaluru, Times of India* ke mutaabik"
       },
-      "October ka comparison **pichhle October** se tha. Dono mahino ka base alag hai.",
-      "Maan lo cycle ki speed 12 se 10 ho gayi. **Raftaar ghati** hai, cycle ab bhi aage ja rahi hai.",
-      "Aapke kitchen ka bill alag ho sakta hai. **Thok ka index** aur ghar ki shopping list alag cheezein naapte hain."
+      "Times of India* ke mutaabik toss dopahar **1:30 baje** hona hai. Khel **2 baje** shuru hona hai, Indian time.",
+      "Jaise teen baaziyon ki carrom ki shart. Pehli saamne waale ki, toh ab agli dono aapko chahiye.",
+      "Sri Lanka aaj jeeta toh series bhi uski. Filhaal ye match ka preview hai."
     ],
-    "gist": "14 December ko sarkaar ne November ka **WPI** jaari kiya. Thok ke daam pichhle November se 11.92% zyada the.",
+    "gist": "Sri Lanka **1–0** se aage hai. Aaj India jeeta toh teesra match series ka faisla karega.",
     "jargon": [
       [
-        "WPI",
-        "Thok mein bikne waale saamaan ke daamon ka index"
+        "ODI",
+        "Ek din ka cricket match. Aam taur par har team ko 50 over milte hain."
       ]
     ],
     "src": [
       [
-        "PIB",
-        "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2349238&lang=1&reg=3"
+        "BCCI",
+        "https://www.bcci.tv/matches/ee1fba4f-cc43-4e48-bdfb-82ebed42b075/india-vs-sri-lanka/match-details"
       ],
       [
-        "Reuters",
-        "https://www.reuters.com/world/india/indias-wholesale-prices-rise-1192-year-on-year-november-cnbc-tv-18-reports-2026-12-14/"
+        "Times of India",
+        "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/india-vs-sri-lanka-2nd-odi-live-streaming-when-and-where-to-watch-pitch-report-weather-forecast-and-predicted-xis/articleshow/136749788.cms"
+      ],
+      [
+        "Wisden",
+        "https://www.wisden.com/match/ee1fba4f-cc43-4e48-bdfb-82ebed42b075"
       ]
     ],
-    "tone": "explain",
-    "say": "थोक वाली महंगाई की रफ़्तार थोड़ी धीमी हुई है। अक्टूबर में सालाना बढ़त बारह दशमलव उनतीस percent थी। नवंबर में भी थोक के दाम पिछले नवंबर से ग्यारह दशमलव बानवे percent ऊपर थे। साइकिल की तरह, आगे ही जा रही है। और घर की खरीदारी का हिसाब थोक वाले इस आँकड़े से अलग हो सकता है।",
+    "tone": "excited",
+    "say": "आज बेंगलुरु में इंडिया जीत भी गई तो ट्रॉफ़ी के लिए आख़िरी मैच भी जीतना होगा। तीन मैच हैं। श्रीलंका पहला जीत चुका है। आज इंडिया जीती तो एक एक की बराबरी। फिर आख़िरी मैच में फ़ैसला होगा। अगर आज श्रीलंका जीता तो सीरीज़ उसी की। टाइम्स ऑफ़ इंडिया के मुताबिक आज दोपहर डेढ़ बजे टॉस है और दो बजे खेल शुरू होगा।",
     "talk": [
       [
         "A",
-        "calm",
-        "गुड्डू, थोक वाली महंगाई की रफ़्तार थोड़ी धीमी हुई है। अक्टूबर में सालाना बढ़त बारह दशमलव उनतीस percent थी।"
+        "excited",
+        "गुड्डू, आज बेंगलुरु में इंडिया जीत भी गई तो ट्रॉफ़ी के लिए थोड़ा और इंतज़ार करना पड़ेगा।"
       ],
       [
         "B",
         "curious",
-        "तो सामान सस्ता हो गया दीदी?"
+        "क्यों दीदी, आज ही फ़ैसला नहीं होगा?"
       ],
       [
         "A",
         "calm",
-        "नवंबर में भी थोक के दाम पिछले नवंबर से ग्यारह दशमलव बानवे percent ऊपर थे।"
+        "तीन मैच हैं। श्रीलंका पहला जीत चुका है। आज इंडिया जीती तो एक एक की बराबरी। फिर आख़िरी मैच में फ़ैसला होगा।"
       ],
       [
         "B",
         "curious",
-        "अच्छा, जैसे साइकिल धीरे चलने लगे?"
+        "और अगर श्रीलंका जीत गया?"
       ],
       [
         "A",
         "calm",
-        "बिल्कुल। आगे ही जा रही है। और घर की खरीदारी का हिसाब थोक वाले इस आँकड़े से अलग हो सकता है।"
+        "श्रीलंका आज जीता तो सीरीज़ भी उसकी। टाइम्स ऑफ़ इंडिया के मुताबिक दोपहर डेढ़ बजे टॉस है और दो बजे खेल शुरू होना है।"
       ]
     ],
     "card": {
@@ -93,124 +98,128 @@ var STORIES = [
       "style": "qa",
       "qa": [
         [
-          "Kya hua?",
-          "14 December ko sarkaar ne November ka **WPI** jaari kiya. Thok ke daam pichhle November se 11.92% zyada the."
+          "Kahaan?",
+          "Bengaluru ke M Chinnaswamy Stadium mein."
         ],
         [
-          "Aur kya pata chala?",
-          "October ka comparison **pichhle October** se tha. Dono mahino ka base alag hai."
+          "Pehla kaisa gaya?",
+          "Times of India* ke hisaab se Vizag mein Sri Lanka ne 341 ka target 47 gend pehle paa liya."
         ],
         [
-          "Iska matlab?",
-          "Aapke kitchen ka bill alag ho sakta hai. **Thok ka index** aur ghar ki shopping list alag cheezein naapte hain."
+          "Ab India ko kya chahiye?",
+          "India ko series jeetne ke liye dono bache hue match jeetne hain."
         ]
       ]
     },
     "detail": {
-      "h": "November mein thok mehngai 11.92% rahi",
-      "dek": "14 December ko sarkaar ne November ka **WPI** jaari kiya. Thok ke daam pichhle November se 11.92% zyada the.",
+      "h": "India aur Sri Lanka ka doosra ODI aaj Bengaluru mein",
+      "dek": "Sri Lanka **1–0** se aage hai. Aaj India jeeta toh teesra match series ka faisla karega.",
       "glance": [
-        "**12.29%** · October",
-        "**11.92%** · November",
-        "Aapke kitchen ka bill alag ho sakta hai. **Thok ka index** aur ghar ki shopping list alag cheezein naapte hain."
+        "**1–0** · Sri Lanka aage",
+        "**2 PM** · Shuruaat, IST",
+        "16 Dec · Bengaluru, Times of India* ke mutaabik"
       ],
       "secs": [
         [
-          "Shuruaat",
-          "October mein saalana **12.29%**. November mein **11.92%**. Ab dukaan waale bhaiya se discount maang lein?"
+          "Kya hua",
+          "Times of India* ke mutaabik toss dopahar **1:30 baje** hona hai. Khel **2 baje** shuru hona hai, Indian time."
         ],
         [
-          "Khabar",
-          "14 December ko sarkaar ne November ka **WPI** jaari kiya. Thok ke daam pichhle November se 11.92% zyada the."
+          "Kahaan?",
+          "Bengaluru ke M Chinnaswamy Stadium mein."
         ],
         [
-          "Thoda aur",
-          "October ka comparison **pichhle October** se tha. Dono mahino ka base alag hai."
+          "Pehla kaisa gaya?",
+          "Times of India* ke hisaab se Vizag mein Sri Lanka ne 341 ka target 47 gend pehle paa liya."
         ],
         [
-          "Aise samjhiye",
-          "Maan lo cycle ki speed 12 se 10 ho gayi. **Raftaar ghati** hai, cycle ab bhi aage ja rahi hai."
+          "Ab India ko kya chahiye?",
+          "India ko series jeetne ke liye dono bache hue match jeetne hain."
         ],
         [
-          "Dhyaan rahe",
-          "Aapke kitchen ka bill alag ho sakta hai. **Thok ka index** aur ghar ki shopping list alag cheezein naapte hain."
+          "Misaal se samjhein",
+          "Jaise teen baaziyon ki carrom ki shart. Pehli saamne waale ki, toh ab agli dono aapko chahiye."
+        ],
+        [
+          "Aage kya",
+          "Sri Lanka aaj jeeta toh series bhi uski. Filhaal ye match ka preview hai."
         ]
       ]
     }
   },
   {
-    "id": "hawa-chaubees",
+    "id": "seat-ka-sawaal",
     "cat": "india",
-    "h": "Delhi ka AQI 150 se 183 hua, rang kyun nahi badla?",
-    "day": "14 Dec",
+    "h": "Mahilaon ki seatein ya seatein badhaane ki shart?",
+    "day": "15 Dec",
     "hero": false,
     "parts": [
-      "Kal ki chai par **150** ki baat hui thi. Somvaar ko Delhi ka number 33 point badh gaya.",
-      "14 December ko Delhi ka **24 ghante ka AQI 183** tha. Doosre din bhi category moderate rahi.",
+      "Do sawaal hain. Mahilaon ke liye kitni seatein rakhein? Aur uske liye pehle kul seatein badhaana zaroori hai kya?",
+      "Supreme Court ne **doosre sawaal** se judi yaachika January ke pehle hafte mein sunne ko kaha hai.",
       {
         "type": "facts",
         "items": [
           {
-            "n": "150",
-            "u": "Ravivaar",
+            "n": "1/3",
+            "u": "Mahila aarakshan",
             "sm": true
           },
           {
-            "n": "183",
-            "u": "Somvaar",
+            "n": "Jan",
+            "u": "Agli sunvaai",
             "sm": true
           }
         ],
-        "cap": "Delhi ka average AQI"
+        "cap": "Yaachika par sunvaai, faisla baaki"
       },
-      "Shaam chaar baje **59 mein se 24** stations par hawa poor thi. 32 par moderate aur teen par satisfactory.",
-      "Lift mein do log alag floors par hain, lekin dono **ek hi building** mein. Waise hi ek category mein kai readings aa sakti hain.",
-      "Aapke paas waale station ka number shehar se alag ho sakta hai. Ye **Somvaar** ka hisaab hai."
+      "Vakeel Priyanka Dwivedi ki aapatti mahilaon ke liye **ek tihaai** aarakshan ko seatein badhaane se jodne par hai.",
+      "Sochiye, ek hall mein har teesri kursi reserve karni hai. Kya pehle hall bada karna hi padega? Bas farq samajhne ki misaal hai.",
+      "Bench ne Sansad ke faislon ki jaanch mein apni seema ka bhi zikr kiya. Abhi faisla aana baaki hai."
     ],
-    "gist": "14 December ko Delhi ka **24 ghante ka AQI 183** tha. Doosre din bhi category moderate rahi.",
+    "gist": "Supreme Court ne **doosre sawaal** se judi yaachika January ke pehle hafte mein sunne ko kaha hai.",
     "jargon": [
       [
-        "AQI",
-        "Hawa mein pollution ka level dikhaane waala number"
+        "Delimitation",
+        "Chunaav ke ilaakon ki seema tay karne ki prakriya. Hindi mein parisiman."
       ]
     ],
     "src": [
       [
-        "The New Indian Express",
-        "https://www.newindianexpress.com/cities/delhi/2026/Dec/14/delhi-records-moderate-air-quality-for-second-day-aqi-at-183"
+        "India Today",
+        "https://www.indiatoday.in/india/law-news/story/sc-to-hear-plea-against-delimitation-law-in-january-notes-power-to-review-constitutional-amendments-limited-3061514-2026-12-15"
       ],
       [
-        "The Week (PTI)",
-        "https://www.theweek.in/wire-updates/national/2026/12/14/delhi-s-air-quality-moderate-for-second-day-aqi-rises-to-183.html"
+        "Times of India",
+        "https://timesofindia.indiatimes.com/india/will-hear-delimitation-plea-but-were-not-parliament-3rd-arm-supreme-court/articleshow/136771578.cms"
       ]
     ],
-    "tone": "explain",
-    "say": "दिल्ली में रविवार को हवा का नंबर था डेढ़ सौ। सोमवार को चौबीस घंटे का औसत ए क्यू आई पहुँच गया एक सौ तिरासी पर। हाँ, दोनों नंबर moderate वाली range में हैं। हर जगह हवा एक जैसी नहीं थी। सोमवार शाम चार बजे उनसठ में से चौबीस जगह हवा poor थी। अपने पास वाले स्टेशन का नंबर अलग देखना पड़ेगा।",
+    "tone": "serious",
+    "say": "महिलाओं के लिए सीटें आरक्षित करना और सदन में कुल सीटें बढ़ाना, ये दो अलग सवाल हैं। वकील प्रियंका द्विवेदी ने पूछा है कि महिलाओं के लिए एक तिहाई आरक्षण को सीटें बढ़ाने से क्यों जोड़ा गया है। सुप्रीम कोर्ट ने जनवरी के पहले हफ़्ते में सुनवाई की बात कही है। अभी फ़ैसला बाकी है।",
     "talk": [
       [
         "A",
         "calm",
-        "गुड्डू, दिल्ली में रविवार को हवा का नंबर था डेढ़ सौ। सोमवार को चौबीस घंटे का औसत ए क्यू आई पहुँच गया एक सौ तिरासी पर।"
+        "गुड्डू, महिलाओं के लिए सीटें आरक्षित करना और सदन में कुल सीटें बढ़ाना, ये दो अलग सवाल हैं।"
       ],
       [
         "B",
         "curious",
-        "फिर भी वही रंग दिखा दीदी?"
+        "दीदी, तो अदालत में सवाल किस बात पर है?"
       ],
       [
         "A",
         "calm",
-        "हाँ, दोनों नंबर moderate वाली range में हैं।"
+        "वकील प्रियंका द्विवेदी ने पूछा है कि महिलाओं के लिए एक तिहाई आरक्षण को सीटें बढ़ाने से क्यों जोड़ा गया है।"
       ],
       [
         "B",
         "curious",
-        "तो मेरे घर के पास भी यही हाल था क्या?"
+        "अभी अदालत ने क्या कहा?"
       ],
       [
         "A",
         "calm",
-        "हर जगह हवा एक जैसी नहीं थी। सोमवार शाम चार बजे उनसठ में से चौबीस जगह हवा poor थी। अपने पास वाले स्टेशन का नंबर अलग देखना पड़ेगा।"
+        "सुप्रीम कोर्ट ने जनवरी के पहले हफ़्ते में सुनवाई की बात कही है। अभी फ़ैसला बाकी है।"
       ]
     ],
     "card": {
@@ -218,124 +227,128 @@ var STORIES = [
       "style": "qa",
       "qa": [
         [
-          "Kya hua?",
-          "14 December ko Delhi ka **24 ghante ka AQI 183** tha. Doosre din bhi category moderate rahi."
+          "Kisne sawaal uthaya?",
+          "Vakeel Priyanka Dwivedi ne. Unka kehna hai ki aapatti seatein badhaane ki shart par hai."
         ],
         [
-          "Aur kya pata chala?",
-          "Shaam chaar baje **59 mein se 24** stations par hawa poor thi. 32 par moderate aur teen par satisfactory."
+          "Kaunsi seatein?",
+          "Lok Sabha aur rajyon ki Vidhan Sabhaon ki. Times of India* ke mutaabik yaachika mein 50% badhotri ki shart par sawaal hai."
         ],
         [
-          "Iska matlab?",
-          "Aapke paas waale station ka number shehar se alag ho sakta hai. Ye **Somvaar** ka hisaab hai."
+          "Court ne kya kaha?",
+          "Bench ke mutaabik seatein badhaane ka adhikaar Sansad ka hai. Court ki jaanch ka daayra seemit hai."
         ]
       ]
     },
     "detail": {
-      "h": "Delhi ka Somvaar ka AQI 183 raha",
-      "dek": "14 December ko Delhi ka **24 ghante ka AQI 183** tha. Doosre din bhi category moderate rahi.",
+      "h": "Mahila aarakshan se judi yaachika par January mein sunvaai",
+      "dek": "Supreme Court ne **doosre sawaal** se judi yaachika January ke pehle hafte mein sunne ko kaha hai.",
       "glance": [
-        "**150** · Ravivaar",
-        "**183** · Somvaar",
-        "Aapke paas waale station ka number shehar se alag ho sakta hai. Ye **Somvaar** ka hisaab hai."
+        "**1/3** · Mahila aarakshan",
+        "**Jan** · Agli sunvaai",
+        "Yaachika par sunvaai, faisla baaki"
       ],
       "secs": [
         [
-          "Shuruaat",
-          "Kal ki chai par **150** ki baat hui thi. Somvaar ko Delhi ka number 33 point badh gaya."
+          "Kya hua",
+          "Vakeel Priyanka Dwivedi ki aapatti mahilaon ke liye **ek tihaai** aarakshan ko seatein badhaane se jodne par hai."
         ],
         [
-          "Khabar",
-          "14 December ko Delhi ka **24 ghante ka AQI 183** tha. Doosre din bhi category moderate rahi."
+          "Kisne sawaal uthaya?",
+          "Vakeel Priyanka Dwivedi ne. Unka kehna hai ki aapatti seatein badhaane ki shart par hai."
         ],
         [
-          "Thoda aur",
-          "Shaam chaar baje **59 mein se 24** stations par hawa poor thi. 32 par moderate aur teen par satisfactory."
+          "Kaunsi seatein?",
+          "Lok Sabha aur rajyon ki Vidhan Sabhaon ki. Times of India* ke mutaabik yaachika mein 50% badhotri ki shart par sawaal hai."
         ],
         [
-          "Aise samjhiye",
-          "Lift mein do log alag floors par hain, lekin dono **ek hi building** mein. Waise hi ek category mein kai readings aa sakti hain."
+          "Court ne kya kaha?",
+          "Bench ke mutaabik seatein badhaane ka adhikaar Sansad ka hai. Court ki jaanch ka daayra seemit hai."
         ],
         [
-          "Dhyaan rahe",
-          "Aapke paas waale station ka number shehar se alag ho sakta hai. Ye **Somvaar** ka hisaab hai."
+          "Misaal se samjhein",
+          "Sochiye, ek hall mein har teesri kursi reserve karni hai. Kya pehle hall bada karna hi padega? Bas farq samajhne ki misaal hai."
+        ],
+        [
+          "Aage kya",
+          "Bench ne Sansad ke faislon ki jaanch mein apni seema ka bhi zikr kiya. Abhi faisla aana baaki hai."
         ]
       ]
     }
   },
   {
-    "id": "saitalees-baaki",
-    "cat": "khel",
-    "h": "Rohit aur Virat dono ki century, phir bhi 47 ball pehle match khatam!",
-    "day": "13 Dec",
+    "id": "call-ke-baad",
+    "cat": "tech",
+    "h": "Phone lock kar diya, Gemini ab bhi kaam pe?",
+    "day": "15 Dec",
     "hero": false,
     "parts": [
-      "Socho, aap chai banaane uthe ki **aakhri saat over** aaraam se dekhenge. Tab tak match hi khatam!",
-      "13 December ko Vizag mein Sri Lanka ne **341 ka target** chhe wicket se haasil kar liya. 47 gendein baaki thi.",
+      "Meeting ka time aa gaya aur email ka draft aadha bhi taiyaar nahi. Ab phone kaan pe lagaaye rakhein?",
+      "Google ke mutaabik **Gemini Live** ko diya kaam baat khatam hone ke baad bhi chal sakta hai.",
       {
         "type": "facts",
         "items": [
           {
-            "n": "341",
-            "u": "Target",
+            "n": "70+",
+            "u": "Live ki bhaasha aur boliyaan",
             "sm": true
           },
           {
-            "n": "47",
-            "u": "Gendein baaki",
+            "n": "4",
+            "u": "Agent ke pehle desh",
             "sm": true
           }
         ],
-        "cap": "Vizag ODI"
+        "cap": "Gemini Live aur Agent tab alag hain"
       },
-      "India ke Rohit Sharma aur Virat Kohli ke baad **Kusal Mendis aur Pavan Rathnayake** ne bhi sau ka aankda paar kiya.",
-      "47 gendein yaani **saat poore over aur paanch ball**. Itna waqt bacha tha jab winning run aaya.",
-      "Pehle ODI ke baad series mein **Sri Lanka 1–0** se aage tha."
+      "Android aur iOS par **70 se zyaada** bhaashaon aur boliyon mein rollout shuru hua hai. Draft taiyaar ho toh notification aa sakta hai.",
+      "Jaise darzi ko naap de aaye. Silai ke waqt dukaan mein baithna thodi hai. Fitting toh phir bhi dekhni padegi.",
+      "Alag **Agent tab** ki shuruaat America, Canada, Australia aur South Korea se hai. India mein dono ek saath milne ki ummeed mat baandhiye."
     ],
-    "gist": "13 December ko Vizag mein Sri Lanka ne **341 ka target** chhe wicket se haasil kar liya. 47 gendein baaki thi.",
+    "gist": "Google ke mutaabik **Gemini Live** ko diya kaam baat khatam hone ke baad bhi chal sakta hai.",
     "jargon": [
       [
-        "Chase",
-        "Doosri batting karte hue target tak pahunchne ki koshish"
+        "Rollout",
+        "Feature ko logon tak dheere dheere pahunchaana."
       ]
     ],
     "src": [
       [
-        "ICC",
-        "https://www.icc-cricket.com/news/sri-lanka-seal-record-chase-against-india-in-first-odi"
+        "Google",
+        "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
       ],
       [
-        "The Times of India",
-        "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/47-balls-to-spare-sri-lanka-pull-off-one-of-odi-crickets-biggest-chases/articleshow/136713646.cms"
+        "Times of India",
+        "https://timesofindia.indiatimes.com/technology/tech-news/googles-new-gemini-agent-can-call-businesses-sign-in-to-websites-and-shop-for-you-india-gets-the-gemini-live-upgrade-for-now/articleshow/136761339.cms"
       ]
     ],
-    "tone": "happy",
-    "say": "विशाखापट्टनम में रोहित और विराट दोनों ने शतक लगाए। फिर भी आख़िरी सात ओवर देखने का मौका ही नहीं मिला। श्रीलंका ने तीन सौ इकतालीस का लक्ष्य हासिल कर लिया। कुसल मेंडिस और पवन रत्नायके ने भी शतक लगाए। सैंतालीस गेंदें बचीं। पूरे सात ओवर और पाँच गेंदें। श्रीलंका ने पहला वनडे छह विकेट से जीता और सीरीज़ में एक शून्य की बढ़त ली।",
+    "tone": "light",
+    "say": "सोचिए, आपने जेमिनाई लाइव से एक ईमेल का ड्राफ़्ट माँगा। तभी मीटिंग शुरू। आपने फ़ोन लॉक कर दिया। गूगल का कहना है कि बात ख़त्म होने के बाद भी काम चल सकता है। ड्राफ़्ट तैयार हुआ तो ख़बर मिल जाएगी। नया Agent वाला tab अलग है। उसकी पहली लिस्ट में चार देश हैं। भारत अभी उस लिस्ट में नहीं है।",
     "talk": [
       [
         "A",
-        "excited",
-        "गुड्डू, विशाखापट्टनम में रोहित और विराट दोनों ने शतक लगाए। फिर भी आख़िरी सात ओवर देखने का मौका ही नहीं मिला।"
+        "calm",
+        "गुड्डू, सोचिए, आपने जेमिनाई लाइव से एक ईमेल का ड्राफ़्ट माँगा। तभी मीटिंग शुरू। आपने फ़ोन लॉक कर दिया।"
       ],
       [
         "B",
         "curious",
-        "अरे दीदी, ऐसा क्या हुआ?"
+        "दीदी, अब फिर से समझाना पड़ेगा?"
       ],
       [
         "A",
         "calm",
-        "श्रीलंका ने तीन सौ इकतालीस का लक्ष्य हासिल कर लिया। कुसल मेंडिस और पवन रत्नायके ने भी शतक लगाए।"
+        "गूगल का कहना है कि बात ख़त्म होने के बाद भी काम चल सकता है। ड्राफ़्ट तैयार हुआ तो ख़बर मिल जाएगी।"
       ],
       [
         "B",
         "curious",
-        "कितनी गेंदें बची थीं?"
+        "अच्छा, वो नया एजेंट भी मिल गया?"
       ],
       [
         "A",
         "calm",
-        "सैंतालीस। पूरे सात ओवर और पाँच गेंदें। श्रीलंका ने पहला वनडे छह विकेट से जीता और सीरीज़ में एक शून्य की बढ़त ली।"
+        "एजेंट वाला टैब अलग है। उसकी पहली लिस्ट में चार देश हैं। भारत अभी उस लिस्ट में नहीं है।"
       ]
     ],
     "card": {
@@ -343,124 +356,128 @@ var STORIES = [
       "style": "qa",
       "qa": [
         [
-          "Kya hua?",
-          "13 December ko Vizag mein Sri Lanka ne **341 ka target** chhe wicket se haasil kar liya. 47 gendein baaki thi."
+          "Kya de sakte hain?",
+          "Google ki misaalon mein email ka draft, document, spreadsheet aur research shaamil hain."
         ],
         [
-          "Aur kya pata chala?",
-          "India ke Rohit Sharma aur Virat Kohli ke baad **Kusal Mendis aur Pavan Rathnayake** ne bhi sau ka aankda paar kiya."
+          "India ka kya?",
+          "Times of India* ke mutaabik India mein abhi Live waala badlaav aa raha hai. Agent tab ki pehli list alag hai."
         ],
         [
-          "Iska matlab?",
-          "Pehle ODI ke baad series mein **Sri Lanka 1–0** se aage tha."
+          "Mail chali gayi?",
+          "Draft taiyaar hone ka alert aur mail bhejna alag kaam hain. Naam aur details padh lijiye."
         ]
       ]
     },
     "detail": {
-      "h": "Sri Lanka ne pehla ODI chhe wicket se jeeta",
-      "dek": "13 December ko Vizag mein Sri Lanka ne **341 ka target** chhe wicket se haasil kar liya. 47 gendein baaki thi.",
+      "h": "Google ne Gemini Live mein baat ke baad bhi kaam jaari rakhne ka feature diya",
+      "dek": "Google ke mutaabik **Gemini Live** ko diya kaam baat khatam hone ke baad bhi chal sakta hai.",
       "glance": [
-        "**341** · Target",
-        "**47** · Gendein baaki",
-        "Pehle ODI ke baad series mein **Sri Lanka 1–0** se aage tha."
+        "**70+** · Live ki bhaasha aur boliyaan",
+        "**4** · Agent ke pehle desh",
+        "Gemini Live aur Agent tab alag hain"
       ],
       "secs": [
         [
-          "Shuruaat",
-          "Socho, aap chai banaane uthe ki **aakhri saat over** aaraam se dekhenge. Tab tak match hi khatam!"
+          "Kya hua",
+          "Android aur iOS par **70 se zyaada** bhaashaon aur boliyon mein rollout shuru hua hai. Draft taiyaar ho toh notification aa sakta hai."
         ],
         [
-          "Khabar",
-          "13 December ko Vizag mein Sri Lanka ne **341 ka target** chhe wicket se haasil kar liya. 47 gendein baaki thi."
+          "Kya de sakte hain?",
+          "Google ki misaalon mein email ka draft, document, spreadsheet aur research shaamil hain."
         ],
         [
-          "Thoda aur",
-          "India ke Rohit Sharma aur Virat Kohli ke baad **Kusal Mendis aur Pavan Rathnayake** ne bhi sau ka aankda paar kiya."
+          "India ka kya?",
+          "Times of India* ke mutaabik India mein abhi Live waala badlaav aa raha hai. Agent tab ki pehli list alag hai."
         ],
         [
-          "Aise samjhiye",
-          "47 gendein yaani **saat poore over aur paanch ball**. Itna waqt bacha tha jab winning run aaya."
+          "Mail chali gayi?",
+          "Draft taiyaar hone ka alert aur mail bhejna alag kaam hain. Naam aur details padh lijiye."
         ],
         [
-          "Dhyaan rahe",
-          "Pehle ODI ke baad series mein **Sri Lanka 1–0** se aage tha."
+          "Misaal se samjhein",
+          "Jaise darzi ko naap de aaye. Silai ke waqt dukaan mein baithna thodi hai. Fitting toh phir bhi dekhni padegi."
+        ],
+        [
+          "Aage kya",
+          "Alag **Agent tab** ki shuruaat America, Canada, Australia aur South Korea se hai. India mein dono ek saath milne ki ummeed mat baandhiye."
         ]
       ]
     }
   },
   {
-    "id": "cloud-bahi",
-    "cat": "tech",
-    "h": "Oracle ko $42 billion ke naye order mile, phir bhi baaki kaam kam?",
+    "id": "do-ghaate",
+    "cat": "paisa",
+    "h": "Ek hi November, phir vyaapaar ke ghaate ke do aankde kyun?",
     "day": "14 Dec",
     "hero": false,
     "parts": [
-      "Halwai ko aaj **das naye order** mile aur usne bees purane dabbe deliver kar diye. Shaam ko pending list badhegi ya ghategi?",
-      "14 December ke results mein Oracle ne **42 billion dollar** ke naye cloud contracts bataaye. Google aur Meta bhi graahakon mein hain.",
+      "Ek jagah **49.63** arab dollar padha. Doosri jagah **33.54**. Calculator theek hai, bas khaate ke panne alag hain.",
+      "14 December ko aaye sarkaari aankdon mein November ka sirf maal ka ghaata **49.63 arab dollar** hai. Sevaayein jodein toh kul ghaate ka andaaza **33.54 arab** hai.",
       {
         "type": "facts",
         "items": [
           {
-            "n": "664",
-            "u": "Pichhli timaahi, $bn",
+            "n": "49.63",
+            "u": "Sirf maal",
             "sm": true
           },
           {
-            "n": "638",
-            "u": "Is baar, $bn",
+            "n": "33.54",
+            "u": "Sevaaon samet, andaaza",
             "sm": true
           }
         ],
-        "cap": "Oracle ke baaki contracts"
+        "cap": "November 2026 · arab US dollar"
       },
-      "Aage chal kar kamaai mein judne waale contracts ka aankda **664 se 638 billion dollar** par aaya. Ye pichhli timaahi se comparison hai.",
-      "Oracle ke hisaab se kuch kaam ki **kamaai darj** ho gayi. AI chip ke naye American niyam se jude kuch contracts bhi hisaab se hate.",
-      "Saal bhar pehle se dekho toh yahi aankda **115 billion dollar zyada** hai. Comparison ki tareekh se tasveer badalti hai."
+      "Bahar se 91.71 arab dollar ka maal aaya aur 42.08 arab ka baahar gaya. Sevaaon mein ulta hua. Kamaai kharch se kareeb **16.09 arab** zyaada rahi.",
+      "Maan lijiye cycle ki dukaan hai. Parts khareedne aur bechne ka ek panna hai. Repair ki kamaai doosre par. Dono panne jodenge toh hisaab badlega.",
+      "November ki sevaaon ka aankda abhi andaaza hai. Isliye kul ghaata bhi badal sakta hai."
     ],
-    "gist": "14 December ke results mein Oracle ne **42 billion dollar** ke naye cloud contracts bataaye. Google aur Meta bhi graahakon mein hain.",
+    "gist": "14 December ko aaye sarkaari aankdon mein November ka sirf maal ka ghaata **49.63 arab dollar** hai. Sevaayein jodein toh kul ghaate ka andaaza **33.54 arab** hai.",
     "jargon": [
       [
-        "RPO",
-        "Contract ka woh hissa jo abhi revenue mein judna baaki hai"
+        "Trade deficit",
+        "Jab doosre deshon se khareed, unko bechi cheezon ki keemat se zyaada ho. Dono ka farq ghaata hai."
       ]
     ],
     "src": [
       [
-        "Oracle",
-        "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf#page=1"
+        "Commerce Ministry via PIB",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349456&lang=1&reg=3"
       ],
       [
-        "Reuters",
-        "https://www.reuters.com/business/oracle-forecasts-third-quarter-revenue-above-estimates-ai-cloud-demand-2026-12-14/"
+        "Moneycontrol",
+        "https://www.moneycontrol.com/news/business/india-s-merchandise-trade-deficit-widens-to-49-63-billion-in-november-as-imports-surge-14103446.html"
       ]
     ],
     "tone": "explain",
-    "say": "Oracle को बयालीस अरब डॉलर के नए cloud contracts मिले। फिर भी बाकी काम की लिस्ट छोटी हो गई। सोचो हलवाई ने दस नए ऑर्डर लिए और बीस पुराने भेज दिए। यहाँ भी कुछ काम की कमाई दर्ज हुई और चिप के नए नियम से जुड़े कुछ सौदे हटे। पिछली तिमाही में छह सौ चौंसठ अरब डॉलर थे। इस बार छह सौ अड़तीस अरब डॉलर।",
+    "say": "नवंबर के व्यापार घाटे की दो ख़बरें पढ़ीं। एक में करीब पचास अरब डॉलर, दूसरी में करीब चौंतीस। सिर्फ़ सामान देखें तो भारत ने जितना बेचा, उससे उनचास दशमलव छह तीन अरब डॉलर ज़्यादा का सामान ख़रीदा। सेवाओं में कमाई ज़्यादा रही। उन्हें जोड़कर कुल घाटे का अंदाज़ा तैंतीस दशमलव पाँच चार अरब डॉलर है। सेवाओं के आँकड़े अभी बदल सकते हैं।",
     "talk": [
       [
         "A",
         "calm",
-        "गुड्डू, Oracle को बयालीस अरब डॉलर के नए cloud contracts मिले। फिर भी बाकी काम की लिस्ट छोटी हो गई।"
+        "गुड्डू, नवंबर के व्यापार घाटे की दो ख़बरें पढ़ीं। एक में करीब पचास अरब डॉलर, दूसरी में करीब चौंतीस।"
       ],
       [
         "B",
         "curious",
-        "ये कैसे हो गया दीदी?"
+        "दीदी, इतना फ़र्क़ कैसे आया?"
       ],
       [
         "A",
         "calm",
-        "सोचो हलवाई ने दस नए ऑर्डर लिए और बीस पुराने भेज दिए। यहाँ भी कुछ काम की कमाई दर्ज हुई और चिप के नए नियम से जुड़े कुछ सौदे हटे।"
+        "सिर्फ़ सामान देखें तो भारत ने जितना बेचा, उससे उनचास दशमलव छह तीन अरब डॉलर ज़्यादा का सामान ख़रीदा।"
       ],
       [
         "B",
         "curious",
-        "तो अब कितना बाकी है?"
+        "और दूसरा हिसाब?"
       ],
       [
         "A",
         "calm",
-        "पिछली तिमाही में छह सौ चौंसठ अरब डॉलर थे। इस बार छह सौ अड़तीस अरब डॉलर।"
+        "सेवाओं में कमाई ज़्यादा रही। उन्हें जोड़कर कुल घाटे का अंदाज़ा तैंतीस दशमलव पाँच चार अरब डॉलर है। सेवाओं के आँकड़े अभी बदल सकते हैं।"
       ]
     ],
     "card": {
@@ -468,124 +485,129 @@ var STORIES = [
       "style": "qa",
       "qa": [
         [
-          "Kya hua?",
-          "14 December ke results mein Oracle ne **42 billion dollar** ke naye cloud contracts bataaye. Google aur Meta bhi graahakon mein hain."
+          "Maal ka hisaab?",
+          "November 2026 mein 91.71 arab dollar ke import mein se 42.08 arab ke export ghataaye. Farq 49.63 arab dollar."
         ],
         [
-          "Aur kya pata chala?",
-          "Aage chal kar kamaai mein judne waale contracts ka aankda **664 se 638 billion dollar** par aaya. Ye pichhli timaahi se comparison hai."
+          "Sevaayein kahaan gayin?",
+          "Sevaaon ke export ka andaaza 37.40 aur import ka 21.31 arab dollar hai. Yaani 16.09 arab dollar ka faayda is khaate mein."
         ],
         [
-          "Iska matlab?",
-          "Saal bhar pehle se dekho toh yahi aankda **115 billion dollar zyada** hai. Comparison ki tareekh se tasveer badalti hai."
+          "Dono jodein?",
+          "Maal ke 49.63 arab ke ghaate mein se sevaaon ka 16.09 arab ka antar ghataaya. Bacha 33.54 arab dollar ka anumaanit ghaata."
         ]
       ]
     },
     "detail": {
-      "h": "Oracle ke baaki contracts 638 billion dollar par aaye",
-      "dek": "14 December ke results mein Oracle ne **42 billion dollar** ke naye cloud contracts bataaye. Google aur Meta bhi graahakon mein hain.",
+      "h": "November mein maal ka vyaapaar ghaata 49.63 arab dollar raha",
+      "dek": "14 December ko aaye sarkaari aankdon mein November ka sirf maal ka ghaata **49.63 arab dollar** hai. Sevaayein jodein toh kul ghaate ka andaaza **33.54 arab** hai.",
       "glance": [
-        "**664** · Pichhli timaahi, $bn",
-        "**638** · Is baar, $bn",
-        "Saal bhar pehle se dekho toh yahi aankda **115 billion dollar zyada** hai. Comparison ki tareekh se tasveer badalti hai."
+        "**49.63** · Sirf maal",
+        "**33.54** · Sevaaon samet, andaaza",
+        "November 2026 · arab US dollar"
       ],
       "secs": [
         [
-          "Shuruaat",
-          "Halwai ko aaj **das naye order** mile aur usne bees purane dabbe deliver kar diye. Shaam ko pending list badhegi ya ghategi?"
+          "Kya hua",
+          "Bahar se 91.71 arab dollar ka maal aaya aur 42.08 arab ka baahar gaya. Sevaaon mein ulta hua. Kamaai kharch se kareeb **16.09 arab** zyaada rahi."
         ],
         [
-          "Khabar",
-          "14 December ke results mein Oracle ne **42 billion dollar** ke naye cloud contracts bataaye. Google aur Meta bhi graahakon mein hain."
+          "Maal ka hisaab?",
+          "November 2026 mein 91.71 arab dollar ke import mein se 42.08 arab ke export ghataaye. Farq 49.63 arab dollar."
         ],
         [
-          "Thoda aur",
-          "Aage chal kar kamaai mein judne waale contracts ka aankda **664 se 638 billion dollar** par aaya. Ye pichhli timaahi se comparison hai."
+          "Sevaayein kahaan gayin?",
+          "Sevaaon ke export ka andaaza 37.40 aur import ka 21.31 arab dollar hai. Yaani 16.09 arab dollar ka faayda is khaate mein."
         ],
         [
-          "Aise samjhiye",
-          "Oracle ke hisaab se kuch kaam ki **kamaai darj** ho gayi. AI chip ke naye American niyam se jude kuch contracts bhi hisaab se hate."
+          "Dono jodein?",
+          "Maal ke 49.63 arab ke ghaate mein se sevaaon ka 16.09 arab ka antar ghataaya. Bacha 33.54 arab dollar ka anumaanit ghaata."
         ],
         [
-          "Dhyaan rahe",
-          "Saal bhar pehle se dekho toh yahi aankda **115 billion dollar zyada** hai. Comparison ki tareekh se tasveer badalti hai."
+          "Misaal se samjhein",
+          "Maan lijiye cycle ki dukaan hai. Parts khareedne aur bechne ka ek panna hai. Repair ki kamaai doosre par. Dono panne jodenge toh hisaab badlega."
+        ],
+        [
+          "Aage kya",
+          "November ki sevaaon ka aankda abhi andaaza hai. Isliye kul ghaata bhi badal sakta hai."
         ]
       ]
     }
   },
   {
-    "id": "tel-ki-baat",
+    "id": "dukaan-ki-file",
     "cat": "duniya",
-    "h": "America ka tel, China ki refinery? Trump ne G20 mein kya kaha",
-    "day": "14 Dec",
+    "h": "Miami ki G20 baithak mein chhoti dukaan ki file kaise aa gayi?",
+    "day": "14–15 Dec",
     "hero": false,
+    "update": true,
     "parts": [
-      "Sarson aapki, tel nikaalne ki **machine** kisi aur ki. Ab isi khayaal ko samundar paar le chalo.",
-      "14 December ko Florida mein **Donald Trump** ne kaha ki America se China ko kaccha tel bhejne par baat chal rahi hai.",
+      "Achaar ka order tay hai. Par martabaan ke paise pehle lagenge, payment baad mein aayegi. Chhota kaarobaar yahaan atak sakta hai.",
+      "Miami mein **14 aur 15 December** ki G20 baithak ke aakhir mein netaon ne Doral Declaration apnaaya.",
       {
         "type": "facts",
         "items": [
           {
-            "n": "14 Dec",
-            "u": "Bayaan",
+            "n": "14–15",
+            "u": "December",
             "sm": true
           },
           {
-            "n": "G20",
-            "u": "Manch",
+            "n": "Miami",
+            "u": "G20 baithak",
             "sm": true
           }
         ],
-        "cap": "Tel par baat"
+        "cap": "Doral Declaration"
       },
-      "G20 mein Trump ne **China ki refineries** ka zikr kiya. Wahaan kacche tel ko process karne ki baat hai.",
-      "Sarson waali misaal bas **processing** samajhne ke liye hai. Kacche tel se petrol aur diesel jaise alag products ban sakte hain.",
-      "Abhi ye **Trump ka bayaan** hai. Isse final agreement ya shipment ki pushti nahi hoti."
+      "Doral Declaration* mein chhote kaarobaar ko paisa, naye baazaar aur digital auzaar milna aasaan banaane ki baat hai. Bhaari kaagazi kaam ghataane par bhi zor hai.",
+      "Achaar waali misaal mein udhaar se martabaan aa sakte hain. Online dukaan se graahak mil sakta hai. Dono ki dikkat alag hai.",
+      "Is bayaan ke bharose loan manzoor mat maaniye. Is hisse mein byaaj ki dar ya apply karne ki tareekh nahi di gayi."
     ],
-    "gist": "14 December ko Florida mein **Donald Trump** ne kaha ki America se China ko kaccha tel bhejne par baat chal rahi hai.",
+    "gist": "Miami mein **14 aur 15 December** ki G20 baithak ke aakhir mein netaon ne Doral Declaration apnaaya.",
     "jargon": [
       [
-        "Refinery",
-        "Plant jahaan kacche tel ko process karte hain"
+        "MSME",
+        "Bahut chhote, chhote aur madhyam aakaar ke kaarobaar."
       ]
     ],
     "src": [
       [
-        "Reuters",
-        "https://www.reuters.com/business/energy/trump-says-he-is-working-oil-deal-with-china-2026-12-14/"
+        "European Council",
+        "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/"
       ],
       [
-        "Bloomberg",
-        "https://news.bloomberglaw.com/environment-and-energy/trump-says-us-in-talks-to-send-oil-to-china-for-refining-1"
+        "Doral Declaration",
+        "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/"
       ]
     ],
     "tone": "explain",
-    "say": "सोचो सरसों आपकी है और तेल निकालने की मशीन किसी और की। फ़्लोरिडा में जी ट्वेंटी की बैठक में ट्रंप ने बताया कि अमेरिका का कच्चा तेल चीन भेजने पर बात चल रही है। वहाँ की रिफ़ाइनरी में उसे प्रोसेस करने का इरादा है। ये ट्रंप का बयान है। इससे सौदा पक्का होने या तेल जाने की पुष्टि नहीं होती।",
+    "say": "सोचिए, अचार का ऑर्डर मिल गया। पैसे बाद में मिलेंगे। अभी मर्तबान कहाँ से आएँगे? मायामी की G20 बैठक के बाद आए डोराल घोषणापत्र में छोटे कारोबार के लिए पैसों और बाज़ार तक पहुँच आसान करने की बात है। काग़ज़ी काम भी कम करना है। ये इरादे का बयान है। लोन मिलने की गारंटी नहीं है।",
     "talk": [
       [
         "A",
         "calm",
-        "गुड्डू, सोचो सरसों आपकी है और तेल निकालने की मशीन किसी और की।"
+        "गुड्डू, मायामी की जी ट्वेंटी बैठक का एक मुद्दा सुनो। मान लो अचार का ऑर्डर आ गया। पैसे बाद में मिलेंगे। अभी मर्तबान कहाँ से आएँगे?"
       ],
       [
         "B",
         "curious",
-        "दीदी, सुबह सुबह सरसों क्यों याद आ गई?"
+        "दीदी, वहाँ छोटे कारोबार की भी बात हुई?"
       ],
       [
         "A",
         "calm",
-        "फ़्लोरिडा में जी ट्वेंटी की बैठक में ट्रंप ने बताया कि अमेरिका का कच्चा तेल चीन भेजने पर बात चल रही है। वहाँ की रिफ़ाइनरी में उसे प्रोसेस करने का इरादा है।"
+        "डोराल घोषणापत्र में छोटे कारोबार के लिए पैसों और बाज़ार तक पहुँच आसान करने की बात है। काग़ज़ी काम भी कम करना है।"
       ],
       [
         "B",
         "curious",
-        "तो जहाज़ निकल गया क्या?"
+        "तो लोन मिल जाएगा?"
       ],
       [
         "A",
         "calm",
-        "ये ट्रंप का बयान है। इससे सौदा पक्का होने या तेल जाने की पुष्टि नहीं होती।"
+        "ये इरादे का बयान है। लोन मिलने की गारंटी नहीं है।"
       ]
     ],
     "card": {
@@ -593,47 +615,51 @@ var STORIES = [
       "style": "qa",
       "qa": [
         [
-          "Kya hua?",
-          "14 December ko Florida mein **Donald Trump** ne kaha ki America se China ko kaccha tel bhejne par baat chal rahi hai."
+          "Kahaan tay hua?",
+          "America ki adhyakshata mein Miami mein do din ki baithak hui. Ant mein saajha bayaan apnaaya gaya."
         ],
         [
-          "Aur kya pata chala?",
-          "G20 mein Trump ne **China ki refineries** ka zikr kiya. Wahaan kacche tel ko process karne ki baat hai."
+          "Chhoti firm ka zikr kyun?",
+          "Doral Declaration* chhote udyamon ko rozgaar aur badhotri ke liye aham maanta hai."
         ],
         [
-          "Iska matlab?",
-          "Abhi ye **Trump ka bayaan** hai. Isse final agreement ya shipment ki pushti nahi hoti."
+          "Kaunsi dikkat?",
+          "Doral Declaration* ke mutaabik paisa aur graahak milne ke saath mushkil niyam aasaan karne par bhi dhyaan diya jaayega."
         ]
       ]
     },
     "detail": {
-      "h": "Trump ne China ko kaccha tel bhejne ki baat kahi",
-      "dek": "14 December ko Florida mein **Donald Trump** ne kaha ki America se China ko kaccha tel bhejne par baat chal rahi hai.",
+      "h": "G20 ke Doral Declaration mein chhote kaarobaar ke liye kaagazi kaam ghataane ki baat",
+      "dek": "Miami mein **14 aur 15 December** ki G20 baithak ke aakhir mein netaon ne Doral Declaration apnaaya.",
       "glance": [
-        "**14 Dec** · Bayaan",
-        "**G20** · Manch",
-        "Abhi ye **Trump ka bayaan** hai. Isse final agreement ya shipment ki pushti nahi hoti."
+        "**14–15** · December",
+        "**Miami** · G20 baithak",
+        "Doral Declaration"
       ],
       "secs": [
         [
-          "Shuruaat",
-          "Sarson aapki, tel nikaalne ki **machine** kisi aur ki. Ab isi khayaal ko samundar paar le chalo."
+          "Kya hua",
+          "Doral Declaration* mein chhote kaarobaar ko paisa, naye baazaar aur digital auzaar milna aasaan banaane ki baat hai. Bhaari kaagazi kaam ghataane par bhi zor hai."
         ],
         [
-          "Khabar",
-          "14 December ko Florida mein **Donald Trump** ne kaha ki America se China ko kaccha tel bhejne par baat chal rahi hai."
+          "Kahaan tay hua?",
+          "America ki adhyakshata mein Miami mein do din ki baithak hui. Ant mein saajha bayaan apnaaya gaya."
         ],
         [
-          "Thoda aur",
-          "G20 mein Trump ne **China ki refineries** ka zikr kiya. Wahaan kacche tel ko process karne ki baat hai."
+          "Chhoti firm ka zikr kyun?",
+          "Doral Declaration* chhote udyamon ko rozgaar aur badhotri ke liye aham maanta hai."
         ],
         [
-          "Aise samjhiye",
-          "Sarson waali misaal bas **processing** samajhne ke liye hai. Kacche tel se petrol aur diesel jaise alag products ban sakte hain."
+          "Kaunsi dikkat?",
+          "Doral Declaration* ke mutaabik paisa aur graahak milne ke saath mushkil niyam aasaan karne par bhi dhyaan diya jaayega."
         ],
         [
-          "Dhyaan rahe",
-          "Abhi ye **Trump ka bayaan** hai. Isse final agreement ya shipment ki pushti nahi hoti."
+          "Misaal se samjhein",
+          "Achaar waali misaal mein udhaar se martabaan aa sakte hain. Online dukaan se graahak mil sakta hai. Dono ki dikkat alag hai."
+        ],
+        [
+          "Aage kya",
+          "Is bayaan ke bharose loan manzoor mat maaniye. Is hisse mein byaaj ki dar ya apply karne ki tareekh nahi di gayi."
         ]
       ]
     }
@@ -641,67 +667,67 @@ var STORIES = [
 ];
 var DIGEST = [
   [
-    "thok-bhaav",
-    "paisa",
-    "Mehngai ghati, phir bhi thok ke daam upar kaise?"
-  ],
-  [
-    "hawa-chaubees",
-    "india",
-    "Delhi ka AQI 150 se 183 hua, rang kyun nahi badla?"
-  ],
-  [
-    "saitalees-baaki",
+    "series-ki-dor",
     "khel",
-    "Rohit aur Virat dono ki century, phir bhi 47 ball pehle match khatam!"
+    "Aaj India jeeta toh trophy milegi ya suspense badhega?"
   ],
   [
-    "cloud-bahi",
+    "seat-ka-sawaal",
+    "india",
+    "Mahilaon ki seatein ya seatein badhaane ki shart?"
+  ],
+  [
+    "call-ke-baad",
     "tech",
-    "Oracle ko $42 billion ke naye order mile, phir bhi baaki kaam kam?"
+    "Phone lock kar diya, Gemini ab bhi kaam pe?"
   ],
   [
-    "tel-ki-baat",
+    "do-ghaate",
+    "paisa",
+    "Ek hi November, phir vyaapaar ke ghaate ke do aankde kyun?"
+  ],
+  [
+    "dukaan-ki-file",
     "duniya",
-    "America ka tel, China ki refinery? Trump ne G20 mein kya kaha"
+    "Miami ki G20 baithak mein chhoti dukaan ki file kaise aa gayi?"
   ]
 ];
 var CONCEPT = {
-  "name": "Decision Fatigue",
-  "kind": "mind",
-  "one": "Dinner mein kya khaana hai? Kabhi ye bhi exam ka sawaal lagta hai?",
+  "name": "Prisoner's Dilemma",
+  "kind": "society",
+  "one": "Dono chaiwaale poster ka paisa bachaana chaahte hain. Phir dono ne poster kyun chhapwaaye?",
   "story": [
-    "Subah se Neha ne **client ka budget**, team ki chhutti aur ghar ka plumber sab decide kiya.",
-    "Raat ko bhai ne menu khola. “Didi, **kya mangaaun**?” Neha ne phone ulta rakh diya.",
-    "“Bas do naam bol.” Bhai bola, “Dal ya dosa?” **Dosa** bolne mein ek second laga."
+    "Maan lijiye, do tapriyaan hain. Bina poster ke dono ko roz **300 rupaye** bachenge. Aaj raat dono ko alag alag tay karna hai ki kal poster lagaayein ya nahi.",
+    "Sirf ek poster lagaaye toh uske **400** bachenge, doosre ke **100**. Dono lagaayein toh graahak phir aadhe aadhe aur printing ke baad dono ke **200** bachenge.",
+    "Pehla sochta hai, “Woh nahi lagaayega toh mere 300 se 400 ho jaayenge. Lagaayega toh 100 se 200. Main toh lagaata hoon.” Saamne waala bhi yahi sochta hai. Subah **dono ke poster** lag gaye."
   ],
   "gist": [
-    "Baar baar faisle lene ke baad agla chhota sa chunaav bhi **thakaane waala** lag sakta hai. Ise decision fatigue kehte hain.",
-    "Roz ke kuch faisle pehle se tay karke dekhiye. Jaise office ke din **naashte ke do option** rakhna."
+    "Doosra kuch bhi kare, akele apna hisaab dekhein toh poster lagaana behtar hai. Dono ne wahi kiya aur dono ko **300 ki jagah 200** mile.",
+    "Isi phande ko **Prisoner's Dilemma** kehte hain. Ye ek baar ke faisle ki banaayi hui misaal hai. Roz milna ho toh bharose ka hisaab bhi jud sakta hai."
   ],
   "fact": {
-    "big": "2",
-    "t": "Neha ki kahaani ke do option hain. Koi scientific limit nahi hai."
+    "big": "100",
+    "t": "1950 mein ek prayog mein do logon ne isi tarah ka khel lagataar sau baar khela. Chai aur rupaye waali kahaani humaari misaal hai."
   },
   "chat": [
     [
       "Dost",
-      "Aaj poora menu kyun nahi dekhna?"
+      "Dono poster hata dein toh sau sau rupaye bachenge na?"
     ],
     [
       "Aap",
-      "Din bhar faisle liye hain yaar. Do cheezein batao, ek chun lenge."
+      "Haan, par ek ne hataaya aur doosre ne rehne diya toh? Bas usi darr mein dono ne lagwa liye."
     ]
   ],
   "src": [
     [
-      "American Medical Association",
-      "https://www.ama-assn.org/public-health/behavioral-health/what-doctors-want-patients-know-about-decision-fatigue"
+      "Stanford Encyclopedia of Philosophy",
+      "https://plato.stanford.edu/entries/prisoner-dilemma/"
     ]
   ],
   "next": {
-    "name": "Prisoner's Dilemma",
-    "kind": "society"
+    "name": "Plato's Cave",
+    "kind": "philosophy"
   }
 };
 

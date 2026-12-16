@@ -39,5 +39,42 @@ window.QUIZ = {
       a: 0,
       why: 'Sirf **$1**, aur bonus **2028 tak freeze** (Democracy Now* ki report). Senate Banking Committee ke saamne Huang ne kaha, "I take full responsibility for these mistakes, and I\'m deeply sorry." Probes ke nateeje abhi pending hain.'
     }
+  ],
+  '2026-12-16': [
+    {
+      id: 'series-ki-dor',
+      q: 'Bengaluru ke doosre ODI se pehle Sri Lanka 1–0 se aage tha. India doosra jeete toh kya hoga?',
+      o: ['India series jeet jaayega', 'Series 1–1 par aa jaayegi', 'Sri Lanka series jeet jaayega'],
+      a: 1,
+      why: 'Pehla Sri Lanka ke naam tha. India doosra jeete toh **ek match dono ke naam**. Teen match ki series ka faisla phir teesre mein hoga.'
+    },
+    {
+      id: 'seat-ka-sawaal',
+      q: 'Priyanka Dwivedi ki yaachika mein kis baat par aapatti hai?',
+      o: ['Aarakshan ko seatein badhaane se jodne par', 'Mahilaon ke liye aarakshan par', 'January mein sunvaai par'],
+      a: 0,
+      why: 'Yaachika mein sawaal **seatein badhaane ki shart** par hai. Supreme Court ne January mein sunvaai ki baat kahi hai. Faisla abhi baaki hai.'
+    },
+    {
+      id: 'call-ke-baad',
+      q: 'Gemini Live se email ka draft maanga aur phone lock kar diya. Google ke mutaabik ab kya ho sakta hai?',
+      o: ['Email apne aap send ho jaayegi', 'Draft hamesha delete ho jaayega', 'Draft banta reh sakta hai'],
+      a: 2,
+      why: 'Baat khatam hone ke baad bhi **kaam jaari reh sakta hai**. Draft taiyaar hone ka alert aaye toh pehle padh lijiye. Draft banana aur mail bhejna do alag kaam hain.'
+    },
+    {
+      id: 'do-ghaate',
+      q: 'November ke hisaab mein sevaayein jodne par ghaata chhota kyun dikha?',
+      o: ['Maal ki khareed zero thi', 'Sevaaon se kamaai unke kharch se zyaada thi', 'Maal ka export gina hi nahi'],
+      a: 1,
+      why: 'Maal ka ghaata 49.63 arab dollar tha. Sevaaon mein andaazan **16.09 arab dollar** zyaada aaye. Dono panne jode toh kul ghaata kareeb **33.54 arab dollar** raha.'
+    },
+    {
+      id: 'dukaan-ki-file',
+      q: 'Doral Declaration mein chhote kaarobaar ke liye kya baat hui?',
+      o: ['Har dukaan ko pakka loan', 'Sabke liye ek hi byaaj dar', 'Paisa, baazaar aur digital auzaar milna aasaan karna'],
+      a: 2,
+      why: 'G20 ne **kaagazi kaam ghataane** aur chhote kaarobaar ki pahunch badhaane ki baat ki. Achaar ke martabaan ke liye loan mil hi jaayega, aisi guarantee nahi di.'
+    }
   ]
 };
