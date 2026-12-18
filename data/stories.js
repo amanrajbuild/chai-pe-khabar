@@ -1,2613 +1,394 @@
-// Schematic art briefs: flat navy outlines, lavender-white ground, yellow accents. No lettering. 4s loops, static reduced-motion frame.
-// india-eu-deal — Two cargo boxes slide toward one gate. The gate stays half raised.
-// rohit-179 — A bat arcs once. A ball sails over a low boundary rope.
-// asansol-khadaan — A still mine lamp beside a shaft outline. No motion beyond a slow glow.
-// sensex-920 — A line steps down three shelves and rests. No money.
-// google-billion — A school bag beside a switch that slides to off.
-// Plato's Cave — A chair shadow on a wall. The view turns to show the real chair by a doorway.
-var EDITION = {
- "date": "2026-12-17",
- "updated": "6:49 AM",
- "stamp": "Guruvaar, 17 December 2026 · update subah 6:49 baje (IST)",
- "note": "27 khabrein, paanch highlights; zyadatar 16 December ki reports se."
-};
+// Chai Pe Khabar: daily edition (rewritten every refresh)
+var EDITION = { date: '2026-12-18', updated: '6:54 AM', stamp: 'Shukravaar, 18 December 2026 · update subah 6:54 AM (IST)', note: '27 khabrein, paanch highlights; zyadatar 17 December ki reports se.' };
 var U = {};
 var STORIES = [
- {
-  "id": "india-eu-deal",
-  "cat": "india",
-  "day": "16 Dec",
-  "hero": true,
-  "h": "18 saal ki baat-cheet ke baad India aur Europe ka rishta pakka, par ek mohar abhi baaki",
-  "parts": [
-   "Socho, ek shaadi ki baat **2007 se** chal rahi ho, beech mein ruk bhi jaaye, aur ab jaakar dono parivaar kaagaz pe sign karein.",
-   "16 Dec ko Brussels mein PM Modi, António Costa aur Ursula von der Leyen ki maujoodgi mein India-EU free trade agreement sign hua. India ke **99.5% exports** ko Europe mein behtar entry milegi.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "99.5%",
-      "u": "India ke exports ko behtar entry",
-      "sm": true
-     },
-     {
-      "n": "110% → 10%",
-      "u": "Europe ki cars pe India ka tariff",
-      "sm": true
-     }
-    ],
-    "cap": "16 Dec · PTI aur Business Standard"
-   },
-   "Railway stall wala example lijiye: ab tak Europe ke counter pe aapke samosa pe entry fee lagti thi, ab zyadatar saamaan pe **fee kam ya zero**. Leather, footwear aur textile wale sabse zyada khush ho sakte hain.",
-   "Aapke liye kya? Europe ki cars pe tariff 110% se ghatke 10% hoga, par saal mein **2.5 lakh gaadiyon** ki limit hai. Dairy aur anaaj ko India ne bachaa ke rakha hai.",
-   "Aage kya? European Parliament, EU Council aur India ki cabinet ki manzoori **pending** hai. Parliament wali manzoori 2027 ke pehle hisse mein aane ki umeed hai."
-  ],
-  "gist": "Deal sign ho gayi, par laagu hone se pehle manzoori baaki hai.",
-  "jargon": [
-   [
-    "Free trade agreement",
-    "Do taraf ka samjhauta jisse ek dusre ke saamaan pe tax kam hota hai."
-   ],
-   [
-    "Tariff",
-    "Bahar se aane wale saamaan pe lagne wala tax."
-   ]
-  ],
-  "src": [
-   [
-    "ThePrint (PTI)",
-    "https://theprint.in/economy/india-eu-trade-pact-largest-ever-deal-in-indias-history-modi/3128775/"
-   ],
-   [
-    "Business Standard",
-    "https://www.business-standard.com/economy/news/india-belgium-strategic-partnership-modi-de-wever-mobility-investment-energy-126121601414_1.html"
-   ],
-   [
-    "News4Jax (AP)",
-    "https://www.news4jax.com/business/2026/12/16/india-and-the-eu-sign-mother-of-all-deals-as-they-build-trade-partnerships-away-from-the-us/"
-   ]
-  ],
-  "tone": "gossip",
-  "say": "सोचिए, 2007 से चल रही बात अब sign हुई है! Brussels में India और European Union का free trade agreement हो गया है। India के करीब 99.5 percent exports को Europe में बेहतर entry मिलेगी। Europe की cars पर India का tariff 110 percent से घटकर 10 percent होगा, पर साल की limit ढाई लाख गाड़ियों की है। अभी कई मंज़ूरियाँ बाकी हैं, इसलिए deal तुरंत लागू नहीं होगी।",
-  "talk": [
-   [
-    "A",
-    "excited",
-    "गुड्डू, 2007 से चल रही बात आख़िर sign हो गई! India और European Union का free trade agreement हो गया है।"
-   ],
-   [
-    "B",
-    "excited",
-    "<gasp> इतने साल बाद? इससे होगा क्या?"
-   ],
-   [
-    "A",
-    "",
-    "India के करीब 99.5 percent exports को Europe में बेहतर entry मिलेगी, और Europe की cars पर tariff 110 से घटकर 10 percent होगा।"
-   ],
-   [
-    "B",
-    "curious",
-    "तो कल से गाड़ी सस्ती?"
-   ],
-   [
-    "A",
-    "calm",
-    "नहीं गुड्डू। साल की limit ढाई लाख गाड़ियों की है, और कई मंज़ूरियाँ अभी बाकी हैं।"
-   ]
-  ],
-  "card": {
-   "n": 1,
-   "style": "number",
-   "big": "99.5%",
-   "label": "India ke exports ko Europe mein behtar entry",
-   "points": [
-    "16 Dec ko Brussels mein deal sign hui",
-    "Europe ki cars pe tariff 110% se 10%, saalana 2.5 lakh ki limit",
-    "Manzoori abhi pending"
-   ],
-   "guess": {
-    "q": "Baat-cheet kis saal shuru hui thi?",
-    "o": [
-     "2007",
-     "2016",
-     "2020"
-    ],
-    "a": 0
-   }
-  },
-  "detail": {
-   "h": "India aur European Union ne free trade agreement sign kiya",
-   "dek": "2007 se shuru hui baat-cheet ke baad 16 Dec ko Brussels mein samjhauta sign hua. Laagu hone se pehle manzooriyaan baaki hain.",
-   "glance": [
-    "India ke **99.5%** exports ko behtar entry",
-    "Europe ki cars pe tariff **110% se 10%**",
-    "Manzoori **pending**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Modi, Costa aur von der Leyen ki maujoodgi mein samjhauta sign hua. Baat-cheet 2007 mein shuru hui, beech mein ruki, 2021 mein phir shuru hui aur January 2026 mein poori hui."
-    ],
-    [
-     "Numbers",
-     "Deal ka market lagbhag **2 billion logon** aur duniya ki GDP ke karib 25% ko jodta hai. 33 billion dollar se zyada ke labour wale exports pe zero duty hogi. India mein wine pe duty 150% se 20-30% hogi."
-    ],
-    [
-     "Kisne kya kaha",
-     "Modi ne ise \"A historic day for India-Europe relations!\" kaha. Costa ne ise dono taraf ka ab tak ka sabse bada trade agreement bataya."
-    ],
-    [
-     "Kya bahar rakha",
-     "India ne dairy, anaaj, poultry aur soymeal ko bachaaya. EU ne beef, sugar aur rice ko."
-    ],
-    [
-     "Aage kya",
-     "European Parliament ki manzoori 2027 ke pehle hisse mein expected hai. EU Council aur India cabinet ki manzoori bhi chahiye."
-    ]
-   ]
-  }
- },
- {
-  "id": "asansol-khadaan",
-  "cat": "india",
-  "day": "13-16 Dec",
-  "mood": "serious",
-  "h": "Asansol ki khadaan: 18 log mil gaye, kai parivaar ab bhi intezaar mein",
-  "parts": [
-   "Zameen ke neeche gaye apne ka kai din se koi pata na ho, aise intezaar mein Asansol ke kai parivaar hain.",
-   "13 Dec ki shaam Kulti ke Chinakuri No. 3 underground colliery mein blast hua. PTI ke hisaab se **18 shav** mil chuke hain aur lagbhag 40 log ab bhi fanse hone ka darr hai. Gumshuda logon ki ginti alag-alag reports mein alag hai.",
-   {
-    "type": "timeline",
-    "items": [
-     {
-      "d": "2026-12-13",
-      "t": "Shaam ko colliery mein blast"
-     },
-     {
-      "d": "2026-12-16",
-      "t": "18 shav mile, muavze ka elaan"
-     }
-    ],
-    "cap": "Asansol khadaan haadsa",
-    "calm": true
-   },
-   "Ye society ki lift band hone jaisi chhoti baat nahi: yahan hawa dene wala **main ventilation fan** hi blast mein kharab hua. The Week* ke hisaab se carbon monoxide had se 40 guna se zyada thi.",
-   "CM Suvendu Adhikari ne har mrit worker ke parivaar ko **97 lakh rupaye** aur ek sadasya ko job ka elaan kiya. Unhone kaha, \"Compensation cannot make up for the loss of a life.\"",
-   "Aage kya? Police case mein saat aarop mein naam hain, do giraftaar hain aur paanch faraar. Pehchaan ke liye DNA jaanch chal rahi hai."
-  ],
-  "jargon": [
-   [
-    "Colliery",
-    "Koyle ki khadaan."
-   ],
-   [
-    "CBI probe",
-    "Kendra ki jaanch agency se jaanch."
-   ]
-  ],
-  "src": [
-   [
-    "Daily Excelsior (PTI)",
-    "https://www.dailyexcelsior.com/rs-97-lakh-compensation-for-families-of-each-deceased-mine-worker-no-objection-to-cbi-probe-cm"
-   ],
-   [
-    "The Week",
-    "https://www.theweek.in/news/india/2026/12/16/asansol-coal-mine-accident-18-heavily-decomposed-bodies-found-survivors-unlikely.html"
-   ],
-   [
-    "India TV",
-    "https://www.indiatvnews.com/west-bengal/kolkata-families-of-asansol-mine-blast-victim-to-get-rs-77-lakh-from-coal-india-rs-20-lakh-from-bengal-govt-says-cm-suvendu-2026-12-16-1062066"
-   ]
-  ],
-  "tone": "serious",
-  "say": "आसनसोल के पास कोयले की खदान में 13 December को धमाका हुआ था। अब तक 18 शव मिल चुके हैं। करीब 40 लोगों के फँसे होने की आशंका है। मुख्यमंत्री ने हर मृत worker के परिवार को 97 लाख रुपये देने का ऐलान किया है। पुलिस case में सात लोगों के नाम हैं, दो गिरफ़्तार हैं। पहचान के लिए DNA जाँच चल रही है।",
-  "talk": [
-   [
-    "A",
-    "calm, gentle and respectful, a little sad",
-    "आसनसोल की कोयला खदान में 13 December के धमाके के बाद अब तक 18 शव मिल चुके हैं। करीब 40 लोगों के फँसे होने की आशंका है, और मृत workers के परिवारों के लिए 97 लाख रुपये का ऐलान हुआ है।"
-   ]
-  ],
-  "card": {
-   "n": 3,
-   "style": "poster",
-   "big": "18",
-   "lines": [
-    "Asansol khadaan haadse mein 18 shav mile",
-    "Lagbhag 40 log ab bhi fanse hone ka darr",
-    "Mrit ke parivaar ko ₹97 lakh ka elaan"
-   ]
-  },
-  "detail": {
-   "h": "Asansol colliery blast: 18 shav mile, kai log ab bhi lapata",
-   "dek": "13 Dec ke blast ke baad rahat kaam ke beech sarkar ne muavze ka elaan kiya hai.",
-   "glance": [
-    "**18 shav** mile",
-    "Lagbhag **40** ke fanse hone ka darr",
-    "Muavza **₹97 lakh** har mrit ke parivaar ko"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Paschim Bardhaman ke Kulti mein Eastern Coalfields ki Chinakuri No. 3 underground colliery mein blast hua. Ek private operator ka 2022 se 25 saal ka agreement tha."
-    ],
-    [
-     "Ginti",
-     "PTI lagbhag 40 ke fanse hone ka darr bata raha hai. CM ne gumshuda 55 se 60 ke beech bataaye. Ginti alag-alag hai."
-    ],
-    [
-     "Muavza",
-     "77 lakh Coal India aur 20 lakh state sarkar degi. Ek family member ko job, padhai aur ghar mein madad. Teen ghayal ko 5-5 lakh."
-    ],
-    [
-     "Sawaal",
-     "Police un shikayaton ki jaanch karegi ki workers ko Sunday ko zabardasti bheja gaya aur safety inspector maujood nahi tha. The Week* ke hisaab se parivaar kehte hain methane ki chetavni ko andekha kiya gaya. Ye aarop hain."
-    ],
-    [
-     "Aage kya",
-     "State ko CBI jaanch se aitraaz nahi hai. Do aaropi police custody mein hain, paanch faraar."
-    ]
-   ]
-  }
- },
- {
-  "id": "raipur-assembly",
-  "cat": "india",
-  "day": "15-16 Dec",
-  "update": true,
-  "h": "Raipur mein Assembly ke andar tak pahuncha gussa, ab sarkar aur Opposition aamne-saamne",
-  "parts": [
-   "Jo maang kal tak march thi, wo ab seedha **Chhattisgarh Assembly** ke andar tak ka jhagda ban gayi hai.",
-   "15 Dec ko hazaron tribal protesters Assembly mein ghus gaye aur todfod hui; session do din pehle hi khatam karna pada. 16 Dec ko CM Vishnu Deo Sai ne video se pehchaan kar **giraftari** aur nuksaan ki vasooli ka order diya.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "32%",
-      "u": "ST reservation bahaal karne ki maang",
-      "sm": true
-     },
-     {
-      "n": "2 din",
-      "u": "Session pehle khatam",
-      "sm": true
-     }
-    ],
-    "cap": "15-16 Dec · The Wire aur Deccan Chronicle"
-   },
-   "Ye society meeting jaisa hai jahan baat na suni jaane ka aarop ho aur meeting hi tootne lage: ab dono taraf apni kahaani bata rahi hai.",
-   "Sarkar ne ise development ke khilaaf taakaton ka \"cowardly act\" kaha aur Congress pe bhadkaane ka aarop lagaaya. Rahul Gandhi ne CM ke \"Dimagi Naxal\" shabd pe kaha, \"I am proud to be a Dimagi Naxal.\" Congress CM ka **istifa** maang rahi hai.",
-   "Aage kya? Sarkar ne tribal minister Ram Vichar Netam ki agvaai mein panel banaaya hai. Panel ka faisla aana baaki hai."
-  ],
-  "jargon": [
-   [
-    "ST reservation",
-    "Scheduled Tribes ke liye naukri aur admission mein aarakshit hissa."
-   ],
-   [
-    "PESA",
-    "Tribal ilaakon mein gram sabha ko adhikaar dene wala kanoon."
-   ]
-  ],
-  "src": [
-   [
-    "ThePrint (PTI)",
-    "https://theprint.in/india/%C2%80%C2%98i-am-very-proud-to-be-dimagi-naxal%C2%80%C2%99-rahul-slams-chhattisgarh-cm/3128390/"
-   ],
-   [
-    "Deccan Chronicle",
-    "https://www.deccanchronicle.com/nation/politics/rahul-warns-bjp-urges-talks-with-tribals-after-chhattisgarh-assembly-protest-2014527"
-   ],
-   [
-    "The Wire",
-    "https://m.thewire.in/article/politics/ucc-quota-land-rights-tribal-protesters-storm-chhattisgarh-assembly-congress-asks-cm-sai-to-quit"
-   ]
-  ],
-  "tone": "serious",
-  "say": "रायपुर में आरक्षण की माँग का मामला बड़ा हो गया है। 15 December को हज़ारों tribal protesters Assembly के अंदर पहुँचे और तोड़फोड़ हुई। मुख्यमंत्री ने गिरफ़्तारी और नुकसान की वसूली का आदेश दिया है। सरकार Congress पर भड़काने का आरोप लगा रही है, और Congress मुख्यमंत्री का इस्तीफ़ा माँग रही है। माँगों में 32 percent ST आरक्षण बहाल करना शामिल है।",
-  "detail": {
-   "h": "Chhattisgarh Assembly protest ke baad giraftari ke order aur siyasi takraar",
-   "dek": "15 Dec ki ghatna ke baad sarkar ne panel banaaya hai aur Opposition ne sawaal uthaaye hain.",
-   "glance": [
-    "**15 Dec** ko Assembly mein todfod",
-    "**32%** ST reservation ki maang",
-    "Panel ka faisla **pending**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Winter Session ke dauraan protesters Assembly mein ghuse. Session tay time se do din pehle hi khatam kar diya gaya."
-    ],
-    [
-     "Maangein",
-     "32% ST reservation bahaal karna, Uniform Civil Code ka virodh, PESA aur Forest Rights Act laagu karna aur zameen ki suraksha."
-    ],
-    [
-     "Sarkar ki baat",
-     "CM ne kaha, \"Action would be directed only at troublemakers, not at society as a whole.\" Raipur Collector aur do police afsar hataaye gaye."
-    ],
-    [
-     "Opposition ki baat",
-     "Rahul Gandhi ne CM ki bhasha pe hamla kiya aur sarkar ko \"vote chori\" ki paidaavaar kaha, jo unka aarop hai."
-    ],
-    [
-     "Aage kya",
-     "Netam panel ki baat-cheet aur police jaanch."
-    ]
-   ]
-  }
- },
- {
-  "id": "delhi-voter-list",
-  "cat": "india",
-  "day": "16 Dec",
-  "h": "Delhi ki voter list mein naam reh gaya? Court ne 31 December tak ka time diya",
-  "parts": [
-   "Kya aapka ya ghar mein kisi ka naam voter list ki nayi jaanch mein chhoot gaya hai? Delhi walon ke liye thodi aur mohlat hai.",
-   "Supreme Court ne kaha ki koi eligible voter bahar nahi rehna chahiye. Chhoote hue logon ke enumeration form ki deadline **31 December** tak badha di gayi.",
-   {
-    "type": "timeline",
-    "items": [
-     {
-      "d": "2026-12-31",
-      "t": "Form jama karne ki nayi deadline"
-     },
-     {
-      "d": "2027-01-15",
-      "t": "Claims aur objections ki aakhri tareekh"
-     },
-     {
-      "d": "2027-01-31",
-      "t": "Final voter list"
-     }
-    ],
-    "cap": "Delhi SIR ki tareekhein"
-   },
-   "Ye exam form ki last date badhne jaisa hai: mauka mila hai, par **aakhri din ka intezaar** bhaari pad sakta hai.",
-   "Aapke liye kya? Court ne EC se booth-level office pe physical form rakhne aur English aur local bhasha mein jaankari dene ko kaha hai.",
-   "Aage kya? Naye EPIC number wala sawaal agli sunvaai pe jaayega, jiski tareekh report mein nahi thi."
-  ],
-  "jargon": [
-   [
-    "SIR",
-    "Special Intensive Revision, yaani voter list ki ghar-ghar wali nayi jaanch."
-   ],
-   [
-    "EPIC",
-    "Voter ID card ka number."
-   ]
-  ],
-  "src": [
-   [
-    "ThePrint (PTI)",
-    "https://theprint.in/india/sc-asks-ec-to-extend-deadline-for-filling-enumeration-forms-by-left-out-voters-in-delhi-till-dec-31/3128051"
-   ],
-   [
-    "LiveLaw",
-    "https://www.livelaw.in/top-stories/supreme-court-daily-round-up-december-16-2026-562893"
-   ]
-  ],
-  "tone": "explain",
-  "say": "Delhi की voter list की जाँच में जिनका नाम छूट गया है, उनके लिए खबर है। Supreme Court ने कहा है कि कोई eligible voter बाहर नहीं रहना चाहिए। form भरने की आख़िरी तारीख अब 31 December है। claims और objections 15 January तक दिए जा सकते हैं। final list 31 January को आएगी। booth level office पर physical form भी मिलने चाहिए।",
-  "detail": {
-   "h": "Delhi SIR: chhoote voters ke liye deadline 31 December tak badhi",
-   "dek": "Supreme Court ne 16 Dec ko EC ko form aur jaankari aasaani se available karaane ko kaha.",
-   "glance": [
-    "Nayi deadline **31 Dec**",
-    "Claims **15 Jan** tak",
-    "Final list **31 Jan**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "CJI Surya Kant ki bench ne deadline badhaane ko kaha."
-    ],
-    [
-     "Kyun",
-     "Court ka kehna hai ki koi eligible voter list se bahar nahi rehna chahiye."
-    ],
-    [
-     "Dono taraf ki baat",
-     "Petitioners ke vakeel Prashant Bhushan ka dawa hai ki lagbhag paanch lakh log Form 6 bharne ko majboor hue aur naye EPIC number mile. EC ke vakeel ne kaha ki court ke nirdesh maane gaye hain."
-    ],
-    [
-     "Aapke liye kya",
-     "Booth-level office se physical form le sakte hain."
-    ],
-    [
-     "Aage kya",
-     "EPIC number ka mudda agli sunvaai pe."
-    ]
-   ]
-  }
- },
- {
-  "id": "khalid-bail-tareekh",
-  "cat": "india",
-  "day": "16 Dec",
-  "h": "6 saal se jail, aur antrim bail phir nahi: agli badi sunvaai 11 January",
-  "parts": [
-   "Bail ka asli sawaal ab naye saal tak gaya.",
-   "Supreme Court ne 2020 Delhi riots saazish case mein Umar Khalid aur Sharjeel Imam ko **antrim bail** dene se mana kar diya. Regular bail pe sunvaai **11 January 2027** ko hogi.",
-   {
-    "type": "timeline",
-    "items": [
-     {
-      "d": "2026-12-16",
-      "t": "Antrim bail se inkaar"
-     },
-     {
-      "d": "2027-01-11",
-      "t": "Regular bail pe sunvaai"
-     }
-    ],
-    "cap": "Court ki tareekhein"
-   },
-   "Jaise exam ka result poori copy check hone ke baad aata hai, court bhi **pehle poori baat** sunna chahta hai.",
-   "Khalid ki taraf se Kapil Sibal ne kaha ki wo chhe saal se zyada se custody mein hain aur charges frame nahi hue. Solicitor General Tushar Mehta ne antrim raahat ka **virodh** kiya.",
-   "Aage kya? 11 January ko dopahar 2 baje sunvaai. Faisla pending hai."
-  ],
-  "jargon": [
-   [
-    "Antrim bail",
-    "Kuch samay ke liye di jaane wali bail."
-   ],
-   [
-    "UAPA",
-    "Aatankvaad se judi gatividhiyon wala sakht kanoon."
-   ]
-  ],
-  "src": [
-   [
-    "Deccan Herald",
-    "https://www.deccanherald.com/india/sc-declines-interim-bail-to-umar-khalid-sharjeel-imam-hearing-shifted-to-january-11-4256568"
-   ],
-   [
-    "IANS",
-    "https://ianslive.in/sc-to-hear-umar-khalid-sharjeel-imams-bail-pleas-on-january-11-declines-interim-relief--20261216191158"
-   ]
-  ],
-  "tone": "serious",
-  "say": "Supreme Court ने Delhi riots साज़िश case में Umar Khalid और Sharjeel Imam को interim bail देने से मना किया है। regular bail पर सुनवाई 11 January 2027 को होगी। Khalid के वकील ने कहा कि वो छह साल से ज़्यादा से custody में हैं और charges तय नहीं हुए। सरकार की तरफ़ से interim राहत का विरोध हुआ। अभी फ़ैसला बाकी है।",
-  "detail": {
-   "h": "Umar Khalid aur Sharjeel Imam: antrim bail nahi, sunvaai 11 January ko",
-   "dek": "Supreme Court ne kaha ki maamla merit pe tay karna hoga.",
-   "glance": [
-    "Antrim bail **nahi**",
-    "Sunvaai **11 Jan 2027**",
-    "Regular bail pe faisla **pending**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Justices M M Sundresh, Prasanna B Varale aur N Kotiswar Singh ki bench ne antrim bail se inkaar kiya."
-    ],
-    [
-     "Court ki baat",
-     "Justice Sundresh ne kaha, \"This is an issue of liberty\" aur maamla merit pe tay karna hai."
-    ],
-    [
-     "Dono taraf ki baat",
-     "Sibal ne lambi custody ka hawaala diya. Tushar Mehta ne kathit saazish ko desh ki sovereignty ke khilaaf apraadh bataaya."
-    ],
-    [
-     "Background",
-     "Court ek bade sawaal pe bhi vichaar kar raha hai: lambi jail UAPA mein bail ka aadhaar kab banti hai."
-    ],
-    [
-     "Aage kya",
-     "11 January ko sunvaai. Pehle 8 January tay thi, phir badli gayi."
-    ]
-   ]
-  }
- },
- {
-  "id": "delhi-thand",
-  "cat": "india",
-  "day": "16 Dec",
-  "h": "Delhi mein razai ka time: paara 5.2 degree, hawa bhi bigdi",
-  "parts": [
-   "Subah uthte hi razai chhodne ka mann nahi kiya? Delhi ne season ki **sabse thandi subah** dekhi.",
-   "16 Dec ko Safdarjung mein minimum **5.2 degree** raha, do saal mein December ka sabse kam. AQI 210 se badhkar 287 ho gaya.",
-   {
-    "type": "bars",
-    "items": [
-     {
-      "l": "15 Dec AQI",
-      "v": 210,
-      "t": "210"
-     },
-     {
-      "l": "16 Dec AQI",
-      "v": 287,
-      "t": "287"
-     }
-    ],
-    "cap": "Delhi AQI · ThePrint (PTI)"
-   },
-   "Thandi hawa band kamre ke dhuen jaisi hai: upar nahi uthti, **neeche hi jam** jaati hai.",
-   "Aapke liye kya? IMD ka andaza hai ki 17 Dec ko hawa \"very poor\" ho sakti hai aur halka-madhyam kohra rahega.",
-   "Aaj dekhna: 17 Dec ka minimum **6 degree** ke aas-paas expected hai."
-  ],
-  "jargon": [
-   [
-    "AQI",
-    "Hawa kitni kharab hai, ye batane wala number. Zyada yaani kharab."
-   ]
-  ],
-  "src": [
-   [
-    "ThePrint (PTI)",
-    "https://theprint.in/india/delhi-records-coldest-morning-of-season-at-5-2-deg-c-aqi-worsens-to-287/3128666/"
-   ],
-   [
-    "Millennium Post",
-    "https://www.millenniumpost.in/delhi/capital-records-coldest-morning-of-season-at-52c-687188"
-   ]
-  ],
-  "tone": "light",
-  "say": "Delhi वालों, रज़ाई निकालिए! Wednesday को season की सबसे ठंडी सुबह रही। तापमान 5.2 degree तक गिरा, जो दो साल में December का सबसे कम है। हवा भी बिगड़ी और AQI 287 पहुँच गया। आज कोहरा रहने और हवा के बहुत खराब होने का अंदाज़ा है। minimum करीब 6 degree रह सकता है।",
-  "detail": {
-   "h": "Delhi mein season ki sabse thandi subah, AQI 287",
-   "dek": "16 Dec ko tapmaan gira aur hawa ki quality bhi bigdi.",
-   "glance": [
-    "Minimum **5.2°C**",
-    "AQI **287**",
-    "17 Dec ko **moderate fog** ka andaza"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Safdarjung ka minimum 5.2°C raha, average se 3.4 degree kam. Ayanagar mein 4.6°C."
-    ],
-    [
-     "Hawa",
-     "4 baje AQI 287 tha. 58 monitors mein 27 \"very poor\" aur 27 \"poor\" the."
-    ],
-    [
-     "Kyun",
-     "Report mein Delhi ke andar transport ka hissa 19.4% aur Jhajjar ka 16.5% bataya gaya."
-    ],
-    [
-     "Aapke liye kya",
-     "IMD ne 17 Dec ko \"very poor\", aur 18-19 Dec ko \"poor\" hawa ka andaza diya."
-    ],
-    [
-     "Aage kya",
-     "17 Dec ko maximum 22°C aur minimum 6°C ka forecast."
-    ]
-   ]
-  }
- },
- {
-  "id": "ukraine-eu-kadam",
-  "cat": "duniya",
-  "day": "16-17 Dec",
-  "h": "Hungary ne taala khola: Ukraine ki Europe wali line aage badhi",
-  "parts": [
-   "Jis darwaze pe saalon se ek padosi pair adaaye khada tha, wo ab thoda khula hai.",
-   "EU ke netaon ne Ukraine ki membership prakriya aage badhaane pe **haan** kar di. Hungary ke PM Péter Magyar ne aakhri do hisson pe veto hata liya.",
-   {
-    "type": "steps",
-    "items": [
-     {
-      "l": "Netaon ki haan",
-      "s": "done"
-     },
-     {
-      "l": "Likhit manzoori",
-      "s": "now",
-      "d": "Is hafte expected"
-     },
-     {
-      "l": "Intergovernmental conference",
-      "s": "next",
-      "d": "21-22 Dec ke aas-paas"
-     }
-    ],
-    "cap": "Ukraine aur Moldova ke clusters"
-   },
-   "Ye college admission ke round jaisa hai: **seat abhi pakki nahi**, par agle round ka darwaza khul raha hai.",
-   "Von der Leyen ne kaha, \"Ukraine is taking step after step towards our union.\" Slovakia ke minister ne kaha ki rules sab ke liye barabar hone chahiye.",
-   "Aage kya? Technical baat-cheet 17 Dec se ho sakti hai. Poori membership abhi door hai."
-  ],
-  "jargon": [
-   [
-    "Cluster",
-    "EU membership ki baat-cheet ke vishayon ka group."
-   ],
-   [
-    "Veto",
-    "Ek \"na\" se faisla rokne ka haq."
-   ]
-  ],
-  "src": [
-   [
-    "KFGO (Reuters)",
-    "https://kfgo.com/2026/12/16/eu-leaders-agree-ukraine-can-take-further-step-in-membership-bid/"
-   ],
-   [
-    "Euronews",
-    "https://www.euronews.com/2026/12/17/ukraine-and-moldova-inch-toward-opening-all-eu-negotiation-clusters"
-   ]
-  ],
-  "tone": "gossip",
-  "say": "Ukraine के European Union में शामिल होने की प्रक्रिया एक कदम आगे बढ़ी है। EU के नेताओं ने सहमति दी है। Hungary के प्रधानमंत्री Peter Magyar ने आख़िरी दो हिस्सों पर अपना veto हटा लिया। लिखित मंज़ूरी इस हफ़्ते होने की उम्मीद है। पर ध्यान रहे, पूरी membership अभी काफ़ी दूर है।",
-  "card": {
-   "n": 8,
-   "style": "qa",
-   "qa": [
-    [
-     "Kya badla?",
-     "Hungary ne aakhri do clusters pe veto hata liya."
-    ],
-    [
-     "Kiske liye?",
-     "Ukraine aur Moldova ke liye, saal ke ant tak baaki clusters kholne ki tayyari."
-    ],
-    [
-     "Membership mil gayi?",
-     "Nahi. Ye bas prakriya ka agla kadam hai."
-    ]
-   ]
-  },
-  "detail": {
-   "h": "EU netaon ne Ukraine ki membership prakriya aage badhaayi",
-   "dek": "Hungary ka veto hatne se baaki clusters kholne ka raasta bana.",
-   "glance": [
-    "EU netaon ki **haan**",
-    "Hungary ne veto **hataaya**",
-    "Likhit manzoori **pending**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "EU netaon ne Ukraine ke agle kadam pe haan kahi; Moldova ke liye bhi yahi tayyari hai."
-    ],
-    [
-     "Kyun ab",
-     "Viktor Orbán lambe samay se rok rahe the. April mein Péter Magyar ne unhe hataaya."
-    ],
-    [
-     "Dono taraf ki baat",
-     "Von der Leyen ne tareef ki. Slovakia ke Juraj Blanár ne barabar niyam ki baat ki."
-    ],
-    [
-     "Paisa",
-     "Brussels ne Ukraine ke 2027 deficit ke liye 45 billion euro loan ka prastav diya; Slovakia, Hungary aur Czechia bahar rehne ki baat kar rahe hain."
-    ],
-    [
-     "Aage kya",
-     "Is hafte likhit manzoori aur agle hafte conference ki umeed."
-    ]
-   ]
-  }
- },
- {
-  "id": "qaidi-doosra-din",
-  "cat": "duniya",
-  "day": "15-16 Dec",
-  "update": true,
-  "mood": "serious",
-  "h": "Do din mein lagbhag 2,000 ghar lautey, par bamon ki awaaz nahi ruki",
-  "parts": [
-   "Ek taraf ghar waapsi ke aansoo, doosri taraf usi waqt hamle ki khabar.",
-   "16 Dec ko Russia aur Ukraine ne **1,000 aur qaidi** badle. Reuters* ke hisaab se do din mein lagbhag 2,000 log lautey. US envoys Steve Witkoff aur Jared Kushner maujood the.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "~2,000",
-      "u": "Do din mein ghar lautey",
-      "sm": true
-     },
-     {
-      "n": "~700",
-      "u": "Agle swap pe shuruaati haan",
-      "sm": true
-     }
-    ],
-    "cap": "16 Dec · Reuters"
-   },
-   "Jaise building mein ek taraf marammat aur doosri taraf todfod saath chale: **bharosa banane** ki koshish aur jung dono jaari hain.",
-   "Usi dauraan Russian hamlon mein kam se kam **11 log maare gaye**, jinmein 7 Kyiv mein.",
-   "Aage kya? Saal ke ant se pehle lagbhag 700 logon ka ek aur swap shuruaati taur pe tay bataya gaya hai."
-  ],
-  "jargon": [
-   [
-    "Envoy",
-    "Kisi desh ka bheja hua khaas pratinidhi."
-   ]
-  ],
-  "src": [
-   [
-    "Express Tribune (Reuters)",
-    "https://tribune.com.pk/story/2645902/ukraine-and-russia-swap-1000-more-prisoners-under-gaze-of-witkoff-and-kushner"
-   ],
-   [
-    "RFE/RL",
-    "https://www.rferl.org/a/russia-strikes-kyiv-largest-ukraine-russia-prisoner-swap/33921826.html"
-   ]
-  ],
-  "tone": "serious",
-  "say": "Russia और Ukraine ने दूसरे दिन भी एक हज़ार कैदी बदले। दो दिन में करीब 2 हज़ार लोग घर लौटे हैं। अमेरिका के दूत भी वहाँ मौजूद थे। इसी बीच Russian हमलों में कम से कम 11 लोगों की मौत हुई, जिनमें 7 Kyiv में थे। साल खत्म होने से पहले करीब 700 लोगों की एक और अदला बदली की शुरुआती सहमति बताई गई है।",
-  "card": {
-   "n": 7,
-   "style": "cinema",
-   "place": "Belarus-Ukraine border",
-   "stats": [
-    [
-     "~2,000",
-     "do din mein ghar lautey"
-    ],
-    [
-     "11",
-     "Russian hamlon mein maare gaye"
-    ]
-   ],
-   "line": "Qaidi badle gaye, par jung jaari hai."
-  },
-  "detail": {
-   "h": "Russia-Ukraine qaidi adla-badli ka doosra din",
-   "dek": "16 Dec ko 1,000 aur log badle gaye, jabki hamle bhi jaari rahe.",
-   "glance": [
-    "Do din mein **~2,000** lautey",
-    "Kam se kam **11** ki maut",
-    "Agla swap **~700** ka, shuruaati haan"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Novaya Guta ke paas adla-badli hui."
-    ],
-    [
-     "Numbers",
-     "Pehle 3,400 ka aankda bataya gaya tha; abhi tak usse kam lautey hain. Feb 2022 se 18,000 se zyada log qaid se wapas aaye."
-    ],
-    [
-     "Kisne kya kaha",
-     "Witkoff ne ise dono deshon ke beech \"trust-builder\" kaha. Zelenskyy ka kehna hai ki Russia shaanti ko paas nahi aane de raha."
-    ],
-    [
-     "Hamle",
-     "11 maare gaye, 7 Kyiv mein. RFE Kyiv hamle ki tareekh 15 Dec batata hai."
-    ],
-    [
-     "Aage kya",
-     "Saal ke ant se pehle agle swap ki ummeed."
-    ]
-   ]
-  }
- },
- {
-  "id": "trump-ka-andaza",
-  "cat": "duniya",
-  "day": "15-16 Dec",
-  "h": "Trump ka andaza: Putin deal chahte hain, Zelenskyy nahi. Europe ka jawab alag",
-  "parts": [
-   "Jung kaun rokna nahi chahta? Trump ka jawab sunke Europe ke kai log chaunke honge.",
-   "Miami G20 ke baad Trump ne kaha, \"I believe that Putin wants to make a deal. I don't believe that Zelenskyy wants to make a deal.\" Saath mein ye bhi kaha ki wo **galat ho sakte hain**.",
-   {
-    "type": "split",
-    "a": {
-     "k": "Trump",
-     "big": "Zelenskyy?",
-     "t": "Unhe nahi lagta Zelenskyy deal chahte hain"
-    },
-    "b": {
-     "k": "Dutch PM",
-     "big": "Putin",
-     "t": "Jung Putin ne shuru ki, khatam bhi unhe karni hai"
-    },
-    "foot": "15-16 Dec ke bayaan"
-   },
-   "Ye do padosiyon ke jhagde mein bade uncle ke andaze jaisa hai: andaza ek taraf ka, par **saare log sehmat nahi**.",
-   "Zelenskyy G20 mein invited nahi the, Putin video se bole, aur G20 declaration mein Ukraine ka zikr nahi tha.",
-   "Aage kya? Brussels mein Zelenskyy ki EU netaon se mulaakaat 17 Dec ko tay batayi gayi."
-  ],
-  "jargon": [
-   [
-    "Declaration",
-    "Summit ke baad jaari saanjha bayaan."
-   ]
-  ],
-  "src": [
-   [
-    "WSLS (AP)",
-    "https://www.wsls.com/news/politics/2026/12/16/trump-says-his-gut-tells-him-zelenskyy-doesnt-want-a-deal-to-end-the-war-but-putin-does/"
-   ],
-   [
-    "Africanews",
-    "https://www.africanews.com/2026/12/16/ukraine-trump-says-zelenskyy-doesnt-want-deal-to-end-war-with-russia/"
-   ]
-  ],
-  "tone": "gossip",
-  "say": "Trump ने कहा है कि उन्हें लगता है Putin deal करना चाहते हैं, पर Zelenskyy नहीं। साथ में उन्होंने माना कि वो गलत भी हो सकते हैं। दूसरी तरफ़ Europe के नेताओं ने Russia के हमले की निंदा की है। Dutch प्रधानमंत्री ने कहा कि जंग Putin ने शुरू की और खत्म भी उन्हें करनी है। G20 के साझा बयान में Ukraine का ज़िक्र नहीं था।",
-  "detail": {
-   "h": "Trump ke Putin-Zelenskyy bayaan aur Europe ka rukh",
-   "dek": "G20 ke baad Trump ke andaze ne nayi bahas chhedi.",
-   "glance": [
-    "Trump: Putin **deal chahte** hain",
-    "Europe ne hamle ki **ninda** ki",
-    "G20 bayaan mein Ukraine **nahi**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Trump ne kaha ki unke andaze mein Zelenskyy deal nahi chahte."
-    ],
-    [
-     "Istifa wali baat",
-     "Zelenskyy ne Reuters se kaha ki jung khatam ho toh wo pad chhod denge. Trump ne kaha, \"Well, then he should do it. Let him do it.\""
-    ],
-    [
-     "Europe ki baat",
-     "European netaon ne summit mein hamle ki ninda ki."
-    ],
-    [
-     "G20",
-     "Zelenskyy invited nahi the aur declaration mein Ukraine nahi tha."
-    ],
-    [
-     "Aage kya",
-     "EU netaon ke saath Zelenskyy ki baat."
-    ]
-   ]
-  }
- },
- {
-  "id": "iran-naakabandi",
-  "cat": "duniya",
-  "day": "15-16 Dec",
-  "h": "Iran bola: naakabandi todenge. Tel ke raaste pe tanaav phir tez",
-  "parts": [
-   "Duniya ke tel ka ek bada raasta phir dhamkiyon ke beech hai.",
-   "Iran ki security council ke secretary Mohsen Rezaei ne kaha ki forces ko US naval blockade **todne ke order** hain. Unhone paas aane wale US warships pe hamle ki chetavni bhi di.",
-   {
-    "type": "timeline",
-    "items": [
-     {
-      "d": "2026-07-14",
-      "t": "US blockade dobara laagu"
-     },
-     {
-      "d": "2026-12-15",
-      "t": "Qatar ke PM Trump se mile"
-     },
-     {
-      "d": "2026-12-16",
-      "t": "Iran ke todne wale bayaan ki khabar"
-     }
-    ],
-    "cap": "Blockade ki kahaani"
-   },
-   "Socho mandi ke ekmaatr gate pe taala lag jaaye: **saamaan atakta hai**, daam ki chinta sabko hoti hai.",
-   "Aapke liye kya? AP ke hisaab se Hormuz se aam taur pe duniya ke traded tel-gas ka lagbhag **paanchvaan hissa** guzarta hai, aur India tel bahar se khareedta hai.",
-   "Aage kya? Qatar ki koshishon ke bawajood baat-cheet dobara shuru nahi hui hai."
-  ],
-  "jargon": [
-   [
-    "Naval blockade",
-    "Samundar mein jahaazon ka raasta rokna."
-   ]
-  ],
-  "src": [
-   [
-    "Al Jazeera",
-    "https://www.aljazeera.com/news/2026/12/16/iran-says-it-has-begun-to-break-the-us-naval-blockade-what-are-its-options"
-   ],
-   [
-    "New Arab",
-    "https://newarab.com/news/iran-orders-military-break-us-blockade-qatar-pushes-talks"
-   ],
-   [
-    "CP24 (AP)",
-    "https://www.cp24.com/news/world/2026/12/16/saudi-arabia-intercepts-cruise-missile-fired-by-houthis-and-other-mideast-news/"
-   ]
-  ],
-  "tone": "serious",
-  "say": "Iran के एक बड़े security अधिकारी ने कहा है कि सेना को अमेरिका की samundri नाकाबंदी तोड़ने के आदेश हैं। उन्होंने अमेरिकी warships पर हमले की चेतावनी भी दी। अमेरिका की तरफ़ से कहा गया है कि July से 170 commercial जहाज़ों का रास्ता बदला गया है। Qatar बातचीत कराने की कोशिश में है, पर बातचीत अभी शुरू नहीं हुई है।",
-  "detail": {
-   "h": "Iran ne US naval blockade todne ki chetavni di",
-   "dek": "Iran ke bayaan se Gulf mein tanaav ki nayi lehar.",
-   "glance": [
-    "Blockade todne ke **order** ka dawa",
-    "Iran ke exports **ghate**",
-    "Baat-cheet **ruki**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Rezaei ne kaha, \"Alongside measures to Neutralize the blockade, steps to BREAK it are already underway.\""
-    ],
-    [
-     "Background",
-     "Blockade April mein shuru hua, June mein hata aur 14 July ko dobara laga."
-    ],
-    [
-     "Numbers",
-     "IMF ke data ke hisaab se Iran ke exports jung se pehle 18 lakh barrel rozana se May-August mein lagbhag 3 lakh reh gaye."
-    ],
-    [
-     "Doosri taraf",
-     "US Central Command ka kehna hai ki usne July se 170 commercial jahaazon ka raasta badla. Trump ne G20 mein kaha, \"We would like to get Iran done...\""
-    ],
-    [
-     "Aage kya",
-     "Qatar ki madhyasthta jaari, baat-cheet shuru nahi."
-    ]
-   ]
-  }
- },
- {
-  "id": "saudi-houthi",
-  "cat": "duniya",
-  "day": "16 Dec",
-  "mood": "serious",
-  "h": "Riyadh ki taraf missile, Yemen mein tambu pe hamle ka dawa",
-  "parts": [
-   "Saudi aur Yemen ke Houthis ke beech aag phir se tez hai, aur aam log beech mein hain.",
-   "Saudi ne kaha ki usne Riyadh ki taraf aati **Houthi cruise missile** rok di. Houthi health ministry ka dawa hai ki Al-Dhale mein Bedouin tambuon pe Saudi hamle mein **13 log** maare gaye, jinmein 8 bachche the.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "13",
-      "u": "Maut, Houthi ka dawa (verify nahi)",
-      "sm": true
-     },
-     {
-      "n": "~1 mahina",
-      "u": "Tanaav badhte hue",
-      "sm": true
-     }
-    ],
-    "cap": "16 Dec · AP aur Reuters"
-   },
-   "Mohalle ke jhagde mein bhi dono taraf ki kahaani alag hoti hai; yahan bhi **dawa aur jaanch** alag cheezein hain.",
-   "Saudi ki taraf se tambu wale dawe pe us waqt jawab nahi tha.",
-   "Aage kya? Dawe ki independent confirmation aur Saudi ka jawab pending hai."
-  ],
-  "jargon": [
-   [
-    "Bedouin",
-    "Registani ilaakon mein rehne wale khanabadosh samudaay."
-   ]
-  ],
-  "src": [
-   [
-    "CP24 (AP)",
-    "https://www.cp24.com/news/world/2026/12/16/saudi-arabia-intercepts-cruise-missile-fired-by-houthis-and-other-mideast-news/"
-   ],
-   [
-    "Deccan Herald (Reuters)",
-    "https://www.deccanherald.com/world/west-asia/yemens-houthi-media-say-13-killed-in-attack-on-bedouin-tents-4256342"
-   ]
-  ],
-  "tone": "serious",
-  "say": "Saudi Arabia का कहना है कि उसने Riyadh की तरफ़ आ रही Houthi missile को रोक दिया। उधर Houthi पक्ष का दावा है कि Yemen में Saudi हमले में 13 लोगों की मौत हुई, जिनमें 8 बच्चे थे। इस दावे की अलग से पुष्टि नहीं हुई है। उस समय Saudi की तरफ़ से जवाब नहीं आया था। पिछले करीब एक महीने से तनाव बढ़ रहा है।",
-  "detail": {
-   "h": "Saudi-Houthi tanaav: missile intercept aur hamle ka dawa",
-   "dek": "16 Dec ko dono taraf se gambhir khabrein aayin.",
-   "glance": [
-    "Missile **intercept** ka bayaan",
-    "**13** maut ka Houthi dawa",
-    "Confirmation **pending**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Saudi spokesman Maj Gen Turki al-Maliki ne missile rokne ki jaankari di."
-    ],
-    [
-     "Pehle",
-     "Ek din pehle missile aur teen drone girane ki report thi. Pichhle hafte Riyadh ki ek imaarat pe hamle mein 13 ghayal hue."
-    ],
-    [
-     "Houthi ka dawa",
-     "Al-Dhale mein tambuon pe hamle mein 13 maut, jinmein 8 bachche aur 3 mahilayein."
-    ],
-    [
-     "Doosri taraf",
-     "Saudi communication centre ne kaha tha ki wo maamla dekh raha hai."
-    ],
-    [
-     "Aage kya",
-     "Confirmation aur jawab ka intezaar."
-    ]
-   ]
-  }
- },
- {
-  "id": "sensex-920",
-  "cat": "paisa",
-  "day": "16 Dec",
-  "h": "Ek din mein 922 point gayab: bazaar ka mood achanak kyun bigda?",
-  "parts": [
-   "Portfolio kholte hi laal rang? Aap akele nahi the.",
-   "16 Dec ko Sensex **922.59 point** (1.09%) girke 83,537.32 pe band hua. Nifty 233.90 point girke **25,666.70** pe.",
-   {
-    "type": "gauge",
-    "min": 83000,
-    "max": 85000,
-    "from": 84459.91,
-    "to": 83537.32,
-    "label": "Sensex",
-    "unit": "",
-    "ticks": [
-     83000,
-     84000,
-     85000
-    ],
-    "sub": "Ek din mein 922.59 point neeche",
-    "cap": "16 Dec closing"
-   },
-   "Ye cricket ke collapse jaisa hai: ek wicket gira aur **poori line** hil gayi. HCLTech, SBI aur Infosys sabse bade loser rahe.",
-   "Aapke liye kya? Wajah mein global tech selloff, mehngai aur rate ki chinta, aur India-US deal ke tariff dhaanche pe shak bataye gaye. SIP wale ek din se poori tasveer na banayein.",
-   "Aage kya? SBI Securities ke Sudeep Shah ko Nifty mein **25,500-25,470** pe support dikhta hai. Ye andaza hai, vaada nahi."
-  ],
-  "jargon": [
-   [
-    "Support",
-    "Wo level jahan girawat ruk sakti hai, aisa andaza."
-   ]
-  ],
-  "src": [
-   [
-    "Business Standard",
-    "https://www.business-standard.com/amp/markets/news/stock-market-live-december-16-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126121600094_1.html"
-   ],
-   [
-    "Daily Pioneer (PTI)",
-    "https://dailypioneer.com/business/sensex-plunges-over-922-points-nifty-slips-below-25700-amid-global-sell-off"
-   ],
-   [
-    "Business Today",
-    "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-plunges-over-900-pts-factors-behind-the-market-crash-573748-2026-12-16"
-   ]
-  ],
-  "tone": "explain",
-  "say": "Wednesday को share bazaar में बड़ी गिरावट आई। Sensex करीब 922 point गिरकर 83 हज़ार 537 पर बंद हुआ। Nifty करीब 234 point गिरा। HCLTech, SBI और Infosys पर सबसे ज़्यादा मार पड़ी। वजह में global tech shares की बिकवाली, महंगाई की चिंता और India US deal के tariff पर सवाल बताए गए हैं।",
-  "talk": [
-   [
-    "A",
-    "calm",
-    "गुड्डू, बाज़ार में बड़ी गिरावट आई है। Sensex करीब 922 point गिरकर 83 हज़ार 537 पर बंद हुआ।"
-   ],
-   [
-    "B",
-    "surprised",
-    "<gasp> इतना? वजह क्या बताई?"
-   ],
-   [
-    "A",
-    "",
-    "Global tech shares की बिकवाली, महंगाई की चिंता और India US deal के tariff पर सवाल।"
-   ],
-   [
-    "B",
-    "curious",
-    "सबसे ज़्यादा कौन गिरा?"
-   ],
-   [
-    "A",
-    "calm",
-    "HCLTech, SBI और Infosys."
-   ]
-  ],
-  "card": {
-   "n": 4,
-   "style": "board",
-   "rows": [
-    [
-     "Sensex",
-     "83,537.32",
-     "-922.59",
-     "down"
-    ],
-    [
-     "Nifty",
-     "25,666.70",
-     "-233.90",
-     "down"
-    ]
-   ],
-   "note": "16 Dec closing. Ye investment advice nahi hai.",
-   "guess": {
-    "q": "Sensex kitne point gira?",
-    "o": [
-     "322",
-     "922",
-     "1,922"
-    ],
-    "a": 1
-   }
-  },
-  "detail": {
-   "h": "Sensex 922 point gira, Nifty 25,700 ke neeche",
-   "dek": "16 Dec ko banking aur IT shares ne bazaar ko neeche kheencha.",
-   "glance": [
-    "Sensex **-922.59**",
-    "Nifty **25,666.70**",
-    "PSU Bank sector **sabse kamzor**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Sensex ke 30 mein se 22 shares gire. Midcap 0.78% aur smallcap 0.84% neeche."
-    ],
-    [
-     "Kaun gira",
-     "PSU Bank index lagbhag 4% gira. FMCG aur Metal hi upar rahe."
-    ],
-    [
-     "Kyun",
-     "Global risk-off, tech selloff, mehngai aur sakht central bank ka darr, aur trade deal ke tariff pe uncertainty."
-    ],
-    [
-     "Expert ki baat",
-     "Religare ke Ajit Mishra ne kaha ki near-term jhukaav \"has turned cautious\"."
-    ],
-    [
-     "Aage kya",
-     "Shah 25,500-25,470 ko support maan rahe hain."
-    ]
-   ]
-  }
- },
- {
-  "id": "tel-uchhla",
-  "cat": "paisa",
-  "day": "16-17 Dec",
-  "h": "Tankers pe hamle, aur tel 3% upar: petrol ka darr phir?",
-  "parts": [
-   "Samundar mein aag lagti hai toh asar aapke sheher ke pump tak ki chinta ban jaata hai.",
-   "Raat ke band bhaav mein Brent **$86.18** (+3.62%) aur WTI $78.34 (+2.97%) raha. Basra ke paas aur Saudi ke paas tankers pe hamle ki khabrein aayin.",
-   {
-    "type": "bars",
-    "items": [
-     {
-      "l": "Brent",
-      "v": 86.18,
-      "t": "$86.18 (+3.62%)"
-     },
-     {
-      "l": "WTI",
-      "v": 78.34,
-      "t": "$78.34 (+2.97%)"
-     }
-    ],
-    "cap": "Per barrel settle · Business Recorder (Reuters)"
-   },
-   "Sabzi mandi ke raaste mein jaam ho toh tamatar mehenga hone ka darr lagta hai; tel mein bhi **raasta** hi asli baat hai.",
-   "Aapke liye kya? India tel bahar se khareedta hai, isliye mehenga tel rupee aur mehngai pe dabaav daal sakta hai. Pump ke daam badalne ki koi khabar source mein nahi thi.",
-   "Aage kya? Iran ke Revolutionary Guards ka **dawa** hai ki Hormuz mein chaar tankers jale; iski confirmation baaki hai."
-  ],
-  "jargon": [
-   [
-    "Brent",
-    "Duniya mein tel ke daam ka ek main benchmark."
-   ],
-   [
-    "Settle",
-    "Din ka aakhri tay bhaav."
-   ]
-  ],
-  "src": [
-   [
-    "Business Recorder (Reuters)",
-    "https://www.brecorder.com/news/40454008/oil-settles-3pc-higher-on-me-tanker-attacks"
-   ],
-   [
-    "investingLive",
-    "https://investinglive.com/commodities/oil-settles-circa-3-higher-as-tanker-attacks-and-a-us-stock-draw-trump-surplus-fears/"
-   ]
-  ],
-  "tone": "explain",
-  "say": "तेल के दाम अचानक करीब 3 percent से ज़्यादा चढ़ गए। Brent 86 dollar के ऊपर बंद हुआ। वजह है tankers पर हमलों की खबरें। Iran की तरफ़ से चार tankers में आग का दावा है, पर पुष्टि नहीं हुई। India बाहर से तेल खरीदता है, इसलिए महंगा तेल rupee और महंगाई पर दबाव डाल सकता है।",
-  "card": {
-   "n": 6,
-   "style": "number",
-   "big": "$86.18",
-   "label": "Brent crude, raat ka settle",
-   "points": [
-    "Ek din mein 3.62% upar",
-    "Tankers pe hamlon ki khabrein",
-    "Iran ka dawa abhi verify nahi"
-   ]
-  },
-  "detail": {
-   "h": "Tanker hamlon ke beech crude 3% se zyada upar",
-   "dek": "US stocks mein kami ne bhi daam ko sahara diya.",
-   "glance": [
-    "Brent **$86.18**",
-    "WTI **$78.34**",
-    "Iran ka dawa **unverified**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Brent 3.01 dollar aur WTI 2.26 dollar chadha."
-    ],
-    [
-     "Kyun",
-     "Tanker hamle, aur US crude stock 21 lakh barrel ghata jabki badhne ka andaza tha."
-    ],
-    [
-     "Kya roka",
-     "IEA agle saal 25 lakh barrel rozana ka surplus expect karta hai."
-    ],
-    [
-     "India pe asar",
-     "Mehenga tel import bill pe dabaav daal sakta hai."
-    ],
-    [
-     "Aage kya",
-     "Hamlon ki jaankari aur Iran ke dawe ki confirmation dekhni hogi. Brent 15 Dec ko chaar mahine ke low pe tha."
-    ]
-   ]
-  }
- },
- {
-  "id": "rupee-9211",
-  "cat": "paisa",
-  "day": "16 Dec",
-  "update": true,
-  "h": "Rupee ki chhutti khatam: 9 mahine ki unchai se ek din mein waapas",
-  "parts": [
-   "Kal tak rupee muskura raha tha, aaj dollar ne phir aankh dikhaayi.",
-   "16 Dec ko rupee 12 paise girke **92.11** pe band hua (provisional). Ek din pehle 91.99 nau mahine ka behtareen close tha.",
-   {
-    "type": "gauge",
-    "min": 91,
-    "max": 93,
-    "from": 91.99,
-    "to": 92.11,
-    "label": "₹ per dollar",
-    "unit": "",
-    "ticks": [
-     91,
-     92,
-     93
-    ],
-    "sub": "Upar ka number yaani rupee kamzor",
-    "cap": "15 se 16 Dec"
-   },
-   "Videsh mein padhai ki fees socho: dollar ₹92.11 ka ho toh **har dollar** pe pehle se 12 paise zyada.",
-   "Wajah mein mehenga crude, majboot dollar aur girta bazaar bataya gaya.",
-   "Aage kya? Mirae Asset Sharekhan ke Anuj Choudhary **91.85 se 92.50** ki range dekhte hain."
-  ],
-  "jargon": [
-   [
-    "Provisional",
-    "Shuruaati aankda jo baad mein thoda badal sakta hai."
-   ]
-  ],
-  "src": [
-   [
-    "ETV Bharat (PTI)",
-    "https://www.etvbharat.com/en/business/rupee-vs-us-dollar-exchange-rate-on-december-16-2026-enn26121601260"
-   ],
-   [
-    "Free Press Journal",
-    "https://www.freepressjournal.in/business/rupee-slips-to-9211-against-us-dollar-costlier-crude-oil-sensex-crash-put-currency-under-pressure"
-   ]
-  ],
-  "tone": "explain",
-  "say": "Wednesday को rupee 12 पैसे गिरा और एक dollar का भाव करीब 92 रुपये 11 पैसे हो गया। एक दिन पहले rupee नौ महीने के सबसे अच्छे level पर था। महंगा कच्चा तेल, मज़बूत dollar और गिरता बाज़ार इसकी वजह बताए गए हैं। एक analyst का अंदाज़ा है कि rupee 91.85 से 92.50 के बीच रह सकता है।",
-  "detail": {
-   "h": "Rupee 92.11 pe, crude aur dollar ka dabaav",
-   "dek": "Nau mahine ki unchai ke agle hi din rupee phisla.",
-   "glance": [
-    "Close **92.11**",
-    "**12 paise** ki girawat",
-    "Andaza **91.85-92.50**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Rupee 91.90 pe khula aur din mein 92.14 tak gaya."
-    ],
-    [
-     "Kyun",
-     "Crude mehenga, dollar index 105.88 pe aur shares mein girawat."
-    ],
-    [
-     "Paisa flow",
-     "FIIs ne Mangalvaar ko ₹1,068.20 crore ke shares khareede."
-    ],
-    [
-     "Expert ki baat",
-     "Choudhary ko majboot dollar ki wajah se halka negative jhukaav lagta hai."
-    ],
-    [
-     "Aage kya",
-     "Crude aur dollar pe nazar."
-    ]
-   ]
-  }
- },
- {
-  "id": "chip-rally",
-  "cat": "paisa",
-  "day": "16 Dec",
-  "h": "China ne kaha \"chip pe saath\", aur Wall Street ke chip shares daud pade",
-  "parts": [
-   "Ek line ki khabar aur America ke bazaar mein chip walon ki Diwali.",
-   "China ki state media ne kaha ki Trump aur Xi G20 dinner pe chip sector mein **cooperation** pe raazi hue. 16 Dec ko Nasdaq **1.5%** aur S&P 500 1.2% upar band hua. White House ka version us waqt nahi aaya tha.",
-   {
-    "type": "bars",
-    "items": [
-     {
-      "l": "Nasdaq",
-      "v": 1.5,
-      "t": "+1.5%"
-     },
-     {
-      "l": "S&P 500",
-      "v": 1.2,
-      "t": "+1.2%"
-     },
-     {
-      "l": "Dow",
-      "v": 0.4,
-      "t": "+0.4%"
-     }
-    ],
-    "cap": "16 Dec US closing · myMotherLode (AP)"
-   },
-   "Ye shaadi ki khabar ek taraf se sunne jaisa hai: band baaja shuru, par **doosre ghar ki haan** abhi sunni baaki.",
-   "Ek pech bhi hai: Reuters ki report thi ki Nvidia ne China ke customers ko chaar chip products ki shipment **rokne** ko kaha. Wajah nahi batayi gayi.",
-   "Aaj dekhna: US Commerce Secretary Lutnick ki export controls pe testimony aur Micron ke results."
-  ],
-  "jargon": [
-   [
-    "Export controls",
-    "Kuch saamaan bahar bechne pe sarkari rok."
-   ]
-  ],
-  "src": [
-   [
-    "myMotherLode (AP)",
-    "https://mymotherlode.com/news/national/11395523/how-major-us-stock-indexes-fared-wednesday-12-16-2026.html"
-   ],
-   [
-    "Yahoo Finance",
-    "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html"
-   ],
-   [
-    "Yahoo (Reuters)",
-    "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-halts-china-shipments-050918960.html"
-   ]
-  ],
-  "tone": "explain",
-  "say": "अमेरिका के बाज़ार में chip shares चढ़े। China के सरकारी media ने कहा कि Trump और Xi chip sector में सहयोग पर राज़ी हुए हैं। Nasdaq डेढ़ percent ऊपर बंद हुआ। पर White House की तरफ़ से उस समय पुष्टि नहीं थी। उधर Nvidia के China को कुछ chips की shipment रोकने की खबर भी है।",
-  "detail": {
-   "h": "Chip shares ke dum pe Wall Street upar",
-   "dek": "China ki state media ke daawe ne tech shares ko sahara diya.",
-   "glance": [
-    "Nasdaq **+1.5%**",
-    "S&P 500 **6,974.08**",
-    "White House ki confirmation **nahi**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Dow 47,916.42 aur Nasdaq 23,448.50 pe band hua."
-    ],
-    [
-     "Kyun",
-     "Chinese state media ke hisaab se dono netaon ne chip sector mein cooperation pe haan kahi."
-    ],
-    [
-     "Doosra pehlu",
-     "Reuters ke do sources ke hisaab se Nvidia ne L20, RTX Pro 5000 aur 6000D jaisi chips ki shipment rokne ki baat kahi. Nvidia ka comment nahi tha."
-    ],
-    [
-     "Numbers",
-     "Nvidia ki China aur Hong Kong se kamaai 25 Oct wale quarter mein 11.05 billion dollar thi."
-    ],
-    [
-     "Aage kya",
-     "Lutnick ki testimony aur Micron results."
-    ]
-   ]
-  }
- },
- {
-  "id": "us-deal-safai",
-  "cat": "paisa",
-  "day": "14-16 Dec",
-  "h": "US deal pe sawaal uthe, sarkar boli: gehu-chawal aur doodh bahar hain",
-  "parts": [
-   "Kisaan ke mann mein sawaal tha: kya sasta American anaaj aa jaayega?",
-   "India-US interim trade deal pe criticism ke baad sarkar ne 16 Dec ko kaha ki **wheat, rice, maize, dairy**, pulses aur oilseeds pe koi chhoot nahi di gayi.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "17%",
-      "u": "Kai Indian saamaan pe US tariff",
-      "sm": true
-     },
-     {
-      "n": "$500 bn",
-      "u": "US kharid ka plan: irada, pakka vaada nahi",
-      "sm": true
-     }
-    ],
-    "cap": "14-16 Dec · Business Standard aur Outlook"
-   },
-   "Ye thali jaisa hai: kuch katori share hongi, par **dal-roti wali** katori sarkar ke hisaab se apni hi rahegi.",
-   "Sarkar ka kehna hai ki data rules pe koi vaada nahi aur kisi airline ko Boeing khareedne ko nahi kaha. Congress ke Jairam Ramesh ne kaha tha ki deal mein irade bade par asli sharton ki **safai kam** hai.",
-   "Aage kya? Legal text pending hai; laagu hone mein teen se chaar mahine lag sakte hain."
-  ],
-  "jargon": [
-   [
-    "Interim deal",
-    "Poore samjhaute se pehle wala shuruaati samjhauta."
-   ]
-  ],
-  "src": [
-   [
-    "Business Standard",
-    "https://www.business-standard.com/economy/news/india-us-announce-substantial-conclusion-interim-trade-deal-17-per-cent-tariff-126121500206_1.html"
-   ],
-   [
-    "Outlook",
-    "https://www.outlookindia.com/international/india-us-trade-deal-government-responds-to-criticism"
-   ],
-   [
-    "The Statesman",
-    "https://www.thestatesman.com/india/india-us-interim-trade-deal-industry-sees-export-boost-congress-alleges-us-tilt-1503674587.html"
-   ]
-  ],
-  "tone": "explain",
-  "say": "India US trade deal पर सवाल उठने के बाद सरकार ने सफ़ाई दी है। सरकार का कहना है कि गेहूँ, चावल, मक्का, दूध से जुड़ी चीज़ें, दालें और तिलहन पर कोई छूट नहीं दी गई। 500 billion dollar की खरीद को इरादा बताया गया है, पक्का वादा नहीं। Congress का कहना है कि शर्तें साफ़ नहीं हैं। कानूनी text अभी बाकी है।",
-  "detail": {
-   "h": "India-US interim deal: sarkar ka jawab aur Opposition ke sawaal",
-   "dek": "Kheti, data aur khareed pe sarkar ne apna paksh rakha.",
-   "glance": [
-    "Anaaj aur dairy **bahar**",
-    "US tariff **17%**",
-    "Legal text **pending**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Criticism ke beech sarkar ne kai bindu saaf kiye."
-    ],
-    [
-     "Sarkar ki baat",
-     "Data flow ya localisation pe koi commitment nahi, aur tay matra mein US crude khareedne ka vaada nahi."
-    ],
-    [
-     "Opposition ki baat",
-     "Ramesh ke shabdon mein deal \"high on intent but lacked clarity on the actual terms\"."
-    ],
-    [
-     "Numbers",
-     "Kharid plan 500 billion dollar ka bataya gaya, jo sarkar ke hisaab se intention hai."
-    ],
-    [
-     "Aage kya",
-     "Legal text aur laagu hone ka intezaar."
-    ]
-   ]
-  }
- },
- {
-  "id": "ai-4-states",
-  "cat": "tech",
-  "day": "16 Dec",
-  "h": "Char American states bole: AI companies apni inspector khud nahi ho sakti",
-  "parts": [
-   "Socho, halwai khud hi apni mithai ko food inspector wala certificate de de.",
-   "New Mexico, Rhode Island, Kentucky aur New Hampshire ne federal court mein **OpenAI, Anthropic, Google, Meta** aur kuch aur AI companies pe case kiya hai. AP ke hisaab se wo advanced models ke liye independent nigraani chahte hain.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "4",
-      "u": "States ne case kiya",
-      "sm": true
-     },
-     {
-      "n": "10%",
-      "u": "Compute safety pe lagaane ki maang",
-      "sm": true
-     }
-    ],
-    "cap": "16 Dec · AP aur Engadget"
-   },
-   "Suit ka tark hai ki dawa ya gaadi bina jaanch ke nahi aati, toh **powerful AI** bhi nahi aani chahiye. Ye abhi aarop hain.",
-   "Anthropic ne kaha ki AI pe majboot oversight chahiye, par wo lawsuit ke daawon se agree nahi karta. OpenAI ne comment nahi kiya.",
-   "Aage kya? Court ka faisla pending hai; sunvaai ki tareekh report mein nahi thi."
-  ],
-  "jargon": [
-   [
-    "Injunction",
-    "Court ka kisi kaam ko rokne ya shart lagaane wala order."
-   ],
-   [
-    "Compute",
-    "AI chalane aur sikhaane ki computer taaqat."
-   ]
-  ],
-  "src": [
-   [
-    "Spectrum News (AP)",
-    "https://spectrumlocalnews.com/us/snplus/business/2026/12/16/4-states-sue-ai-companies"
-   ],
-   [
-    "Engadget",
-    "https://www.engadget.com/2348663/the-latest-lawsuit-against-ai-companies-claims-frontier-models-can-cause-ultrahazardous-activity/"
-   ]
-  ],
-  "note": "Ye page Claude se bana hai, Anthropic ka.",
-  "tone": "explain",
-  "say": "अमेरिका के चार states ने OpenAI, Anthropic, Google, Meta और कुछ और AI companies पर case किया है। उनकी माँग है कि ताक़तवर AI models पर आज़ाद निगरानी हो। ये अभी आरोप हैं। Anthropic ने कहा है कि मज़बूत निगरानी चाहिए, पर वो case के दावों से सहमत नहीं। OpenAI ने comment नहीं किया। अदालत का फ़ैसला बाकी है।",
-  "detail": {
-   "h": "Char US states ka AI companies pe mukadma",
-   "dek": "States ne frontier AI ko khatarnaak activity bataate hue nigraani maangi.",
-   "glance": [
-    "**4 states** ka case",
-    "Safety pe **10% compute** ki maang",
-    "Faisla **pending**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Federal court mein suit mein DeepSeek, Alibaba aur Moonshot jaise naam bhi hain."
-    ],
-    [
-     "Maangein",
-     "Independent monitor ki manzoori, incident reporting, safety pe kam se kam 10% compute."
-    ],
-    [
-     "States ki baat",
-     "Complaint kehti hai, \"We do not allow companies to release drugs or cars and wait to see whether they kill.\""
-    ],
-    [
-     "Companies ki baat",
-     "Anthropic ne daawon se disagree kiya. OpenAI chup raha."
-    ],
-    [
-     "Aage kya",
-     "Court ki agli karwai."
-    ]
-   ]
-  }
- },
- {
-  "id": "google-billion",
-  "cat": "tech",
-  "day": "16 Dec",
-  "h": "Bachchon ke data pe Google ka $1 billion ka bill",
-  "parts": [
-   "School ke bachche ke account mein AI kisne on kiya? Isi sawaal ki keemat **1 billion dollar** nikli.",
-   "CBS* aur Fortune ki report hai ki Google, US regulator FTC ke saath settlement karega. FTC ka aarop hai ki 13 se kam umar ke bachchon ke liye Gemini bina parents ki ijaazat on tha aur data galat tareeke se jama hua.",
-   {
-    "type": "stamp",
-    "k": "FTC settlement",
-    "big": "$1 bn",
-    "sub": "Court ki manzoori baaki",
-    "doc": "Children privacy",
-    "cap": "16 Dec"
-   },
-   "Ye waisa hai jaise school bus mein bachche ko naya raasta dikhaane se pehle **ghar se permission** hi na li jaaye.",
-   "Aapke liye kya? Schools ko AI Overviews aur AI Mode ke bina Search milega, aur parents Gemini **band** kar sakenge. Ye report US ke case ki hai.",
-   "Aage kya? Court ki manzoori ki timeline nahi batayi gayi. Parivaaron ko paisa nahi milega."
-  ],
-  "jargon": [
-   [
-    "FTC",
-    "America ka consumer aur competition regulator."
-   ],
-   [
-    "Settlement",
-    "Lambi ladai ke bajaye shart maan ke maamla nipataana."
-   ]
-  ],
-  "src": [
-   [
-    "CBS News",
-    "https://www.cbsnews.com/news/google-ftc-settlement-1-billion-kids-privacy-schools-ai-search/"
-   ],
-   [
-    "Fortune",
-    "https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/"
-   ]
-  ],
-  "tone": "explain",
-  "say": "Google बच्चों की privacy के एक मामले में अमेरिका के regulator के साथ 1 billion dollar का settlement करेगा। आरोप है कि 13 साल से छोटे बच्चों के लिए Gemini बिना parents की इजाज़त चालू था। अब schools AI वाले features के बिना search ले सकेंगे, और parents Gemini बंद कर सकेंगे। court की मंज़ूरी अभी बाकी है।",
-  "talk": [
-   [
-    "A",
-    "",
-    "गुड्डू, बच्चों की privacy के मामले में Google 1 billion dollar का settlement करेगा।"
-   ],
-   [
-    "B",
-    "surprised",
-    "<gasp> आरोप क्या था?"
-   ],
-   [
-    "A",
-    "calm",
-    "आरोप है कि 13 साल से छोटे बच्चों के लिए Gemini बिना parents की इजाज़त चालू था।"
-   ],
-   [
-    "B",
-    "curious",
-    "अब क्या बदलेगा?"
-   ],
-   [
-    "A",
-    "",
-    "Schools AI features के बिना search ले सकेंगे और parents Gemini बंद कर सकेंगे। Court की मंज़ूरी बाकी है।"
-   ]
-  ],
-  "card": {
-   "n": 9,
-   "style": "chat",
-   "chat": [
-    [
-     "c",
-     "Google bachchon ki privacy case mein $1 billion ka settlement karega."
-    ],
-    [
-     "u",
-     "Aarop kya tha?"
-    ],
-    [
-     "c",
-     "13 se kam umar walon ke liye Gemini bina parents ki ijaazat on tha, FTC ka aarop."
-    ],
-    [
-     "c",
-     "Court ki manzoori abhi baaki hai."
-    ]
-   ]
-  },
-  "detail": {
-   "h": "Google aur FTC ka $1 billion settlement",
-   "dek": "Maamla bachchon ke data aur schools mein AI ka hai.",
-   "glance": [
-    "**$1 billion**",
-    "Gemini pe parents ko **control**",
-    "Court manzoori **pending**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "COPPA naam ke bachchon ke privacy kanoon ke tahat ye record rakam batayi gayi."
-    ],
-    [
-     "Aarop",
-     "FTC ka kehna hai ki data bina ijaazat jama hua. Ye aarop hai."
-    ],
-    [
-     "Badlaav",
-     "School Search mein AI Overviews, AI Mode aur Lens nahi honge."
-    ],
-    [
-     "Company ki baat",
-     "Google ke Chris Phillips ne kaha, \"schools and families want more control over AI products for students\"."
-    ],
-    [
-     "Aage kya",
-     "Court ka faisla. Texas mein ek alag class action bhi 1 Dec ko file hua tha."
-    ]
-   ]
-  }
- },
- {
-  "id": "meta-muse-india",
-  "cat": "tech",
-  "day": "15-16 Dec",
-  "h": "Ab WhatsApp pe \"personal assistant\": Meta Muse India mein aaya",
-  "parts": [
-   "Socho, WhatsApp pe likha aur khana, ticket aur grocery ka kaam ek hi jagah se.",
-   "Meta ne apna personal AI agent **Muse** India mein 18+ users ke liye laaya hai, iOS aur WhatsApp pe. Basic tier free hai; paid plans **₹1,799** aur ₹8,999 mahina TechCrunch* ne bataaye.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "₹0",
-      "u": "Basic tier",
-      "sm": true
-     },
-     {
-      "n": "500 mn+",
-      "u": "WhatsApp users India mein",
-      "sm": true
-     }
-    ],
-    "cap": "Meta blog aur TechCrunch"
-   },
-   "Ye society ke us bhaiya jaisa hai jo bill bhi bhar de aur ticket bhi kara de, par **paisa kharchne se pehle** poochhe.",
-   "Meta ka dawa hai ki email bhejne ya khareedne se pehle Muse poochta hai aur password ya card details nahi dekh sakta. Zomato, Swiggy, Blinkit aur MakeMyTrip partners mein hain.",
-   "Aage kya? Android version **jaldi** aane wala bataya gaya, tareekh nahi di."
-  ],
-  "jargon": [
-   [
-    "AI agent",
-    "AI jo sirf jawab nahi, aapke liye kaam bhi karta hai."
-   ]
-  ],
-  "src": [
-   [
-    "Meta",
-    "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"
-   ],
-   [
-    "TechCrunch",
-    "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
-   ]
-  ],
-  "tone": "explain",
-  "say": "Meta ने अपना personal AI agent Muse India में launch किया है। ये 18 साल से ऊपर वालों के लिए iOS और WhatsApp पर है। basic plan free है, और paid plans भी हैं। company का कहना है कि खरीदारी या email से पहले Muse आपसे पूछेगा। Zomato, Swiggy और MakeMyTrip जैसे partners जुड़े हैं। Android वाला version बाद में आएगा।",
-  "card": {
-   "n": 10,
-   "style": "bill",
-   "title": "Muse ke plans (India)",
-   "rows": [
-    [
-     "Basic",
-     "Free"
-    ],
-    [
-     "Paid plan 1",
-     "₹1,799/mahina"
-    ],
-    [
-     "Paid plan 2",
-     "₹8,999/mahina"
-    ]
-   ],
-   "total": [
-    "Kahaan",
-    "iOS aur WhatsApp, 18+"
-   ],
-   "foot": "Daam TechCrunch* ki report se."
-  },
-  "detail": {
-   "h": "Meta ka Muse AI agent India mein launch",
-   "dek": "WhatsApp ke sabse bade bazaar mein Meta ka naya dav.",
-   "glance": [
-    "**18+** ke liye",
-    "Basic **free**",
-    "Android **baad mein**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Muse iOS aur WhatsApp pe available hai."
-    ],
-    [
-     "Daam",
-     "Paid plans ₹1,799 aur ₹8,999 mahina; US mein 20 aur 100 dollar."
-    ],
-    [
-     "Partners",
-     "Zomato, Blinkit, Swiggy, BookMyShow, MakeMyTrip, BigBasket aur Practo."
-    ],
-    [
-     "Privacy",
-     "Meta ke dawe ke hisaab se password aur card details Muse ko nahi dikhte."
-    ],
-    [
-     "Aage kya",
-     "Android version. Isse pehle Meta ne rival agent Instinct ko WhatsApp se hataaya tha."
-    ]
-   ]
-  }
- },
- {
-  "id": "ai-ka-kharcha",
-  "cat": "tech",
-  "day": "16 Dec",
-  "h": "AI ki race mehengi hai: OpenAI aur Anthropic udhaar ki line mein",
-  "parts": [
-   "Itni kamaai ki baatein, phir bhi udhaar? AI ka bill bada hai.",
-   "Reuters* ki report hai ki OpenAI ko apni credit line badhaane mein kuch banks se **virodh** mil raha hai, aur Anthropic chips ke liye lagbhag **$17 billion** jutaane ki baat kar raha hai.",
-   {
-    "type": "facts",
-    "items": [
-     {
-      "n": "$17 bn",
-      "u": "Anthropic ki baat-cheet",
-      "sm": true
-     },
-     {
-      "n": "$45 bn",
-      "u": "OpenAI ka 2026 kharch andaza",
-      "sm": true
-     }
-    ],
-    "cap": "16 Dec · Reuters aur The Information ka hawaala"
-   },
-   "Ye nayi dukaan jaisa hai jo grahak badhne se pehle hi **bada godown** kiraaye pe le le.",
-   "OpenAI aur Anthropic dono ne comment karne se mana kiya. Kuch log \"circular financing\" yaani paisa ghoom ke wahi aane ki chinta jataate hain.",
-   "Aage kya? Anthropic wali deal naye saal mein final hone ka chance bataya gaya; abhi **pakki nahi**."
-  ],
-  "jargon": [
-   [
-    "Credit line",
-    "Bank se zaroorat pe udhaar lene ki tay seema."
-   ]
-  ],
-  "src": [
-   [
-    "Investing.com (Reuters)",
-    "https://www.investing.com/news/economy-news/exclusiveopenai-faces-resistance-from-banks-in-bid-for-additional-credit-sources-say-5090475"
-   ],
-   [
-    "Investing.com (Reuters)",
-    "https://www.investing.com/news/stock-market-news/goldman-apollo-in-talks-for-anthropics-17-billion-chip-financing-bloomberg-news-reports-5090601"
-   ]
-  ],
-  "note": "Ye page Claude se bana hai, Anthropic ka.",
-  "tone": "explain",
-  "say": "AI companies को बहुत पैसा चाहिए। एक report के मुताबिक OpenAI को अपनी credit line बढ़ाने में कुछ banks से विरोध मिल रहा है। उधर Anthropic chips खरीदने के लिए करीब 17 billion dollar जुटाने की बातचीत में है। दोनों companies ने comment नहीं किया। Anthropic वाली deal अभी पक्की नहीं हुई है।",
-  "detail": {
-   "h": "OpenAI aur Anthropic ki funding ki koshishein",
-   "dek": "AI infrastructure ka kharch companies ko bade udhaar ki taraf le ja raha hai.",
-   "glance": [
-    "Anthropic: **$17 bn** ki talks",
-    "OpenAI: credit line pe **virodh**",
-    "Kuch bhi **final nahi**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Do alag Reuters reports mein dono companies ki koshishon ki jaankari aayi."
-    ],
-    [
-     "OpenAI",
-     "Lagbhag 5.2 billion dollar ki revolving credit line badhaane ki baat, IPO se pehle. Ye unnamed sources se hai."
-    ],
-    [
-     "Anthropic",
-     "Blackstone, Apollo aur Goldman jaise lenders se Nvidia chips ke liye baat."
-    ],
-    [
-     "Chinta",
-     "Circular financing ke sawaal."
-    ],
-    [
-     "Aage kya",
-     "Naye saal mein faisla ho sakta hai."
-    ]
-   ]
-  }
- },
- {
-  "id": "gemini-titanium",
-  "cat": "tech",
-  "day": "16 Dec",
-  "h": "Hackers ke AI ke saamne ab Google ka \"Titanium\" AI",
-  "parts": [
-   "Chor agar robot le aaye, toh chaukidaar ko bhi robot chahiye?",
-   "TechCrunch* ki report hai ki Google ne **Gemini Titanium** laaya, cyber suraksha ke liye uska pehla dedicated frontier model. Ye sirf chune hue vetted partners ko milega.",
-   {
-    "type": "lock",
-    "chip": "Titanium",
-    "big": "Sirf vetted",
-    "t": "Chune hue partners ke liye"
-   },
-   "Company ka **dawa** hai ki paanch researchers ya groups ne 48 ghante mein 100 se zyada zero-day kamiyan dhoondhin. Jaise society ka guard raat bhar mein saare khule darwaze ginwa de.",
-   "Aapke liye kya? Ye aam app nahi hai; asar un systems pe ho sakta hai jinpe sab nirbhar hain.",
-   "Aage kya? Kab aur kisko zyada access milega, ye report mein saaf nahi tha."
-  ],
-  "jargon": [
-   [
-    "Zero-day",
-    "Aisi software kami jiske baare mein banane wale ko abhi pata nahi tha."
-   ]
-  ],
-  "src": [
-   [
-    "TechCrunch",
-    "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
-   ]
-  ],
-  "note": "Ye page Claude se bana hai.",
-  "tone": "explain",
-  "say": "Google ने cyber सुरक्षा के लिए Gemini Titanium नाम का नया AI model दिखाया है। एक source के मुताबिक ये सिर्फ़ चुने हुए partners को मिलेगा। company का दावा है कि 48 घंटे में सौ से ज़्यादा अनजान कमियाँ पकड़ी गईं। ये दावा company का अपना है। आम लोगों के लिए ये कोई app नहीं है।",
-  "detail": {
-   "h": "Google ka cyber suraksha model Gemini Titanium",
-   "dek": "Attackers ke AI istemaal ke beech Google ka naya model.",
-   "glance": [
-    "Sirf **vetted partners**",
-    "**100+** zero-day ka company dawa",
-    "Ek outlet ki report"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "TechCrunch* ne launch ki khabar di."
-    ],
-    [
-     "Dawe",
-     "Company kehti hai ki kuch benchmarks pe ye OpenAI ke GPT Astra aur Anthropic ke Claude Fable se aage hai. Ye company ka dawa hai."
-    ],
-    [
-     "Naya program",
-     "Critical infrastructure ki suraksha ke liye \"Fairwind Beacon\" tier."
-    ],
-    [
-     "Kyun",
-     "Google ka kehna hai ki attackers agents se hamle automate kar rahe hain, toh standard defense kaafi nahi."
-    ],
-    [
-     "Aage kya",
-     "Zyada access ki tareekh nahi batayi gayi."
-    ]
-   ]
-  }
- },
- {
-  "id": "rohit-179",
-  "cat": "khel",
-  "day": "16 Dec",
-  "update": true,
-  "h": "11 chhakke, 179 run: Rohit ne series ko Ahmedabad tak kheench diya",
-  "parts": [
-   "Gend baar-baar stand mein, aur Sri Lanka ke bowler aasmaan dekhte reh gaye!",
-   "India ne doosra ODI **96 run** se jeeta. Rohit Sharma ne 122 gendon pe **179** run banaaye; India 397/8, Sri Lanka 301 all out. Series 1-1.",
-   {
-    "type": "score",
-    "boards": [
-     {
-      "t": "2nd ODI, Bengaluru",
-      "meta": "India 96 run se jeeta",
-      "rows": [
-       {
-        "l": "India",
-        "g": [
-         "397/8"
-        ],
-        "win": true
-       },
-       {
-        "l": "Sri Lanka",
-        "g": [
-         "301"
-        ]
-       }
-      ]
-     }
-    ],
-    "cap": "16 Dec"
-   },
-   "Gully cricket mein jo dost har gend chhat pe bheje, wahi **mood**: Rohit ke 11 chhakke aur 16 chauke.",
-   "Kishan ne 64 aur Gill ne 52 banaaye. Sri Lanka ke Wellalage ne 94 run ki ladaku paari kheli.",
-   "Aage kya? Faisla karne wala teesra ODI **19 Dec** ko Ahmedabad mein."
-  ],
-  "jargon": [
-   [
-    "Decider",
-    "Series ka faisla karne wala match."
-   ]
-  ],
-  "src": [
-   [
-    "Kashmir Observer (PTI)",
-    "https://kashmirobserver.net/2026/12/16/rohits-179-powers-india-to-96-run-win-over-sl-levels-series/"
-   ],
-   [
-    "Times Argus (AP)",
-    "https://www.timesargus.com/sports/pro_national_sports/rohit-sharma-s-179-helps-india-beat-sri-lanka-by-96-runs-to-level-odi/article_94aa5072-c635-58f2-9af8-17916ddde1b6.html"
-   ],
-   [
-    "The Tribune (ANI)",
-    "https://www.tribuneindia.com/news/dunith-wellalage/ind-vs-sl-1st-odi-rohits-179-siraj-bumrahs-heroics-help-india-level-series-beat-sri-lanka-by-96-runs"
-   ]
-  ],
-  "tone": "excited",
-  "say": "क्या पारी थी! Rohit Sharma ने 122 गेंदों पर 179 run ठोके, 11 छक्कों के साथ। India ने Sri Lanka को दूसरे ODI में 96 run से हरा दिया। India ने 397 run बनाए और Sri Lanka 301 पर all out हुई। अब series एक एक से बराबर है। फ़ैसला 19 December को Ahmedabad में होगा!",
-  "talk": [
-   [
-    "A",
-    "excited",
-    "गुड्डू, Rohit Sharma ने 122 गेंदों पर 179 run ठोक दिए!"
-   ],
-   [
-    "B",
-    "excited",
-    "<gasp> क्या बात है! छक्के कितने?"
-   ],
-   [
-    "A",
-    "excited",
-    "11 छक्के! India ने दूसरा ODI 96 run से जीता।"
-   ],
-   [
-    "B",
-    "curious",
-    "तो series का क्या हुआ?"
-   ],
-   [
-    "A",
-    "",
-    "एक एक से बराबर। फ़ैसला 19 December को Ahmedabad में होगा।"
-   ]
-  ],
-  "card": {
-   "n": 2,
-   "style": "deck",
-   "vs": [
-    [
-     "India",
-     "397/8"
-    ],
-    [
-     "Sri Lanka",
-     "301"
-    ]
-   ],
-   "lines": [
-    "Rohit 179 off 122, 11 chhakke",
-    "India 96 run se jeeta, series 1-1",
-    "Decider 19 Dec, Ahmedabad"
-   ],
-   "guess": {
-    "q": "Rohit ne kitne run banaaye?",
-    "o": [
-     "149",
-     "179",
-     "209"
-    ],
-    "a": 1
-   }
-  },
-  "detail": {
-   "h": "Rohit ke 179 se India ne series 1-1 ki",
-   "dek": "Bengaluru mein India ne 96 run se jeet darj ki.",
-   "glance": [
-    "Rohit **179 (122)**",
-    "India **96 run** se jeeta",
-    "Decider **19 Dec**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Sri Lanka ne toss jeet ke fielding chuni. India ne 397/8 banaaye."
-    ],
-    [
-     "Batting",
-     "Rohit-Gill ne 143 ki opening saajhedari ki. Ye Rohit ki 37vi ODI century thi, lagataar doosre match mein."
-    ],
-    [
-     "Sri Lanka ki ladai",
-     "Wellalage 94 aur Hasaranga 58; dono ne saatvein wicket ke liye 142 jode, jo Sri Lanka ka us wicket ka record hai."
-    ],
-    [
-     "Bowling",
-     "Siraj ke 3 wicket 83 run pe, Bumrah ke 2 wicket 37 pe."
-    ],
-    [
-     "Aage kya",
-     "19 Dec ko Ahmedabad mein teesra ODI."
-    ]
-   ]
-  }
- },
- {
-  "id": "pathirana-28",
-  "cat": "khel",
-  "day": "16 Dec",
-  "update": true,
-  "h": "28 crore ki boli, par Pathirana ki jeb mein 18 crore hi",
-  "parts": [
-   "Auction mein paddle aisa utha ki IPL ka record hi toot gaya.",
-   "Goa mein Mumbai Indians ne Sri Lankan pacer Matheesha Pathirana ko **₹28 crore** mein khareeda. Ye IPL auction ki sabse badi boli hai.",
-   {
-    "type": "race",
-    "items": [
-     {
-      "l": "Pathirana",
-      "v": 28
-     },
-     {
-      "l": "Pant (pichhla record)",
-      "v": 27
-     }
-    ],
-    "max": 30,
-    "finish": {
-     "v": 27,
-     "l": "Purana record"
-    },
-    "cap": "₹ crore mein"
-   },
-   "Socho salary slip pe 28 likha ho aur haath mein **18 crore** aaye: overseas cap ki wajah se baaki ₹10 crore league ke paas.",
-   "Mumbai ke paas ₹30.25 crore the, yaani lagbhag 90% ek khiladi pe. Chennai aur Delhi bhi race mein the.",
-   "Aage kya? IPL 2027, yaani 20va season, **27 March** se."
-  ],
-  "jargon": [
-   [
-    "Purse",
-    "Team ke paas auction mein kharch karne ka budget."
-   ]
-  ],
-  "src": [
-   [
-    "Greater Kashmir (PTI)",
-    "https://www.greaterkashmir.com/sports/pathirana-goes-to-mi-for-record-rs-28-crore-becomes-most-expensive-player-in-history-of-ipl-12914460"
-   ],
-   [
-    "Business Standard",
-    "https://www.business-standard.com/amp/cricket/ipl/pathirana-sets-ipl-record-at-28-cr-joon-leads-uncapped-buys-at-19-75-cr-126121601271_1.html"
-   ],
-   [
-    "Deccan Herald",
-    "https://www.deccanherald.com/sports/cricket/ipl-mini-auction-2027-matheesha-pathirana-hits-jackpot-becomes-most-expensive-player-in-tournament-history-4256183"
-   ]
-  ],
-  "tone": "excited",
-  "say": "IPL auction में record टूट गया! Mumbai Indians ने Sri Lanka के तेज़ गेंदबाज़ Matheesha Pathirana को 28 करोड़ में खरीदा। पर उन्हें मिलेंगे 18 करोड़ ही, क्योंकि विदेशी खिलाड़ियों के लिए limit है। बाकी 10 करोड़ league के पास रहेंगे। IPL का अगला season 27 March से शुरू होगा।",
-  "card": {
-   "n": 5,
-   "style": "number",
-   "big": "₹28 Cr",
-   "label": "Pathirana, IPL auction ka sabse mehenga khiladi",
-   "points": [
-    "Mumbai Indians ne khareeda",
-    "Khiladi ko ₹18 crore, cap ki wajah se",
-    "Pant ka ₹27 crore record toota"
-   ],
-   "guess": {
-    "q": "Pathirana ko asal mein kitna milega?",
-    "o": [
-     "₹28 crore",
-     "₹18 crore",
-     "₹10 crore"
-    ],
-    "a": 1
-   }
-  },
-  "detail": {
-   "h": "Pathirana IPL auction ke sabse mehenge khiladi",
-   "dek": "Mumbai Indians ne apne purse ka bada hissa ek pacer pe lagaaya.",
-   "glance": [
-    "Boli **₹28 crore**",
-    "Khiladi ko **₹18 crore**",
-    "Season **27 March** se"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "23 saal ke Pathirana ka base price ₹2 crore tha."
-    ],
-    [
-     "Record",
-     "Rishabh Pant ke ₹27 crore se aage."
-    ],
-    [
-     "Cap",
-     "Mini auction mein overseas khiladi ke liye ₹18 crore ki seema hai."
-    ],
-    [
-     "Fitness",
-     "Pathirana hamstring chot ki wajah se IPL 2026 nahi khele the."
-    ],
-    [
-     "Aage kya",
-     "27 March se IPL 2027."
-    ]
-   ]
-  }
- },
- {
-  "id": "uncapped-joon",
-  "cat": "khel",
-  "day": "16 Dec",
-  "h": "India ke liye ek match nahi, phir bhi 19.75 crore: kaun hain Joon?",
-  "parts": [
-   "Bina international cap ke crorepati? Auction mein ho gaya.",
-   "Delhi ke 20 saal ke Siddharth Joon ko LSG ne **₹19.75 crore** mein liya, uncapped khiladi ka record. Base price sirf ₹30 lakh tha.",
-   {
-    "type": "bars",
-    "items": [
-     {
-      "l": "Joon (LSG)",
-      "v": 19.75,
-      "t": "₹19.75 cr"
-     },
-     {
-      "l": "Yeswanth (SRH)",
-      "v": 15.25,
-      "t": "₹15.25 cr"
-     },
-     {
-      "l": "Stokes (KKR)",
-      "v": 14,
-      "t": "₹14 cr"
-     }
-    ],
-    "cap": "IPL 2027 mini auction"
-   },
-   "Ye college placement mein bina experience **sabse bada package** milne jaisa hai.",
-   "Kul ₹223.2 crore mein 68 khiladi bike, jinmein 43 uncapped. Ben Stokes ₹14 crore mein KKR gaye; Devon Conway aur Karun Nair unsold rahe.",
-   "Aage kya? Asli test **March** se maidan pe."
-  ],
-  "jargon": [
-   [
-    "Uncapped",
-    "Jisne abhi desh ke liye international match nahi khela."
-   ]
-  ],
-  "src": [
-   [
-    "Business Standard",
-    "https://www.business-standard.com/amp/cricket/ipl/pathirana-sets-ipl-record-at-28-cr-joon-leads-uncapped-buys-at-19-75-cr-126121601271_1.html"
-   ],
-   [
-    "ap7am (IANS)",
-    "https://www.ap7am.com/en/141579/ipl-2027-auction-pathirana-baker-joon-headline-record-breaking-day-as-franchises-splurge-on-pace-and-uncapped-talent"
-   ]
-  ],
-  "tone": "excited",
-  "say": "IPL auction में एक नया नाम छा गया! Delhi के 20 साल के Siddharth Joon को Lucknow ने 19 करोड़ 75 लाख में खरीदा। उन्होंने अभी India के लिए international match नहीं खेला है। ये ऐसे खिलाड़ी के लिए record है। कुल 68 खिलाड़ी बिके, जिनमें 43 नए चेहरे थे। अब असली test March से मैदान पर होगा।",
-  "detail": {
-   "h": "Uncapped Joon pe ₹19.75 crore ki record boli",
-   "dek": "IPL mini auction mein naye chehron pe jam ke paisa barsa.",
-   "glance": [
-    "Joon **₹19.75 crore**",
-    "**68** khiladi bike",
-    "**43** uncapped"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "LSG ne Joon ko record boli pe liya."
-    ],
-    [
-     "Aur naam",
-     "Andhra ke B. Yeswanth SRH ko ₹15.25 crore mein. England ke Sonny Baker Delhi ko ₹24 crore mein."
-    ],
-    [
-     "Videshi",
-     "21 overseas khiladiyon pe ₹133.55 crore kharch. Nahid Rana RR mein ₹15 crore mein."
-    ],
-    [
-     "Unsold",
-     "Devon Conway aur Karun Nair."
-    ],
-    [
-     "Aage kya",
-     "IPL 2027 27 March se."
-    ]
-   ]
-  }
- },
- {
-  "id": "adelaide-nz",
-  "cat": "khel",
-  "day": "17 Dec",
-  "mood": "live",
-  "h": "Cummins aur Hazlewood bahar: kya New Zealand ke paas mauka hai?",
-  "parts": [
-   "Australia ke do bade tez gendbaaz bahar, aur saamne New Zealand. Socho kaisa test hoga!",
-   "Adelaide Test aaj subah shuru hua. Tom Latham ne toss jeeta aur New Zealand **batting** kar raha hai. Score ka faisla abhi aage; series **0-0** hai.",
-   {
-    "type": "timeline",
-    "items": [
-     {
-      "d": "2026-12-17",
-      "t": "Adelaide Test shuru"
-     },
-     {
-      "d": "2026-12-21",
-      "t": "Test ka aakhri tay din"
-     }
-    ],
-    "cap": "2nd Test, 17-21 Dec"
-   },
-   "Ye ghar ki shaadi mein do main halwai na hon jaisa hai: kaam hoga, par **zimmedari** baakiyon pe.",
-   "Steve Smith kaptaani kar rahe hain. Mitch Swepson, 2008 ke baad ghar pe Test khelne wale pehle wrist-spinner chune gaye hain.",
-   "Aaj dekhna: pehle din New Zealand kitna score khada karta hai."
-  ],
-  "jargon": [
-   [
-    "Wrist-spinner",
-    "Kalaai ghumaake spin karaane wala bowler."
-   ]
-  ],
-  "src": [
-   [
-    "cricket.com.au",
-    "https://www.cricket.com.au/news/4625007/australia-v-new-zealand-toss-and-teams-final-xi-latest-news-adelaide-test-mitch-swepson-michael-neser"
-   ],
-   [
-    "ESPN",
-    "https://www.espn.com.au/cricket/series/19430/preview/1528712/australia-vs-new-zealand-2nd-test-19430"
-   ]
-  ],
-  "tone": "excited",
-  "say": "Adelaide में Australia और New Zealand का दूसरा Test शुरू हो गया है। toss New Zealand ने जीता और वो पहले batting कर रही है। Australia के Pat Cummins और Josh Hazlewood चोट की वजह से बाहर हैं, कप्तानी Steve Smith के पास है। पहला Test draw रहा था, इसलिए series अभी बराबर है।",
-  "detail": {
-   "h": "Adelaide Test: New Zealand ki batting, Australia bina do pacers ke",
-   "dek": "Perth ka pehla Test draw hone ke baad doosra Test shuru.",
-   "glance": [
-    "NZ ki **batting**",
-    "Cummins, Hazlewood **bahar**",
-    "Series **0-0**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Latham ne toss jeeta."
-    ],
-    [
-     "Australia",
-     "Cummins kandhe aur Hazlewood peeth ki chot se bahar."
-    ],
-    [
-     "New Zealand",
-     "O'Rourke, Henry aur Jamieson ke bina."
-    ],
-    [
-     "Khaas baat",
-     "Swepson ki selection."
-    ],
-    [
-     "Aage kya",
-     "Test 21 Dec tak."
-    ]
-   ]
-  }
- },
- {
-  "id": "psg-intercontinental",
-  "cat": "khel",
-  "day": "16 Dec",
-  "update": true,
-  "h": "PSG ne cup bachaaya, par Sundowns ne dil jeeta",
-  "parts": [
-   "Africa ki team final mein aur saamne Europe ka bada naam!",
-   "Qatar mein PSG ne Mamelodi Sundowns ko **2-0** se haraake Intercontinental Cup apne paas rakha. Ferran Torres ne 44ve minute aur Quentin Ndjantou ne 87ve minute mein goal kiya.",
-   {
-    "type": "score",
-    "boards": [
-     {
-      "t": "Intercontinental Cup final",
-      "rows": [
-       {
-        "l": "PSG",
-        "g": [
-         2
-        ],
-        "win": true
-       },
-       {
-        "l": "Sundowns",
-        "g": [
-         0
-        ]
-       }
-      ]
-     }
-    ],
-    "cap": "16 Dec, Al Rayyan"
-   },
-   "Ye gully team ka shehar ke champion se final jaisa: haar hui, par **naam ban gaya**.",
-   "Sundowns keeper Ronwen Williams ne kaha, \"We showed we can compete and belong at this level.\" 2013 ke baad final mein pahunchne wali pehli African team.",
-   "Luis Enrique ne kaha ki ye trophy unke liye bahut maayne rakhti hai."
-  ],
-  "jargon": [
-   [
-    "Intercontinental Cup",
-    "Alag continents ke club champions ka tournament."
-   ]
-  ],
-  "src": [
-   [
-    "ESPN",
-    "https://www.espn.com/soccer/report/_/gameId/401931554"
-   ],
-   [
-    "Al Jazeera",
-    "https://www.aljazeera.com/sports/2026/12/16/psg-beat-mamelodi-sundowns-to-retain-the-fifa-intercontinental-cup-in-qatar"
-   ],
-   [
-    "Euronews",
-    "https://www.euronews.com/2026/12/16/psg-beat-mamelodi-sundowns-2-0-in-qatar-to-retain-fifa-intercontinental-cup-title"
-   ]
-  ],
-  "tone": "excited",
-  "say": "PSG ने Intercontinental Cup अपने पास रख लिया! Qatar में final में उन्होंने South Africa की Mamelodi Sundowns को 2-0 से हराया। Torres और Ndjantou ने goal किए। Sundowns 2013 के बाद final में पहुँचने वाली पहली African team थी, इसलिए उनका सफ़र भी कमाल का रहा। ये title PSG ने लगातार अपने पास रखा है।",
-  "detail": {
-   "h": "PSG ne Sundowns ko 2-0 se haraaya",
-   "dek": "PSG ne Intercontinental Cup ka title bachaaya.",
-   "glance": [
-    "**2-0** PSG",
-    "Torres **44'**, Ndjantou **87'**",
-    "Title **bachaaya**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Final Ahmad bin Ali Stadium mein hua."
-    ],
-    [
-     "Goal",
-     "Torres ne half-time se pehle aur 19 saal ke Ndjantou ne aakhri minutes mein."
-    ],
-    [
-     "Sundowns ka safar",
-     "Palmeiras ko 0-0 ke baad penalties pe haraake final mein aaye."
-    ],
-    [
-     "Kisne kya kaha",
-     "Enrique: \"This trophy means a lot for us.\""
-    ],
-    [
-     "Aage kya",
-     "Agle match ki jaankari in reports mein nahi thi."
-    ]
-   ]
-  }
- },
- {
-  "id": "vinesh-haar",
-  "cat": "khel",
-  "day": "16 Dec",
-  "update": true,
-  "h": "4-0 se aage thin Vinesh, phir ek daav ne sab badal diya",
-  "parts": [
-   "Kushti mein ek pal hi kaafi hota hai.",
-   "Rohtak mein Haryana state trials ke quarterfinal mein Vinesh Phogat, Kajal se **fall** se haar gayin, jabki wo 4-0 se aage thin.",
-   {
-    "type": "steps",
-    "items": [
-     {
-      "l": "Pehla bout",
-      "s": "done",
-      "d": "Babli ko haraaya"
-     },
-     {
-      "l": "Quarterfinal",
-      "s": "done",
-      "d": "Kajal se haar"
-     },
-     {
-      "l": "Senior Nationals",
-      "s": "next",
-      "d": "Vinesh bahar"
-     }
-    ],
-    "cap": "Haryana trials, 16 Dec"
-   },
-   "Ye last over mein aaram se jeet dikhte match ke **palatne** jaisa hai.",
-   "Haar ki wajah se wo 21-23 Dec ko Varanasi ke Senior Nationals mein nahi khel paayengi.",
-   "Aage kya? Delhi High Court ne unka 6 mahine ka WFI suspension **20 January** tak roka hua hai."
-  ],
-  "jargon": [
-   [
-    "Fall",
-    "Kushti mein dono kandhe mat pe laga dena, turant jeet."
-   ]
-  ],
-  "src": [
-   [
-    "ESPN",
-    "https://www.espn.com/espn/story/_/id/50794957/indian-sports-live-december-16"
-   ],
-   [
-    "OmmcomNews (IANS)",
-    "https://ommcomnews.com/india-news/vinesh-phogat-loses-to-kajal-in-haryana-state-wrestling-trials-qf/"
-   ]
-  ],
-  "tone": "light",
-  "say": "Vinesh Phogat की वापसी को झटका लगा है। Haryana trials के quarterfinal में वो 4-0 से आगे थीं, पर Kajal ने उन्हें fall से हरा दिया। अब वो Varanasi के Senior Nationals में नहीं खेल पाएँगी। Delhi High Court ने उनका suspension 20 January तक रोक रखा है। इसी वजह से वो इस trial में उतर पाई थीं।",
-  "detail": {
-   "h": "Vinesh Phogat Haryana trials ke quarterfinal mein haari",
-   "dek": "Comeback ki koshish mein bada jhatka.",
-   "glance": [
-    "**Fall** se haar",
-    "**4-0** se aage thin",
-    "Nationals **miss**"
-   ],
-   "secs": [
-    [
-     "Kya hua",
-     "Women ke 55 kg mein Kajal ne quarterfinal jeeta."
-    ],
-    [
-     "Pehle",
-     "Babli ko technical superiority se haraaya tha."
-    ],
-    [
-     "Wazan",
-     "55.3 kg tha, 1 kg ki chhoot ke andar."
-    ],
-    [
-     "Asar",
-     "Senior Nationals 21-23 Dec ko Varanasi mein."
-    ],
-    [
-     "Aage kya",
-     "Court ki raahat 20 January tak hai."
-    ]
-   ]
-  }
- }
+
+{id:"asansol-33",cat:"india",day:"17 Dec",hero:true,mood:"serious",update:true,h:"Asansol ki khadaan: ab 33 shav, aur manager giraftaar",
+parts:["Jin parivaaron ko kai din se kisi khabar ka intezaar tha, unke liye Thursday bahut bhaari raha.",
+"17 Dec ko **15 aur shav** ka pata chala aur toll **33** pahunch gaya. 13 Dec ko Kulti ki Chinakuri No. 3 colliery mein blast hua tha. Mine manager Rakesh Garai giraftaar hain.",
+{type:"timeline",items:[{d:"2026-12-13",t:"Shaam ko colliery mein blast"},{d:"2026-12-16",t:"18 shav mile"},{d:"2026-12-17",t:"Toll 33, manager ki giraftaari saamne aayi"}],cap:"Asansol khadaan haadsa",calm:true},
+"Khadaan mein hawa ka pankha waisa hi hai jaisa band kamre mein khidki: wahi na chale toh andar saans lena mushkil. Ek union ka **aarop** hai ki main ventilation lagbhag 7 ghante band thi, phir bhi blasting jaari rahi (Business Recorder* mein chhapi report).",
+"CM Suvendu Adhikari ne kaha, “Nobody will be spared.” Har mrit worker ke parivaar ke liye **99 lakh rupaye** ka package, ek sadasya ko job aur padhai mein madad ka elaan hua hai.",
+"Aage kya? Talaash aur DNA se pehchaan jaari hai. Kuch aaropi abhi faraar hain aur court of inquiry tak mining band hai."],
+gist:"Toll 33 ho gaya hai, giraftaariyan hui hain, talaash ab bhi jaari hai.",
+jargon:[["Colliery","Koyle ki khadaan."],["Ventilation","Khadaan ke andar saaf hawa pahunchane ka intezaam."],["Court of inquiry","Haadse ki wajah pata karne wali sarkari jaanch."]],
+src:[["Business Recorder (Reuters)","https://www.brecorder.com/news/40454064/india-coal-mine-blast-toll-rises-to-33-dozens-trapped"],["Deccan Herald (PTI)","https://www.deccanherald.com/india/bengal-coal-mine-blast-cm-suvendu-adhikari-meets-families-of-victims-in-asansol-4257847"],["Free Press Journal","https://www.freepressjournal.in/india/mine-blast-death-toll-rises-to-33-as-manager-arrested-in-connection-with-deadly-explosion"],["ThePrint","https://theprint.in/feature/who-are-under-scanner-in-asansol-mine-blast-probe-a-civil-engineer-hr-official-and-a-director/3129779/"],["NewsDrum","https://www.newsdrum.in/national/asansol-coal-mine-tragedy-latest-update-ai-rescue-operation-december-17-2026-12917608"]],
+tone:"serious",say:"आसनसोल की कोयला खदान के धमाके में मरने वालों की संख्या अब 33 हो गई है। खदान के manager को गिरफ़्तार किया गया है। एक union का आरोप है कि main ventilation कई घंटे बंद था। मुख्यमंत्री ने हर मृत worker के परिवार के लिए 99 लाख रुपये के package का ऐलान किया है। तलाश और पहचान का काम अभी जारी है।",
+talk:[["A","calm, gentle and respectful, a little sad","आसनसोल की कोयला खदान के धमाके में अब तक 33 लोगों के शव मिल चुके हैं। खदान के manager को गिरफ़्तार किया गया है, और तलाश अभी जारी है।"]],
+card:{n:1,style:"poster",big:"33",lines:["Asansol khadaan haadse mein toll 33","Mine manager giraftaar","Mrit ke parivaar ko ₹99 lakh ka package"]},
+detail:{h:"Asansol colliery blast: toll 33, mine manager giraftaar",dek:"13 Dec ke blast ke baad aur shav mile hain aur police ne giraftaariyan ki hain.",glance:["Toll **33**","Manager **Rakesh Garai** giraftaar","Package **₹99 lakh** har mrit ke parivaar ko"],secs:[["Kya hua","13 Dec ki shaam lagbhag 7 baje Kulti ki Chinakuri No. 3 underground colliery mein blast hua. Private operator Innovative Mining Projects Eastern Coalfields ke tahat kaam karta hai."],["Taaza ginti","Thursday ko 15 aur shav ka pata chala. CM ne kaha, “So far, 33 bodies have been recovered.” Kitne log ab bhi andar hain, is par alag reports mein alag andaze hain."],["Police ki karrawai","Manager ko Wednesday raat pakda gaya aur 10 din ki remand mili. Ek HR adhikari aur ek director pehle giraftaar hue the. FIR mein 7 naam hain."],["Sawaal","Union ka aarop hai ki ventilation band hone ke dauraan blasting chali. ThePrint* ke mutabiq ek adhikari ne kaha ki kuch karamchariyon ne methane badhne ki baat batayi thi. Ye aarop hain, jaanch baaki hai."],["Madad","Coal India, state sarkar aur PMNRF milakar package, ek sadasya ko job aur padhai mein madad."],["Aage kya","Talaash aur DNA pehchaan jaari hai. Court of inquiry hone tak mining band hai."]]}},
+
+{id:"ganga-floodplain",cat:"india",day:"16-17 Dec",h:"Ganga ke kinare naya ghar? Supreme Court ne saaf mana kar diya",
+parts:["Socho, nadi ke bilkul paas “river view” flat ka ad dikhe. Ab us sapne pe badi rok lag gayi hai.",
+"Supreme Court ne Ganga ke active floodplain aur 25 saal aur 100 saal wale flood zones mein **har naye nirmaan pe rok** lagayi. Unauthorised dhaanche hataane honge. **11 states** ko ye zone mark karne hain.",
+{type:"facts",items:[{n:11,u:"states ko zone mark karne hain"},{n:"100 saal",u:"wale flood zone tak rok",sm:true}],cap:"Order 16 Dec ka"},
+"Ye society ke fire exit jaisa hai: roz khaali dikhta hai, par zaroorat ke din **wahi jagah** bachati hai. Floodplain nadi ki wahi khaali jagah hai.",
+"Aapke liye kya? Ganga ke paas zameen ya flat dekh rahe hain toh naksha aur manzoori pehle jaanchna kaam ki baat hai. Order mein satellite se real-time nigrani bhi hai.",
+"Aage kya? States ke chief secretaries ko report deni hai. Case **24 Feb 2027** ko phir sunaa jaayega."],
+gist:"Ganga ke flood zones mein ab naya nirmaan nahi.",
+jargon:[["Floodplain","Nadi ke kinare ki wo zameen jahan baadh ka paani failta hai."],["100-year zone","Wo ilaaka jahan bahut badi baadh ka paani pahunch sakta hai."]],
+src:[["Deccan Herald","https://www.deccanherald.com/india/no-construction-in-any-ganga-floodplain-zone-supreme-court-tells-11-states-4258232"],["Down To Earth","https://www.downtoearth.org.in/rivers/supreme-court-bars-construction-across-ganga-floodplains-orders-satellite-surveillance"],["Business Today","https://www.businesstoday.in/india/story/supreme-court-bans-construction-across-ganga-floodplains-tells-states-to-remove-illegal-structures-574117-2026-12-17"]],
+tone:"gossip",say:"Ganga के किनारे घर का सपना देख रहे हैं? Supreme Court ने Ganga के flood zones में हर नए निर्माण पर रोक लगा दी है। गैरकानूनी ढाँचे हटाने होंगे। 11 states को ये zone mark करने हैं, और satellite से निगरानी होगी। अगली सुनवाई 24 February 2027 को है। यानी नदी के पास property देखने से पहले मंज़ूरी ज़रूर जाँचें।",
+talk:[["A","excited","गुड्डू, Ganga किनारे निर्माण पर Supreme Court का बड़ा आदेश आया है।"],["B","curious","क्या कहा Court ने?"],["A","","Flood zones में कोई नया निर्माण नहीं, और गैरकानूनी ढाँचे हटाने होंगे।"],["B","surprised","<gasp> कितने states पर असर?"],["A","calm","11 states को zone mark करने हैं। अगली सुनवाई 24 February को है।"]],
+card:{n:3,style:"number",big:"11",label:"states ko Ganga ke flood zone mark karne hain",points:["Naye nirmaan pe rok","Unauthorised dhaanche hatenge","Agli sunvaai 24 Feb 2027"],guess:{q:"Kitne states ko zone mark karne hain?",o:["5","11","20"],a:1}},
+detail:{h:"Ganga floodplains mein nirmaan pe Supreme Court ki rok",dek:"Court ne 11 states ko flood zone mark karke nigrani rakhne ko kaha hai.",glance:["Har naye nirmaan pe **rok**","**11 states** pe asar","Agli sunvaai **24 Feb 2027**"],secs:[["Kya hua","Justices J B Pardiwala aur K V Viswanathan ki bench ne kaha, “no construction of any nature shall be permitted on any of these plains.”"],["Kaunse zone","Active floodplain, 25 saal wala aur 100 saal wala flood zone. States active floodplain ko bada kar sakte hain, chhota nahi."],["Kaunse states","Uttarakhand, UP, Bihar, Jharkhand, West Bengal, Himachal, Haryana, Rajasthan, MP, Chhattisgarh aur Delhi."],["Case kaise aaya","Patna ke Ashok Kumar Sinha ki appeal thi, jisme August 2026 ke ek notification se “construction free zone” shabd hatne ki baat uthi."],["Nigrani","ISRO/NRSC ke saath satellite nigrani. CPCB ko dekhna hai ki nadi mein sewage jaisa pradushan na ho."],["Aage kya","24 Feb 2027 ko sunvaai."]]}},
+
+{id:"maharashtra-sir",cat:"india",day:"16-17 Dec",h:"2 crore se zyada naam katne ki list mein: Maharashtra ko thoda aur time",
+parts:["Socho, vote dene pahuncho aur list mein naam hi na mile. Maharashtra mein yahi chinta chal rahi hai.",
+"Voter list ki special jaanch mein lagbhag **2.07 crore** naam (kareeb 25%) gair-haazir, shifted, mrit ya duplicate mark hue. Form ab **31 Dec** tak bhar sakte hain.",
+{type:"timeline",items:[{d:"2026-12-31",t:"Form bharne ki aakhri tareekh"},{d:"2027-01-15",t:"Aavedan niptaane ki deadline"},{d:"2027-02-01",t:"Final voter list"}],cap:"Maharashtra SIR"},
+"Ye society ke WhatsApp group ki safai jaisa hai: admin ne chaar mein se ek number “inactive” maan liya, ab jo sach mein wahin hai use **khud haath uthana** padega.",
+"Petitioners ke vakeel Arvind Datar ne kaha ki 2 crore mein se sirf **71,000** ne wapas naam judwane ko apply kiya hai. Election Commission ke vakeel ne kaha zaroorat hui toh time badhane pe vichaar hoga. Court ne abhi koi nirdesh nahi diya.",
+"Aapke liye kya? Ghar mein Maharashtra ka koi voter hai toh list mein naam check karke 31 Dec se pehle form bharein."],
+gist:"Time 31 Dec tak badha, final list 2027 mein.",
+jargon:[["SIR","Special Intensive Revision, yaani voter list ki ghar-ghar jaanch."]],
+src:[["Business Standard","https://business-standard.com/amp/india-news/eci-open-to-extending-maharashtra-sir-deadline-amid-voter-deletion-fears-126121701180_1.html"],["Ommcom News (IANS)","https://ommcomnews.com/india-news/maharashtra-sir-eci-extends-enumeration-form-submission-deadline-sc-told/"]],
+note:"Final list ki tareekh reports mein alag hai.",
+tone:"gossip",say:"Maharashtra में voter list की जाँच में करीब 2 करोड़ 7 लाख नाम गैरहाज़िर, shifted, मृत या duplicate mark हुए हैं। यानी करीब 25 percent। Form भरने की तारीख़ अब 31 December है। सिर्फ़ 71 हज़ार लोगों के apply करने की बात Court में कही गई। अपना नाम ज़रूर check करें।",
+detail:{h:"Maharashtra voter list: form ki tareekh 31 December",dek:"Bade paimaane pe naam mark hone ke beech Election Commission ne time badhaya.",glance:["**2.07 crore** naam mark","Form **31 Dec** tak","Sirf **71,000** aavedan bataaye gaye"],secs:[["Kya hua","16 Dec ke order se enumeration form ki tareekh 31 Dec hui. Naya schedule Delhi pe bhi lagu hai."],["Ginti","Lagbhag 2.07 crore, yaani kareeb 25% electors, absent, shifted, dead ya duplicate mark hain."],["Dono taraf","Datar ne kaha, “Only 71,000 out of two crore” aur February tak time maanga. EC ke vakeel ne kaha, “If need be, we will continue to consider it.”"],["Court","CJI Surya Kant ki bench ne koi nirdesh diye bina sunvaai taal di."],["Aage kya","15 Jan 2027 tak aavedan niptenge. Business Standard final list 1 Feb batata hai."]]}},
+
+{id:"mohali-congress",cat:"india",day:"16-17 Dec",mood:"serious",h:"Mohali Congress chief ki goli maarkar hatya, Punjab mein gussa",
+parts:["Chunaav se kuch mahine pehle Punjab ek hatya se hil gaya hai.",
+"16 Dec ko Chandigarh ke Sector 15 mein Mohali Congress chief **Kamal Kishore Sharma** (59) ko goli maari gayi aur PGIMER mein unki maut ho gayi. 17 Dec ko Congress ne **highway jaam** karke protest kiya.",
+{type:"timeline",items:[{d:"2026-12-16",t:"Sector 15 mein goli"},{d:"2026-12-17",t:"Protest aur Kharar bandh"}],cap:"Ghatnakram",calm:true},
+"Jaise mohalle mein din-dahaade ghatna ho toh har ghar darwaza check karta hai, waise hi **suraksha** pe sawaal uth rahe hain.",
+"BJP aur SAD ne AAP sarkar ko zimmedaar bataya. AAP ke mantri Harpal Cheema ne palatkar kaha ki Chandigarh kendra ke haath mein hai. Personal dushmani ya gang ka haath, dono pe jaanch hai; kuch **saabit nahi** hua.",
+"Aage kya? Police jaanch jaari hai. NewsDrum* ki report hai ki teen mukhya aaropi pehchaane gaye hain."],
+gist:"Hatya ki jaanch jaari, siyasat tez.",
+jargon:[["Bandh","Virodh mein bazaar aur kaam band rakhna."]],
+src:[["ThePrint (PTI)","https://theprint.in/india/punjab-cong-leaders-murder-bjp-sad-demand-cm-manns-resignation-aap-says-chandigarh-under-central-govt-control/3128650/"],["Outlook","https://www.outlookindia.com/national/punjab-congress-leader-murder-aam-aadmi-party-chandigarh-bishnoi-gang-political-storm"],["The Tribune","https://www.tribuneindia.com/news/chandigarh/kamal-kishore-sharma-murder-key-developments-and-chronology-of-events/"],["NewsDrum","https://www.newsdrum.in/national/kamal-kishore-killing-punjab-congress-protest-mohali-pargat-singh-12918406"]],
+tone:"serious",say:"Chandigarh में Mohali Congress chief Kamal Kishore Sharma की गोली मारकर हत्या हुई है। इसके बाद Congress ने highway जाम करके विरोध किया। विपक्षी पार्टियों ने कानून व्यवस्था पर सवाल उठाए हैं। AAP का कहना है कि Chandigarh केंद्र के control में है। police की जाँच जारी है, वजह अभी साफ़ नहीं है।",
+detail:{h:"Mohali Congress chief ki hatya, jaanch jaari",dek:"Chandigarh mein hui shooting ke baad Punjab mein protest aur siyasi aarop.",glance:["Kamal Kishore Sharma, **59**","**16 Dec** ko shooting","Wajah **saabit nahi**"],secs:[["Kya hua","Dopahar lagbhag 3:20 baje Punjab Congress Bhawan ke paas goli chali."],["Virodh","17 Dec ko highway jaam hue aur Kharar mein bandh raha."],["Opposition","Sukhbir Badal ne kaha, “This is a fatal security and intelligence failure.” BJP ke Kewal Singh Dhillon ne AAP sarkar ko ghera."],["AAP ka jawab","Harpal Cheema ne kaha ki Punjab pe sawaal karne wale Chandigarh khud nahi sambhaal pa rahe."],["Jaanch","Personal rivalry ek sambhav wajah hai. Lawrence Bishnoi gang ke naam ka ek dawa jaancha ja raha hai. Parivaar kehta hai ki dhamkiyon ki chetavni thi."],["Aage kya","Police jaanch jaari hai, tareekh koi nahi."]]}},
+
+{id:"delhi-kohra",cat:"india",day:"17 Dec",h:"Kohre ki chadar: 119 flights late, aur upar pahadon pe barf",
+parts:["Subah khidki kholi aur saamne wali building gayab? North India mein kohra laut aaya hai.",
+"17 Dec ko Delhi ka minimum **6.6°C** raha. Business Standard* ke hisaab se subah 8 baje tak airport pe **119 flights late** aur 33 cancel thin.",
+{type:"facts",items:[{n:119,u:"flights late"},{n:33,u:"flights cancel"},{n:"6.6°C",u:"Delhi minimum",sm:true}],cap:"17 Dec subah"},
+"Ye railway crossing ke jaam jaisa hai: ek ruka toh peeche **poori line** ruk jaati hai. Subah ki ek flight late, toh din bhar ka schedule hilta hai.",
+"Aapke liye kya? Safar hai toh flight ya train ka status nikalne se pehle dekh lein.",
+"Aaj dekhna: 18 Dec ko Punjab, Haryana, Delhi aur aas-paas **ghana kohra** expected hai. 20-21 Dec ko Himachal mein cold day ka orange alert hai."],
+gist:"Kohra aur thand, safar pe asar.",
+jargon:[["Western disturbance","Pashchim se aane wala mausam system jo pahadon pe barf-baarish laata hai."],["Orange alert","Savdhaan rehne wali chetavni."]],
+src:[["Business Standard","https://www.business-standard.com/india-news/dense-fog-cold-wave-sweep-delhi-ncr-as-winter-intensifies-in-north-india-126121700157_1.html"],["ETV Bharat","https://www.etvbharat.com/en/bharat/delhi-ncr-wakes-up-to-dense-fog-flights-and-train-services-hit-western-disturbance-to-bring-rain-snow-across-north-india-enn26121701428"],["Business Today","https://www.businesstoday.in/india/story/dense-fog-disrupts-flights-trains-across-north-india-imd-issues-5-day-alert-across-delhi-up-573855-2026-12-17"]],
+tone:"explain",say:"North India में घना कोहरा छाया है। 17 December को Delhi का minimum 6.6 degree रहा। सुबह आठ बजे तक airport पर 119 flights late और 33 cancel हुईं। आज भी कई जगह कोहरे की आशंका है, इसलिए सफ़र से पहले status ज़रूर देखें। पहाड़ों पर बारिश और बर्फ़ की भी उम्मीद है।",
+detail:{h:"North India mein ghana kohra, flights aur trains pe asar",dek:"Delhi-NCR mein visibility girne se safar mushkil hua.",glance:["Delhi minimum **6.6°C**","**119** flights late","**42** trains late"],secs:[["Kya hua","ETV Bharat* ke mutabiq Delhi ke kuch hisson mein visibility 50 metre aur Noida mein 20 metre tak giri, aur 42 trains late rahin."],["Hawa","Subah 7 baje Delhi ka AQI 308 tha, yaani “very poor”."],["Flights","Flightradar24 ke aankde: 119 late, 33 cancel."],["Aapke liye","Nikalne se pehle status check karein."],["Aage kya","18 Dec se western disturbance se Himalaya mein baarish aur barf. Kashmir ke unche ilaakon mein 20-21 Dec ko aur barf."]]}},
+
+{id:"winter-session",cat:"india",day:"17 Dec",h:"Sirf 10 din ka Winter Session, aur list mein 6 bill",
+parts:["10 din ka session aur kaam ki lambi parchi. Sansad 21 Dec se baithegi.",
+"Sarkar ne **6 bills** list kiye hain, jinme GST kanoon mein badlaav, anti-doping amendment aur banking governance bill shaamil hain. Session **21-30 Dec** tak hai.",
+{type:"timeline",items:[{d:"2026-12-21",to:"2026-12-30",t:"Winter Session"}],cap:"Sansad ka schedule"},
+"Jaise exam se ek raat pehle poora syllabus: time kam, **topics zyada**.",
+"Tareekhon pe pehle se bahas hai. Congress ke K C Venugopal ne ise azaad India ke sabse chhote winter sessions mein se ek bataya tha, aur mantri Kiren Rijiju ne kaha tha ki session charcha aur faislon ke liye hai.",
+"Aage kya? **21 Dec** ko session shuru hoga."],
+gist:"21 Dec se chhota session, 6 bill line mein.",
+jargon:[["Bill","Kanoon ka draft jo Sansad se pass hona baaki hai."]],
+src:[["Business Standard (PTI)","https://www.business-standard.com/india-news/govt-lists-six-bills-for-winter-session-including-anti-doping-measure-126121701294_1.html"],["Millennium Post","https://www.millenniumpost.in/big-stories/winter-session-dates-spark-opposition-ire-685847"]],
+tone:"gossip",say:"Parliament का Winter Session 21 से 30 December तक होगा। सरकार ने 6 bills list किए हैं, जिनमें GST कानून में बदलाव, anti doping और banking governance वाले bill शामिल हैं। विपक्ष पहले ही session को बहुत छोटा बता चुका है। सरकार का कहना है कि चर्चा और फ़ैसलों के लिए session है।",
+detail:{h:"Winter Session ke liye sarkar ne 6 bills list kiye",dek:"Chhote session mein GST, sports aur banking se jude bill.",glance:["Session **21-30 Dec**","**6** bills","Supplementary demands bhi"],secs:[["Kya hua","17 Dec ko bills ki list saamne aayi."],["Bills","CGST, IGST aur UTGST amendment, National Anti-Doping amendment, Delhi Laws Special Provisions ko 31 Dec 2030 tak badhaane wala bill aur Banking Corporate Governance Reforms Bill."],["Paisa","Supplementary demands ka Appropriation Bill bhi aayega."],["Dono taraf","Ye bayan 5 Dec ke aas-paas ke hain: Venugopal ne “virtually the shortest regular Winter Session” kaha, Rijiju ne “constructive debate” ki baat ki."],["Aage kya","Session 21 Dec se."]]}},
+
+{id:"lilac-tankers",cat:"duniya",day:"16-17 Dec",mood:"serious",update:true,h:"Samundar mein tankers pe hamle: ek doobe jahaaz pe 12 Indians the",
+parts:["Ghar se door jahaaz pe kaam karne wale Indians ke parivaaron ke liye ye fikr wali khabar hai.",
+"16 Dec ko Djibouti ke paas tanker **MT Lilac** pe hamla hua aur wo doob gaya. Us pe **12 Indians** the; The Statesman ke hisaab se 2 Indians ke lapata hone ka darr hai. MEA ne hamle ki ninda ki. Kisne kiya, ye saaf nahi.",
+{type:"timeline",items:[{d:"2026-12-16",t:"MT Lilac pe hamla"},{d:"2026-12-17",t:"Gulf mein aur tankers pe hamlon ki khabar"}],cap:"Ghatnakram",calm:true},
+"Alag se, Reuters ke sources batate hain ki Iran ne 24 ghante mein kam se kam **8 oil tankers** ko nishana banaya. Ye raasta highway jaisa hai jis se duniya ka tel guzarta hai; wahan khatra ho toh daam uchhalte hain.",
+"Aapke liye kya? Brent crude **89.66 dollar** pe band hua, lagbhag 4% upar. Mehenga tel India ke import bill pe bojh badhata hai.",
+"Aage kya? Lapata logon ki khabar baaki hai. Iran ke Revolutionary Guards ke hamlon se jude dawon ki Reuters pushti nahi kar saka."],
+gist:"Tankers pe khatra badha, tel mehenga, Indians pe bhi asar.",
+jargon:[["MEA","Ministry of External Affairs, videsh mantralaya."],["Brent crude","Duniya mein tel ke daam ka bada paimana."]],
+src:[["The Statesman","https://www.thestatesman.com/india/two-indians-feared-missing-after-vessel-attacked-off-djibouti-india-calls-for-end-to-shipping-attacks-1503675616.html"],["webindia123 (ANI)","https://news.webindia123.com/news/Articles/World/20261217/4534046.html"],["WTBX (Reuters)","https://wtbx.com/2026/12/17/iran-hits-at-least-eight-oil-tankers-in-a-day-sources-say/"],["Nation Thailand (Reuters)","https://www.nationthailand.com/news/world/40074764"]],
+tone:"serious",say:"Djibouti के पास MT Lilac नाम के tanker पर हमला हुआ और वह डूब गया। उस पर 12 भारतीय थे। report के मुताबिक़ दो भारतीयों के लापता होने की आशंका है। विदेश मंत्रालय ने हमले की निंदा की है। Gulf में और tankers पर भी हमलों की ख़बर है, और तेल के दाम करीब 4 percent बढ़े हैं।",
+talk:[["A","calm, gentle and respectful, a little sad","Djibouti के पास एक tanker पर हमले के बाद वह डूब गया। उस पर 12 भारतीय थे, और एक report के मुताबिक़ दो भारतीयों के लापता होने की आशंका है।"]],
+card:{n:2,style:"cinema",place:"Djibouti ke paas samundar",stats:[["12","Indians jahaaz pe the"],["2","Indians ke lapata hone ka darr"]],line:"MT Lilac hamle ke baad doob gaya. MEA ne ninda ki."},
+detail:{h:"Tankers pe hamle: MT Lilac dooba, Indians bhi sawaar the",dek:"Djibouti ke paas hamle ke beech Gulf mein bhi tankers nishane pe.",glance:["MT Lilac pe **12 Indians**","**2** ke lapata hone ka darr","Brent **$89.66**"],secs:[["Kya hua","16 Dec ko Lilac pe hamla hua aur jahaaz doob gaya. Indian Navy talaash mein madad kar rahi hai."],["India ka bayan","MEA ne kaha, “We condemn the attack on a commercial vessel, MT LILAC”. Crew ki ginti alag-alag reports mein thodi alag hai."],["Gulf ke hamle","Sources ne Reuters ko bataya ki 24 ghante mein kam se kam 8 tankers nishana bane, February mein jung shuru hone ke baad ek din mein sabse zyada."],["Dawe","Iran ke Revolutionary Guards ne kaha ki do tankers mines se takraye; Reuters pushti nahi kar saka."],["India pe asar","Tel lagbhag 4% mehenga hua."],["Aage kya","Lapata logon aur hamlawar ke baare mein pakki jaankari baaki hai."]]}},
+
+{id:"zelenskyy-europe",cat:"duniya",day:"17 Dec",update:true,h:"Zelenskyy ka Trump ko jawab: “nonsense”",
+parts:["Kal Trump ne kaha tha ki Zelenskyy deal nahi chahte. Ab jawab aa gaya, aur seedha.",
+"Zelenskyy ne ise **“nonsense”** kaha aur bola, “It shows that (Trump) is taking Russia’s side.” Usi din EU ki taraf se Ukraine ko **3 billion euro** jaari hone ki khabar aayi.",
+{type:"split",a:{k:"Trump",big:"Deal?",t:"Putin chahte hain, Zelenskyy par shak"},b:{k:"Zelenskyy",big:"Nonsense",t:"Trump Russia ki taraf jhuk rahe hain"},foot:"Dono ke apne dawe"},
+"Ye society ke jhagde jaisa hai jahan beech-bachaav karne wale uncle pe hi **ek taraf** hone ka aarop lag jaaye.",
+"Zelenskyy ne NATO chief Mark Rutte se Patriot missiles bhi maangi. LB.ua* ne unhe “We critically need additional missiles for Patriot systems” kehte bataya.",
+"Aage kya? Holiday ceasefire ka thehraav **24 Dec** se shuru hone ki baat Eastern Herald* ne batayi hai."],
+gist:"Europe Ukraine ke saath dikha, US se tanaav.",
+jargon:[["Ceasefire","Kuch time ke liye goliyan band."],["Patriot","Missile rokne wala America ka air defence system."]],
+src:[["ABC News (Associated Press)","https://abcnews.com/International/wireStory/european-union-leaders-rally-zelenskyy-us-moves-closer-138998864"],["CBS News","https://www.cbsnews.com/news/zelenskyy-trump-russia-ukraine-war-putin-peace/"],["Yahoo (Kyiv Independent)","https://www.yahoo.com/news/world/articles/eu-greenlights-3-billion-euros-103424703.html"],["LB.ua","https://en.lb.ua/news/2026/12/17/55054_zelenskyy_nato_chief_rutte.html"],["Eastern Herald","https://easternherald.com/2026/12/17/zelensky-brussels-3-billion-45-billion-loan-january/"]],
+tone:"gossip",say:"Trump ने कहा था कि Zelenskyy deal नहीं चाहते। Zelenskyy ने इसे nonsense बताया और कहा कि Trump Russia का पक्ष ले रहे हैं। इसी बीच Europe से Ukraine को 3 billion euro जारी होने की ख़बर है। Zelenskyy ने NATO chief से और Patriot missiles भी माँगी हैं। यानी Ukraine और America के बीच तनाव साफ़ दिख रहा है।",
+card:{n:9,style:"quote",quote:"It shows that (Trump) is taking Russia's side.",by:"Volodymyr Zelenskyy",ctx:"Trump ke is andaze par ki Zelenskyy deal nahi chahte.",more:"Ye Zelenskyy ka aarop hai."},
+detail:{h:"Zelenskyy ne Trump ke andaze ko khaarij kiya",dek:"Brussels mein European netaon ke saath mulaakaat ke beech jawab.",glance:["Zelenskyy: **“nonsense”**","EU se **€3bn**","**Patriot** missiles ki maang"],secs:[["Kya hua","Trump ne kaha tha ki Putin deal chahte hain aur Zelenskyy ke irade pe shak jataya."],["Jawab","Zelenskyy ne French channel BFM-TV ko kaha ki ye baat nonsense hai."],["Paisa","Ursula von der Leyen ne teen billion euro aur jaari karne ki baat kahi. 2027 ke 45 billion euro loan pe faisla 21 Jan ke summit tak tala, Eastern Herald* ke hisaab se."],["Zameen pe","Russia ne raat mein 152 drones daage; Russia ne 408 Ukrainian drones girane ka dawa kiya."],["Aage kya","24 Dec se thehraav ki baat, sharton ke saath."]]}},
+
+{id:"golan-peacekeepers",cat:"duniya",day:"16-17 Dec",mood:"serious",h:"Shanti bachaane gaye 4 Nepali jawan Israeli gole mein maare gaye",
+parts:["UN ki vardi mein shanti ki ragwali karne gaye the, ghar nahi laut paaye.",
+"Golan mein UN ke UNDOF thikaane pe Israeli shell gira aur **4 Nepali peacekeepers** ki maut hui. Israel ne ise **galti** bataya aur jaanch shuru ki.",
+{type:"timeline",items:[{d:"2026-12-16",t:"UN thikaane pe shell"},{d:"2026-12-17",t:"Security Council ki baithak"}],cap:"Ghatnakram",calm:true},
+"Socho, mohalle ka chowkidaar hi jhagde ke beech chot kha jaaye: **bachaane wale** hi nishaane pe aa gaye.",
+"Syria ke UN doot ne kaha ye “fully avoidable” tha aur ise galti maanne se inkaar kiya. Nepal ne independent jaanch maangi. India ke MEA ne ninda karke jaanch aur jawabdehi maangi.",
+"Aage kya? Israeli jaanch ki tareekh nahi batayi gayi."],
+gist:"Israel galti kehta hai; Nepal aur India jaanch chahte hain.",
+jargon:[["Peacekeeper","UN ke taraf se shanti banaye rakhne wale sainik."],["UNDOF","Golan mein nigrani rakhne wali UN force."]],
+src:[["Al Jazeera","https://www.aljazeera.com/news/2026/12/17/un-envoys-demand-israeli-withdrawal-from-syria-after-peacekeepers-killed"],["ThePrint (Reuters)","https://theprint.in/world/nepal-calls-for-investigation-of-deadly-israeli-strike-on-un-peacekeepers-in-syria/3128959/"],["The Kathmandu Post","https://kathmandupost.com/national/2026/12/17/india-condemns-attack-on-nepali-peacekeepers-in-syria-calls-for-probe"]],
+tone:"serious",say:"Golan इलाके में UN के एक ठिकाने पर Israel का गोला गिरा और 4 Nepali peacekeepers की मौत हो गई। Israel ने इसे गलती बताया है और जाँच शुरू की है। Nepal ने स्वतंत्र जाँच माँगी है। भारत ने भी हमले की निंदा करके जवाबदेही की माँग की है। जाँच कब पूरी होगी, ये अभी नहीं बताया गया।",
+detail:{h:"Golan mein Israeli shell se 4 Nepali peacekeepers ki maut",dek:"UN Security Council mein mamla utha, Israel ne jaanch ki baat ki.",glance:["**4** Nepali peacekeepers ki maut","Israel: **galti** thi","India ne **ninda** ki"],secs:[["Kya hua","UNDOF ke ek thikaane pe shell gira. Ghaayalon ki ginti alag reports mein 10 se 15 tak hai."],["Israel","Israel ne kaha shell anjaane mein laga, us ilaake mein artillery roki aur jaanch kholi."],["Syria","Doot Ibrahim Olabi ne kaha ki maut “fully avoidable” thi."],["UN","Council ne UNDOF ko 6 mahine badhaya aur phir hamle pe baithak ki."],["India","MEA ne poori jaanch aur jawabdehi maangi."],["Aage kya","Jaanch ki timeline nahi di gayi."]]}},
+
+{id:"sara-duterte",cat:"duniya",day:"17 Dec",h:"Philippines ki Vice President kursi se bahar, 2028 ka sapna bhi gaya",
+parts:["Jo agle President ki race mein thi, wo ab chunaav lad hi nahi sakti.",
+"Philippines Senate ne VP **Sara Duterte** ko **15-4** se doshi maana (1 abstain; zaroorat 14 ki thi). Unhe hataaya gaya aur hamesha ke liye public office se rok diya gaya.",
+{type:"seats",total:20,have:15,need:14,l:"Doshi maanne ke paksh mein vote",cap:"Senate vote: 15 haan, 4 na, 1 abstain"},
+"Ye cricket mein lifetime ban jaisa hai: sirf aaj ka match nahi, **aage ke saare tournament** bhi band.",
+"Aarop 817 million peso se zyada ki bina hisaab daulat ka tha. Duterte galti se inkaar karti hain aur trial ko “political persecution” keh chuki hain.",
+"Aage kya? President Marcos naya VP nominate karenge, jise Congress ke dono sadan manzoor karenge."],
+gist:"Senate ne VP ko hataaya aur rok laga di; Duterte aarop se inkaar karti hain.",
+jargon:[["Impeachment","Bade pad wale ko hataane ki sansad wali prakriya."]],
+src:[["Yahoo (Reuters)","https://www.yahoo.com/news/world/articles/philippine-senate-convicts-vp-duterte-092710147.html"],["Yahoo Finance (Associated Press)","https://ca.finance.yahoo.com/news/philippine-senators-sara-duterte-guilty-090455516.html"],["ABC News","https://www.abc.net.au/news/2026-12-17/philippines-vice-president-sara-duterte-impeachment-vote/107509604"]],
+tone:"gossip",say:"Philippines की Senate ने Vice President Sara Duterte को 15 के मुकाबले 4 वोट से दोषी माना है। उन्हें पद से हटा दिया गया और आगे कोई सरकारी पद लेने से रोक दिया गया है। आरोप बिना हिसाब वाली दौलत का था। Duterte आरोपों से इनकार करती हैं। इसका मतलब वो 2028 का President चुनाव भी नहीं लड़ पाएँगी।",
+card:{n:7,style:"colour",big:"15-4",label:"Senate vote: Sara Duterte doshi",bar:{a:15,b:4,al:"Doshi",bl:"Nahi",need:14,needl:"14 chahiye the"},points:["VP ke pad se hataai gayin","2028 ki race se bahar","Duterte aarop se inkaar karti hain"],guess:{q:"Doshi maanne ke liye kitne vote chahiye the?",o:["9","14","20"],a:1}},
+detail:{h:"Philippines Senate ne Sara Duterte ko pad se hataaya",dek:"Impeachment trial mein conviction, hamesha ke liye disqualification.",glance:["Vote **15-4**","Aarop **817m peso+**","**2028** ki bid khatam"],secs:[["Kya hua","17 Dec ko Senate ne conviction ka faisla diya."],["Aarop","2022 se 2025 ke beech bina hisaab daulat, lagbhag 12.7 million dollar se zyada."],["Paksh","Senator Risa Hontiveros ne kaha, “She has hidden wealth.”"],["Bachaav","Duterte inkaar karti hain. Unke vakeel ne kaha ki team faisle ka samman karti hai."],["Aage kya","Naye VP ka nomination aane wale dinon mein."]]}},
+
+{id:"us-defence-bill",cat:"duniya",day:"16-17 Dec",h:"US mein 1961 se har saal pass hone wala defence bill atak gaya",
+parts:["Jo bill 60 saal se zyada se har saal pass hota aaya, wo is baar atak gaya.",
+"US House ne **1.15 trillion dollar** ka defence bill **205-216** se gira diya. Ek hafte se kam mein ye teesri naakaami hai.",
+{type:"race",items:[{l:"Paksh",v:205},{l:"Virodh",v:216}],max:435,finish:{v:216,l:"Girane wale"},cap:"House vote"},
+"Ghar ka budget socho jahan sab raazi hain ki ration chahiye, par ek kharche pe jhagde mein **poori parchi** ruk jaaye.",
+"Democrats ko aitraaz hai ki bill Iran jung ke kharche pe had nahi lagata. Kuch Republicans ke apne alag aitraaz the, jaise Ukraine funding.",
+"Aage kya? Senate saal khatam hone se pehle apna version pass karegi ya nahi, ye saaf nahi."],
+gist:"Iran jung pe jhagde mein defence bill atka.",
+jargon:[["House","US sansad ka neechla sadan."]],
+src:[["Al Jazeera","https://www.aljazeera.com/news/2026/12/17/us-house-rejects-1-15-trillion-defence-bill-for-third-time"],["The Tribune (ANI)","https://www.tribuneindia.com/news/donald-trump-iran-war-powers/us-house-rejects-defence-policy-bill-raising-concern-it-may-fail-for-the-first-time"]],
+tone:"gossip",say:"America की House ने 1.15 trillion dollar का defence bill गिरा दिया है। वोट 205 पक्ष में और 216 खिलाफ़ रहा। एक हफ़्ते से कम में ये तीसरी नाकामी है। बड़ा झगड़ा Iran युद्ध के खर्च पर है। आगे Senate क्या करेगी, अभी साफ़ नहीं। ये bill 1961 से हर साल pass होता आया है।",
+detail:{h:"US House ne 1.15 trillion dollar ka defence bill khaarij kiya",dek:"Iran jung pe mat-bhed ke beech teesri baar atka.",glance:["Vote **205-216**","**$1.15tn** bill","**1961** se har saal pass hota aaya"],secs:[["Kya hua","15 Republicans ne virodh mein aur 4 Democrats ne paksh mein vote diya."],["Kyun","Democrats Iran jung ki funding pe had chahte hain; kuch Republicans Ukraine funding aur Delphi pension jaise muddon se naaraz."],["Senate","Majority Leader John Thune ne kaha ki Iran pe rok wali baat-cheet naakaam rahi."],["Aage","January mein Congress ka control Democrats ke paas jaayega."],["Aage kya","Senate ka version pending."]]}},
+
+{id:"sensex-flat",cat:"paisa",day:"17 Dec",update:true,h:"600 point doob ke Sensex waapas, par IT walon ka din kharab",
+parts:["Kal ke jhatke ke baad bazaar ne roller coaster dikhaya: pehle gota, phir wapsi.",
+"17 Dec ko Sensex **+49.23** yaani 83,586.55 pe aur Nifty **-6.45** yaani 25,660.25 pe band hua. Din mein Sensex 82,946.72 tak gira tha.",
+{type:"facts",items:[{n:"83,586.55",u:"Sensex close",sm:true},{n:"25,660.25",u:"Nifty close",sm:true},{n:"-2.10%",u:"Nifty IT",k:"bad",sm:true}],cap:"17 Dec closing"},
+"Ye us innings jaisi hai jahan jaldi wickets gire, phir neeche walon ne sambhal liya. Banks, ITC aur pharma ne **sahaara** diya; TCS aur Infosys gire.",
+"Aapke liye kya? Rupee 15 paise girke **92.28** pe band hua, yaani bahar se aane wali cheezein aur videsh ka kharcha thoda mehenga.",
+"Aage kya? Aaj IT shares pe nazar, kyunki Accenture ka agla forecast kamzor aaya hai."],
+gist:"Index flat, IT kamzor, rupee neeche.",
+jargon:[["Index","Chune hue shares ka average haal batane wala number."]],
+src:[["DT Next (PTI)","https://www.dtnext.in/news/business/biz-stocks-close-151"],["ThePrint (PTI)","https://theprint.in/economy/rupee-settles-15-paise-lower-at-92-28-against-us-dollar/3129387/"],["Upstox","https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-17-tcs-shares-fall-3-infosys-down-2-trent-surges-2-check-list/article-205229/"]],
+tone:"explain",say:"Thursday को share bazaar नीचे गिरकर संभल गया। Sensex करीब 49 point बढ़कर 83 हज़ार 586 पर बंद हुआ। Nifty लगभग flat रहा। IT shares में गिरावट रही, जबकि banks और pharma ने सहारा दिया। Rupee 15 पैसे गिरकर 92 रुपये 28 पैसे पर बंद हुआ। महंगा तेल और America में rate बढ़ने की चिंता भी बाज़ार पर भारी रही।",
+card:{n:6,style:"board",rows:[["Sensex","83,586.55","+49.23","up"],["Nifty","25,660.25","-6.45","down"],["Rupee (per $)","92.28","-15 paise","down"]],note:"17 Dec closing. Ye investment advice nahi hai.",guess:{q:"Sensex din mein kahan tak gira tha?",o:["80,000 se neeche","82,946.72","85,000"],a:1}},
+detail:{h:"Sensex aur Nifty lagbhag flat, IT shares gire",dek:"Din ke nichle level se wapsi, par Nifty lagataar chauthe din neeche.",glance:["Sensex **+49.23**","Nifty **-6.45**","Rupee **92.28**"],secs:[["Kya hua","Sensex 0.06% upar, Nifty 0.03% neeche. Midcap 0.39% aur smallcap 0.92% chadhe."],["Kaun chadha","Trent, Max Healthcare, ICICI Bank, ITC aur Coal India."],["Kaun gira","TCS, Infosys, BSE, Shriram Finance aur HCL Tech. Nifty IT lagataar chhathe din gira."],["Kyun","Mehenga tel aur US rate badhne ki chinta."],["Rupee","Anuj Choudhary ne kaha, “We expect the rupee to trade with a negative bias on rising crude oil prices.” Ye andaza hai."],["Aage kya","IT shares ka Accenture pe reaction."]]}},
+
+{id:"accenture-it",cat:"paisa",day:"17 Dec",h:"Accenture ki chheenk, aur Indian IT ko zukaam ka darr",
+parts:["IT job ya IT shares wale dost hain? Ye khabar unke kaam ki hai.",
+"Accenture ki quarter revenue **19.4 billion dollar** rahi, par agle quarter ka forecast **17.85 se 18.50 billion** hai, jo analysts ke 18.66 billion se neeche hai.",
+{type:"bars",items:[{l:"Forecast ka upper end",v:18.5,t:"$18.50bn"},{l:"Analyst average",v:18.66,t:"$18.66bn"}],cap:"Agle quarter ki revenue"},
+"Ye board exam ke pre-board jaisa hai: topper ke number kam aane ka andaza ho toh **poori class** tension mein aa jaati hai. Accenture ko IT sector ka aisa hi ishaara maana jaata hai.",
+"CEO Julie Sweet ne kaha, “discretionary spending is not improving, it goes up and down.” Yaani companies ka man-marzi wala kharcha abhi tez nahi.",
+"Aaj dekhna: Indian IT shares ka opening reaction. Nifty IT pehle hi **6 din** se gir raha hai."],
+gist:"Forecast umeed se kam, IT pe nazar.",
+jargon:[["Forecast","Company ka aage ka andaza."],["Discretionary spending","Wo kharcha jo taala bhi ja sakta hai."]],
+src:[["WNCY (Reuters)","https://wncy.com/2026/12/17/accenture-beats-quarterly-revenue-estimates-on-consulting-demand/"],["SEC (Accenture release)","https://www.sec.gov/Archives/edgar/data/0001467373/000146737326000056/q1fy27earnings8-kexhibit.htm"],["Upstox","https://upstox.com/news/market-news/stocks/it-stocks-fall-for-6th-straight-day-ahead-of-accenture-earnings-nifty-it-down-5-in-a-week-what-s-driving-the-selloff/article-205191/"]],
+tone:"explain",say:"IT company Accenture के नतीजे ठीक रहे, पर अगली तिमाही का अंदाज़ा उम्मीद से कम आया है। company का कहना है कि clients का मर्ज़ी वाला खर्च अभी तेज़ नहीं हो रहा। Indian IT shares पहले से छह दिन से गिर रहे हैं, इसलिए आज उन पर नज़र रहेगी। ये कोई investment सलाह नहीं है।",
+detail:{h:"Accenture ka forecast umeed se kam, Indian IT pe nazar",dek:"Revenue badhi, par aage ka andaza kamzor.",glance:["Revenue **$19.4bn**","Forecast **$17.85-18.50bn**","Bookings **$21.5bn**"],secs:[["Kya hua","Q1 revenue dollar mein 4% aur local currency mein 5% badhi."],["Aage ka andaza","Poore saal ki growth 3-6% pe barkarar; EPS andaza currency asar se ghataya."],["Market","Shares shuruaati US trade mein lagbhag 3% gire."],["India link","Nifty IT 10 Dec se lagbhag 5% neeche tha."],["Aage kya","Aaj Indian IT shares ka reaction. Ye investment advice nahi hai."]]}},
+
+{id:"ecb-boe",cat:"paisa",day:"17 Dec",h:"Europe ne rate badhaya, England ne roka: mehngai se ladne ke do tareeke",
+parts:["Ek hi din, do bade central bank, do alag faisle.",
+"European Central Bank ne rate 0.25 badhakar **2.75%** kiya. Bank of England ne **4%** pe roka, wo bhi sirf **5-4** vote se.",
+{type:"split",a:{k:"ECB",big:"2.75%",t:"0.25 ka izaafa"},b:{k:"BoE",big:"4%",t:"Koi badlaav nahi, 5-4 vote"},foot:"17 Dec ke faisle"},
+"Gaadi ka brake socho: ek driver ne thoda aur dabaya, doosre ne kaha **abhi ruko aur dekho**. Rate badhana mehngai pe brake hai.",
+"ECB ki Christine Lagarde ne kaha, “We are really under a cloud of uncertainty.” BoE ne February mein badhotri mumkin batayi.",
+"Aage kya? Dono bank **4 Feb 2027** ko phir milenge."],
+gist:"ECB ne rate badhaya, BoE ruka, dono mehngai pe chaukanne.",
+jargon:[["Central bank","Desh ka bada bank jo interest rate tay karta hai, jaise India mein RBI."],["Rate","Wo byaaj dar jo baaki loans pe asar daalti hai."]],
+src:[["AOL (Associated Press)","https://www.aol.com/articles/european-central-bank-raises-rates-131719000.html"],["European Central Bank","https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"],["Bank of England","https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"],["Euronews","https://www.euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high"]],
+tone:"explain",say:"एक ही दिन दो बड़े central bank के अलग फ़ैसले आए। European Central Bank ने rate बढ़ाकर 2.75 percent कर दिया। Bank of England ने 4 percent पर ही रोका, वो भी 5 के मुकाबले 4 वोट से। दोनों महंगाई को लेकर सावधान हैं। दोनों bank अब February में फिर मिलेंगे, और तब अगला फ़ैसला होगा।",
+detail:{h:"ECB ne rate badhaya, Bank of England ne roka",dek:"Energy ke jhatke se mehngai ke beech alag raaste.",glance:["ECB **2.75%**","BoE **4%** (5-4)","Agli baithak **4 Feb**"],secs:[["Kya hua","ECB ka deposit rate 23 Dec se 2.75% hoga. Euronews* ke mutabiq 2026 mein ye teesri badhotri hai."],["Mehngai","Eurozone mein November mein 3.7%, UK mein 3.6%."],["BoE ka vote","Chaar members 4.25% chahte the. Bazaar ko badhotri ki umeed thi."],["Kya kaha","Andrew Bailey ne ise “close decision” bataya."],["Aage kya","4 Feb 2027."]]}},
+
+{id:"wallstreet-rally",cat:"paisa",day:"17 Dec (US)",h:"Wall Street pe jashn: Dow ek din mein 1,000 point se zyada upar",
+parts:["Yahan bazaar sambhal raha tha, udhar America mein patakhe phoot rahe the.",
+"AP ke mutabiq S&P 500 **3.2%** chadha, saal ka doosra sabse achha din. Nasdaq **4.1%** aur Dow 1,000 point se zyada upar.",
+{type:"facts",items:[{n:"+3.2%",u:"S&P 500",k:"good",sm:true},{n:"+4.1%",u:"Nasdaq",k:"good",sm:true},{n:"4.98%",u:"US 10-saal yield",sm:true}],cap:"17 Dec, US"},
+"Ye Diwali ki sale jaisa mood tha: ek bade naam pe bheed lagi aur **poora bazaar** garam ho gaya. Sabse bada dhakka Nvidia ne diya.",
+"Aapke liye kya? US tech wale funds mein paisa hai toh asar dikh sakta hai. Ek din ki tezi se lambi tasveer nahi banti.",
+"Aaj dekhna: Asia ke chip shares aur aaj raat US ka bazaar."],
+gist:"AI shares ke dum pe US bazaar uchhla.",
+jargon:[["S&P 500","America ki 500 badi companies ka index."],["Yield","Sarkari bond pe milne wala return."]],
+src:[["WSVN (Associated Press)","https://wsvn.com/news/us-world/wall-street-ai-boom-rally/"],["The Motley Fool","https://fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-apple-rises-amid-micron-deal-as-tech-stocks-rebound"]],
+tone:"explain",say:"America के share bazaar में ज़बरदस्त तेज़ी रही। S&P 500 करीब 3.2 percent और Nasdaq 4.1 percent चढ़ा। Dow एक हज़ार point से ज़्यादा ऊपर गया। सबसे बड़ा धक्का Nvidia से मिला। पर याद रखें, एक दिन की तेज़ी से पूरी तस्वीर नहीं बनती। इस तेज़ी में AI वाले shares आगे रहे।",
+detail:{h:"Wall Street mein AI shares ke dum pe badi rally",dek:"S&P 500 ka saal ka doosra sabse achha din.",glance:["S&P **+3.2%**","Nasdaq **+4.1%**","Dow **1,000+** point"],secs:[["Kya hua","Teeno bade index tezi se chadhe."],["Kisne uthaya","AP ke hisaab se Nvidia sabse bada sahaara tha."],["Bond","10 saal ki US yield 4.98% tak gayi."],["India ke liye","US ka mood agle din Asia pe asar daal sakta hai, par guarantee nahi."],["Aage kya","Chip shares ka agla session."]]}},
+
+{id:"boj-faisla",cat:"paisa",day:"18 Dec",h:"Japan aaj rate badha sakta hai, 1995 ke baad sabse upar",
+parts:["Jis desh mein saalon tak paisa lagbhag muft tha, wahan byaaj phir upar jaane ko hai.",
+"Bank of Japan aaj rate **1.25% se 1.5%** kar sakta hai, jo **1995** ke baad sabse uncha hoga. Ye likhte waqt faisla **pending** hai.",
+{type:"gauge",min:1,max:1.75,from:1.25,to:1.5,label:"BoJ rate (andaza)",unit:"%",ticks:[1,1.25,1.5,1.75],sub:"Ummeed, faisla baaki",cap:"Expected, abhi tay nahi"},
+"Sochiye chai wala jisne saalon daam nahi badhaya, ab saamaan mehenga hua toh **thoda-thoda badha** raha hai. Japan mein November ki core mehngai **2.6%** aayi.",
+"Aapke liye kya? Japan ke rate aur yen ki chaal se duniya ke bazaaron mein paisa idhar-udhar ho sakta hai.",
+"Aaj dekhna: faisla subah, aur Governor Ueda ki press baat InvestingLive* ke hisaab se lagbhag 12 baje IST."],
+gist:"Badhotri ki ummeed hai, faisla baaki.",
+jargon:[["Core inflation","Taaza khaane ko chhodkar naapi gayi mehngai."],["Yen","Japan ki currency."]],
+src:[["Yahoo Finance (Reuters)","https://finance.yahoo.com/economy/policy/articles/bank-japan-raise-rates-31-001758137.html"],["Yahoo Finance (Reuters, CPI)","https://finance.yahoo.com/economy/policy/articles/japans-core-consumer-inflation-jumps-001213560.html"],["investingLive","https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"]],
+tone:"explain",say:"Japan का central bank आज rate 1.25 से बढ़ाकर 1.5 percent कर सकता है। ऐसा हुआ तो ये 1995 के बाद सबसे ऊँचा level होगा। November में वहाँ core महंगाई 2.6 percent रही। अभी फ़ैसला आया नहीं है। Japan के फ़ैसले का असर yen और दुनिया के बाज़ारों पर पड़ सकता है, इसलिए नज़र रखिए।",
+detail:{h:"Bank of Japan ka faisla aaj, badhotri ki ummeed",dek:"Mehngai ek saal ki sabse tez raftaar pe.",glance:["Ummeed **1.5%**","Core CPI **2.6%**","Faisla **pending**"],secs:[["Kya hai","Bank of Japan aaj rate pe faisla dega."],["Mehngai","October ki 2.2% se November mein 2.6%. Kuch hissa utility subsidy khatam hone ka hai."],["Andar ki baat","Reuters ke mutabiq do naram rai wale members virodh kar sakte hain."],["Kya kaha","JPMorgan ki Ayako Fujita ne kaha ki BOJ ke paas sakht message dene ki wajah hai."],["Aage kya","Faisla aur Ueda ki baat aaj."]]}},
+
+{id:"tiktok-fine",cat:"tech",day:"17 Dec",h:"“Slot machine” jaisa app: TikTok pe Europe ka 1.91 billion euro ka jurmana",
+parts:["“Bas ek aur video” bolte-bolte ghanta nikal gaya? Europe ne isi aadat wale design pe haath daala hai.",
+"EU ne TikTok pe **1.91 billion euro** ka jurmana lagaya, “addictive design” ke liye. Maang hai ki **infinite scroll aur autoplay** hataaye jaayen.",
+{type:"stamp",k:"EU fine",big:"€1.91bn",sub:"Addictive design",doc:"Digital Services Act",cap:"TikTok appeal karega"},
+"Ye buffet jaisa hai jahan plate kabhi khaali hi na ho: rukne ka **ishaara hi nahi** milta toh haath chalta rehta hai.",
+"EU ki tech chief Henna Virkkunen ne kaha, “The app functions like a slot machine that even minors can access 24/7.” TikTok “strongly” asahmat hai aur EU courts mein appeal karega.",
+"Aage kya? TikTok ko action plan May 2027 ke ant tak dena hai, warna roz ki penalty lag sakti hai."],
+gist:"Jurmana scroll wale design pe; TikTok appeal karega.",
+jargon:[["Infinite scroll","Feed jo kabhi khatam nahi hoti."],["Digital Services Act","EU ka online platforms wala kanoon."]],
+src:[["Investing.com (Reuters)","https://www.investing.com/news/stock-market-news/tiktok-fined-191-billion-by-eu-over-harmful-addictive-designs-5092157"],["PBS NewsHour (Associated Press)","https://www.pbs.org/newshour/world/eu-fines-tiktok-2-billion-as-regulators-target-features-that-keep-users-scrolling"],["Euronews","https://www.euronews.com/2026/12/17/eu-fines-tiktok-191-billion-and-orders-overhaul-of-addictive-features"]],
+tone:"explain",say:"बस एक और video वाली आदत पर Europe ने बड़ा कदम उठाया है। TikTok पर 1.91 billion euro का जुर्माना लगा है, नशे जैसा design बनाने के लिए। EU चाहता है कि endless scroll और autoplay हटें। TikTok इससे सहमत नहीं है और court में appeal करेगा। इस मामले पर आगे court में लड़ाई होगी।",
+talk:[["A","excited","गुड्डू, TikTok पर Europe ने 1.91 billion euro का जुर्माना लगाया है!"],["B","surprised","<gasp> इतना बड़ा? किस बात पर?"],["A","","ऐसे design पर जो आपको scroll करते रहने पर मजबूर करे।"],["B","curious","TikTok क्या कहता है?"],["A","calm","वो सहमत नहीं है, court में appeal करेगा।"]],
+card:{n:4,style:"chat",chat:[["c","EU ne TikTok pe €1.91bn ka jurmana lagaya!"],["u","Kis liye?"],["c","Addictive design: infinite scroll aur autoplay jaise features."],["u","TikTok ne kya kaha?"],["c","Wo asahmat hai, court mein appeal karega."]]},
+detail:{h:"EU ne TikTok pe 1.91 billion euro ka jurmana lagaya",dek:"Digital Services Act ke tahat record penalty.",glance:["Jurmana **€1.91bn**","**18.9 crore** EU users","TikTok **appeal** karega"],secs:[["Kya hua","European Commission ne design ko nuksaandeh maana."],["EU ki maang","Infinite scroll aur autoplay hatein, asli screen-time break ho, bachchon ke liye raat mein istemaal na ho."],["Bachche","EU ka kehna hai ki 15% minors din mein 4 ghante ya zyada app pe bitaate hain."],["TikTok","Company ka kehna hai ki faisla saboot nahi, siyasi wajah pe hai."],["India","Source mein India pe asar ki baat nahi thi."],["Aage kya","May 2027 tak action plan; juda hua recommender case 2027 mein."]]}},
+
+{id:"micron-record",cat:"tech",day:"17 Dec (US)",h:"Kamaai record-tod, phir bhi share phisla: Micron ki ajeeb raat",
+parts:["Topper ne 98% laaye aur ghar wale bole “bas?” Micron ke saath kuch aisa hua.",
+"AI memory chips ki maang se Micron ki quarter revenue **63.61 billion dollar** rahi, saal bhar pehle 13.64 billion thi. Phir bhi nateeje ke baad share **after hours** gira.",
+{type:"bars",items:[{l:"Saal pehle",v:13.64,t:"$13.64bn"},{l:"Pichla quarter",v:54.23,t:"$54.23bn"},{l:"Is quarter",v:63.61,t:"$63.61bn"}],cap:"Micron revenue"},
+"Ye IPL jaisa hai: 200 banaye, par fans ko **250 ki umeed** thi. Bazaar nateeje nahi, ummeed se farak dekhta hai.",
+"CEO Sanjay Mehrotra ne kaha ki company ne record revenue diya, par export control, data centre niyam aur financing pe nazar hai.",
+"Aage kya? Agle quarter ka andaza **68 billion dollar** (1.5 billion upar-neeche) diya hai."],
+gist:"Record kamaai, par bazaar ko aur chahiye tha.",
+jargon:[["After hours","Bazaar band hone ke baad ki trading."],["Buyback","Company ka apne hi share waapas khareedna."]],
+src:[["AOL (Reuters)","https://www.aol.com/articles/micron-forecasts-second-quarter-revenue-210326000.html"],["SEC (Micron release)","https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm"],["Quartz","https://qz.com/micron-record-revenue-guidance-ai-memory-demand-121726"]],
+note:"Share girne ka size reports mein alag hai.",
+tone:"explain",say:"AI वाली memory chips की माँग से Micron की तिमाही कमाई करीब 63.6 billion dollar रही। एक साल पहले ये करीब 13.6 billion थी। फिर भी नतीजों के बाद share गिरा। company ने अगली तिमाही के लिए करीब 68 billion dollar का अंदाज़ा दिया है। यानी बाज़ार की उम्मीद और भी ऊँची थी।",
+card:{n:10,style:"bill",title:"Micron Q1 (fiscal 2027)",rows:[["Is quarter revenue","$63.61bn"],["Saal pehle","$13.64bn"],["GAAP net income","$47.21bn"]],total:["Agle quarter ka andaza","$68bn"],foot:"Ye investment advice nahi hai."},
+detail:{h:"Micron ka record quarter, shares after hours gire",dek:"AI memory ki maang ne revenue ko naye level pe pahunchaya.",glance:["Revenue **$63.61bn**","Andaza **$68bn**","Buyback **$36bn** badha"],secs:[["Kya hua","3 Dec ko khatam quarter mein record revenue aur profit."],["Andaza","$68bn ka forecast analysts ke $67.64bn se thoda hi upar."],["Share","After hours girawat; Reuters 6% se zyada aur Quartz lagbhag 2.5% batata hai, alag waqt pe."],["Apple deal","16 Dec ko Apple ke saath $8.5bn ki US-made memory deal ka elaan hua tha, production 2028 se."],["Aage kya","15 cent ka dividend 13 Jan 2027 ko."]]}},
+
+{id:"ai-safety-pact",cat:"tech",day:"16-17 Dec",h:"Trump ke AI waade mein ab Amazon aur Microsoft bhi",
+parts:["AI companies ka “hum sambhal kar chalenge” wala club aur bada ho gaya.",
+"Amazon aur Microsoft ne Trump ke **voluntary** AI safety accord se judne ka faisla kiya. September mein ispe Google, Nvidia, Anthropic, Meta, OpenAI aur SpaceXAI ne sign kiya tha. Isme koi **kanooni zabardasti nahi** hai.",
+{type:"toggles",items:[{l:"Voluntary waada",on:true},{l:"Kanooni majboori",on:false}],cap:"Accord ka swabhaav"},
+"Ye society ke “parking sahi karenge” wale waade jaisa hai: sab haan bolte hain, par **fine ka rule** na ho toh bharosa hi sahaara hai.",
+"Trump ne ise “morally binding” kaha. Koi pakka niyam shayad Congress se hi aayega.",
+"Aage kya? Pehle chhe signers ke liye The American Bazaar* ne 31 Dec tak plan aur 31 Jan tak control standards ki baat batayi hai."],
+gist:"Do aur badi companies judi, par waada kanoon nahi hai.",
+jargon:[["Voluntary","Apni marzi se, kanooni majboori nahi."],["Audit","Bahar wale se jaanch."]],
+src:[["Yahoo News (Investing.com)","https://www.yahoo.com/news/politics/articles/trump-says-microsoft-amazon-join-013137305.html"],["The American Bazaar","https://americanbazaaronline.com/2026/12/17/amazon-microsoft-back-trumps-voluntary-ai-safety-pact-494801/"]],
+note:"Page Claude (Anthropic) se bana hai, source padhein.",
+tone:"explain",say:"Amazon और Microsoft भी अब Trump के AI safety accord से जुड़ रहे हैं। Google, Meta, OpenAI, Anthropic जैसी companies पहले ही sign कर चुकी हैं। ये अपनी मर्ज़ी वाला वादा है, कानूनी मजबूरी नहीं। आगे कोई पक्का कानून शायद America की संसद से ही आए। Trump ने इसे नैतिक रूप से binding बताया है।",
+detail:{h:"Amazon aur Microsoft voluntary AI safety accord mein",dek:"Signers ki list badhi, kanooni bandhan ab bhi nahi.",glance:["Accord **voluntary**","September mein **6** signers","Ab **Amazon, Microsoft** bhi"],secs:[["Kya hua","16 Dec (US) ko dono companies ke judne ka elaan hua."],["Pehle se","Google, Nvidia, Anthropic, Meta, OpenAI aur SpaceXAI September mein sign kar chuke."],["Waade","The American Bazaar* ke hisaab se 3 Dec ko chhe companies ne internal safety team, bahari auditor aur plan chhapne pe sehmati di."],["Amazon","David Zapolsky ne kaha ki ye unke maujooda kaam ke tareeke pe banta hai."],["Aage kya","31 Dec aur 31 Jan. Naye signers pe ye tareekhein lagu hain ya nahi, saaf nahi."]]}},
+
+{id:"starlink-spectrum",cat:"tech",day:"17 Dec",h:"Starlink ne India se maanga spectrum, dish yahin banane ko",
+parts:["Gaon mein bhi aasmaan se internet? Starlink ka India wala safar ek aur kadam badha.",
+"Starlink ne Telecom Department se **2 saal ka experimental spectrum** maanga hai, taaki satellite terminals India mein design aur banaaye ja sakein. Ye **service trial nahi** hai.",
+{type:"steps",items:[{l:"Licence",s:"done",d:"June 2025"},{l:"IN-SPACe manzoori",s:"done",d:"July 2025"},{l:"Terminal wala spectrum",s:"now",d:"Aavedan"},{l:"Commercial spectrum",s:"next",d:"Ruka hua"}],cap:"Starlink ka India safar"},
+"Ye nayi dukaan jaisa hai: shutter aur board ready, par **bikri ka licence** abhi counter pe atka hai.",
+"Commercial spectrum security chintaon ki wajah se hold pe hai. Musk ne aarop lagaya ki Mukesh Ambani ka asar deri mein hai; Reliance ne inkaar kiya aur kaha ki sabko Indian kanoon maanna hoga.",
+"Aage kya? DoT ki manzoori pending hai, tareekh nahi."],
+gist:"Terminal banane ko spectrum maanga; service abhi shuru nahi ho sakti.",
+jargon:[["Spectrum","Wireless signal ki wo frequency jo sarkar deti hai."],["Terminal","Ghar pe lagne wala satellite dish wala device."]],
+src:[["Business Standard (PTI)","https://www.business-standard.com/companies/news/starlink-seeks-two-year-spectrum-to-test-india-made-satellite-terminals-126121700199_1.html"],["Business Today","https://www.businesstoday.in/technology/news/story/starlink-moves-closer-to-india-launch-seeks-spectrum-to-test-locally-made-satellite-terminals-report-573886-2026-12-17"]],
+tone:"explain",say:"Starlink ने India में satellite terminals design करने और बनाने के लिए दो साल का experimental spectrum माँगा है। ये internet service का trial नहीं है। service वाला spectrum अभी security चिंताओं की वजह से रुका है, इसलिए launch की तारीख़ तय नहीं है। इसके लिए Telecom Department की मंज़ूरी अभी बाकी है।",
+detail:{h:"Starlink ne India mein terminal development ke liye spectrum maanga",dek:"Commercial launch ab bhi spectrum pe atka.",glance:["**2 saal** ka spectrum maanga","Service trial **nahi**","Commercial spectrum **hold** pe"],secs:[["Kya hua","DoT ko aavedan diya gaya."],["Ab tak","Licence June 2025, IN-SPACe July 2025, provisional spectrum August 2025."],["Atka kahan","Starlink, Eutelsat OneWeb aur Jio Satellite ka commercial spectrum hold pe."],["Aarop aur jawab","Musk ka aarop, Reliance ka inkaar."],["Aage kya","DoT ka faisla."]]}},
+
+{id:"spacex-chip",cat:"tech",day:"16-17 Dec",h:"SpaceX apni AI chip bana raha hai? Report haan, Musk bole “not true”",
+parts:["Ek taraf do sources, doosri taraf Musk ke do shabd.",
+"Reuters ki report hai ki SpaceX **Broadcom** ke saath AI chip pe kaam kar raha hai, production **2028** ke beech se ho sakta hai. Musk ne X pe likha **“not true”**.",
+{type:"split",a:{k:"Report",big:"Haan",t:"Do briefed sources ka dawa"},b:{k:"Musk",big:"Not true",t:"Koi detail nahi di"},foot:"Dono taraf ki baat"},
+"Ye society ki us khabar jaisi hai ki “Sharma ji apni dukaan khol rahe hain”, aur Sharma ji bolein **bilkul nahi**. Sach baad mein dikhta hai.",
+"Plan shuruaati aur badal sakne wala bataya gaya. SpaceX, Broadcom aur Nvidia ne company ki taraf se jawab nahi diya.",
+"Aage kya? Koi tareekh nahi di gayi."],
+gist:"Report aur inkaar, dono saath; pushti nahi.",
+jargon:[["AI chip","AI ke bhaari hisaab ke liye bana processor."]],
+src:[["Investing.com (Reuters)","https://za.investing.com/news/stock-market-news/exclusivespacex-developing-inhouse-ai-chip-with-broadcom-sources-say-4632405"],["The Motley Fool","https://www.fool.com/investing/2026/12/17/spacex-is-reportedly-building-an-ai-chip-with-broadcom-elon-musk-says-that-s-not-true-is-broadcom-stock-a-buy/"]],
+tone:"gossip",say:"एक report के मुताबिक़ SpaceX, Broadcom के साथ अपनी AI chip पर काम कर रहा है, और production 2028 के बीच से हो सकता है। पर Elon Musk ने इसे not true कहा है। यानी अभी पक्की बात कुछ नहीं है। SpaceX और Broadcom ने company की तरफ़ से कोई जवाब नहीं दिया।",
+detail:{h:"SpaceX ki AI chip wali report, Musk ka inkaar",dek:"Reuters ke sources aur Musk ki baat alag.",glance:["Partner **Broadcom** (report)","Production **mid-2028** se (andaza)","Musk: **not true**"],secs:[["Report","Chip Nvidia pe nirbharta ghata sakti hai aur zameen wale data centres ke liye hai."],["Time","Design 2029 tak bhi ja sakta hai."],["Inkaar","Musk ne detail nahi di. TSMC ne comment se mana kiya."],["Pichli baat","August mein Musk ne kaha tha ki SpaceX chips sirf Nvidia ke saath banayega."],["Aage kya","Pushti baaki."]]}},
+
+{id:"harmanpreet-110",cat:"khel",day:"16 Dec",h:"Harmanpreet ke 110, aur South Africa mein India ka pehla waar",
+parts:["Captain khud khadi ho jaaye toh match ka rang badal jaata hai.",
+"Paarl ke pehle ODI mein India ne **286** banaye aur South Africa ko **206** pe samet diya. **80 run** se jeet. Harmanpreet Kaur ne **110** thoke.",
+{type:"score",boards:[{t:"1st ODI, Paarl",meta:"India 80 run se jeeta",rows:[{l:"India",g:[286],win:true},{l:"South Africa",g:[206]}]}],cap:"16 Dec"},
+"Ye shaadi ki rasoi jaisa hai jahan head cook ne main dish sambhali, baaki ne **saath** diya: Jemimah ke 48 aur Mandhana ke 40.",
+"Teen match ki series mein India **1-0** se aage hai.",
+"Aage kya? Doosra ODI **19 Dec** ko Cape Town mein, teesra 22 Dec ko."],
+gist:"Harmanpreet ke shatak se India series mein aage.",
+jargon:[["ODI","50-50 over wala international match."]],
+src:[["NewsOnAir","https://newsonair.gov.in/womens-cricket-india-beat-hosts-south-africa-by-80-runs-in-first-odi-of-three-match-series-in-paarl/"],["ESPN","https://www.espn.com/cricket/series/8674/report/1543893/south-africa-women-vs-india-women-1st-odi-8674"],["Wisden","https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings"]],
+tone:"excited",say:"Captain Harmanpreet Kaur के शानदार 110 रन! India की women's team ने पहले ODI में South Africa को 80 runs से हरा दिया। India ने 286 बनाए और South Africa 206 पर सिमट गया। Series में India 1-0 से आगे है। अगला match 19 December को Cape Town में है।",
+talk:[["A","excited","गुड्डू, Harmanpreet ने 110 रन बनाए और India जीत गया!"],["B","excited","वाह! कितने से जीते?"],["A","","80 runs से। India 286, South Africa 206."],["B","curious","अगला match कब है?"],["A","excited","19 December को Cape Town में।"]],
+card:{n:5,style:"deck",vs:[["India",286],["South Africa",206]],lines:["Harmanpreet ke 110","80 run se jeet, series 1-0","Agla match 19 Dec"],guess:{q:"Harmanpreet ne kitne run banaye?",o:["48","110","186"],a:1}},
+detail:{h:"India Women ne South Africa ko 80 run se haraya",dek:"Harmanpreet Kaur ke shatak se series mein badhat.",glance:["India **286**","Harmanpreet **110**","Jeet **80 run** se"],secs:[["Kya hua","India 48.2 over mein 286 pe all out; South Africa 44.5 over mein 206."],["Batting","Harmanpreet 110, Jemimah Rodrigues 48, Smriti Mandhana 40."],["Bowling","South Africa ki Marizanne Kapp ne teen wicket liye."],["Series","India 1-0."],["Aage kya","19 Dec Newlands, lagbhag 5:30 PM IST; 22 Dec Bloemfontein."]]}},
+
+{id:"adelaide-day1",cat:"khel",day:"17 Dec",update:true,h:"New Zealand ki shaandaar shuruaat, phir Starc ka jhatka",
+parts:["Pehle session dekh ke lagta tha aaj sirf New Zealand ka din hai.",
+"Adelaide Test ke pehle din New Zealand **240/4** pe tha. Latham ne 82 aur Conway ne 61 banaye; Starc ne **2 wicket** lekar Australia ko waapas laaya.",
+{type:"facts",items:[{n:"240/4",u:"Day 1 stumps",sm:true},{n:82,u:"Latham"},{n:61,u:"Conway"}],cap:"2nd Test, Adelaide"},
+"Ye subah ki fresh jalebi wali line jaisa tha: shuru mein sab **meetha**, phir Starc ne counter band karne ki koshish ki.",
+"Opening jodi ne 134 jode, jise AP ne Australia mein New Zealand ka record bataya. Australia ke captain Cummins chot ki wajah se bahar hain.",
+"Aaj dekhna: din 2 chal raha hai, taaza score aur nateeja **pending**. Pehla Test draw raha tha."],
+gist:"Din 1 lagbhag barabari, match abhi khula.",
+jargon:[["Stumps","Din ka khel khatam."]],
+src:[["Medicine Hat News (Associated Press)","https://medicinehatnews.com/sports/national-sports/2026/12/17/new-zealand-cruises-early-then-starcs-2-wicket-burst-jolts-day-1-of-2nd-cricket-test/"],["ABC News","https://www.abc.net.au/news/2026-12-18/australia-vs-new-zealand-second-test-day-two-live-updates/107515822"],["Geo Super","https://geosuper.tv/latest/62117-new-zealand-dominate-australia-on-opening-day-of-adelaide-test"]],
+tone:"excited",say:"Adelaide Test के पहले दिन New Zealand ने 4 wicket पर 240 रन बनाए। Latham ने 82 और Conway ने 61 रन बनाए। Starc ने दो wicket लेकर Australia की वापसी कराई। दूसरे दिन का खेल आज जारी है, नतीजा अभी बाकी है। Australia के captain Cummins चोट की वजह से ये match नहीं खेल रहे।",
+card:{n:8,style:"deck",vs:[["NZ (Day 1)","240/4"],["Australia","bowling"]],lines:["Latham 82, Conway 61","Starc 2 wicket","Din 2 aaj, nateeja pending"]},
+detail:{h:"Adelaide Test: New Zealand 240/4, Starc ke do wicket",dek:"Achhi opening ke baad Australia ne wapsi ki.",glance:["NZ **240/4**","Latham **82**","Starc **2/46**"],secs:[["Kya hua","Toss jeetkar New Zealand ne batting chuni."],["Batting","Latham 183 balls pe 82, Conway 61, Ravindra 49. Stumps pe Mitchell 24 aur Blundell 2."],["Bowling","Starc 2/46, Boland 1/30, Swepson 1/61."],["Chot","Cummins bahar, Neser team mein. Starc ko din ke ant mein cramp jaisa dikha."],["Aage kya","Din 2 jaari."]]}},
+
+{id:"ind-sl-decider",cat:"khel",day:"19 Dec",update:true,h:"Kal Ahmedabad mein final jaisa din: 1-1, jo jeeta series uski",
+parts:["Weekend ka plan ban gaya? Series ka faisla kal hai.",
+"India aur Sri Lanka **1-1** pe hain. Teesra ODI **19 Dec** ko dopahar 2 baje Narendra Modi Stadium mein.",
+{type:"timeline",items:[{d:"2026-12-19",t:"Teesra ODI, Ahmedabad, 2 PM"}],cap:"Decider"},
+"Ye carrom ke best of three jaisa hai: ek-ek game ho chuka, ab **aakhri board** pe sab kuch.",
+"Pichhle match mein India ne 397/8 banakar 96 run se jeeta tha, Rohit ke 179 ke saath. Sri Lanka ke Wellalage ne 94 banaye the.",
+"Aaj dekhna: team news. Nateeja kal."],
+gist:"Kal series ka faisla.",
+jargon:[["Decider","Faisla karne wala match."]],
+src:[["ESPN","https://www.espn.in/cricket/series/24286/game/1529237/india-vs-sri-lanka-3rd-odi-24286"],["Deccan Herald","https://www.deccanherald.com/sports/cricket/rohit-sharmas-majestic-179-helps-india-level-odi-series-with-96-run-win-over-sri-lanka-4257101"]],
+tone:"excited",say:"India और Sri Lanka की ODI series 1-1 पर है। फ़ैसले वाला तीसरा match कल, 19 December को दोपहर 2 बजे Ahmedabad में होगा। पिछले match में India 96 runs से जीता था और Rohit ने 179 बनाए थे। यानी जो जीतेगा, series उसी की होगी। Weekend का पूरा मज़ा तय है!",
+detail:{h:"India vs Sri Lanka: faisla karne wala ODI 19 Dec ko",dek:"Ahmedabad mein series ka decider.",glance:["Series **1-1**","**19 Dec**, 2 PM","**Narendra Modi Stadium**"],secs:[["Kya hai","Teesra aur aakhri ODI."],["Pichhla match","India 397/8, Sri Lanka 301; 96 run se jeet."],["India team","Gill captain; Rohit, Kohli, Rahul, Iyer, Bumrah, Siraj samet."],["Sri Lanka","Kusal Mendis captain."],["Aage kya","Match kal dopahar 2 baje."]]}},
+
+{id:"squash-semi",cat:"khel",day:"17 Dec",h:"Squash mein India ne itihaas likha: pehli baar semifinal",
+parts:["Cricket ke shor mein ek badi khabar squash court se aayi hai.",
+"India ke mard pehli baar **World Team Squash Championship** ke semifinal mein. Switzerland ko **2-0** se haraya, yaani medal pakka.",
+{type:"score",boards:[{t:"Quarterfinal, Cheongju",rows:[{l:"India",g:[2],win:true},{l:"Switzerland",g:[0]}]}],cap:"17 Dec"},
+"Teen match ki series socho jahan pehle do jeet gaye toh teesre ki **zaroorat hi nahi**. Ramit Tandon aur Abhay Singh ne kaam nipta diya.",
+"The Bridge* ke hisaab se is event mein ye India ka pehla medal hai; 2024 mein 5th aaye the.",
+"Aaj dekhna: France ke saath semifinal, RevSportz* ke hisaab se lagbhag 4 PM IST."],
+gist:"Semifinal mein pahunche, medal tay.",
+jargon:[["Semifinal","Final se pehle wala match."]],
+src:[["The Bridge","https://thebridge.in/squash/india-maiden-semifinals-world-team-championships-58719"],["RevSportz","https://revsportz.in/indian-men-create-history-reach-maiden-world-squash-team-championships-semi-finals/"],["Daijiworld","https://daijiworld.com/news/newsDisplay?newsID=1338246"]],
+tone:"excited",say:"Squash में India की men's team ने इतिहास बनाया है! पहली बार World Team Championship के semifinal में पहुँची है। Switzerland को 2-0 से हराया, और medal पक्का हो गया। आज France से semifinal है। Ramit Tandon और Abhay Singh ने अपने मैच सीधे games में जीते। team को बहुत बधाई!",
+detail:{h:"India ki squash team pehli baar World semifinal mein",dek:"Switzerland pe 2-0 ki jeet se medal pakka.",glance:["**2-0** vs Switzerland","Pehli baar **semifinal**","Aaj **France**"],secs:[["Kya hua","Cheongju, South Korea mein quarterfinal jeeta."],["Matches","Tandon ne Nicolas Mueller ko 11-7, 11-5, 11-8 se, Abhay ne Dimitri Steinmann ko 12-10, 12-10, 11-4 se haraya."],["Pehle","2024 mein 5th sthaan."],["Mahila team","Germany ko 2-0 se haraya, 9th-16th wale match mein."],["Aage kya","Semifinal aaj."]]}},
+
+{id:"aiff-patel",cat:"khel",day:"16-17 Dec",h:"Indian football mein Praful Patel ki wapsi, bina muqable",
+parts:["Football federation mein purana chehra phir kursi pe.",
+"Praful Patel **AIFF president** bina chunaav ke chune gaye, kyunki Kalyan Chaubey ne naam waapas liya. Term **2026-30** ka hai.",
+{type:"steps",items:[{l:"Chaubey hate",s:"done",d:"Naam waapas"},{l:"Patel chune gaye",s:"done",d:"Bina muqable"},{l:"Player rep vote",s:"next",d:"Baaki"}],cap:"AIFF chunaav"},
+"Society election jaisa: saamne koi khada hi na ho toh voting se pehle hi **secretary ji tay**.",
+"Patel ne Deccan Herald* se kaha, “In six months, people should not expect miracles.” Chaubey committee mein vice-president ke roop mein aayenge.",
+"Aage kya? Mahila players ke ek pratinidhi ka vote baaki hai."],
+gist:"Patel nirvirodh president.",
+jargon:[["AIFF","All India Football Federation."],["Nirvirodh","Jiske saamne koi ummeedwaar na ho."]],
+src:[["ThePrint (Bhasha)","https://hindi.theprint.in/sports/patel-re-elected-aiff-president-choubey-among-three-vice-presidents/1089678/"],["Deccan Herald","https://www.deccanherald.com/sports/football/aiff-election-praful-patel-officially-elected-president-4257277"],["myKhel","https://www.mykhel.com/football/praful-patel-returns-as-aiff-president-entire-executive-committee-elected-unopposed-for-2026-30-462153.html"]],
+tone:"gossip",say:"Praful Patel एक बार फिर AIFF के president बन गए हैं। उनके सामने कोई उम्मीदवार नहीं रहा। उनका कार्यकाल 2026 से 2030 तक होगा। उन्होंने कहा है कि छह महीने में चमत्कार की उम्मीद न रखें। पूरी executive committee भी बिना मुकाबले चुनी गई है। अब सिर्फ़ एक player representative का vote बाकी है।",
+detail:{h:"Praful Patel nirvirodh AIFF president bane",dek:"Poori executive committee bina muqable chuni gayi.",glance:["President **Praful Patel**","Term **2026-30**","Committee **nirvirodh**"],secs:[["Kya hua","16 Dec ko nateeja ghoshit hua."],["Committee","Chaubey, Kipa Ajay aur Valanka Alemao vice-presidents."],["20 Dec","Committee ka chunaav nahi hoga; ek women players representative ka vote baaki."],["Kya kaha","Patel ne kaha ki kaam ko apna time lagega."],["Aage kya","Representative ka vote."]]}},
+
+{id:"league-cup-semis",cat:"khel",day:"17 Dec",h:"League Cup semifinal: Liverpool aur City ke raaste alag",
+parts:["Football fans, do mazedaar takkar tay ho gayi hain.",
+"Semifinal mein **Liverpool vs Crystal Palace** aur **Everton vs Manchester City**. Everton ne Fleetwood ko **4-0** se haraya.",
+{type:"facts",items:[{n:"4-0",u:"Everton vs Fleetwood",sm:true},{n:"5-0",u:"Man City vs Bradford",sm:true},{n:"4-2",u:"Liverpool vs Bournemouth",sm:true}],cap:"Quarterfinals"},
+"Ye gully cricket ke draw jaisa hai: parchi nikli aur bade do **alag-alag taraf**. Final mein takraane ka chance bacha hai.",
+"Everton ke assistant Alan Irvine ne kaha, “We were going to get a tough team regardless of how it came out.”",
+"Aage kya? Pehle leg 11 Jan 2027 wale hafte mein, final **21 March** ko Wembley mein."],
+gist:"Semifinal tay, final March mein.",
+jargon:[["Leg","Do match wale muqable ka ek match."]],
+src:[["ESPN","https://www.espn.com/soccer/report/_/gameId/401932186"],["ESPN (draw)","https://www.espn.com/soccer/story/_/id/50812205/carabao-cup-semifinal-draw-2026-2027-liverpool-man-city-everton"],["Yahoo Sports (Goal)","https://ca.sports.yahoo.com/news/carabao-cup-semi-final-draw-224020646.html"]],
+tone:"excited",say:"League Cup के semifinal तय हो गए हैं। Liverpool का सामना Crystal Palace से और Everton का Manchester City से होगा। Everton ने quarterfinal 4-0 से जीता। पहले मुकाबले January में होंगे और final 21 March को Wembley में। यानी Liverpool और City की टक्कर सिर्फ़ final में ही हो सकती है।",
+detail:{h:"League Cup semifinal draw tay",dek:"Liverpool-Palace aur Everton-City.",glance:["**Liverpool v Palace**","**Everton v City**","Final **21 Mar**"],secs:[["Kya hua","Quarterfinals ke baad draw."],["Nateeje","Everton 4-0 Fleetwood, City 5-0 Bradford, Liverpool 4-2 Bournemouth, Palace 1-0 Sunderland."],["Holders","City pichhle champion hain."],["Legs","Pehle leg 11 Jan wale hafte, doosre 1 Feb wale hafte."],["Aage kya","Semifinal January mein."]]}}
 ];
+
 var DIGEST = [
- [
-  "india-eu-deal",
-  "india",
-  "18 saal ki baat ke baad India-Europe trade deal sign"
- ],
- [
-  "rohit-179",
-  "khel",
-  "Rohit ke 179 se India ne series 1-1 ki"
- ],
- [
-  "asansol-khadaan",
-  "india",
-  "Asansol khadaan haadsa: 18 shav mile"
- ],
- [
-  "sensex-920",
-  "paisa",
-  "Sensex 922 point gira"
- ],
- [
-  "google-billion",
-  "tech",
-  "Bachchon ke data pe Google ka $1 billion ka settlement"
- ]
+["asansol-33","india","Asansol khadaan haadsa: toll 33, manager giraftaar"],
+["lilac-tankers","duniya","Djibouti ke paas tanker dooba, 12 Indians sawaar the"],
+["ganga-floodplain","india","Ganga ke flood zones mein nirmaan pe Supreme Court ki rok"],
+["tiktok-fine","tech","TikTok pe Europe ka €1.91 billion ka jurmana"],
+["harmanpreet-110","khel","Harmanpreet ke 110 se India Women 80 run se jeeti"]
 ];
+
 var CONCEPT = {
- "name": "Plato's Cave",
- "kind": "philosophy",
- "one": "Parchhaai ko hi asli duniya maan lena, kyunki aur kuch dekha hi nahi.",
- "story": [
-  "Rohan ne bachpan se sheher ko bas apne phone ki **ek hi feed** se dekha tha. Feed kehti thi ki sheher mein har jagah bas jhagda aur jaam hai.",
-  "Ek din phone band hua aur Priya use bahar le gayi. Dhoop aankhon mein chubhi, shor ajeeb laga. Phir dheere-dheere usne paan wale ki hansi, park ke bachche aur shaam ki chai **apni aankhon** se dekhi.",
-  "Khushi-khushi usne doston ko bataya. Dost bole, “Do ghante dhoop mein ghooma hai, dimaag garam ho gaya hai.” Aur sab phir apni screen mein lag gaye."
- ],
- "gist": [
-  "Plato ki kitaab Republic mein kuch log bachpan se gufa mein bandhe hain aur deewar pe **sirf parchhaaiyaan** dekhte hain. Unke liye wahi sach hai. Ek aazaad hota hai, roshni pehle chubhti hai, phir asli cheezein dikhti hain.",
-  "Kahaani poochhti hai ki jo dikh raha hai wo cheez hai ya uski parchhaai. Aur jo bahar dekh aaya, uski **baat maanna** doosron ke liye aasaan nahi hota."
- ],
- "fact": {
-  "big": "375 BC",
-  "t": "Plato ne Republic lagbhag 375 BC mein likhi. Gufa ki kahaani uski saatvin kitaab mein Socrates, Glaucon ko sunaate hain."
- },
- "chat": [
-  [
-   "Dost",
-   "Maine video mein dekha hai, sach wahi hai."
-  ],
-  [
-   "Aap",
-   "Plato's Cave yaad hai? Deewar ki parchhaai bhi poori sachchi lagti thi. Ek baar bahar bhi dekh lete hain."
-  ]
- ],
- "src": [
-  [
-   "Boston University (Republic, Book VII)",
-   "https://people.bu.edu/wwildman/WeirdWildWeb/courses/wphil/readings/wphil_rdg02b_republic_cave.htm"
-  ],
-  [
-   "EBSCO Research Starters",
-   "https://www.ebsco.com/research-starters/literature-and-writing/line-and-cave-platos-republic"
-  ],
-  [
-   "Wikipedia",
-   "https://en.wikipedia.org/wiki/Republic_(Plato)"
-  ]
- ],
- "next": {
-  "name": "Confirmation Bias",
-  "kind": "mind"
- }
+name:"Confirmation Bias",kind:"mind",one:"Jo pehle se maante hain, usi ke saboot dhoondhte rehna.",
+story:["Rohan ko pakka tha ki gali wala chaiwala **adrak sabse zyada** daalta hai. Har din wo chai peeta aur kehta, “Dekha, kya adrak hai!”",
+"Jis din chai pheeki lagi, usne kaha, “Aaj dukaan pe bheed thi, isliye.” Jis din doosri dukaan ki chai tez nikli, bola, “Tukka lag gaya hoga.”",
+"Priya ne ek din dono chai bina naam bataye saamne rakh di. Rohan ne ek ghoont liya, **doosri dukaan** wali chai uthayi aur bola, “Bas, yahi hai apne chaiwale ka asli swaad.”"],
+gist:["Confirmation Bias matlab hum wahi jaankari **dhoondhte, maante aur yaad rakhte** hain jo humari pehle wali raay se milti hai. Ulti baat ko tukka maan lete hain.","Isse bachne ka ek aasaan tareeka hai ye poochhna: **kaunsi baat mujhe galat saabit karegi?** Phir use bhi dhoondhna."],
+fact:{big:"1960",t:"Peter Wason ke 2-4-6 wale experiment (1960) mein 29 mein se sirf 6 logon ne pehle koi galat rule bataye bina sahi rule pakda."},
+chat:[["Dost","Maine teen video dekh liye, sab meri baat hi bol rahe hain."],["Aap","Confirmation Bias ho sakta hai. Ek video ulti raay wala bhi dekh lo, phir tay karte hain."]],
+src:[["Simply Psychology","https://www.simplypsychology.org/confirmation-bias.html"],["Wikipedia (Peter Wason)","https://en.wikipedia.org/wiki/Peter_Cathcart_Wason"]],
+next:{name:"Inflation",kind:"money"}
 };
