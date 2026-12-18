@@ -28,7 +28,7 @@
   --ink:#1A1738; --ink-2:#4A466E; --line:#D8D5EB;
   --accent:#FFB400; --on-accent:#1A1738;
   --good:#0A7F5F; --bad:#CF2F48;
-  --c-india:#EF8A00; --c-duniya:#3555E0; --c-paisa:#0C8F6B; --c-tech:#7A47E0; --c-khel:#E02F6B;
+  --c-india:#EF8A00; --c-rajneeti:#4F5677; --c-duniya:#3555E0; --c-paisa:#0C8F6B; --c-tech:#7A47E0; --c-khel:#E02F6B;
   --shadow:0 1px 0 rgba(26,23,56,.05),0 10px 26px -14px rgba(26,23,56,.22);
 }
 @media (prefers-color-scheme: dark){
@@ -37,7 +37,7 @@
     --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A;
     --accent:#FFB400; --on-accent:#1A1738;
     --good:#3DDBA6; --bad:#FF7088;
-    --c-india:#FFB02E; --c-duniya:#8BA0FF; --c-paisa:#3DDBA6; --c-tech:#B995FF; --c-khel:#FF6F9F;
+    --c-india:#FFB02E; --c-rajneeti:#A9B0D6; --c-duniya:#8BA0FF; --c-paisa:#3DDBA6; --c-tech:#B995FF; --c-khel:#FF6F9F;
     --shadow:0 12px 28px -16px rgba(0,0,0,.7);
     color-scheme:dark;
   }
@@ -47,11 +47,12 @@
   --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A;
   --accent:#FFB400; --on-accent:#1A1738;
   --good:#3DDBA6; --bad:#FF7088;
-  --c-india:#FFB02E; --c-duniya:#8BA0FF; --c-paisa:#3DDBA6; --c-tech:#B995FF; --c-khel:#FF6F9F;
+  --c-india:#FFB02E; --c-rajneeti:#A9B0D6; --c-duniya:#8BA0FF; --c-paisa:#3DDBA6; --c-tech:#B995FF; --c-khel:#FF6F9F;
   --shadow:0 12px 28px -16px rgba(0,0,0,.7);
   color-scheme:dark;
 }
 [data-cat="india"]{--c:var(--c-india)}
+[data-cat="rajneeti"]{--c:var(--c-rajneeti)}
 [data-cat="duniya"]{--c:var(--c-duniya)}
 [data-cat="paisa"]{--c:var(--c-paisa)}
 [data-cat="tech"]{--c:var(--c-tech)}
@@ -303,6 +304,13 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .tl.calm li{animation-duration:1.1s;animation-delay:calc(var(--i) * 320ms)}
 .tl.calm li.today .dot::after{animation:none;box-shadow:none}
 .tl.calm .dot::after{background:color-mix(in srgb,var(--ink) 45%,var(--surface-2))}
+.sidesv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sidesv.many{grid-template-columns:minmax(0,1fr)}
+.sidesv .sd{display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);animation:sdIn .5s calc(var(--i)*.15s) ease-out both}
+.sidesv .sd b{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.sidesv .sd p{margin:0;font-size:14.5px;line-height:1.5}
+.sidesv .sd small{font-size:12px;color:var(--ink-2)}
+@keyframes sdIn{from{opacity:.2;transform:translateY(6px)}}
 .splitv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch}
 .splitv>div[class^="sp-"]:not(.sp-vs){display:flex;flex-direction:column;gap:6px;padding:14px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
 .splitv .sp-a{border-top:4px solid var(--c)!important;animation:spL .6s .1s cubic-bezier(.2,.8,.3,1) both}
@@ -864,12 +872,13 @@ function fmt(n,d){ return new Intl.NumberFormat('en-IN',{minimumFractionDigits:d
 
 var CATS = {
   india:{name:'India',sub:'Desh ki khabrein'},
+  rajneeti:{name:'Politics',sub:'Sansad, chunav aur sarkaar'},
   duniya:{name:'World',sub:'Baaki duniya mein kya chal raha hai'},
   paisa:{name:'Business',sub:'Bazaar, bank aur business'},
   tech:{name:'Tech',sub:'AI, gadgets aur internet'},
   khel:{name:'Sports',sub:'Cricket aur baaki sports'}
 };
-var ORDER = ['india','duniya','paisa','tech','khel'];
+var ORDER = ['india','rajneeti','duniya','paisa','tech','khel'];
 
 /* ---------- renderers ---------- */
 function vBars(v){
@@ -1028,6 +1037,12 @@ function vSplit(v){
   var side=function(s,c){ return '<div class="sp-'+c+'"><b>'+s.k+'</b><strong'+(String(s.big).length>4?' class="long"':'')+'>'+s.big+'</strong><span>'+s.t+'</span></div>'; };
   return '<div class="splitv">'+side(v.a,'a')+'<div class="sp-vs" aria-hidden="true">vs</div>'+side(v.b,'b')+'</div>'+(v.foot?'<div class="sp-foot"><span>'+v.foot+'</span></div>':'');
 }
+/* sides: what each side says, equal boxes, no winner (politics) */
+function vSides(v){
+  return '<div class="sidesv'+(v.items.length>2?' many':'')+'">'+v.items.map(function(it,i){
+    return '<div class="sd" style="--i:'+i+'"><b>'+it.who+'</b><p>'+it.t+'</p>'+(it.by?'<small>'+it.by+'</small>':'')+'</div>';
+  }).join('')+'</div>';
+}
 /* steps: how far along a process is (done, now, still to come) */
 function vSteps(v){
   var n=v.items.length, now=0;
@@ -1086,7 +1101,7 @@ function chipPins(){
     p+='<line x1="'+o+'" y1="44" x2="'+o+'" y2="56"/><line x1="'+o+'" y1="124" x2="'+o+'" y2="136"/><line x1="44" y1="'+o+'" x2="56" y2="'+o+'"/><line x1="124" y1="'+o+'" x2="136" y2="'+o+'"/>'; }
   return p;
 }
-var RENDER={bars:vBars,meter:vMeter,diverge:vDiverge,facts:vFacts,timeline:vTimeline,ring:vRing,toggles:vToggles,pizza:vPizza,strait:vStrait,seats:vSeats,gauge:vGauge,units:vUnits,stamp:vStamp,race:vRace,split:vSplit,steps:vSteps,score:vScore,river:vRiver,states:vStates,lock:vLock};
+var RENDER={bars:vBars,meter:vMeter,diverge:vDiverge,facts:vFacts,timeline:vTimeline,ring:vRing,toggles:vToggles,pizza:vPizza,strait:vStrait,seats:vSeats,gauge:vGauge,units:vUnits,stamp:vStamp,race:vRace,split:vSplit,sides:vSides,steps:vSteps,score:vScore,river:vRiver,states:vStates,lock:vLock};
 
 
 function hl(t){ return String(t).replace(/\*\*(.+?)\*\*/g,'<strong class="hl">$1</strong>').replace(/([A-Za-z0-9.)])\*(?![\w*])/g,'$1<sup class="sst">*</sup>'); }
@@ -1205,7 +1220,7 @@ function show(data,iso){
   setStamp(E);
   var en=document.getElementById('ednote'); if(en) en.textContent=E.note||'';
   document.getElementById('tabs').hidden=SHORT;
-  feed.innerHTML = SHORT ? shortFeed(S,D) : ORDER.map(function(k){
+  feed.innerHTML = SHORT ? shortFeed(S,D) : ORDER.filter(function(k){ return S.some(function(s){return s.cat===k;}); }).map(function(k){
     var list=S.filter(function(s){return s.cat===k;});
     return '<section class="cat" id="sec-'+k+'" data-cat="'+k+'"><div class="wrap"><header class="cat-head"><span class="sw"></span><h2>'+CATS[k].name+'</h2><p>'+CATS[k].sub+' · '+list.length+' khabrein</p></header>'+list.map(card).join('')+'</div></section>';
   }).join('');
@@ -1213,7 +1228,7 @@ function show(data,iso){
     return '<li><a href="#s-'+d[0]+'" data-go="'+d[0]+'" data-cat="'+d[1]+'"><span class="no">'+(i+1)+'</span><span class="tx">'+d[2]+'</span><span class="pill">'+CATS[d[1]].name+'</span></a></li>';
   }).join('');
   paintCkq(data.CONCEPT, viewing||E.date||LATEST_DATE);
-  document.getElementById('tabrow').innerHTML = '<button type="button" class="tab" data-k="sab"><span>All</span><small>'+S.length+'</small></button>' + ORDER.map(function(k){
+  document.getElementById('tabrow').innerHTML = '<button type="button" class="tab" data-k="sab"><span>All</span><small>'+S.length+'</small></button>' + ORDER.filter(function(k){ return S.some(function(s){return s.cat===k;}); }).map(function(k){
     var n=S.filter(function(s){return s.cat===k;}).length;
     return '<button type="button" class="tab" data-k="'+k+'" data-cat="'+k+'"><span class="dot"></span><span>'+CATS[k].name+'</span><small>'+n+'</small></button>';
   }).join('');
@@ -1705,8 +1720,8 @@ document.getElementById('shortbtn').addEventListener('click',function(){ setShor
 
 /* ---------- Stories mode: one card at a time, a style per kind of news, small games ---------- */
 var ST={list:[],i:0,score:0,tries:0,open:false};
-var CATCOL={india:['#EF8A00','#1A1738'],duniya:['#2F4FD6','#FFFFFF'],paisa:['#0A6B50','#FFFFFF'],tech:['#5A2DBF','#FFFFFF'],khel:['#B3124F','#FFFFFF']};
-var TINT={india:['#FFE7C7','#8A4B00'],duniya:['#DFE5FF','#2440B8'],paisa:['#D5F2E7','#0A6B50'],tech:['#ECE3FF','#5A2DBF'],khel:['#FFE3EC','#B3124F']};
+var CATCOL={india:['#EF8A00','#1A1738'],rajneeti:['#3A4060','#FFFFFF'],duniya:['#2F4FD6','#FFFFFF'],paisa:['#0A6B50','#FFFFFF'],tech:['#5A2DBF','#FFFFFF'],khel:['#B3124F','#FFFFFF']};
+var TINT={india:['#FFE7C7','#8A4B00'],rajneeti:['#E4E6F1','#3A4060'],duniya:['#DFE5FF','#2440B8'],paisa:['#D5F2E7','#0A6B50'],tech:['#ECE3FF','#5A2DBF'],khel:['#FFE3EC','#B3124F']};
 function stTheme(s){
   var c=s.card, t=TINT[s.cat]||TINT.india, k=CATCOL[s.cat]||CATCOL.india;
   switch(c.style){
@@ -1723,7 +1738,7 @@ function stTheme(s){
 function stCat(s){ return (CATS[s.cat]?CATS[s.cat].name:s.cat).toUpperCase(); }
 function stViz(s){
   var v=(s.parts||[]).filter(function(p){ return typeof p!=='string' && RENDER[p.type]; })[0];
-  return v?'<div class="st-viz"><figure class="viz v-'+v.type+'">'+RENDER[v.type](v)+(v.cap?'<figcaption>'+v.cap+'</figcaption>':'')+'</figure></div>':'';
+  return v?'<div class="st-viz" data-cat="'+s.cat+'"><figure class="viz v-'+v.type+'">'+RENDER[v.type](v)+(v.cap?'<figcaption>'+v.cap+'</figcaption>':'')+'</figure></div>':'';
 }
 function stPoints(arr){ return '<ol class="st-pts">'+arr.map(function(p,i){ return '<li style="--i:'+i+'"><span>'+(i+1)+'</span><span>'+esc(p)+'</span></li>'; }).join('')+'</ol>'; }
 function stGuess(g){

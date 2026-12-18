@@ -8,7 +8,7 @@ Facts are never changed; the LLM prompt forbids adding anything the story does n
 """
 import json, re, urllib.request
 
-TONE_BY_CAT = {'india': 'gossip', 'duniya': 'gossip', 'paisa': 'explain', 'tech': 'explain', 'khel': 'excited'}
+TONE_BY_CAT = {'india': 'gossip', 'rajneeti': 'explain', 'duniya': 'gossip', 'paisa': 'explain', 'tech': 'explain', 'khel': 'excited'}
 TONES = ('gossip', 'explain', 'excited', 'light', 'serious', 'secret')
 
 

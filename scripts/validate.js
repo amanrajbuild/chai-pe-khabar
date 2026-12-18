@@ -11,13 +11,13 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(file, 'utf8') + '\nthis.EDITION=EDITION;this.U=U;this.STORIES=STORIES;this.DIGEST=DIGEST;this.CONCEPT=(typeof CONCEPT!=="undefined"?CONCEPT:null);', ctx);
 const { EDITION, U, STORIES, DIGEST, CONCEPT } = ctx;
 
-const CATS = ['india', 'duniya', 'paisa', 'tech', 'khel'];
+const CATS = ['india', 'rajneeti', 'duniya', 'paisa', 'tech', 'khel'];
 const PART_TYPES = {
   bars: ['items'], meter: ['total', 'segs', 'th'], diverge: ['left', 'right', 'items'],
   facts: ['items'], timeline: ['items'], ring: ['p', 'label', 'text'],
   toggles: ['items'], pizza: [], strait: [],
   seats: ['total', 'have', 'need', 'l'], gauge: ['min', 'max', 'from', 'to', 'label'], units: ['icon', 'groups'], stamp: ['k', 'big'], race: ['items', 'max', 'finish'],
-  split: ['a', 'b'], steps: ['items'], score: ['boards'], river: ['node', 'src', 'a', 'b'], states: ['items'], lock: ['big', 't']
+  split: ['a', 'b'], sides: ['items'], steps: ['items'], score: ['boards'], river: ['node', 'src', 'a', 'b'], states: ['items'], lock: ['big', 't']
 };
 const errs = [], warns = [];
 const err = (m) => errs.push(m);
@@ -55,6 +55,10 @@ const urlValues = new Set(Object.values(U || {}));
   (s.parts || []).forEach((p, j) => { if (typeof p === 'string' && (p.split('**').length - 1) % 2) err(`${w}: part ${j} has an unclosed ** highlight`); });
   if (s.parts && !s.parts.some((p) => typeof p === 'string' && p.includes('**'))) warn(`${w}: no **highlights** (bold 1-2 key facts per paragraph)`);
   if (s.src && s.src.length === 1) warn(`${w}: single source (page will show the "Ek hi source" tag, hedge the text)`);
+  if (s.cat === 'rajneeti') {
+    if (!(s.src || []).length || s.src.length < 2) warn(`${w}: politics story with fewer than 2 sources`);
+  }
+  (s.parts || []).forEach((p, j) => { if (p && p.type === 'sides' && (!Array.isArray(p.items) || p.items.length < 2 || p.items.some((x) => !x.who || !x.t))) err(`${w}: part ${j} (sides) needs 2+ items with who and t`); });
   // tu/tera register is not allowed anywhere in reader-facing text
   const text = JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.note]);
   if (/\b(tu|tera|teri|tujhe|tujhse|tumhara)\b/i.test(text)) err(`${w}: uses tu/tera register, use aap/tum`);

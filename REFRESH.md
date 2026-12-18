@@ -22,11 +22,24 @@ The reader should feel a friend is telling them the news, like the "pizza slices
 5. **"Aapke liye kya?"**: what it means for India or the reader's pocket, when there is a real link.
 6. **"Aage kya?" / "Aaj dekhna"**: the next date, vote, match or decision. Say "pending" when it is.
 
-Rules: say "mutabiq" at most once per story; otherwise vary it ("X ki report hai ki", "X bata raha hai", "X ne likha", "report mein hai", or just state the fact, since the source is listed below). Short sentences. A witty line is welcome in politics, money, tech and sports, never on deaths, accidents or disasters: those stay calm and plain. Politics stays neutral: give both sides' words, no jokes at anyone's expense.
+Rules: say "mutabiq" at most once per story; otherwise vary it ("X ki report hai ki", "X bata raha hai", "X ne likha", "report mein hai", or just state the fact, since the source is listed below). Short sentences. A witty line is welcome in money, tech and sports (never in politics), never on deaths, accidents or disasters: those stay calm and plain. Politics stays neutral: give both sides' words, no jokes at anyone's expense.
 
 ## Categories (keys are fixed)
 
-`india`, `duniya` (world), `paisa` (markets, banks, business), `tech`, `khel` (sports). The keys stay as they are; the page shows them in English as India, World, Business, Tech and Sports. Aim for 5 to 10 well-sourced stories each. If fewer than 5 are properly sourced that day, publish fewer and say so. Never pad.
+`india`, `rajneeti` (politics), `duniya` (world), `paisa` (markets, banks, business), `tech`, `khel` (sports). The keys stay as they are; the page shows them in English as India, Politics, World, Business, Tech and Sports. Party politics, Parliament, elections, voter lists and government-vs-opposition stories go in `rajneeti`, not `india`; a crime or disaster with political reactions stays in `india`. Aim for 5 to 10 well-sourced stories each. If fewer than 5 are properly sourced that day, publish fewer and say so. Never pad.
+
+## Politics (`rajneeti`): no opinion, reader decides
+
+Aman (18 Dec): the Politics tab gives facts and each side's own words, never our view, so readers make up their own minds.
+
+- Facts first, then each side in its own words. Use the `sides` visual (below) for who said what: equal boxes, same length and tone, each with the speaker's name. Two sides or more (Centre, states, court, smaller parties) as the story needs.
+- If you could find only one side's words, say so in the text ("BJP ka bayan hamari sources mein nahi mila") instead of filling the gap.
+- No jokes, no witty lines, no loaded words (slams, destroys, U-turn, blow, setback, sweep), no adjectives about a party or leader. Headlines state what happened, not who "won the day".
+- The everyday example explains the process (how a bill moves, what a zila parishad is), never judges a side.
+- Numbers from the official record where it exists: Election Commission or State Election Commission for counts, Sansad/PRS for bills, the court's own order for rulings. Pair it with a news outlet.
+- Card `guess` questions ask facts (how many seats make a majority), never opinions. Listen (`talk`): B only asks plain questions ("Matlab?", "Aage kya?"), never reacts with surprise, praise or a laugh.
+- Avoid opinion columns, editorials and party handles as sources. A party's own statement can be quoted, labelled with who said it.
+- Colours: Politics uses its neutral grey-blue; never colour a side by its party colour.
 
 ## Where to get the news
 
@@ -108,6 +121,7 @@ Visual parts (`{type: ..., cap: 'caption'}`):
   - `units` `{icon:'stump'|'dot', groups:[{l, n, faint?, hideN?}], cols?}`: one icon per thing (wickets, monuments, seats won). `faint` shows a target that isn't reached yet.
   - `stamp` `{k, big, sub, doc, tone?:'neutral'}`: an official stamp slams down (fines, bans, deals called off, court orders). Never for deaths.
   - `race` `{items:[{l, v}], max, finish:{v, l}}`: who is closer to a finish line (match scores, targets).
+  - `sides` `{items:[{who, t, by?}], cap?}`: what each side says, in equal boxes, no winner (politics). `who` is the side (Government, Opposition, Election Commission), `t` their point in one short line, `by` the speaker. 2 items sit side by side; 3 or more stack.
   - `split` `{a:{k, big, t}, b:{k, big, t}, foot}`: one side's claim vs the other side's answer (claims and denials). `big` short, ideally under 9 letters.
   - `steps` `{items:[{l, s:'done'|'now'|'next', d}], chips?:[...]}`: how far a process has got (deals, bills, cases). The first chip is highlighted.
   - `score` `{boards:[{t, meta?, rows:[{l, g:[...], win?}]}]}`: a scoreboard whose points tick up (badminton, tennis, set or game scores).
@@ -144,14 +158,14 @@ Every story gets `detail` (Aman, 10 Dec 2026: all articles, not just the top 5):
 - Only facts from the story's sources; more context is welcome if a source says it, nothing guessed. Same hedges: claims stay claims, pending stays pending, single source says so.
 - Tone: calm, clear Hinglish, full sentences, no slang. Sad news stays plain and respectful.
 
-## Two-voice conversation (`talk`), top 5 only
+## Two-voice conversation (`talk`), top 5 and Politics
 
-For the 5 stories in `DIGEST`, also write `talk`: the same story as a short chat between two people, made with Gemini's free voices on Aman's PC (about 10 free requests a day, so only these 5). All other stories just have `say`.
+For the 5 stories in `DIGEST` and every `rajneeti` story, also write `talk`: the same story as a short chat between two people, made with Gemini's free voices on Aman's PC (about 10 free requests a day, so only these 5). All other stories just have `say`.
 
 - Format: a list of `["A" or "B", style, text]`. **A** is the anchor (female, clear, explains the news). **B** is Guddu, her younger friend (male, energetic, reacts and asks the questions a listener would ask). A calls him "Guddu", he calls her "दीदी".
 - `style` is a short delivery note for the whole line in English ("excited", "calm", "curious", "serious", "surprised"), or "" for normal. Inside `text`, use only these sound tags: `<gasp>` `<laugh>` `<chuckle>` `<sigh>` `<whispers>` `<short pause>` `<long pause>`.
 - 4 to 7 lines, about 60 to 100 words in all. Same facts and hedges as `say`, nothing new. A explains the facts; B only reacts or asks, he never adds a fact.
-- Deaths, accidents, disasters: **A alone**, one line, style "calm, gentle and respectful, a little sad", no B and no jokes. Politics stays neutral, no jokes at anyone's expense.
+- Deaths, accidents, disasters: **A alone**, one line, style "calm, gentle and respectful, a little sad", no B and no jokes. Politics: A states the facts and each side's words; B only asks plain questions ("मतलब?", "आगे क्या?"), no reactions, no sound tags, no "दीदी/Guddu" banter. Style for A "clear, calm and neutral, like a news anchor", for B "curious, simple question, no opinion".
 - Same script rules as `say`: Devanagari Hindi with English words in English letters, आप/तुम, never तू or तेरा.
 - Example: `"talk": [["A", "excited", "Guddu, chess की ख़बर सुनी? World Championship में बड़ा मोड़ आया है!"], ["B", "excited", "क्या हुआ? बताओ बताओ!"], ["A", "", "Sindarov ने game 12 में अपनी queen कुर्बान करके Gukesh को हरा दिया."], ["B", "amazed", "<gasp> Queen कुर्बान करके? अब score क्या है?"]]`
 

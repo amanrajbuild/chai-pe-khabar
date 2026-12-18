@@ -1,4 +1,4 @@
-name: Narrate daily Top 5
+name: Narrate daily Top 5 and Politics
 on:
   workflow_dispatch:
   push:
@@ -58,6 +58,9 @@ jobs:
           lookup={s['id']:s for s in stories}
           ids=[row[0] for row in digest]
           assert len(set(ids))==len(ids)==5
+          # Politics stories with a two-voice script get Gemini too (at most 6, after the Top 5)
+          extra=[s['id'] for s in stories if s.get('cat')=='rajneeti' and s.get('talk') and s['id'] not in ids][:6]
+          ids=ids+extra
           todo=[]
           def decode(path):
               call('ffmpeg','-nostdin','-v','error','-xerror','-i',str(path),'-f','null','-')
@@ -77,7 +80,7 @@ jobs:
                   except sp.CalledProcessError: pass
               todo.append((sid,talk,text,h))
           if not todo:
-              print('All five tracks verified. No Gemini calls.')
+              print('All tracks verified. No Gemini calls.')
               sys.exit(0)
           sys.path.insert(0,'voice')
           import gemini_talk as speech
@@ -89,7 +92,11 @@ jobs:
               call('ffmpeg','-nostdin','-v','error','-y','-i',wav,'-af','atempo='+str(speed),'-b:a','96k',mp3)
           for sid,talk,text,h in todo:
               try: audio,model=speech.synth(talk,encode)
-              except Exception as err: sys.exit('Speech generation stopped: '+type(err).__name__)
+              except Exception as err:
+                  if sid in extra:
+                      print('Skipped politics story',sid,type(err).__name__)
+                      continue
+                  sys.exit('Speech generation stopped: '+type(err).__name__)
               decode(audio)
               path=folder/(sid+'-00.mp3')
               path.write_bytes(Path(audio).read_bytes())
@@ -97,7 +104,7 @@ jobs:
               call('git','add','-f','--',str(path))
           index.write_text('window.AUDIO = window.AUDIO || {};\nwindow.AUDIO["'+day+'"] = '+json.dumps(doc,ensure_ascii=False,indent=2)+';\n')
           call('git','add','--',str(index))
-          call('git','-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Narrate Top 5 for '+day)
+          call('git','-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Narrate Top 5 and Politics for '+day)
           PY
       - name: Publish only complete Top 5 and verify public files
         run: |
