@@ -29,6 +29,8 @@ jobs:
           python -m pip install --quiet google-genai
       - name: Check access and narrate missing or revised dialogues
         env:
+          # MP3s go to GitHub Release files (scripts/audio_store.py), not into the site files.
+          GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
@@ -47,6 +49,8 @@ jobs:
           from pathlib import Path
           from datetime import datetime
           from zoneinfo import ZoneInfo
+          sys.path.insert(0,'scripts')
+          import audio_store as store
           def call(*args):
               sp.run(args,check=True)
           day=datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat()
@@ -83,13 +87,18 @@ jobs:
               text=' '.join(t[2] for t in talk)
               h=hashlib.sha256(json.dumps(talk,ensure_ascii=False).encode()).hexdigest()
               prev=doc['stories'].get(sid,{})
-              paths=[Path(p.split('?')[0]) for p in prev.get('chunks',[])]
-              if paths and prev.get('script')=='talk' and prev.get('text')==text and prev.get('hash',h)==h and all(p.parent==folder and p.suffix=='.mp3' and p.is_file() for p in paths):
+              chunks=prev.get('chunks',[])
+              local=[Path(p.split('?')[0]) for p in chunks if not store.is_remote(p)]
+              remote=[p for p in chunks if store.is_remote(p)]
+              if chunks and prev.get('script')=='talk' and prev.get('text')==text and prev.get('hash',h)==h and all(p.parent==folder and p.suffix=='.mp3' and p.is_file() for p in local) and all('/audio-'+day+'/' in u for u in remote):
                   try:
-                      for p in paths: decode(p)
+                      for p in local: decode(p)
+                      for u in remote:
+                          Path('/tmp/chai-check.mp3').write_bytes(store.fetch(u))
+                          decode('/tmp/chai-check.mp3')
                       print('Reused',sid)
                       continue
-                  except sp.CalledProcessError: pass
+                  except (sp.CalledProcessError, RuntimeError): pass
               todo.append((sid,talk,text,h))
           if not todo:
               print('All tracks verified. No Gemini calls.')
@@ -115,8 +124,15 @@ jobs:
               decode(audio)
               path=folder/(sid+'-00.mp3')
               path.write_bytes(Path(audio).read_bytes())
-              doc['stories'][sid]=dict(chunks=[str(path)+'?v='+h[:10]],script='talk',voice='gemini',model=model,text=text,hash=h,tone=lookup[sid].get('tone','explain'))
-              call('git','add','-f','--',str(path))
+              try:
+                  link=store.upload(path,day)   # GitHub Release file; checked byte for byte
+                  path.unlink()
+              except Exception as err:
+                  # Never lose a track: if the release upload fails, keep it in git like before.
+                  print('::warning::Release upload failed for',sid,type(err).__name__,'- keeping it in git')
+                  link=str(path)+'?v='+h[:10]
+                  call('git','add','-f','--',str(path))
+              doc['stories'][sid]=dict(chunks=[link],script='talk',voice='gemini',model=model,text=text,hash=h,tone=lookup[sid].get('tone','explain'))
           index.write_text('window.AUDIO = window.AUDIO || {};\nwindow.AUDIO["'+day+'"] = '+json.dumps(doc,ensure_ascii=False,indent=2)+';\n')
           if not done:
               print('No new Gemini tracks this run')
@@ -127,6 +143,7 @@ jobs:
       - name: Publish only complete Top 5 and verify public files
         run: |
           set -eu
+          shopt -s nullglob   # MP3s now live in GitHub Release files, so audio/DAY/ may be empty
           if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
             # Main can move while narration runs (a PR merge). Rebase and retry instead of failing.
             for try in 1 2 3 4 5; do

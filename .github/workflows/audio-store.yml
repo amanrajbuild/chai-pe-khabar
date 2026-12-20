@@ -1,0 +1,48 @@
+name: Move audio out of the repo
+# Keeps MP3s out of the site files (GitHub Pages / Cloudflare Pages limits) without any paid service.
+# Whenever an MP3 lands in git (a merged Kaggle audio PR, the PC script, older days), this uploads it as a
+# GitHub Release file (one release per day, tag audio-YYYY-MM-DD), points data/audio/DATE.js at that link,
+# checks the public copy byte for byte, and only then deletes the MP3 from the repo.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'audio/**'
+      - 'data/audio/**'
+      - 'scripts/audio_store.py'
+      - '.github/workflows/audio-store.yml'
+  workflow_run:
+    workflows: ['Narrate daily Top 5 and Politics', 'Kaggle VoxCPM2 narration (non-Top-5)', 'Kaggle Maya 2 narration (fallback)']
+    types: [completed]
+concurrency:
+  group: daily-narration
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Upload MP3s still in git and relink them
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BRANCH: main
+        run: |
+          set -eu
+          if ! find audio -name '*.mp3' 2>/dev/null | grep -q .; then echo "No MP3s in the repo. Nothing to move."; exit 0; fi
+          python scripts/audio_store.py migrate
+          node scripts/validate.js
+          git add -A -- audio data/audio
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "Audio: move MP3s to GitHub Release files"
+          for try in 1 2 3 4 5; do
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            [ "$try" = 5 ] && exit 1
+            git pull --rebase origin "$BRANCH"
+            sleep 5
+          done
