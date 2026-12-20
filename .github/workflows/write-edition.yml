@@ -5,9 +5,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '15 0 * * *'   # 5:45 AM IST
-  push:
-    branches: [claude/gemini-writer]   # TEMPORARY test trigger; removed before merge
-    paths: ['scripts/write-edition.js', '.github/workflows/write-edition.yml']
 permissions:
   contents: write
   pull-requests: write
@@ -26,7 +23,6 @@ jobs:
       - name: Draft the edition with Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FORCE: ${{ github.event_name == 'push' && '1' || '' }}
         run: node scripts/write-edition.js
       - name: Validate and archive
         run: |
