@@ -3,6 +3,63 @@
 // q = question, o = options, a = index of the right option, why = Hinglish explanation shown after answering.
 // A date with no entry here simply shows no Quiz pill on the page.
 window.QUIZ = {
+  '2026-12-20': [
+    {
+      "id": "winter-session",
+      "q": "Winter Session 21 se 30 December ke dauran kul kitni sittings ke liye chalega?",
+      "o": [
+        "14 sittings",
+        "7 sittings",
+        "10 sittings"
+      ],
+      "a": 1,
+      "why": "Sansad ke is sankshipt Winter Session mein kul **7 sittings** nirdharit ki gayi hain. Baithak mein Kiren Rijiju ne House ko niyamit roop se chalane ki appeal ki. Baaki dono options galat hain."
+    },
+    {
+      "id": "rbi-mpc-minutes",
+      "q": "December meeting mein RBI MPC ne repo rate ko badhakar kitna kiya tha?",
+      "o": [
+        "5.50%",
+        "6.50%",
+        "6.00%"
+      ],
+      "a": 2,
+      "why": "Committee ne 5-1 ke bahumat se repo rate 50 bps badhakar **6.00%** kar di thi. Governor Sanjay Malhotra ne mehengai par sakht faisle ka paksh liya tha. Anya dar galat hain."
+    },
+    {
+      "id": "iaf-ankur-htt40",
+      "q": "IAF ka naya basic trainer aircraft 'Ankur' kahan aayojit ceremony mein shamil kiya jayega?",
+      "o": [
+        "Tambaram Air Force Station",
+        "Ambala Airbase",
+        "Hindan Airbase"
+      ],
+      "a": 0,
+      "why": "HAL dwara banaya gaya basic trainer vimaan **'Ankur' (HTT-40)** 22 December ko Tamil Nadu ke **Tambaram Air Force Station** mein induct hoga. IAF Chief Ashutosh Dixit ise khud demonstrate karenge. Doosre airbases ka report mein zikr nahi hai."
+    },
+    {
+      "id": "israel-telaviv-protest",
+      "q": "Tel Aviv mein nayi sarkar ke khilaaf hue virodh pradarshan mein kitne logon ko giraftaar kiya gaya?",
+      "o": [
+        "40 logon ko",
+        "45 logon ko",
+        "16 logon ko"
+      ],
+      "a": 1,
+      "why": "Police ne highway jam aur aagjani ke baad water cannon chala kar **45 logon ko giraftaar** kiya. Pradarshan mein **40 se zyada police afsar** ghayal huye the, jabki 16 ka aakda kisi anya ghatna ka hai."
+    },
+    {
+      "id": "ind-w-sa-w-series",
+      "q": "South Africa ke khilaaf series decider mein India Women ne pehle batting karte hue kitna score banaya?",
+      "o": [
+        "320 run",
+        "266 run",
+        "366 run"
+      ],
+      "a": 2,
+      "why": "Harmanpreet Kaur, Richa Ghosh, Smriti Mandhana aur Shafali Verma ke dumdaar shots ki madad se India ne **366 run** ka vishal score banaya. Bowler Sayali Satghare ne 4 wicket lekar jeet pakki ki."
+    }
+  ],
   '2026-12-12': [
     {
       id: 'lakshya-sf',
