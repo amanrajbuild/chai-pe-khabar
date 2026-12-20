@@ -64,6 +64,8 @@ Aman (18 Dec): the Politics tab gives facts and each side's own words, never our
 
 ## Legal safety (the writer follows it, the Claude audit checks it)
 
+**Standing rule (Aman, 20 Dec 2026):** these rules and the public page `standards.html` bind every future change, not only daily editions. If anyone, Aman included, asks for a story, feature, design or wording that would break a rule here or a promise on `standards.html`, say so plainly before doing it, name the rule, and offer a safe alternative. Keep `standards.html`, this section and the framework doc in step when a rule changes.
+
 Aman (20 Dec 2026). This is a working checklist, not formal legal advice. Any story that breaks a rule marked **Stop** is cut or rewritten before merge; the audit never "fixes it later".
 
 **Copyright (Copyright Act 1957, fair dealing for reporting current events, s.52)**
