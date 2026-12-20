@@ -4,7 +4,7 @@ window.AUDIO["2026-12-18"] = {
  "engine": "svara",
  "engine_name": "Svara (with emotions)",
  "voice": "Chai",
- "made": "2026-12-19 13:14",
+ "made": "2026-12-20 10:15",
  "stories": {
   "asansol-33": {
    "chunks": [
@@ -34,7 +34,7 @@ window.AUDIO["2026-12-18"] = {
    "script": "talk",
    "text": "Maharashtra में voter list की जाँच में करीब दो करोड़ सात लाख नाम गैरहाज़िर, shifted, मृत या duplicate mark हुए हैं। यानी करीब पच्चीस percent। Form भरने की तारीख़ अब इकतीस December है। सिर्फ़ इकहत्तर हज़ार लोगों के apply करने की बात Court में कही गई। अपना नाम ज़रूर check करें।",
    "voice": "gemini",
-   "model": "gemini-3.8-flash-tts"
+   "model": "cache"
   },
   "mohali-congress": {
    "chunks": [
@@ -60,7 +60,7 @@ window.AUDIO["2026-12-18"] = {
    "script": "talk",
    "text": "Parliament का Winter Session इक्कीस से तीस December तक होगा। सरकार ने छह bills list किए हैं, जिनमें GST कानून में बदलाव, anti doping और banking governance वाले bill शामिल हैं। Congress के K C Venugopal ने इसे बहुत छोटा बताया है। मंत्री Kiren Rijiju का कहना है कि session चर्चा और फ़ैसलों के लिए है।",
    "voice": "gemini",
-   "model": "gemini-3.8-flash-tts"
+   "model": "cache"
   },
   "lilac-tankers": {
    "chunks": [
@@ -244,7 +244,7 @@ window.AUDIO["2026-12-18"] = {
    "script": "talk",
    "text": "Rajasthan के गाँव के चुनाव का आख़िरी round आ गया। Kota, Sri Ganganagar और Karauli की ज़िला परिषद में Congress को majority मिली, और Baran में BSP ने उनतीस में से सत्रह seats जीतीं। PTI के मुताबिक़ बी जे पी को अड़तीस पंचायत समितियों में से किसी में majority नहीं मिली। अब बाईस December को ज़िला प्रमुख चुने जाएँगे।",
    "voice": "gemini",
-   "model": "gemini-3.8-flash-tts"
+   "model": "cache"
   },
   "eci-uttarakhand": {
    "chunks": [
@@ -254,7 +254,7 @@ window.AUDIO["2026-12-18"] = {
    "script": "talk",
    "text": "दो हज़ार सत्ताईस में UP, Uttarakhand, Punjab, Goa और Manipur में विधान सभा चुनाव हैं। सोलह और सत्रह December को Election Commission Uttarakhand में था। सभी पार्टियों ने माँग की कि चुनाव में cash या शराब न बाँटी जाए। Commission ने कहा कि चुनाव free और fair होंगे, और Nepal border पर चौकसी रहेगी। तारीख़ अभी announce नहीं हुई है।",
    "voice": "gemini",
-   "model": "gemini-3.8-flash-lite-tts"
+   "model": "cache"
   }
  }
 };
