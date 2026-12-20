@@ -787,7 +787,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 @media (max-width:340px){.meta{flex-wrap:wrap}}
 @media (max-width:380px){.meta{gap:5px}.meta .pill,.meta .upd-tag,.meta .tone{padding:3px 6px;letter-spacing:.03em}.listen{width:32px;height:32px}}
 </style>
-<link rel="stylesheet" href="card-lab.css">
+<link rel="stylesheet" href="stories-lab.css">
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -1548,107 +1548,6 @@ var deferredInstall=null;
   });
   window.addEventListener('appinstalled',function(){ bar.hidden=true; });
   document.getElementById('instx').addEventListener('click',function(){ bar.hidden=true; try{ localStorage.setItem('cpk-inst-x','1'); }catch(e){} });
-/* ---- Card Lab (experiment) ---- */
-/* Card Lab: an isolated experiment. Inlined into card-lab.html by scripts/build-card-lab.py (runs inside the main script so it can reuse its helpers). Never loaded by index.html.
-   Re-renders the news feed with alternative story card styles, using the same stories and visuals.
-   Pick a style with the bar at the bottom, or with ?style=brief|visual|compact|chat|swipe */
-(function(){
-var ORIG_CARD = card;
-var STYLES_LAB = [['current','Current'],['brief','Brief'],['visual','Visual'],['compact','Compact'],['chat','Chat'],['swipe','Swipe']];
-var style = (new URLSearchParams(location.search).get('style')) || 'brief';
-
-var ICONS = {
-  india:'<path d="M12 3c-3.3 0-6 2.6-6 5.9C6 13.3 12 21 12 21s6-7.7 6-12.1C18 5.6 15.3 3 12 3z" fill="currentColor"/><circle cx="12" cy="9" r="2.3" fill="#fff"/>',
-  rajneeti:'<path d="M4 20h16M6 17V10M10 17V10M14 17V10M18 17V10M3 8l9-5 9 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-  duniya:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17" fill="none" stroke="currentColor" stroke-width="1.6"/>',
-  paisa:'<path d="M4 17l5-5 4 3 7-8M15 7h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
-  tech:'<rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-  khel:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 5.5c3 3 3 10 0 13M17 5.5c-3 3-3 10 0 13" fill="none" stroke="currentColor" stroke-width="1.6"/>'
-};
-function ico(cat){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[cat]||'')+'</svg>'; }
-function texts(s){ return s.parts.filter(function(p){ return typeof p==='string'; }); }
-function viz(s){ return s.parts.filter(function(p){ return typeof p!=='string'; })[0]; }
-function vizHtml(v){ return v ? '<figure class="viz v-'+v.type+'">'+RENDER[v.type](v)+(v.cap?'<figcaption>'+v.cap+'</figcaption>':'')+'</figure>' : ''; }
-function strip(t,re){ return String(t).replace(re,'').trim(); }
-function find(s,re){ return texts(s).filter(function(t){ return re.test(t); })[0]; }
-function why(s){ var t=find(s,/^(Aapke liye kya|Matlab kya|Kyun zaroori)\??/i); if(t) return strip(t,/^(Aapke liye kya|Matlab kya|Kyun zaroori)\??\s*/i); var T=texts(s); return T[Math.min(2,T.length-1)]; }
-function next(s){ var t=find(s,/^Aage kya\??/i); return t ? strip(t,/^Aage kya\??\s*/i) : ''; }
-function what(s){ var T=texts(s); return T[1]||T[0]; }
-function sentences(t,n){
-  var safe=String(t).replace(/\b(No|Rs|Dr|Mr|Mrs|Ms|St|vs|Jr|Sr|Lt|Gen|Col|Prof)\./g,'$1\u2024').replace(/(\d)\.(\d)/g,'$1\u2024$2');
-  var m=safe.match(/[^.!?]+[.!?]+["”)]?(\s|$)/g)||[safe];
-  return m.slice(0,n).join('').trim().replace(/\u2024/g,'.');
-}
-function tile(s){
-  var re=/([₹$€£]?\d[\d.,]*(?:\s?(?:%|crore|lakh|billion|million|bn))?)\s+([A-Za-z]+)/g, m, k=null;
-  while((m=re.exec(s.h))){ if(!/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|se|ko|ka|ki|ke)/i.test(m[2])){ k=m; break; } }
-  return '<span class="lab-tile'+(k?' lab-tile-n':'')+'">'+(k?'<b>'+k[1]+'</b><small>'+k[2]+'</small>':ico(s.cat))+'</span>';
-}
-function full(s){ return s.parts.map(function(p){ return typeof p==='string' ? '<p>'+hl(p)+'</p>' : vizHtml(p); }).join(''); }
-function listenBtn(s){ return (CAN_SPEAK||audioFor(s.id)) ? '<button type="button" class="listen" data-listen="'+s.id+'" aria-pressed="false"'+(audioFor(s.id)?' data-ai="1"':'')+'>'+LISTEN_ICO+'<span class="vh">Listen</span></button>' : ''; }
-function meta(s){ return '<div class="meta"><span class="pill">'+CATS[s.cat].name+'</span><span>'+s.day+'</span>'+(s.update?'<span class="upd-tag">Update</span>':'')+(s.mood==='serious'?'<span class="tone">Serious</span>':'')+'<span class="rt"><span>'+readMins(s)+' min</span></span>'+listenBtn(s)+'</div>'; }
-function more(s,label){ return '<button type="button" class="lab-more" data-labmore aria-expanded="false">'+(label||'Read full story')+ARROW_ICO+'</button><div class="lab-full" hidden>'+full(s)+'</div>'; }
-function art(s,cls,inner){ return '<article class="card lab '+cls+(s.hero?' hero':'')+'" id="s-'+s.id+'" data-cat="'+s.cat+'" style="--cc:var(--c-'+s.cat+')">'+inner+'</article>'; }
-
-var LAB = {
-  brief:function(s){
-    var rows=[['What happened',sentences(what(s),2)],['Why it matters',sentences(why(s),2)]];
-    var n=next(s); if(n) rows.push(['What next',sentences(n,1)]);
-    return art(s,'lab-brief', meta(s)+'<h3>'+s.h+'</h3><p class="lab-hook">'+hl(texts(s)[0])+'</p>'
-      +'<dl class="lab-rows">'+rows.map(function(r){ return '<div><dt>'+r[0]+'</dt><dd>'+hl(r[1])+'</dd></div>'; }).join('')+'</dl>'+more(s));
-  },
-  visual:function(s){
-    var v=viz(s);
-    var top = v ? '<div class="lab-band">'+vizHtml(v)+'</div>' : '<div class="lab-band lab-band-ico">'+ico(s.cat)+'</div>';
-    return art(s,'lab-visual', top+'<div class="lab-body">'+meta(s)+'<h3>'+s.h+'</h3>'+(s.gist?'<p class="lab-gist">'+hl(s.gist)+'</p>':'')+more(s)+'</div>');
-  },
-  compact:function(s){
-    return art(s,'lab-compact', '<button type="button" class="lab-row" data-labmore aria-expanded="false">'+tile(s)+'<span class="lab-txt"><small>'+CATS[s.cat].name+' · '+s.day+(s.update?' · <em>Update</em>':'')+'</small><b>'+s.h+'</b><span class="lab-one">'+(s.gist||'')+'</span></span><span class="lab-chev" aria-hidden="true">'+ARROW_ICO+'</span></button><div class="lab-full" hidden>'+meta(s)+full(s)+'</div>');
-  },
-  chat:function(s){
-    var T=texts(s), n=next(s);
-    var b=function(t,c){ return '<div class="lab-b'+(c?' '+c:'')+'">'+hl(t)+'</div>'; };
-    return art(s,'lab-chat', '<div class="lab-ch-head"><span class="lab-av">'+CKB_CUP+'</span><span><b>Chai</b><small>'+CATS[s.cat].name+' · '+s.day+'</small></span>'+listenBtn(s)+'</div>'
-      +'<h3>'+s.h+'</h3><div class="lab-thread">'+b(T[0])+b(sentences(what(s),2))+'</div>'
-      +'<div class="lab-chips"><button type="button" data-chat="why">Why does it matter?</button>'+(n?'<button type="button" data-chat="next">What next?</button>':'')+'<button type="button" data-labmore aria-expanded="false">Full story</button></div>'
-      +'<template data-why>'+b('Why does it matter?','me')+b(sentences(why(s),2))+'</template>'
-      +(n?'<template data-next>'+b('What next?','me')+b(sentences(n,2))+'</template>':'')
-      +'<div class="lab-full" hidden>'+full(s)+'</div>');
-  },
-  swipe:function(s){
-    var v=viz(s), n=next(s), slides=[];
-    slides.push('<div class="lab-sl lab-sl-1">'+meta(s)+'<h3>'+s.h+'</h3><p>'+hl(texts(s)[0])+'</p>'+(s.gist?'<p class="lab-gist">'+hl(s.gist)+'</p>':'')+'</div>');
-    slides.push('<div class="lab-sl"><span class="lab-k">What happened</span><p>'+hl(sentences(what(s),3))+'</p></div>');
-    if(v) slides.push('<div class="lab-sl lab-sl-v"><span class="lab-k">In one picture</span>'+vizHtml(v)+'</div>');
-    slides.push('<div class="lab-sl"><span class="lab-k">Why it matters</span><p>'+hl(sentences(why(s),3))+'</p>'+(n?'<span class="lab-k">What next</span><p>'+hl(sentences(n,2))+'</p>':'')+'</div>');
-    return art(s,'lab-swipe', '<div class="lab-track" tabindex="0" aria-label="Story slides, swipe sideways">'+slides.join('')+'</div><div class="lab-dots">'+slides.map(function(_,i){ return '<i'+(i?'':' class="on"')+'></i>'; }).join('')+'<span>Swipe '+ARROW_ICO+'</span></div>');
-  }
-};
-
-card = function(s){ return LAB[style] ? LAB[style](s) : ORIG_CARD(s); };
-
-document.addEventListener('click',function(e){
-  var m=e.target.closest('[data-labmore]');
-  if(m){ var c=m.closest('.card'), f=c.querySelector('.lab-full'), open=m.getAttribute('aria-expanded')!=='true';
-    m.setAttribute('aria-expanded',open); f.hidden=!open; if(m.classList.contains('lab-more')) m.firstChild.textContent=open?'Show less':'Read full story'; return; }
-  var q=e.target.closest('[data-chat]');
-  if(q){ var c2=q.closest('.card'), t=c2.querySelector('template[data-'+q.getAttribute('data-chat')+']');
-    if(t){ c2.querySelector('.lab-thread').insertAdjacentHTML('beforeend',t.innerHTML); t.remove(); q.remove(); } return; }
-  var b=e.target.closest('[data-labstyle]');
-  if(b){ style=b.getAttribute('data-labstyle'); var u=new URL(location); u.searchParams.set('style',style); history.replaceState(null,'',u); paintBar(); show(LATEST,''); }
-});
-document.addEventListener('scroll',function(e){
-  var t=e.target; if(!t.classList||!t.classList.contains('lab-track')) return;
-  var i=Math.round(t.scrollLeft/(t.clientWidth*.88)), d=t.parentNode.querySelectorAll('.lab-dots i');
-  for(var k=0;k<d.length;k++) d[k].classList.toggle('on',k===i);
-},true);
-
-var bar=document.createElement('nav'); bar.className='lab-bar'; bar.setAttribute('aria-label','Card style');
-function paintBar(){ bar.innerHTML='<span>Card style</span>'+STYLES_LAB.map(function(x){ return '<button type="button" data-labstyle="'+x[0]+'" aria-pressed="'+(x[0]===style)+'">'+x[1]+'</button>'; }).join(''); }
-paintBar(); document.body.appendChild(bar);
-show(LATEST,'');
-})();
-
 })();
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
@@ -2186,6 +2085,102 @@ document.addEventListener('animationend',function(e){
   });
   if(!viewing && location.hash.length>1) route(true);
 })();
+/* ---- Stories Lab (experiment) ---- */
+/* Stories Lab: an isolated experiment for the "News stories" viewer.
+   Inlined into stories-lab.html by scripts/build-stories-lab.py, inside the main script so it can reuse
+   STYLES, stTheme, stHead and friends. Never loaded by index.html.
+   Adds six new story styles and gives them to six of today's stories (they come first in the viewer). */
+(function(){
+var DAY=864e5;
+function daysTo(iso){ var t=new Date(iso+'T00:00:00+05:30').getTime(), now=Date.now(); return Math.ceil((t-now)/DAY); }
+function when(iso){ var d=daysTo(iso); return d>1?'Starts in '+d+' days':d===1?'Starts tomorrow':d===0?'Starts today':'Started'; }
+function tag(name){ return '<div class="lab-tag">Test style: '+name+'</div>'; }
+
+/* 1. Newspaper clipping */
+STYLES.paper=function(s,c){
+  return tag('Newspaper')+'<div class="sl-paper"><div class="sl-mast"><span>THE CHAI TIMES</span><small>'+esc(c.dateline)+'</small></div>'
+    +'<div class="sl-kicker">'+stCat(s)+'</div><h2 class="sl-ph">'+esc(c.head||s.h)+'</h2>'
+    +'<div class="sl-cols"><p><b class="sl-drop">'+esc(c.lede.charAt(0))+'</b>'+esc(c.lede.slice(1))+'</p><p>'+esc(c.body)+'</p></div>'
+    +(c.box?'<div class="sl-box"><b>'+esc(c.box[0])+'</b> '+esc(c.box[1])+'</div>':'')+'</div>';
+};
+/* 2. Map pin */
+STYLES.mappin=function(s,c){
+  var map='<svg class="sl-map" viewBox="0 0 320 200" role="img" aria-label="Schematic map: '+esc(c.place)+'">'
+    +'<rect width="320" height="200" fill="#1E3A5F"/>'
+    +'<path d="M70 0H320V200H40C52 170 44 140 58 112C66 92 56 70 64 48C68 30 62 14 70 0Z" fill="#E9DFC7"/>'
+    +'<path d="M64 60C110 66 150 58 200 64" stroke="#9A8C6E" stroke-width="2" stroke-dasharray="6 5" fill="none"/>'
+    +'<path d="M172 64C168 100 176 130 168 200" stroke="#9A8C6E" stroke-width="2" stroke-dasharray="6 5" fill="none"/>'
+    +c.labels.map(function(l){ return '<text x="'+l[1]+'" y="'+l[2]+'" class="sl-ml">'+esc(l[0])+'</text>'; }).join('')
+    +'<g class="sl-pin" transform="translate('+c.pin[0]+' '+c.pin[1]+')"><circle class="sl-pulse" r="10"/><path d="M0 0C-9-12-12-17-12-23A12 12 0 1 1 12-23C12-17 9-12 0 0Z" fill="#E02F6B"/><circle cy="-23" r="4.5" fill="#fff"/></g></svg>';
+  return tag('Map pin')+stHead(s)+'<div class="sl-mapwrap">'+map+'<div class="sl-place"><b>'+esc(c.place)+'</b><span>Schematic, not to scale</span></div></div>'
+    +'<div class="sl-facts">'+c.facts.map(function(f){ return '<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'; }).join('')+'</div>';
+};
+/* 3. Event ticket with countdown */
+STYLES.ticket=function(s,c){
+  return tag('Ticket')+'<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h">'+esc(s.h)+'</h2>'
+    +'<div class="sl-ticket"><div class="sl-t-top"><span>'+esc(c.venue)+'</span><b>'+esc(c.event)+'</b></div>'
+    +'<div class="sl-t-row"><div><small>From</small><b>'+esc(c.from)+'</b></div><div class="sl-t-arrow" aria-hidden="true">&rarr;</div><div><small>To</small><b>'+esc(c.to)+'</b></div></div>'
+    +'<div class="sl-t-row sl-t-3">'+c.stats.map(function(x){ return '<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'; }).join('')+'</div>'
+    +'<div class="sl-t-tear" aria-hidden="true"></div><div class="sl-t-foot"><span class="sl-count">'+when(c.start)+'</span><span class="sl-bars" aria-hidden="true"></span></div></div>'
+    +'<p class="st-p">'+esc(c.line)+'</p>';
+};
+/* 4. Sticky note */
+STYLES.note=function(s,c){
+  return tag('Sticky note')+stHead(s)+'<div class="sl-note"><div class="sl-tape" aria-hidden="true"></div><div class="sl-n-h">'+esc(c.title)+'</div>'
+    +'<ul>'+c.items.map(function(x,i){ return '<li style="--i:'+i+'"><span class="sl-box2'+(x[1]?' on':'')+'" aria-hidden="true"></span>'+esc(x[0])+'</li>'; }).join('')+'</ul>'
+    +(c.sign?'<div class="sl-sign">'+esc(c.sign)+'</div>':'')+'</div>';
+};
+/* 5. Face-off split */
+STYLES.faceoff=function(s,c){
+  var half=function(x,cl){ return '<div class="sl-half '+cl+'"><div class="sl-who">'+esc(x.who)+'</div><div class="sl-move">'+esc(x.move)+'</div><div class="sl-num">'+esc(x.big)+'</div><div class="sl-sub">'+esc(x.sub)+'</div></div>'; };
+  return tag('Face-off')+'<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h" style="font-size:clamp(22px,6vw,28px)">'+esc(s.h)+'</h2>'
+    +'<div class="sl-face">'+half(c.a,'a')+'<div class="sl-vs">VS</div>'+half(c.b,'b')+'</div><p class="st-p">'+esc(c.line)+'</p>';
+};
+/* 6. Order tracker (like a delivery app) */
+STYLES.tracker=function(s,c){
+  var now=c.steps.findIndex(function(x){ return x[2]==='now'; }), pct=(now/(c.steps.length-1)*100).toFixed(0);
+  return tag('Order tracker')+'<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h" style="font-size:clamp(22px,6vw,28px)">'+esc(s.h)+'</h2>'
+    +'<div class="sl-track"><div class="sl-tr-h"><span>'+esc(c.order)+'</span><b>'+esc(c.status)+'</b></div>'
+    +'<div class="sl-rail"><i style="--p:'+pct+'%"></i><span class="sl-van" style="--p:'+pct+'%" aria-hidden="true">&#128666;</span></div>'
+    +'<ol>'+c.steps.map(function(x,i){ return '<li class="'+x[2]+'" style="--i:'+i+'"><span class="d" aria-hidden="true"></span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></li>'; }).join('')+'</ol></div>'
+    +'<p class="st-p">'+esc(c.line)+'</p>';
+};
+
+var oldTheme=stTheme;
+stTheme=function(s){
+  switch(s.card.style){
+    case 'paper':   return ['#2B2622','#F4EEDC','#8A4B00','#F4EEDC'];
+    case 'mappin':  return ['#0F1E33','#F2F0FF','#FF8FB4','rgba(255,255,255,.08)'];
+    case 'ticket':  return ['#3A4060','#FFFFFF','#FFB400','rgba(255,255,255,.12)'];
+    case 'note':    return ['#DCE7F2','#1A1738','#2440B8','#FFF27A'];
+    case 'faceoff': return ['#0A6B50','#FFFFFF','#FFE7A0','rgba(255,255,255,.12)'];
+    case 'tracker': return ['#F1ECFF','#1A1738','#5A2DBF','#FFFFFF'];
+  }
+  return oldTheme(s);
+};
+
+var NEW={
+  'maharashtra-sir':{n:.1,style:'paper',dateline:'Mumbai · 17 Dec',head:'2 crore naam list se bahar hone ki kagaar pe, form ab 31 Dec tak',
+    lede:'Voter list ki special jaanch mein lagbhag 2.07 crore naam, yaani kareeb 25%, gair-haazir, shifted, mrit ya duplicate mark hue hain.',
+    body:'Petitioners ke vakeel ke mutabik inme se sirf 71,000 ne naam wapas judwane ko apply kiya. Supreme Court ne abhi koi nirdesh nahi diya. Final list 1 Feb 2027 ko aayegi.',
+    box:['What to do:','Maharashtra mein voter hain toh naam check karke 31 Dec se pehle form bharein.']},
+  'golan-peacekeepers':{n:.2,style:'mappin',place:'Golan, UNDOF base',pin:[150,92],labels:[['LEBANON',92,40],['SYRIA',232,120],['ISRAEL',92,160]],
+    facts:[['4','Nepali peacekeepers ki maut'],['16 Dec','UN thikaane pe shell'],['Jaanch','Israel ne "galti" kaha']]},
+  'winter-session':{n:.3,style:'ticket',venue:'Sansad, New Delhi',event:'Winter Session',from:'21 Dec',to:'30 Dec',start:'2026-12-21',
+    stats:[['Days','10'],['Bills','6'],['Big one','GST']],line:'Opposition ise sabse chhote winter sessions mein se ek kehta hai. Sarkar kehti hai session charcha aur faislon ke liye hai.'},
+  'delhi-kohra':{n:.4,style:'note',title:'Aaj subah ka kohra report',
+    items:[['Delhi minimum 6.6°C',true],['119 flights late, 33 cancel',true],['18 Dec: ghana kohra expected',false],['Safar se pehle flight ya train status check karo',false]],sign:'– Chai'},
+  'ecb-boe':{n:.5,style:'faceoff',a:{who:'European Central Bank',move:'Rate badhaya',big:'2.75%',sub:'+0.25'},b:{who:'Bank of England',move:'Rate roka',big:'4%',sub:'5-4 vote se'},
+    line:'Dono mehngai pe chaukanne hain. Agli meeting 4 Feb 2027.'},
+  'starlink-spectrum':{n:.6,style:'tracker',order:'Starlink India',status:'Approval pending',
+    steps:[['Licence','June 2025','done'],['IN-SPACe manzoori','July 2025','done'],['Terminal wala spectrum','Aavedan diya','now'],['Commercial service','Ruka hua','next']],
+    line:'Ye service trial nahi hai. Terminal India mein banane ke liye 2 saal ka experimental spectrum maanga hai.'}
+};
+function apply(list){ (list||[]).forEach(function(s){ if(NEW[s.id]) s.card=NEW[s.id]; }); }
+apply(LATEST&&LATEST.STORIES); apply(CUR);
+if(/[?&]open=1/.test(location.search)) setTimeout(function(){ var b=document.getElementById('stOpen'); if(b) b.click(); },400);
+})();
+
 })();
 </script>
 
