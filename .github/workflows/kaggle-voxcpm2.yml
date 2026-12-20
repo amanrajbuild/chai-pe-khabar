@@ -3,9 +3,15 @@ name: Kaggle VoxCPM2 narration (non-Top-5)
 # Never writes to main: it pushes an audio-voxcpm2-* branch and opens a PR for review.
 on:
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Past edition date to narrate (YYYY-MM-DD). Leave empty for today.'
+        required: false
+        default: ''
   push:
     branches: [main]
-    paths: ['.github/workflows/kaggle-voxcpm2.yml']
+    # data/voxcpm2-backfill.txt holds one past date; merging a change to it narrates that day.
+    paths: ['.github/workflows/kaggle-voxcpm2.yml', 'data/voxcpm2-backfill.txt']
   # Runs by itself right after the Gemini narration for the Top 5 and Politics finishes.
   workflow_run:
     workflows: ['Narrate daily Top 5 and Politics']
@@ -25,16 +31,30 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pick stories that need VoxCPM2 audio
         shell: bash
+        env:
+          WANT_DATE: ${{ github.event.inputs.date }}
+          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
           node scripts/validate.js
           node <<'JS'
           const fs=require('fs'),vm=require('vm'),c={window:{}};
           vm.runInNewContext(fs.readFileSync('data/stories.js','utf8'),c,{timeout:3000});
+          let want=(process.env.WANT_DATE||'').trim();
+          if(!want && process.env.EVENT==='push' && fs.existsSync('data/voxcpm2-backfill.txt')) want=fs.readFileSync('data/voxcpm2-backfill.txt','utf8').trim();
+          if(want && !/^\d{4}-\d{2}-\d{2}$/.test(want)) throw new Error('Bad date: '+want);
+          const isPast=!!want && want!==c.EDITION.date;
+          if(isPast){
+            // A past edition lives in data/archive/DATE.js as window.EDITIONS[DATE].
+            vm.runInNewContext(fs.readFileSync('data/archive/'+want+'.js','utf8'),c,{timeout:3000});
+            const e=c.window.EDITIONS[want]; c.EDITION=e.EDITION; c.STORIES=e.STORIES; c.DIGEST=e.DIGEST||[];
+          }
           const day=c.EDITION.date, idx='data/audio/'+day+'.js';
           if(fs.existsSync(idx)) vm.runInNewContext(fs.readFileSync(idx,'utf8'),c,{timeout:3000});
           const old=(c.window.AUDIO&&c.window.AUDIO[day]&&c.window.AUDIO[day].stories)||{};
-          const top=new Set(c.DIGEST.map(x=>x[0]));
+          const anyGemini=Object.values(old).some(s=>s&&((s.engine||s.voice||'')==='gemini'||String(s.model||'').startsWith('gemini')));
+          // Gemini only narrates today. For a past day with no Gemini tracks, VoxCPM2 also does the Top 5 so nothing is silent.
+          const top=new Set(isPast && !anyGemini ? [] : c.DIGEST.map(x=>x[0]));
           const isGemini=s=>s&&((s.engine||s.voice||'')==='gemini'||String(s.model||'').startsWith('gemini'));
           // Top 5 and any Gemini-voiced story (e.g. Politics talk) stay as they are.
           const todo=c.STORIES.filter(s=>!top.has(s.id)&&!isGemini(old[s.id])&&s.say&&s.say.trim()).map(s=>({id:s.id,text:s.say,tone:s.tone||'explain'}));
