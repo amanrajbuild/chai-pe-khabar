@@ -14,7 +14,7 @@
   section { background:var(--card); border-radius:14px; padding:16px; margin:0 0 16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
   h2 { font-size:1.05rem; margin:0 0 6px; }
   .script { color:var(--muted); font-size:.92rem; margin:0 0 12px; }
-  .row { display:grid; grid-template-columns:110px 1fr; gap:8px; align-items:center; margin:8px 0; }
+  .row { display:grid; grid-template-columns:110px 1fr auto; gap:8px; align-items:center; margin:8px 0; }
   .row b { color:var(--accent); font-size:.9rem; }
   audio { width:100%; }
   #stats { font-size:.9rem; color:var(--muted); }
@@ -24,50 +24,53 @@
 <main>
   <h1>Voice test: Maya 2 vs VoxCPM2 vs Gemini</h1>
   <p class="lead">Same script, different voices. Maya 2 ran free on Kaggle's T4 GPU. Test only, not on the live site.</p>
-  <div id="list"></div>
+  <section><h2>20 Dec: BJP National Executive (single voice)</h2><p class="script">Maya 2 vs VoxCPM2</p>
+<div class="row"><b>Maya 2 · Nivedita</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-bjp-executive-say-nivedita.mp3"></audio><a href="/voice/maya2-test/2026-12-20-bjp-executive-say-nivedita.mp3">open</a></div>
+<div class="row"><b>Maya 2 · Abhay</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-bjp-executive-say-abhay.mp3"></audio><a href="/voice/maya2-test/2026-12-20-bjp-executive-say-abhay.mp3">open</a></div>
+<div class="row"><b>VoxCPM2</b><audio controls preload="none" src="/audio/2026-12-20/bjp-executive-vox-00.mp3"></audio><a href="/audio/2026-12-20/bjp-executive-vox-00.mp3">open</a></div>
+</section>
+<section><h2>20 Dec: Winter Session (single voice)</h2><p class="script">Maya 2 vs VoxCPM2</p>
+<div class="row"><b>Maya 2 · Nivedita</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-winter-session-say-nivedita.mp3"></audio><a href="/voice/maya2-test/2026-12-20-winter-session-say-nivedita.mp3">open</a></div>
+<div class="row"><b>VoxCPM2</b><audio controls preload="none" src="/audio/2026-12-20/winter-session-vox-00.mp3"></audio><a href="/audio/2026-12-20/winter-session-vox-00.mp3">open</a></div>
+</section>
+<section><h2>20 Dec: UIDAI closes 3 crore Aadhaar (single voice)</h2><p class="script">Maya 2 vs VoxCPM2</p>
+<div class="row"><b>Maya 2 · Nivedita</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-uidai-3crore-say-nivedita.mp3"></audio><a href="/voice/maya2-test/2026-12-20-uidai-3crore-say-nivedita.mp3">open</a></div>
+<div class="row"><b>VoxCPM2</b><audio controls preload="none" src="/audio/2026-12-20/uidai-3crore-vox-00.mp3"></audio><a href="/audio/2026-12-20/uidai-3crore-vox-00.mp3">open</a></div>
+</section>
+<section><h2>18 Dec: Winter Session (two-person chat)</h2><p class="script">Maya 2 vs Gemini</p>
+<div class="row"><b>Maya 2</b><audio controls preload="none" src="/voice/maya2-test/2026-12-18-winter-session-talk.mp3"></audio><a href="/voice/maya2-test/2026-12-18-winter-session-talk.mp3">open</a></div>
+<div class="row"><b>Gemini</b><audio controls preload="none" src="/audio/2026-12-18/winter-session-00.mp3"></audio><a href="/audio/2026-12-18/winter-session-00.mp3">open</a></div>
+</section>
+<section><h2>18 Dec: TikTok fine (two-person chat)</h2><p class="script">Maya 2 vs Gemini</p>
+<div class="row"><b>Maya 2</b><audio controls preload="none" src="/voice/maya2-test/2026-12-18-tiktok-fine-talk.mp3"></audio><a href="/voice/maya2-test/2026-12-18-tiktok-fine-talk.mp3">open</a></div>
+<div class="row"><b>Gemini</b><audio controls preload="none" src="/audio/2026-12-18/tiktok-fine-00.mp3"></audio><a href="/audio/2026-12-18/tiktok-fine-00.mp3">open</a></div>
+</section>
+<section><h2>Emotion test · 18 Dec: TikTok fine (chat with a gasp)</h2><p class="script">VoxCPM2 with mood cues vs Gemini vs Maya 2</p>
+<div class="row"><b>VoxCPM2 · mood</b><audio controls preload="none" src="/voice/maya2-test/2026-12-18-tiktok-fine-talk-vox-design.mp3"></audio><a href="/voice/maya2-test/2026-12-18-tiktok-fine-talk-vox-design.mp3">open</a></div>
+<div class="row"><b>VoxCPM2 · fixed voice + mood</b><audio controls preload="none" src="/voice/maya2-test/2026-12-18-tiktok-fine-talk-vox-clone.mp3"></audio><a href="/voice/maya2-test/2026-12-18-tiktok-fine-talk-vox-clone.mp3">open</a></div>
+<div class="row"><b>Gemini</b><audio controls preload="none" src="/audio/2026-12-18/tiktok-fine-00.mp3"></audio><a href="/audio/2026-12-18/tiktok-fine-00.mp3">open</a></div>
+<div class="row"><b>Maya 2</b><audio controls preload="none" src="/voice/maya2-test/2026-12-18-tiktok-fine-talk.mp3"></audio><a href="/voice/maya2-test/2026-12-18-tiktok-fine-talk.mp3">open</a></div>
+</section>
+<section><h2>Emotion test · 20 Dec: India win ODI series (excited chat)</h2><p class="script">VoxCPM2 with mood cues</p>
+<div class="row"><b>VoxCPM2 · mood</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-india-sl-series-talk-vox-design.mp3"></audio><a href="/voice/maya2-test/2026-12-20-india-sl-series-talk-vox-design.mp3">open</a></div>
+<div class="row"><b>VoxCPM2 · fixed voice + mood</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-india-sl-series-talk-vox-clone.mp3"></audio><a href="/voice/maya2-test/2026-12-20-india-sl-series-talk-vox-clone.mp3">open</a></div>
+</section>
+<section><h2>Emotion test · 20 Dec: Chinakuri mine (sad, respectful)</h2><p class="script">VoxCPM2 with mood cues</p>
+<div class="row"><b>VoxCPM2 · mood</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-chinakuri-50-talk-vox-design.mp3"></audio><a href="/voice/maya2-test/2026-12-20-chinakuri-50-talk-vox-design.mp3">open</a></div>
+<div class="row"><b>VoxCPM2 · fixed voice + mood</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-chinakuri-50-talk-vox-clone.mp3"></audio><a href="/voice/maya2-test/2026-12-20-chinakuri-50-talk-vox-clone.mp3">open</a></div>
+</section>
+<section><h2>Emotion test · 20 Dec: BJP Executive (plain vs mood)</h2><p class="script">Today&#x27;s VoxCPM2 vs VoxCPM2 with a mood cue</p>
+<div class="row"><b>VoxCPM2 today</b><audio controls preload="none" src="/audio/2026-12-20/bjp-executive-vox-00.mp3"></audio><a href="/audio/2026-12-20/bjp-executive-vox-00.mp3">open</a></div>
+<div class="row"><b>VoxCPM2 · mood</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-bjp-executive-say-vox-design.mp3"></audio><a href="/voice/maya2-test/2026-12-20-bjp-executive-say-vox-design.mp3">open</a></div>
+<div class="row"><b>VoxCPM2 · fixed voice + mood</b><audio controls preload="none" src="/voice/maya2-test/2026-12-20-bjp-executive-say-vox-clone.mp3"></audio><a href="/voice/maya2-test/2026-12-20-bjp-executive-say-vox-clone.mp3">open</a></div>
+</section>
   <p id="stats"></p>
 </main>
 <script>
-const M = 'voice/maya2-test/';
-const tests = [
-  { title: '20 Dec: BJP National Executive (single voice)', note: 'Maya 2 vs VoxCPM2',
-    rows: [['Maya 2 · Nivedita', M+'2026-12-20-bjp-executive-say-nivedita.mp3'], ['Maya 2 · Abhay', M+'2026-12-20-bjp-executive-say-abhay.mp3'], ['VoxCPM2', 'audio/2026-12-20/bjp-executive-vox-00.mp3']] },
-  { title: '20 Dec: Winter Session (single voice)', note: 'Maya 2 vs VoxCPM2',
-    rows: [['Maya 2 · Nivedita', M+'2026-12-20-winter-session-say-nivedita.mp3'], ['VoxCPM2', 'audio/2026-12-20/winter-session-vox-00.mp3']] },
-  { title: '20 Dec: UIDAI closes 3 crore Aadhaar (single voice)', note: 'Maya 2 vs VoxCPM2',
-    rows: [['Maya 2 · Nivedita', M+'2026-12-20-uidai-3crore-say-nivedita.mp3'], ['VoxCPM2', 'audio/2026-12-20/uidai-3crore-vox-00.mp3']] },
-  { title: '18 Dec: Winter Session (two-person chat)', note: 'Maya 2 vs Gemini',
-    rows: [['Maya 2', M+'2026-12-18-winter-session-talk.mp3'], ['Gemini', 'audio/2026-12-18/winter-session-00.mp3']] },
-  { title: '18 Dec: TikTok fine (two-person chat)', note: 'Maya 2 vs Gemini',
-    rows: [['Maya 2', M+'2026-12-18-tiktok-fine-talk.mp3'], ['Gemini', 'audio/2026-12-18/tiktok-fine-00.mp3']] },
-  { title: 'Emotion test · 18 Dec: TikTok fine (chat with a gasp)', note: 'VoxCPM2 with mood cues vs Gemini vs Maya 2',
-    rows: [['VoxCPM2 · mood', M+'2026-12-18-tiktok-fine-talk-vox-design.mp3'], ['VoxCPM2 · fixed voice + mood', M+'2026-12-18-tiktok-fine-talk-vox-clone.mp3'], ['Gemini', 'audio/2026-12-18/tiktok-fine-00.mp3'], ['Maya 2', M+'2026-12-18-tiktok-fine-talk.mp3']] },
-  { title: 'Emotion test · 20 Dec: India win ODI series (excited chat)', note: 'VoxCPM2 with mood cues',
-    rows: [['VoxCPM2 · mood', M+'2026-12-20-india-sl-series-talk-vox-design.mp3'], ['VoxCPM2 · fixed voice + mood', M+'2026-12-20-india-sl-series-talk-vox-clone.mp3']] },
-  { title: 'Emotion test · 20 Dec: Chinakuri mine (sad, respectful)', note: 'VoxCPM2 with mood cues',
-    rows: [['VoxCPM2 · mood', M+'2026-12-20-chinakuri-50-talk-vox-design.mp3'], ['VoxCPM2 · fixed voice + mood', M+'2026-12-20-chinakuri-50-talk-vox-clone.mp3']] },
-  { title: 'Emotion test · 20 Dec: BJP Executive (plain vs mood)', note: 'Today\'s VoxCPM2 vs VoxCPM2 with a mood cue',
-    rows: [['VoxCPM2 today', 'audio/2026-12-20/bjp-executive-vox-00.mp3'], ['VoxCPM2 · mood', M+'2026-12-20-bjp-executive-say-vox-design.mp3'], ['VoxCPM2 · fixed voice + mood', M+'2026-12-20-bjp-executive-say-vox-clone.mp3']] },
-];
-const root = location.pathname.replace(/voice\/maya2-test\/.*$/, '');
-const list = document.getElementById('list');
-for (const t of tests) {
-  const s = document.createElement('section');
-  s.innerHTML = '<h2></h2><p class="script"></p>';
-  s.querySelector('h2').textContent = t.title;
-  s.querySelector('.script').textContent = t.note;
-  for (const [label, src] of t.rows) {
-    const r = document.createElement('div'); r.className = 'row';
-    const b = document.createElement('b'); b.textContent = label;
-    const a = document.createElement('audio'); a.controls = true; a.preload = 'none'; a.src = root + src;
-    r.append(b, a); s.append(r);
-  }
-  list.append(s);
-}
-fetch(root + M + 'maya-stats.json').then(r => r.ok ? r.json() : null).then(st => {
+fetch('/voice/maya2-test/maya-stats.json').then(r => r.ok ? r.json() : null).then(st => {
   if (!st) return;
   const a = st.clips.reduce((x, c) => x + c.audio_s, 0), y = st.clips.reduce((x, c) => x + c.synth_s, 0);
-  document.getElementById('stats').textContent = `Maya 2 on ${st.gpu}: ${a.toFixed(0)} s of audio made in ${y.toFixed(0)} s (model load ${st.load_s} s${st.safe_mode ? ', T4 safe mode' : ''}).`;
+  document.getElementById('stats').textContent = `Maya 2 on ${st.gpu}: ${a.toFixed(0)} s of audio made in ${y.toFixed(0)} s (model load ${st.load_s} s).`;
 }).catch(() => {});
 document.addEventListener('play', e => { for (const x of document.querySelectorAll('audio')) if (x !== e.target) x.pause(); }, true);
 </script>
