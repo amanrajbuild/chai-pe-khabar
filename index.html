@@ -504,6 +504,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .st-prog i.done{background:currentColor}
 .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
 .st-top b{font:800 17px/1 var(--font-display)}
+#st:not([hidden]) ~ .toast{z-index:100}   /* "still being made" notes show over News stories */
 .st-x{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:400 22px/1 var(--font-body);cursor:pointer}
 .st-tb{display:flex;gap:8px;align-items:center}
 .st-lis{display:inline-flex;align-items:center;justify-content:center;padding:0}
@@ -1888,6 +1889,7 @@ function stRender(dir){
     Array.prototype.forEach.call(box.querySelectorAll('.st-bar[data-w] i'),function(i){ i.style.width=i.parentNode.getAttribute('data-w')+'%'; });
     Array.prototype.forEach.call(box.querySelectorAll('.n[data-to]'),function(el){ countTo(el,0,+el.getAttribute('data-to'),+el.getAttribute('data-dec'),el.getAttribute('data-pre'),el.getAttribute('data-suf'),1000); });
   },250);
+  stAuto();
 }
 /* a story is always one screen: if it doesn't fit, tighten the layout, drop the least useful bits, then scale down */
 function stFit(){
@@ -1927,7 +1929,7 @@ function stBurst(x,y){
 function stOpen(){
   ST.list=CUR.filter(function(s){ return s.card; }).sort(function(a,b){ return (a.card.n||99)-(b.card.n||99); });
   if(!ST.list.length) return;
-  ST.i=0; ST.score=0; ST.tries=0; ST.open=true;
+  ST.i=0; ST.score=0; ST.tries=0; ST.open=true; ST.mute=false;
   document.getElementById('st').hidden=false; document.documentElement.style.overflow='hidden';
   stRender(1); document.getElementById('stClose').focus();
 }
@@ -1936,6 +1938,25 @@ function stClose(){
   var b=document.getElementById('stOpen'); if(b) b.focus();
 }
 function stGo(d){ if(d>0) stNext(); else stPrev(); }
+/* News stories plays each story's voice as soon as it opens, like a status, and moves on when the voice ends.
+   Only the pre-made MP3s; a story without one shows "Audio for this story is still being made" (never the browser voice).
+   Tapping the speaker to stop keeps the rest of the stories silent until it is tapped again. */
+function stAuto(){
+  var s=ST.list[ST.i]; if(!s) return;
+  ST.auto=s.id; clearTimeout(ST.at);
+  if(ST.mute) return;
+  speak(s.id);
+}
+AUD.addEventListener('ended',function(){
+  if(!ST.open || speakingId!==null) return;   /* more parts of the same story still to play */
+  var id=ST.auto;
+  ST.at=setTimeout(function(){ if(ST.open && ST.auto===id && !ST.mute && speakingId===null) stNext(); },1200);
+});
+document.getElementById('stLis').addEventListener('click',function(e){
+  var b=e.target.closest('[data-listen]'); if(!b) return;
+  ST.mute=(speakingId===b.getAttribute('data-listen'));   /* runs before the play/stop handler */
+  clearTimeout(ST.at);
+},true);
 function stPaintOpen(){
   var n=CUR.filter(function(s){ return s.card; }).length, b=document.getElementById('stOpen');
   b.hidden=!n; b.innerHTML='<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg></span><span>News stories</span>';
