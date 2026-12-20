@@ -51,7 +51,7 @@ For Spiritual topics: describe what each tradition itself says, side by side whe
 | 15 | Spotlight Effect | Mind | | Lagta hai sab humare kapdon pe daag dekh rahe hain | |
 | 16 | Placebo Effect | Science | | Sugar ki goli se bhi aaram kaise mil jaata hai | |
 | 17 | Mindfulness | Spiritual | | Chai peete waqt sirf chai pe dhyaan | |
-| 18 | Inflation | Money | | 2010 ka samosa aur aaj ka samosa | |
+| 18 | Inflation | Money | | 2010 ka samosa aur aaj ka samosa | 2026-12-19 |
 | 19 | Occam's Razor | Philosophy | | Sabse seedha jawaab aksar sahi hota hai | |
 | 20 | Doomscrolling | Mind | Trend | Raat 2 baje bhi reels chal rahi hain | |
 | 21 | Parkinson's Law | Society | | Kaam utna hi lamba ho jaata hai jitna time diya ho | |
