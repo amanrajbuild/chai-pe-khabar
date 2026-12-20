@@ -1,0 +1,38 @@
+{
+ "gpu": "Tesla T4",
+ "safe_mode": false,
+ "load_s": 155.4,
+ "clips": [
+  {
+   "name": "2026-12-20-bjp-executive-say-nivedita",
+   "audio_s": 22.1,
+   "synth_s": 12.3
+  },
+  {
+   "name": "2026-12-20-winter-session-say-nivedita",
+   "audio_s": 15.1,
+   "synth_s": 8.5
+  },
+  {
+   "name": "2026-12-20-uidai-3crore-say-nivedita",
+   "audio_s": 16.3,
+   "synth_s": 9.3
+  },
+  {
+   "name": "2026-12-20-bjp-executive-say-abhay",
+   "audio_s": 22.8,
+   "synth_s": 13.1
+  },
+  {
+   "name": "2026-12-18-winter-session-talk",
+   "audio_s": 31.8,
+   "synth_s": 18.0
+  },
+  {
+   "name": "2026-12-18-tiktok-fine-talk",
+   "audio_s": 22.5,
+   "synth_s": 12.5
+  }
+ ],
+ "peak_gpu_gb": 9.21
+}
