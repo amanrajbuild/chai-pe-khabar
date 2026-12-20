@@ -38,7 +38,7 @@ Follow this style and schema guide exactly. Where the guide talks about Aman's P
 ${guide}`;
 
 const dead = new Set();
-async function gemini(prompt, { search = true, maxTokens = 32000 } = {}) {
+async function gemini(prompt, { search = false, maxTokens = 32000 } = {}) {
   let last = '';
   for (const model of MODELS.filter((m) => !dead.has(m))) {
     for (let attempt = 1; attempt <= 2; attempt++) {
@@ -55,14 +55,13 @@ async function gemini(prompt, { search = true, maxTokens = 32000 } = {}) {
       if (r.ok) {
         const cand = (j.candidates || [])[0] || {};
         const text = ((cand.content || {}).parts || []).map((p) => p.text || '').join('');
-        const chunks = ((cand.groundingMetadata || {}).groundingChunks || []).map((c) => c.web).filter(Boolean);
-        if (text.trim()) return { text, chunks, model };
+        if (text.trim()) return { text, model };
         last = model + ': empty answer (' + (cand.finishReason || 'no reason') + ')';
       } else {
         const quota = ((j.error || {}).details || []).flatMap((d) => d.violations || []).map((v) => v.quotaId + (v.quotaValue ? '=' + v.quotaValue : '')).join(', ');
         last = model + ': HTTP ' + r.status + ' ' + String((j.error || {}).message || '').slice(0, 90) + (quota ? ' [' + quota + ']' : '');
         if (r.status === 404 || r.status === 400) break; // model not offered; try the next
-        if (r.status === 429 && /PerDay|limit: 0|quotaValue/.test(JSON.stringify(j.error || {}))) { console.log('  ' + last); dead.add(model); break; } // daily quota gone: next model
+        if (r.status === 429 && /PerDay|limit: 0|quotaValue|exceeded your current quota/i.test(JSON.stringify(j.error || {}))) { console.log('  ' + last); dead.add(model); break; } // daily quota gone: next model
       }
       console.log('  ' + last);
       await new Promise((res) => setTimeout(res, r.status === 429 ? 30000 : 5000));
@@ -78,59 +77,85 @@ function parseJson(text) {
   return JSON.parse(raw.slice(start, Math.max(raw.lastIndexOf(']'), raw.lastIndexOf('}')) + 1));
 }
 
-// Grounding links are Google redirect URLs; resolve them to the real article URLs.
-async function resolve(uri) {
-  try {
-    const r = await fetch(uri, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
-    const loc = r.headers.get('location');
-    return loc && /^https:\/\//.test(loc) ? loc : null;
-  } catch { return null; }
+// News comes from free outlet RSS feeds (Gemini's Google Search tool is not free on this key, 20 Dec).
+// Every source link in the edition is an article URL taken from these feeds, so none can be made up.
+const FEEDS = {
+  india: [['The Hindu', 'https://www.thehindu.com/news/national/feeder/default.rss'], ['Indian Express', 'https://indianexpress.com/section/india/feed/'], ['BBC News', 'https://feeds.bbci.co.uk/news/world/asia/india/rss.xml'], ['NDTV', 'https://feeds.feedburner.com/ndtvnews-india-news'], ['Hindustan Times', 'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml']],
+  rajneeti: [['The Hindu', 'https://www.thehindu.com/news/national/feeder/default.rss'], ['Indian Express', 'https://indianexpress.com/section/political-pulse/feed/'], ['ThePrint', 'https://theprint.in/category/politics/feed/'], ['Scroll', 'https://feeds.feedburner.com/ScrollinArticles.rss'], ['Hindustan Times', 'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml']],
+  duniya: [['BBC News', 'https://feeds.bbci.co.uk/news/world/rss.xml'], ['The Hindu', 'https://www.thehindu.com/news/international/feeder/default.rss'], ['Indian Express', 'https://indianexpress.com/section/world/feed/'], ['Al Jazeera', 'https://www.aljazeera.com/xml/rss/all.xml'], ['The Guardian', 'https://www.theguardian.com/world/rss']],
+  paisa: [['Mint', 'https://www.livemint.com/rss/markets'], ['Mint', 'https://www.livemint.com/rss/economy'], ['Business Standard', 'https://www.business-standard.com/rss/home_page_top_stories.rss'], ['The Hindu', 'https://www.thehindu.com/business/feeder/default.rss'], ['BBC News', 'https://feeds.bbci.co.uk/news/business/rss.xml']],
+  tech: [['The Verge', 'https://www.theverge.com/rss/index.xml'], ['BBC News', 'https://feeds.bbci.co.uk/news/technology/rss.xml'], ['The Hindu', 'https://www.thehindu.com/sci-tech/technology/feeder/default.rss'], ['Mint', 'https://www.livemint.com/rss/technology'], ['Indian Express', 'https://indianexpress.com/section/technology/feed/']],
+  khel: [['ESPNcricinfo', 'https://www.espncricinfo.com/rss/content/story/feeds/0.xml'], ['The Hindu', 'https://www.thehindu.com/sport/feeder/default.rss'], ['Indian Express', 'https://indianexpress.com/section/sports/feed/'], ['BBC Sport', 'https://feeds.bbci.co.uk/sport/rss.xml'], ['Hindustan Times', 'https://www.hindustantimes.com/feeds/rss/sports/rssfeed.xml']],
+};
+const UA = { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 ChaiPeKhabar/1.0', accept: 'text/html,application/xhtml+xml,application/rss+xml,application/xml;q=0.9,*/*;q=0.8' };
+const decode = (t) => String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;|&#8217;/g, "'").replace(/&#8216;/g, "'").replace(/&#822[01];/g, '"').replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const tag = (x, t) => { const m = x.match(new RegExp('<' + t + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + t + '>', 'i')); return m ? m[1] : ''; };
+async function getText(url, ms = 15000) {
+  const r = await fetch(url, { headers: UA, redirect: 'follow', signal: AbortSignal.timeout(ms) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.text();
 }
-async function reachable(url) {
+async function readFeed(outlet, url) {
   try {
-    const r = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; ChaiPeKhabarBot/1.0)' } });
-    return r.status < 400 || r.status === 401 || r.status === 403 || r.status === 429; // paywalls and bot walls still mean the page exists
-  } catch { return false; }
+    const xml = await getText(url);
+    const items = xml.split(/<item[\s>]/i).slice(1).map((x) => {
+      const link = decode(tag(x, 'link')) || decode(tag(x, 'guid'));
+      const when = Date.parse(decode(tag(x, 'pubDate')) || decode(tag(x, 'dc:date')) || '') || 0;
+      return { outlet, title: decode(tag(x, 'title')), desc: decode(tag(x, 'description')).slice(0, 300), link: link.replace(/^http:/, 'https:'), when };
+    });
+    return items.filter((i) => i.title && /^https:\/\//.test(i.link) && (!i.when || Date.now() - i.when < 40 * 3600e3));
+  } catch (e) { console.log('  feed ' + outlet + ' failed: ' + e.message); return []; }
 }
-const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+async function readArticle(url) {
+  try {
+    const html = await getText(url, 12000);
+    const paras = [...html.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi)].map((m) => decode(m[1])).filter((t) => t.length > 60);
+    return paras.join(' ').slice(0, 2200);
+  } catch { return ''; }
+}
+async function candidates(cat) {
+  const lists = await Promise.all(FEEDS[cat].map(([o, u]) => readFeed(o, u)));
+  // Take items round-robin across outlets, so no one outlet dominates; skip duplicate links.
+  const seen = new Set(), out = [];
+  for (let i = 0; out.length < 40 && lists.some((l) => l[i]); i++) for (const l of lists) { const it = l[i]; if (it && !seen.has(it.link)) { seen.add(it.link); out.push(it); } }
+  // Full text for the first 16, the rest as headline + summary only.
+  await Promise.all(out.slice(0, 16).map(async (it) => { it.text = await readArticle(it.link); }));
+  return out;
+}
 
-async function checkSources(stories, chunks) {
-  const real = (await Promise.all(chunks.map((c) => resolve(c.uri)))).filter(Boolean);
-  const known = new Set(real.map((u) => u.split('#')[0]));
+function checkSources(stories, allowed) {
+  const ok = new Map(allowed.map((c) => [c.link, c.outlet]));
   const out = [];
   for (const s of stories) {
-    const kept = [];
-    for (const x of s.src || []) {
-      if (!Array.isArray(x) || x.length !== 2 || !/^https:\/\//.test(x[1] || '')) continue;
-      if (known.has(x[1].split('#')[0]) || (await reachable(x[1]))) { kept.push(x); continue; }
-      // A wrong link to an outlet the search did read: swap in the article the search returned.
-      const sub = real.find((u) => host(u) === host(x[1]));
-      if (sub) kept.push([x[0], sub]);
-    }
-    if (!kept.length) { console.log('  dropped ' + s.id + ': no source link could be checked'); continue; }
-    s.src = kept;
+    s.src = (s.src || []).filter((x) => Array.isArray(x) && ok.has(x[1])).map((x) => [String(x[0] || ok.get(x[1])), x[1]]);
+    if (!s.src.length) { console.log('  dropped ' + s.id + ': no source from the feeds'); continue; }
     out.push(s);
   }
   return out;
 }
 
-function storyPrompt(cat, n, taken) {
+function storyPrompt(cat, n, taken, cands) {
+  const list = cands.map((c, i) => `[${i}] ${c.outlet} | ${c.title}\nURL: ${c.link}\n${c.text ? 'ARTICLE: ' + c.text : 'SUMMARY: ' + c.desc}`).join('\n\n');
   return `Today is ${today} (IST). Write the "${cat}" category: ${NAMES[cat]}.
 
-Use Google Search now to find the ${n} most important, well-sourced ${NAMES[cat]} stories reported in the last 24 to 36 hours (${short(yest)} to ${short(now)}). Open and read the actual articles. Prefer the trusted outlets in the guide, at least two outlets per story where you can.
+Below are today's articles from trusted outlets (headline, URL, and article text or summary). Pick the ${n} most important, distinct news events for young Indian readers and write one story for each.
 
 Rules:
-- Write exactly ${n} stories if there are ${n} genuinely newsworthy ones; never pad with weak news. Fewer is fine.
-- Every fact must come from the article pages you list in "src". Use the real article URLs you read, not home pages.
+- Write at most ${n} stories; never pad with weak or minor news. Fewer is fine.
+- Use ONLY facts stated in the article text or summary below. If a detail is not there, leave it out.
+- "src" must list the exact URLs from below that you used, as [outlet label, URL]. When two outlets cover the same event, cite both. No other URLs.
 - Do not repeat these stories from yesterday unless there is real new development; then set "update": true and say what is new:
 ${oldHeads}
 - Do not reuse these ids: ${taken.join(', ') || '(none)'}.
 - Each story must have: id, cat ("${cat}"), day (like "${short(yest)}"), h, parts (with at least one visual part, valid per the schema), gist, jargon (optional), src, tone, say, detail.
-${cat === 'rajneeti' ? '- Politics: also write "talk" for every story, in the Politics style from the guide. Use "sides" visuals for claims.\n' : ''}- Hindi in "say" (and "talk") in Devanagari with English words in English letters, as the guide says. Never tu/tera.
+${cat === 'rajneeti' ? '- Politics: also write "talk" for every story, in the Politics style from the guide. Use "sides" visuals for claims. Only Indian politics belongs here.\n' : ''}- Hindi in "say" (and "talk") in Devanagari with English words in English letters, as the guide says. Never tu/tera.
 - Do not set hero, card or talk unless told.
 
 Style example from yesterday (match its depth and voice; do not copy its facts):
 ${example(cat)}
+
+ARTICLES:
+${list}
 
 Answer with only a JSON array of story objects in a \`\`\`json block.`;
 }
@@ -152,17 +177,18 @@ async function pickModels() {
 (async () => {
   await pickModels();
   let stories = [];
-  const chunks = [];
   for (const [cat, n] of Object.entries(PLAN)) {
     console.log('Writing ' + cat + '...');
     try {
-      const r = await gemini(storyPrompt(cat, n, stories.map((s) => s.id)));
+      const cands = await candidates(cat);
+      console.log('  ' + cands.length + ' feed items, ' + cands.filter((c) => c.text).length + ' with article text');
+      if (cands.length < 3) throw new Error('feeds returned too little');
+      const r = await gemini(storyPrompt(cat, n, stories.map((s) => s.id), cands));
       const got = parseJson(r.text).filter((s) => s && typeof s === 'object');
       got.forEach((s) => { s.cat = cat; s.id = String(s.id || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''); delete s.hero; delete s.card; if (cat !== 'rajneeti') delete s.talk; });
-      const checked = await checkSources(got.filter((s) => s.id && !stories.some((t) => t.id === s.id)), r.chunks);
+      const checked = checkSources(got.filter((s) => s.id && !stories.some((t) => t.id === s.id)), cands);
       console.log('  ' + checked.length + ' stories (' + r.model + ')');
       stories = stories.concat(checked);
-      chunks.push(...r.chunks);
     } catch (e) { console.log('  ' + cat + ' failed: ' + e.message); }
   }
   if (stories.length < 15) throw new Error('Only ' + stories.length + ' stories; not opening a thin edition');
@@ -179,7 +205,7 @@ ${JSON.stringify(brief)}
 4. Pick about 10 stories for swipe "cards" and write a "card" object for each, in the best-fitting style from the guide, using only facts in the story. Number them with "n" from 1.
 5. Write the daily Quiz: exactly 5 questions, one for each Top 5 story, in the same order. Each is {"id": story id, "q": question in simple Hinglish, "o": [3 options], "a": index of the right option, "why": 2 to 3 Hinglish sentences explaining the answer with **bold** key facts, saying what the wrong options really were where they come from the story}. Every fact must be in that story. For deaths or disasters, ask about the rescue or response, never the death toll. Never tu/tera.
 
-Answer with only JSON in a \`\`\`json block: {"digest":[["id","cat","one-line headline"], x5], "hero":"id", "talk":{"id":[...]}, "cards":{"id":{...}}, "quiz":[{...} x5]}`, { search: false })).text);
+Answer with only JSON in a \`\`\`json block: {"digest":[["id","cat","one-line headline"], x5], "hero":"id", "talk":{"id":[...]}, "cards":{"id":{...}}, "quiz":[{...} x5]}`, {})).text);
   const byId = Object.fromEntries(stories.map((s) => [s.id, s]));
   const DIGEST = (top.digest || []).filter((d) => byId[d[0]]).slice(0, 5).map((d) => [d[0], byId[d[0]].cat, String(d[2] || byId[d[0]].h)]);
   if (DIGEST.length !== 5) throw new Error('Top 5 pick failed (' + DIGEST.length + ')');
@@ -199,15 +225,20 @@ Answer with only JSON in a \`\`\`json block: {"digest":[["id","cat","one-line he
     const r = await gemini(`Today is ${today}. Write today's Chai Ke Baad CONCEPT following the guide's "Chai Ke Baad" section and schema.
 ${want ? `Yesterday promised: "${want.name}" (${want.kind}). Use it.` : 'Pick per the guide from the list below.'}
 Also set "next" for tomorrow: the first concept in the list with an empty "Used on" that is not today's concept and not the same kind as today's.
-Search for and cite at least one free source page you actually read for the "fact".
+In "src", cite one or two well-known free reference pages for the "fact" (Britannica, Wikipedia, Investopedia, Simply Psychology, Stanford Encyclopedia of Philosophy, NASA), with their exact real URLs. Only state a fact you are sure those pages contain.
 
 ${concepts}
 
 Answer with only the CONCEPT JSON object in a \`\`\`json block.`, { maxTokens: 8000 });
     CONCEPT = parseJson(r.text);
-    const ok = await checkSources([{ id: 'concept', src: CONCEPT.src }], r.chunks);
-    if (!ok.length) throw new Error('no checkable source');
-    CONCEPT.src = ok[0].src;
+    // No feed covers concepts, so each link must at least open (Claude's audit checks the fact itself).
+    const live = [];
+    for (const x of CONCEPT.src || []) {
+      if (!Array.isArray(x) || !/^https:\/\//.test(x[1] || '')) continue;
+      try { const r2 = await fetch(x[1], { headers: UA, redirect: 'follow', signal: AbortSignal.timeout(12000) }); if (r2.ok) live.push(x); } catch {}
+    }
+    if (!live.length) throw new Error('no source link opened');
+    CONCEPT.src = live;
   } catch (e) { console.log('  Chai Ke Baad skipped: ' + e.message); CONCEPT = null; }
 
   const EDITION = {
