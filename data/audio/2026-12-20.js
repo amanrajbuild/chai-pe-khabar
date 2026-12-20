@@ -29,75 +29,69 @@ window.AUDIO["2026-12-20"] = {
     },
     "uidai-3crore": {
       "chunks": [
-        "audio/2026-12-20/uidai-3crore-vox-00.mp3?v=c3abf46f21"
+        "audio/2026-12-20/uidai-3crore-00.mp3?v=3296600ca3"
       ],
-      "tone": "explain",
-      "script": "say",
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-lite-tts",
       "text": "UIDAI ने तीन करोड़ से ज़्यादा मृत लोगों के Aadhaar numbers बंद कर दिए हैं, ताकि उनके नाम पर धोखाधड़ी न हो। अगर परिवार में किसी की मौत हुई है, तो आप myAadhaar portal पर online इसकी जानकारी दे सकते हैं, office जाने की ज़रूरत नहीं।",
-      "voice": "voxcpm2",
-      "engine": "voxcpm2",
-      "model": "openbmb/VoxCPM2",
-      "hash": "c3abf46f21be3a5b86abe74b4199553d79f200ebdb882943c860824ee653f8ba"
+      "hash": "3296600ca3f5e39cdd26f5b71274935862d77e2a0ed0939a179d353e33fe5f3a",
+      "tone": "explain"
     },
     "gopalganj-clash": {
       "chunks": [
-        "audio/2026-12-20/gopalganj-clash-vox-00.mp3?v=1c85af3713"
+        "audio/2026-12-20/gopalganj-clash-00.mp3?v=e6a5ec8167"
       ],
-      "tone": "serious",
-      "script": "say",
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-lite-tts",
       "text": "Bangladesh के Gopalganj में Awami League के समर्थकों और सुरक्षा बलों के बीच झड़पों में पाँच लोगों की मौत हो गई है और पचास से ज़्यादा घायल हैं। ये झड़पें party के lockdown के दौरान हुईं।",
-      "voice": "voxcpm2",
-      "engine": "voxcpm2",
-      "model": "openbmb/VoxCPM2",
-      "hash": "1c85af371338eb563381882271aaa9daf54c1b521bfc8e77d23193b76ce90312"
+      "hash": "e6a5ec8167dabba3f5feef3daecbbac35140d618a2d2a42d310f6c0082cf2c73",
+      "tone": "serious"
     },
     "us-court-refund": {
       "chunks": [
-        "audio/2026-12-20/us-court-refund-vox-00.mp3?v=e1eb1b1898"
+        "audio/2026-12-20/us-court-refund-00.mp3?v=e7183c67cb"
       ],
-      "tone": "explain",
-      "script": "say",
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts (key 2)",
       "text": "America की trade court ने आदेश दिया है कि Trump के emergency tariffs वाली extra duty का refund process बढ़ाया जाए, जिसमें 6 August 2025 का Indian सामान वाला आदेश भी है। Refund उसी को मिलेगा जिसने America में import entry भरी थी। Indian supplier को अपने आप पैसा नहीं मिलेगा।",
-      "voice": "voxcpm2",
-      "engine": "voxcpm2",
-      "model": "openbmb/VoxCPM2",
-      "hash": "e1eb1b1898c1bf6b1398f606b38dc9ea2c258de96b70900488ffcef6d86da46e"
+      "hash": "e7183c67cbfc68431adaf8ffc8423a1d7265ec435b4778524428d54f45221ec1",
+      "tone": "explain"
     },
     "trump-korea": {
       "chunks": [
-        "audio/2026-12-20/trump-korea-vox-00.mp3?v=876e112a81"
+        "audio/2026-12-20/trump-korea-00.mp3?v=27819f4a14"
       ],
-      "tone": "gossip",
-      "script": "say",
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts (key 2)",
       "text": "The Guardian के मुताबिक Trump ने South Korea के President ली जे म्युंग से कहा कि अगर trade घाटा कम नहीं हुआ तो American troops South Korea से हट सकते हैं। उन्होंने अगले साल Kim Jong-un से मिलने की संभावना का भी ज़िक्र किया।",
-      "voice": "voxcpm2",
-      "engine": "voxcpm2",
-      "model": "openbmb/VoxCPM2",
-      "hash": "876e112a81f2b4dca12fdb27fafb8de0f6b43baa579183f5156b17d3189e833c"
+      "hash": "27819f4a14b270b2ffa044fad6efef772f202824f5089157964a92cf335bb084",
+      "tone": "gossip"
     },
     "unifil-exit": {
       "chunks": [
-        "audio/2026-12-20/unifil-exit-vox-00.mp3?v=8950640198"
+        "audio/2026-12-20/unifil-exit-00.mp3?v=14509d5e3f"
       ],
-      "tone": "serious",
-      "script": "say",
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts (key 2)",
       "text": "दक्षिण Lebanon में एक Israeli drone हमले में दो लोगों की मौत हो गई। Israel का कहना है कि उसने Hezbollah के दो सदस्यों को निशाना बनाया। इसी बीच UN ने अपनी शांति सेना UNIFIL को एक साल में धीरे धीरे हटाने का फ़ैसला किया है।",
-      "voice": "voxcpm2",
-      "engine": "voxcpm2",
-      "model": "openbmb/VoxCPM2",
-      "hash": "8950640198cfd00b55e1d60cd13e9d510f7df933dc81b8ea3b873cc375939b17"
+      "hash": "14509d5e3f31847180ce7b1c9394228af51be48d3cd0c14b7a29ab288f49d55f",
+      "tone": "serious"
     },
     "quantum-deadline": {
       "chunks": [
-        "audio/2026-12-20/quantum-deadline-vox-00.mp3?v=06f4b446e2"
+        "audio/2026-12-20/quantum-deadline-00.mp3?v=12d6813006"
       ],
-      "tone": "explain",
-      "script": "say",
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts (key 2)",
       "text": "Microsoft ने अपने systems को quantum-safe encryption पर ले जाने की deadline आगे लाकर 2027 के अंत तक कर दी है। Report के मुताबिक वजह ये चिंता है कि AI आज के encryption की कमज़ोरियाँ ढूँढ सकता है।",
-      "voice": "voxcpm2",
-      "engine": "voxcpm2",
-      "model": "openbmb/VoxCPM2",
-      "hash": "06f4b446e268a680ea500d9f33a035d4bf84ddf1ddeacbdccdd6295780293afb"
+      "hash": "12d681300672682c758d48d17f0a30b07436eb3f1e5011aa2797de6c40b4020f",
+      "tone": "explain"
     },
     "chinakuri-50": {
       "chunks": [
