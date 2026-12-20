@@ -104,6 +104,8 @@ jobs:
           Path('/tmp/maya_worker.py').write_text(WORKER)
           subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'maya3 @ git+https://github.com/MayaResearch/maya2-native', 'soundfile',
                           '--extra-index-url', 'https://download.pytorch.org/whl/cu128'], check=True)
+          # Kaggle's torchvision is built for its newer torch and breaks transformers' imports; Maya doesn't need it.
+          subprocess.run([sys.executable, '-m', 'pip', 'uninstall', '-y', '-q', 'torchvision'], check=False)
           r = subprocess.run([sys.executable, '/tmp/maya_worker.py'])
           if r.returncode != 0:
               print('FAST PATH FAILED, retrying in T4 safe mode', flush=True)

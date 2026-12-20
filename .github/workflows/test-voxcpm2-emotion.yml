@@ -75,7 +75,7 @@ jobs:
           # 1) Make one fixed "anchor" voice per speaker, so every story keeps the same voice.
           anchors = {}
           for k, p in persona.items():
-              w = model.generate(text='(' + p + ', calm and natural)नमस्ते, मैं आपको आज की ख़बरें सुनाती हूँ। चलिए, शुरू करते हैं।' if k == 'A' else '(' + p + ', calm and natural)अच्छा, ये तो बड़ी दिलचस्प बात है। फिर आगे क्या हुआ?', cfg_value=2.0, inference_timesteps=10, seed=11)
+              w = model.generate(text='(' + p + ', calm and natural)नमस्ते, मैं आपको आज की ख़बरें सुनाती हूँ। चलिए, शुरू करते हैं।' if k == 'A' else '(' + p + ', calm and natural)अच्छा, ये तो बड़ी दिलचस्प बात है। फिर आगे क्या हुआ?', cfg_value=2.0, inference_timesteps=10)
               path = '/tmp/anchor-' + k + '.wav'; sf.write(path, w, sr); anchors[k] = path
               sf.write('/tmp/anchor.wav', w, sr)
               subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','/tmp/anchor.wav','-b:a','96k',str(out / ('vox-anchor-' + k + '.mp3'))], check=True)
@@ -88,10 +88,10 @@ jobs:
                       if i: parts.append(gap)
                       if method == 'design':
                           # Voice design: the description (persona + mood) goes in brackets before the text.
-                          w = model.generate(text='(' + persona[ln['who']] + ', ' + ln['style'] + ')' + ln['text'], cfg_value=2.0, inference_timesteps=10, seed=11)
+                          w = model.generate(text='(' + persona[ln['who']] + ', ' + ln['style'] + ')' + ln['text'], cfg_value=2.0, inference_timesteps=10)
                       else:
                           # Cloned anchor voice + mood instruction: same voice every day, mood changes per line.
-                          w = model.generate(text='(' + ln['style'] + ')' + ln['text'], reference_wav_path=anchors[ln['who']], cfg_value=2.0, inference_timesteps=10, seed=11)
+                          w = model.generate(text='(' + ln['style'] + ')' + ln['text'], reference_wav_path=anchors[ln['who']], cfg_value=2.0, inference_timesteps=10)
                       parts.append(np.asarray(w, np.float32))
                   wav = np.concatenate(parts); name = clip['name'] + '-vox-' + method
                   sf.write('/tmp/clip.wav', wav, sr)
