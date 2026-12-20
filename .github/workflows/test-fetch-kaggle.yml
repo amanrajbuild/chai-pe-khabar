@@ -1,0 +1,45 @@
+name: TEST fetch finished Kaggle test output (test branch only)
+# Re-downloads the MP3s of an already finished private Kaggle test notebook. No GPU is used.
+on:
+  push:
+    branches: ['claude/project-thread-5bxrqc']
+    paths: ['.github/workflows/test-fetch-kaggle.yml']
+permissions:
+  contents: write
+concurrency:
+  group: test-maya2
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KERNEL_SLUG: chai-vox-emotion-test-50593433580
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download notebook output
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet --upgrade kaggle
+          owner=$(kaggle config view | sed -nE 's/^\s*-?\s*username\s*:\s*([A-Za-z0-9_-]+)\s*$/\1/p' | head -1)
+          test -n "$owner"
+          kaggle kernels output "$owner/$KERNEL_SLUG" -p /tmp/out -o >/dev/null
+          ls /tmp/out
+      - name: Commit MP3s to the test branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p voice/maya2-test
+          cp /tmp/out/*.mp3 voice/maya2-test/
+          cp /tmp/out/*stats.json voice/maya2-test/ 2>/dev/null || true
+          git add voice/maya2-test
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Test: VoxCPM2 emotion clips (fetched from $KERNEL_SLUG)"
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          test "$ok" = 1
