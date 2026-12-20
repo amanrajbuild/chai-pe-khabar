@@ -12,10 +12,7 @@ on:
     branches: [main]
     # data/voxcpm2-backfill.txt holds one past date; merging a change to it narrates that day.
     paths: ['.github/workflows/kaggle-voxcpm2.yml', 'data/voxcpm2-backfill.txt']
-  # Runs by itself right after the Gemini narration for the Top 5 and Politics finishes.
-  workflow_run:
-    workflows: ['Narrate daily Top 5 and Politics']
-    types: [completed]
+  # No longer runs daily (Aman, 20 Dec): Maya 2 is the fallback now. Manual and backfill runs still work.
 permissions:
   contents: write
   pull-requests: write

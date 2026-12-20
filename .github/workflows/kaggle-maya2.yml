@@ -1,0 +1,260 @@
+name: Kaggle Maya 2 narration (fallback)
+# Fallback voice (Aman, 20 Dec): Gemini voices every story; Maya 2 Native (maya-research/maya2-native,
+# Apache-2.0) reads whatever Gemini could not, on Kaggle's free T4 GPU. No PC needed.
+# Never writes to main: it pushes an audio-maya2-* branch and opens a PR for review.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Past edition date to narrate (YYYY-MM-DD). Leave empty for today.'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kaggle-maya2.yml']
+  # Runs by itself right after the Gemini narration for the Top 5 and Politics finishes.
+  workflow_run:
+    workflows: ['Narrate daily Top 5 and Politics']
+    types: [completed]
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: kaggle-maya2
+  cancel-in-progress: false
+jobs:
+  narrate:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick stories that Gemini did not voice
+        shell: bash
+        env:
+          WANT_DATE: ${{ github.event.inputs.date }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          node scripts/validate.js
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),c={window:{}};
+          vm.runInNewContext(fs.readFileSync('data/stories.js','utf8'),c,{timeout:3000});
+          let want=(process.env.WANT_DATE||'').trim();
+          if(want && !/^\d{4}-\d{2}-\d{2}$/.test(want)) throw new Error('Bad date: '+want);
+          const isPast=!!want && want!==c.EDITION.date;
+          if(isPast){
+            // A past edition lives in data/archive/DATE.js as window.EDITIONS[DATE].
+            vm.runInNewContext(fs.readFileSync('data/archive/'+want+'.js','utf8'),c,{timeout:3000});
+            const e=c.window.EDITIONS[want]; c.EDITION=e.EDITION; c.STORIES=e.STORIES; c.DIGEST=e.DIGEST||[];
+          }
+          const day=c.EDITION.date, idx='data/audio/'+day+'.js';
+          if(fs.existsSync(idx)) vm.runInNewContext(fs.readFileSync(idx,'utf8'),c,{timeout:3000});
+          const old=(c.window.AUDIO&&c.window.AUDIO[day]&&c.window.AUDIO[day].stories)||{};
+          const isGemini=s=>s&&((s.engine||s.voice||'')==='gemini'||String(s.model||'').startsWith('gemini'));
+          const clean=t=>String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+          // Everything Gemini did not voice, Top 5 first. Two-voice scripts keep both voices (A = Nivedita, B = Abhay).
+          const top=c.DIGEST.map(x=>x[0]);
+          const order=[...c.STORIES].sort((a,b)=>(top.includes(a.id)?0:1)-(top.includes(b.id)?0:1));
+          const todo=order.filter(s=>!isGemini(old[s.id])).map(s=>{
+            const parts=(Array.isArray(s.talk)&&s.talk.length&&top.includes(s.id)||s.cat==='rajneeti'&&Array.isArray(s.talk)&&s.talk.length)
+              ? s.talk.map(([who,,text])=>({voice:who==='B'?'Abhay':'Nivedita',text:clean(text)})).filter(p=>p.text)
+              : [{voice:'Nivedita',text:clean(s.say)}];
+            return {id:s.id,tone:s.tone||'explain',script:parts.length>1||s.talk&&top.includes(s.id)?'talk':'say',text:parts.map(p=>p.text).join(' '),parts};
+          }).filter(s=>s.text);
+          if(!todo.length){ console.log('Nothing to narrate for '+day); fs.appendFileSync(process.env.GITHUB_ENV,'SKIP=1\n'); process.exit(0); }
+          fs.writeFileSync('/tmp/chai-kaggle-input.json',JSON.stringify({date:day,sha:process.env.GITHUB_SHA,stories:todo}));
+          fs.appendFileSync(process.env.GITHUB_ENV,'EDITION_DATE='+day+'\n');
+          console.log(day+': '+todo.length+' stories for Maya 2');
+          JS
+      - name: Install Kaggle CLI
+        if: env.SKIP != '1'
+        run: python -m pip install --quiet --upgrade kaggle
+      - name: Submit one private free-GPU notebook and retrieve result
+        if: env.SKIP != '1'
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_API_TOKEN" || { echo 'KAGGLE_API_TOKEN is missing'; exit 1; }
+          python <<'PY'
+          import json, os, re, subprocess, time
+          from pathlib import Path
+          def run(args, label):
+              p=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+              if p.returncode:
+                  # Only expose a redacted, single diagnostic line, not command output or credentials.
+                  lines=[x.strip() for x in p.stderr.splitlines() if x.strip()]
+                  msg=lines[-1] if lines else 'nonzero exit'
+                  secret=os.environ.get('KAGGLE_API_TOKEN','')
+                  if secret: msg=msg.replace(secret,'[REDACTED]')
+                  msg=re.sub(r'KGAT_[A-Za-z0-9_-]+','[REDACTED]',msg)
+                  raise SystemExit(label+' failed: '+msg[:250])
+              return p.stdout
+          config=run(['kaggle','config','view'],'Kaggle authentication')
+          m=re.search(r'(?im)^\s*-?\s*username\s*:\s*([A-Za-z0-9_-]+)\s*$',config)
+          if not m: raise SystemExit('Kaggle CLI did not resolve account username')
+          owner=m.group(1)
+          slug='chai-maya2-'+os.environ['GITHUB_RUN_ID']
+          kernel=owner+'/'+slug
+          root=Path('/tmp/chai-kaggle-kernel'); root.mkdir()
+          payload=json.loads(Path('/tmp/chai-kaggle-input.json').read_text())
+          # The notebook receives only public-news scripts, never GitHub/Kaggle credentials.
+          worker=r'''
+          import json, os, subprocess
+          from pathlib import Path
+          import numpy as np, soundfile as sf, torch
+          if os.environ.get('MAYA_SAFE') == '1':
+              # Turing (T4) fallback: no Triton attention or fused kernels.
+              import serve.fast_backbone as fb
+              orig = fb.StaticBackbone.__init__
+              def patched(self, *a, **k):
+                  k['attention'] = 'gather'; k['fuse_rope'] = False; k['fuse_proj'] = False
+                  return orig(self, *a, **k)
+              fb.StaticBackbone.__init__ = patched
+          from maya3 import Maya3TTS
+          cfg = dict(max_seats=1, capacity=2048)
+          if os.environ.get('MAYA_SAFE') == '1': cfg.update(fused_depth=False)
+          tts = Maya3TTS.from_pretrained("maya-research/maya2-native", **cfg)
+          data = json.load(open('/tmp/maya-input.json'))
+          out = Path('/kaggle/working'); gap = np.zeros(int(24000 * 0.35), np.float32)
+          for story in data['stories']:
+              pieces = []
+              for i, part in enumerate(story['parts']):
+                  if i: pieces.append(gap)
+                  pieces.append(tts.generate(part['text'], lang='hi', voice=part['voice'], normalize=True, seed=7))
+              sf.write('/tmp/clip.wav', np.concatenate(pieces), 24000)
+              target = out / (story['id'] + '-00.mp3')
+              subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', '/tmp/clip.wav', '-b:a', '96k', str(target)], check=True)
+              subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(target), '-f', 'null', '-'], check=True)
+              print('done', story['id'], flush=True)
+          (out / 'result.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+          tts.close()
+          '''
+          source=r'''
+          import json, subprocess, sys, os
+          from pathlib import Path
+          Path('/tmp/maya-input.json').write_text(PAYLOAD)
+          Path('/tmp/maya_worker.py').write_text(WORKER)
+          subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'maya3 @ git+https://github.com/MayaResearch/maya2-native', 'soundfile',
+                          '--extra-index-url', 'https://download.pytorch.org/whl/cu128'], check=True)
+          # Kaggle's torchvision is built for its newer torch and breaks transformers' imports; Maya doesn't need it.
+          subprocess.run([sys.executable, '-m', 'pip', 'uninstall', '-y', '-q', 'torchvision'], check=False)
+          r = subprocess.run([sys.executable, '/tmp/maya_worker.py'])
+          if r.returncode != 0:
+              print('FAST PATH FAILED, retrying in T4 safe mode', flush=True)
+              r = subprocess.run([sys.executable, '/tmp/maya_worker.py'], env=dict(os.environ, MAYA_SAFE='1'))
+          assert r.returncode == 0, 'Maya 2 failed'
+          '''
+          import textwrap
+          worker=textwrap.dedent(worker); source=textwrap.dedent(source)
+          source='WORKER = '+repr(worker)+'\n'+source
+          source='PAYLOAD = '+repr(json.dumps(payload,ensure_ascii=False))+'\n'+source
+          notebook={'cells':[{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':source.splitlines(keepends=True)}],'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'nbformat':4,'nbformat_minor':4}
+          (root/'narrate.ipynb').write_text(json.dumps(notebook,ensure_ascii=False))
+          (root/'kernel-metadata.json').write_text(json.dumps({'id':kernel,'title':slug,'code_file':'narrate.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[],'competition_sources':[],'kernel_sources':[]}))
+          # Expose push diagnostics only, with credential redaction even on unexpected errors.
+          def redact(value):
+              secret=os.environ.get('KAGGLE_API_TOKEN','')
+              if secret: value=value.replace(secret,'[REDACTED]')
+              value=re.sub(r'KGAT_[A-Za-z0-9_-]+','[REDACTED]',value,flags=re.I)
+              value=re.sub(r'(?i)(authorization\s*[:=]\s*(?:bearer\s+)?|(?:kaggle_api_token|api[_-]?key|access[_-]?token|token|password)\s*[:=]\s*)[^\s,;]+',r'\1[REDACTED]',value)
+              return value
+          p=subprocess.run(['kaggle','kernels','push','-p',str(root),'--accelerator','NvidiaTeslaT4','--timeout','4800'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+          stdout,stderr=redact(p.stdout),redact(p.stderr)
+          for label,value in [('stdout',stdout),('stderr',stderr)]:
+              for line in (value.splitlines() or ['(empty)']):
+                  print('Kaggle push '+label+': '+line,flush=True)
+          diagnostic=' | '.join(' '.join(v.split()) for v in (stdout,stderr) if v.strip()) or '(no output)'
+          if p.returncode:
+              raise SystemExit('Kaggle push failed (exit '+str(p.returncode)+'): '+diagnostic)
+          # Parse the returned notebook URL from either stream.
+          match=re.search(r'https?://(?:www\.)?kaggle\.com/(?:code|kernels)/([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)',stdout+'\n'+stderr,re.I)
+          if match:
+              kernel=match.group(1)
+          else:
+              raise SystemExit('Kaggle push did not return a recognizable notebook URL: '+diagnostic)
+          print('Private Kaggle GPU run submitted; using returned notebook ID',flush=True)
+          registered_by=time.monotonic()+120
+          for attempt in range(170):
+              try:
+                  p=subprocess.run(['kaggle','kernels','status',kernel],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                  status_stdout,status_stderr=redact(p.stdout),redact(p.stderr)
+                  for label,value in [('stdout',status_stdout),('stderr',status_stderr)]:
+                      for line in (value.splitlines() or ['(empty)']):
+                          print('Kaggle status '+label+': '+line,flush=True)
+                  if p.returncode:
+                      detail=' | '.join(' '.join(v.split()) for v in (status_stdout,status_stderr) if v.strip()) or '(no output)'
+                      raise SystemExit('Kaggle status failed: '+detail)
+                  status=status_stdout.lower()
+              except SystemExit as exc:
+                  if time.monotonic()<registered_by and re.search(r'404|not found|could not find|does not exist|try .?kaggle search',str(exc),re.I):
+                      print('Kaggle registration pending; retrying',flush=True)
+                      time.sleep(15)
+                      continue
+                  raise
+              if re.search(r'\bcomplete(d)?\b',status): break
+              if re.search(r'\b(error|failed|cancelled|canceled|cancel_acknowledged)\b',status): raise SystemExit('Kaggle notebook finished with error/cancelled status')
+              time.sleep(30)
+          else: raise SystemExit('Kaggle notebook timed out awaiting result')
+          run(['kaggle','kernels','output',kernel,'-p','/tmp/chai-kaggle-output','-o'],'Kaggle output')
+          print('Kaggle outputs downloaded',flush=True)
+          PY
+      - name: Install ffmpeg
+        if: env.SKIP != '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - name: Write audio branch and open review PR
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUDIO_BRANCH="audio-maya2-$EDITION_DATE-$GITHUB_RUN_ID"
+          git switch --create "$AUDIO_BRANCH"
+          python <<'PY'
+          import hashlib,json,os,re,shutil,subprocess
+          from pathlib import Path
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          inp=json.loads(Path('/tmp/chai-kaggle-input.json').read_text())
+          out=Path('/tmp/chai-kaggle-output')
+          assert json.loads((out/'result.json').read_text())==inp, 'Output does not match input'
+          day=inp['date']; assert day==os.environ['EDITION_DATE']
+          index=Path('data/audio')/(day+'.js'); folder=Path('audio')/day
+          prefix='window.AUDIO["'+day+'"] = '
+          if index.exists():
+              js=index.read_text()
+              if prefix not in js: raise SystemExit('Unexpected manifest format')
+              manifest=json.loads(js.split(prefix,1)[1].strip().removesuffix(';'))
+          else: manifest={'date':day,'engine':'maya2','engine_name':'Maya 2','voice':'Chai','stories':{}}
+          assert manifest['date']==day
+          folder.mkdir(parents=True,exist_ok=True); index.parent.mkdir(parents=True,exist_ok=True)
+          expected={s['id']+'-00.mp3' for s in inp['stories']}
+          assert {p.name for p in out.glob('*.mp3')}==expected, 'Missing or unexpected MP3 files'
+          for story in inp['stories']:
+              sid=story['id']; assert re.fullmatch('[a-z0-9-]+',sid)
+              src=out/(sid+'-00.mp3')
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(src),'-f','null','-'],check=True)
+              dst=folder/(sid+'-maya-00.mp3')
+              shutil.copyfile(src,dst); digest=hashlib.sha256(dst.read_bytes()).hexdigest()
+              manifest['stories'][sid]={'chunks':[str(dst)+'?v='+digest[:10]],'tone':story['tone'],'script':story['script'],'text':story['text'],'voice':'maya2','engine':'maya2','model':'maya-research/maya2-native','hash':digest}
+          engines={v.get('engine') or v.get('voice') or 'other' for v in manifest['stories'].values()}
+          manifest['engine']='maya2' if engines=={'maya2'} else 'mixed'
+          manifest['engine_name']='Maya 2' if engines=={'maya2'} else ' + '.join(sorted({'gemini':'Gemini','maya2':'Maya 2','voxcpm2':'VoxCPM2'}.get(e,e) for e in engines))
+          manifest['made']=datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%Y-%m-%d %H:%M')
+          index.write_text('window.AUDIO = window.AUDIO || {};\n'+prefix+json.dumps(manifest,ensure_ascii=False,indent=2)+';\n')
+          print(len(inp['stories']),'Maya 2 tracks written for',day)
+          PY
+          git add -f -- "audio/$EDITION_DATE/" "data/audio/$EDITION_DATE.js"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Audio: Maya 2 fallback for $EDITION_DATE"
+          git push origin "HEAD:refs/heads/$AUDIO_BRANCH"
+          url="https://github.com/$GITHUB_REPOSITORY/compare/main...$AUDIO_BRANCH?expand=1"
+          if gh pr create --base main --head "$AUDIO_BRANCH" --title "Audio: Maya 2 fallback $EDITION_DATE" --body "Stories Gemini could not voice, made with Maya 2 on Kaggle's free GPU by run $GITHUB_RUN_ID. Gemini tracks unchanged. Review before merging."; then :
+          else echo "::warning::GitHub Actions can't open PRs in this repo. Open it here: $url"; fi
+          echo "Audio branch: $url" >> "$GITHUB_STEP_SUMMARY"
