@@ -763,6 +763,16 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .arc-back{border:2px solid var(--ink);background:var(--accent);color:var(--on-accent);border-radius:999px;padding:6px 14px;font:700 13px var(--font-body);cursor:pointer}
 .foot{padding-top:40px;color:var(--ink-2);font-size:13.5px}
 .foot p{max-width:65ch;margin:0 0 10px}
+.foot .ed-note{font-size:13px;font-style:italic}
+.pf{border-top:1px solid var(--line);margin-top:18px;padding-top:18px;display:grid;gap:12px}
+.pf-brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.pf-brand b{font:800 17px/1.2 var(--font-display);color:var(--ink);letter-spacing:-.01em}
+.pf-brand span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.pf-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.pf-links a{display:inline-flex;align-items:center;min-height:32px;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none}
+.pf-links a:hover{text-decoration:underline}
+.pf-fine{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2);max-width:65ch}
+
 
 @media (max-width:520px){
   .card{padding:16px 16px 22px}
@@ -845,10 +855,11 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 
 <footer class="foot">
   <div class="wrap">
-    <p><a href="sources.html"><b>How much can you trust our sources? &rarr;</b></a></p>
-    <p class="foot-dis">Chai Pe Khabar explains news first reported by other outlets, in its own words, with links to every source. Stories are drafted with AI and checked; the Listen voice is AI. Nothing here is financial, legal or medical advice. <a href="standards.html">Our editorial standards</a> &middot; <a href="sources.html#disclaimer">Disclaimer</a></p>
-    <p id="ednote">Ye pehla version hai. Khabrein 1 aur 2 December 2026 ke sources se hain, 2 December ki shaam tak ki. Jis khabar pe 'Ek hi source' likha hai, wo sirf ek jagah mili, toh usse thoda sambhal ke padhna.</p>
-    <p>Asli photos ki jagah har khabar ke liye original graphics banaye hain. Naksha ya chitra jahan 'schematic' likha hai, wo sirf samajhne ke liye hai, scale pe nahi.</p>
+  <div class="pf">
+    <div class="pf-brand"><b>Chai Pe Khabar</b><span>Independent news explainer</span></div>
+    <nav class="pf-links" aria-label="About Chai Pe Khabar"><a href="standards.html">Editorial standards</a><a href="sources.html">Source ratings</a><a href="sources.html#disclaimer">Disclaimer</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfpzTVyDnOi1Q0Le30LqCQyOC0IE46ijMTxwXx3h4lrC6uySQ/viewform" target="_blank" rel="noopener noreferrer">Report a mistake</a></nav>
+    <p class="pf-fine">&copy; 2026 Chai Pe Khabar. Every story is retold from the reports linked beneath it. AI-assisted, editor-reviewed. Not financial, legal or medical advice.</p>
+  </div>
   </div>
 </footer>
 <div class="instbar" id="instbar" hidden><div class="wrap"><div class="instcard"><span>Get Chai Pe Khabar on your phone like an app</span><button type="button" class="arc-back" id="installbtn" aria-expanded="false">Install</button><button type="button" class="sclose" id="instx" aria-label="Not now">&times;</button></div><p class="insthow" id="insthow" hidden></p></div></div>
