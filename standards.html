@@ -83,6 +83,15 @@ h2{font:800 22px/1.2 var(--font-display);margin:0 0 12px;letter-spacing:-.01em}
 .disc a{font-weight:700;color:var(--ink)}
 .foot{padding-block:28px 48px;color:var(--ink-2);font-size:13.5px}
 .foot p{margin:0 0 10px}
+.pf{border-top:1px solid var(--line);margin-top:18px;padding-top:18px;display:grid;gap:12px}
+.pf-brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.pf-brand b{font:800 17px/1.2 var(--font-display);color:var(--ink);letter-spacing:-.01em}
+.pf-brand span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.pf-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.pf-links a{display:inline-flex;align-items:center;min-height:32px;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none}
+.pf-links a:hover{text-decoration:underline}
+.pf-fine{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2);max-width:65ch}
+
 
 .std{display:grid;gap:0}
 .std ol,.std ul{margin:0;padding:0 0 0 20px;display:grid;gap:8px;font-size:15px;color:var(--ink-2)}
@@ -196,8 +205,12 @@ h2{font:800 22px/1.2 var(--font-display);margin:0 0 12px;letter-spacing:-.01em}
 </main>
 
 <footer class="foot"><div class="wrap">
-  <p>See also: <a href="sources.html">How we rate sources</a> &middot; <a href="sources.html#disclaimer">Disclaimer</a></p>
   <p>Last updated: 20 December 2026. We review these standards every three months.</p>
+  <div class="pf">
+    <div class="pf-brand"><b>Chai Pe Khabar</b><span>Independent news explainer</span></div>
+    <nav class="pf-links" aria-label="About Chai Pe Khabar"><a href="standards.html">Editorial standards</a><a href="sources.html">Source ratings</a><a href="sources.html#disclaimer">Disclaimer</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfpzTVyDnOi1Q0Le30LqCQyOC0IE46ijMTxwXx3h4lrC6uySQ/viewform" target="_blank" rel="noopener noreferrer">Report a mistake</a></nav>
+    <p class="pf-fine">&copy; 2026 Chai Pe Khabar. Every story is retold from the reports linked beneath it. AI-assisted, editor-reviewed. Not financial, legal or medical advice.</p>
+  </div>
 </div></footer>
 </body>
 </html>
