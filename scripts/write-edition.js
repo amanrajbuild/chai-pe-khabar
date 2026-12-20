@@ -37,9 +37,10 @@ Follow this style and schema guide exactly. Where the guide talks about Aman's P
 
 ${guide}`;
 
+const dead = new Set();
 async function gemini(prompt, { search = true, maxTokens = 32000 } = {}) {
   let last = '';
-  for (const model of MODELS) {
+  for (const model of MODELS.filter((m) => !dead.has(m))) {
     for (let attempt = 1; attempt <= 2; attempt++) {
       const body = {
         systemInstruction: { parts: [{ text: SYSTEM }] },
@@ -58,8 +59,10 @@ async function gemini(prompt, { search = true, maxTokens = 32000 } = {}) {
         if (text.trim()) return { text, chunks, model };
         last = model + ': empty answer (' + (cand.finishReason || 'no reason') + ')';
       } else {
-        last = model + ': HTTP ' + r.status + ' ' + String((j.error || {}).message || '').slice(0, 160);
+        const quota = ((j.error || {}).details || []).flatMap((d) => d.violations || []).map((v) => v.quotaId + (v.quotaValue ? '=' + v.quotaValue : '')).join(', ');
+        last = model + ': HTTP ' + r.status + ' ' + String((j.error || {}).message || '').slice(0, 90) + (quota ? ' [' + quota + ']' : '');
         if (r.status === 404 || r.status === 400) break; // model not offered; try the next
+        if (r.status === 429 && /PerDay|limit: 0|quotaValue/.test(JSON.stringify(j.error || {}))) { console.log('  ' + last); dead.add(model); break; } // daily quota gone: next model
       }
       console.log('  ' + last);
       await new Promise((res) => setTimeout(res, r.status === 429 ? 30000 : 5000));
@@ -141,7 +144,7 @@ async function pickModels() {
     .filter((n) => /^gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n));
   const ver = (n) => parseFloat(n.split('-')[1]);
   // Full Flash first (better writing), newest first; Flash-Lite as the fallback.
-  MODELS = ok.sort((a, b) => (a.includes('lite') - b.includes('lite')) || ver(b) - ver(a)).slice(0, 4);
+  MODELS = ok.sort((a, b) => (a.includes('lite') - b.includes('lite')) || ver(b) - ver(a)).slice(0, 8);
   if (!MODELS.length) throw new Error('No Gemini Flash model available to this key');
   console.log('Models: ' + MODELS.join(', '));
 }
