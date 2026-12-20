@@ -1,0 +1,45 @@
+{
+ "gpu": "Tesla T4",
+ "clips": [
+  {
+   "name": "2026-12-18-tiktok-fine-talk-vox-design",
+   "audio_s": 18.8,
+   "synth_s": 33.7
+  },
+  {
+   "name": "2026-12-18-tiktok-fine-talk-vox-clone",
+   "audio_s": 23.5,
+   "synth_s": 60.6
+  },
+  {
+   "name": "2026-12-20-india-sl-series-talk-vox-design",
+   "audio_s": 22.6,
+   "synth_s": 41.1
+  },
+  {
+   "name": "2026-12-20-india-sl-series-talk-vox-clone",
+   "audio_s": 29.6,
+   "synth_s": 55.6
+  },
+  {
+   "name": "2026-12-20-chinakuri-50-talk-vox-design",
+   "audio_s": 11.7,
+   "synth_s": 23.3
+  },
+  {
+   "name": "2026-12-20-chinakuri-50-talk-vox-clone",
+   "audio_s": 11.5,
+   "synth_s": 23.1
+  },
+  {
+   "name": "2026-12-20-bjp-executive-say-vox-design",
+   "audio_s": 19.4,
+   "synth_s": 38.5
+  },
+  {
+   "name": "2026-12-20-bjp-executive-say-vox-clone",
+   "audio_s": 26.7,
+   "synth_s": 51.9
+  }
+ ]
+}
