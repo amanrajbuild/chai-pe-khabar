@@ -1,0 +1,144 @@
+name: TEST VoxCPM2 with emotion (test branch only)
+# One-off listening test: can the free VoxCPM2 model sound more emotional? Kaggle free T4 GPU.
+# Runs only on the test branch, never on main. Writes MP3s to voice/maya2-test/ on the same test branch.
+on:
+  push:
+    branches: ['claude/project-thread-5bxrqc']
+    paths: ['.github/workflows/test-voxcpm2-emotion.yml']
+permissions:
+  contents: write
+concurrency:
+  # Same group as the Maya 2 test, so only one Kaggle GPU notebook runs at a time.
+  group: test-maya2
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the test scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm');
+          function ed(day){const c={window:{}};vm.runInNewContext(fs.readFileSync('data/archive/'+day+'.js','utf8'),c,{timeout:3000});return c.window.EDITIONS[day];}
+          const d20=ed('2026-12-20'), d18=ed('2026-12-18');
+          const get=(e,id)=>{const s=e.STORIES.find(x=>x.id===id); if(!s) throw new Error('missing '+id); return s;};
+          // The writer's cues: a <gasp> tag in the script becomes a style hint; the tag itself is never read aloud.
+          const line=(who,tone,text)=>{const gasp=/<gasp>/i.test(text); const clean=String(text).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+            let style=(tone||'warm and conversational').trim(); if(gasp) style='starts with a short surprised gasp, '+style; return {who,style,text:clean};};
+          const toneWords={serious:'serious, calm and a little sad',excited:'excited and happy',explain:'clear, friendly and engaged',gossip:'curious, lively storytelling'};
+          const clips=[];
+          for(const [e,day,id] of [[d18,'2026-12-18','tiktok-fine'],[d20,'2026-12-20','india-sl-series'],[d20,'2026-12-20','chinakuri-50']])
+            clips.push({name:day+'-'+id+'-talk',lines:get(e,id).talk.map(([w,t,x])=>line(w,t,x))});
+          const b=get(d20,'bjp-executive');
+          clips.push({name:'2026-12-20-bjp-executive-say',lines:[line('A',toneWords[b.tone]||toneWords.explain,b.say)]});
+          fs.writeFileSync('/tmp/vox-input.json',JSON.stringify({clips},null,1));
+          console.log(JSON.stringify(clips,null,1).slice(0,1500));
+          JS
+      - name: Run VoxCPM2 in one private free-GPU Kaggle notebook
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_API_TOKEN" || { echo 'KAGGLE_API_TOKEN is missing'; exit 1; }
+          python -m pip install --quiet --upgrade kaggle
+          python <<'PY'
+          import json, os, re, subprocess, time, textwrap
+          from pathlib import Path
+          def redact(v):
+              s=os.environ.get('KAGGLE_API_TOKEN','')
+              if s: v=v.replace(s,'[REDACTED]')
+              return re.sub(r'KGAT_[A-Za-z0-9_-]+','[REDACTED]',v)
+          def run(args,label,check=True):
+              p=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+              out=redact(p.stdout)+redact(p.stderr)
+              if check and p.returncode: raise SystemExit(label+' failed: '+out.strip()[-400:])
+              return p.returncode,out
+          payload=json.loads(Path('/tmp/vox-input.json').read_text())
+          # The notebook gets only public news text, never credentials.
+          source=r'''
+          import json, subprocess, sys, time
+          from pathlib import Path
+          subprocess.run([sys.executable,'-m','pip','install','-q','voxcpm','soundfile'],check=True)
+          import numpy as np, torch, soundfile as sf
+          from voxcpm import VoxCPM
+          assert torch.cuda.is_available()
+          data = json.loads(PAYLOAD)
+          model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False)
+          sr = model.tts_model.sample_rate
+          out = Path('/kaggle/working')
+          persona = {'A': 'Young Indian woman, warm and clear Hindi news host', 'B': 'Young Indian man named Guddu, friendly and curious Hindi speaker'}
+          # 1) Make one fixed "anchor" voice per speaker, so every story keeps the same voice.
+          anchors = {}
+          for k, p in persona.items():
+              w = model.generate(text='(' + p + ', calm and natural)नमस्ते, मैं आपको आज की ख़बरें सुनाती हूँ। चलिए, शुरू करते हैं।' if k == 'A' else '(' + p + ', calm and natural)अच्छा, ये तो बड़ी दिलचस्प बात है। फिर आगे क्या हुआ?', cfg_value=2.0, inference_timesteps=10, seed=11)
+              path = '/tmp/anchor-' + k + '.wav'; sf.write(path, w, sr); anchors[k] = path
+              sf.write('/tmp/anchor.wav', w, sr)
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','/tmp/anchor.wav','-b:a','96k',str(out / ('vox-anchor-' + k + '.mp3'))], check=True)
+          gap = np.zeros(int(sr * 0.35), np.float32)
+          stats = {'gpu': torch.cuda.get_device_name(0), 'clips': []}
+          for clip in data['clips']:
+              for method in ('design', 'clone'):
+                  t = time.time(); parts = []
+                  for i, ln in enumerate(clip['lines']):
+                      if i: parts.append(gap)
+                      if method == 'design':
+                          # Voice design: the description (persona + mood) goes in brackets before the text.
+                          w = model.generate(text='(' + persona[ln['who']] + ', ' + ln['style'] + ')' + ln['text'], cfg_value=2.0, inference_timesteps=10, seed=11)
+                      else:
+                          # Cloned anchor voice + mood instruction: same voice every day, mood changes per line.
+                          w = model.generate(text='(' + ln['style'] + ')' + ln['text'], reference_wav_path=anchors[ln['who']], cfg_value=2.0, inference_timesteps=10, seed=11)
+                      parts.append(np.asarray(w, np.float32))
+                  wav = np.concatenate(parts); name = clip['name'] + '-vox-' + method
+                  sf.write('/tmp/clip.wav', wav, sr)
+                  subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','/tmp/clip.wav','-b:a','96k',str(out / (name + '.mp3'))], check=True)
+                  stats['clips'].append({'name': name, 'audio_s': round(len(wav) / sr, 1), 'synth_s': round(time.time() - t, 1)})
+                  print(stats['clips'][-1], flush=True)
+          (out / 'vox-emotion-stats.json').write_text(json.dumps(stats, indent=1))
+          '''
+          source='PAYLOAD = '+repr(json.dumps(payload,ensure_ascii=False))+'\n'+textwrap.dedent(source)
+          root=Path('/tmp/vox-kernel'); root.mkdir()
+          nb={'cells':[{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':source.splitlines(keepends=True)}],
+              'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'nbformat':4,'nbformat_minor':4}
+          (root/'vox.ipynb').write_text(json.dumps(nb,ensure_ascii=False))
+          _,cfg=run(['kaggle','config','view'],'Kaggle auth')
+          m=re.search(r'(?im)^\s*-?\s*username\s*:\s*([A-Za-z0-9_-]+)\s*$',cfg)
+          if not m: raise SystemExit('No Kaggle username')
+          slug='chai-vox-emotion-test-'+os.environ['GITHUB_RUN_ID']
+          (root/'kernel-metadata.json').write_text(json.dumps({'id':m.group(1)+'/'+slug,'title':slug,'code_file':'vox.ipynb','language':'python','kernel_type':'notebook',
+              'is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[],'competition_sources':[],'kernel_sources':[]}))
+          _,out=run(['kaggle','kernels','push','-p',str(root),'--accelerator','NvidiaTeslaT4','--timeout','3600'],'Kaggle push')
+          print(out)
+          mm=re.search(r'kaggle\.com/(?:code|kernels)/([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)',out)
+          if not mm: raise SystemExit('No notebook URL in push output')
+          kernel=mm.group(1)
+          for i in range(140):
+              time.sleep(30)
+              rc,st=run(['kaggle','kernels','status',kernel],'status',check=False)
+              print(st.strip(),flush=True)
+              if rc and i<6: continue
+              s=st.lower()
+              if re.search(r'\bcomplete(d)?\b',s) or re.search(r'\b(error|failed|cancel)',s): break
+          else: raise SystemExit('Timed out')
+          run(['kaggle','kernels','output',kernel,'-p','/tmp/vox-out','-o'],'Kaggle output',check=False)
+          for f in Path('/tmp/vox-out').glob('*.log'):
+              try:
+                  for e in json.loads(f.read_text()): print('NB '+e.get('stream_name','')+': '+redact(e.get('data','')).rstrip()[-2000:])
+              except Exception: print(redact(f.read_text())[-20000:])
+          print(sorted(p.name for p in Path('/tmp/vox-out').iterdir()))
+          PY
+      - name: Commit MP3s to the test branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p voice/maya2-test
+          ls /tmp/vox-out/*.mp3 >/dev/null 2>&1 || { echo 'No MP3s came back'; exit 1; }
+          cp /tmp/vox-out/*.mp3 /tmp/vox-out/vox-emotion-stats.json voice/maya2-test/
+          cat voice/maya2-test/vox-emotion-stats.json | tee -a "$GITHUB_STEP_SUMMARY"
+          git add voice/maya2-test
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Test: VoxCPM2 emotion clips (Kaggle run $GITHUB_RUN_ID)"
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
