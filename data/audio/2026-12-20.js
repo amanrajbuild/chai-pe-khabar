@@ -7,27 +7,25 @@ window.AUDIO["2026-12-20"] = {
   "stories": {
     "bjp-executive": {
       "chunks": [
-        "audio/2026-12-20/bjp-executive-vox-00.mp3?v=ba03f404dc"
+        "audio/2026-12-20/bjp-executive-00.mp3?v=1cb05d5b49"
       ],
-      "tone": "explain",
-      "script": "say",
-      "text": "BJP की दो दिन की National Executive बैठक 19 December को New Delhi में शुरू हुई, जिसमें 361 delegates हैं। चार प्रस्ताव हैं: देश की राजनीतिक स्थिति, women's reservation law, आर्थिक सुधार और trade समझौते। UP, Uttarakhand, Punjab, Manipur और Goa के चुनाव पर भी चर्चा होगी।",
-      "voice": "voxcpm2",
-      "engine": "voxcpm2",
-      "model": "openbmb/VoxCPM2",
-      "hash": "ba03f404dc45259b18e1e756c66c9575699c95c0b9ca65c4ae7e53104817153d"
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "text": "BJP की दो दिन की National Executive बैठक New Delhi में शुरू हुई है, जिसमें 361 delegates शामिल हैं। बैठक में क्या तय होगा? चार प्रस्ताव हैं: राजनीतिक स्थिति, women's reservation law, आर्थिक सुधार और trade समझौते। पाँच राज्यों के चुनाव पर भी चर्चा होगी। आगे क्या? Prime Minister Modi 20 December की शाम समापन सत्र को संबोधित करेंगे।",
+      "hash": "1cb05d5b49af210dd1efd55440a278fd28c03a6a7fb8d802da5497ac19c7cb78",
+      "tone": "explain"
     },
     "winter-session": {
       "chunks": [
-        "audio/2026-12-20/winter-session-vox-00.mp3?v=769f2ade86"
+        "audio/2026-12-20/winter-session-00.mp3?v=5cee575016"
       ],
-      "tone": "explain",
-      "script": "say",
-      "text": "Parliament का Winter Session 21 से 30 December तक चलेगा, जिसमें सात बैठकें होंगी। इससे पहले सरकार ने 20 December को सभी दलों की बैठक बुलाई है। List में banking, GST और anti-doping से जुड़े bills हैं।",
-      "voice": "voxcpm2",
-      "engine": "voxcpm2",
-      "model": "openbmb/VoxCPM2",
-      "hash": "769f2ade86593602e8e9f99a377e028ce5026f633d9fca93eab032ebb843c8e4"
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-lite-tts",
+      "text": "Parliament का Winter Session 21 December से 30 December तक है, जिसमें सात बैठकें होंगी। कौन से bills आएँगे? Banking Corporate Governance Reforms Bill, तीन GST amendment bills, anti-doping और Delhi laws से जुड़े bills list में हैं। और आज क्या है? आज सरकार ने सभी दलों की बैठक बुलाई है। उसमें दलों ने क्या कहा, ये अभी सामने नहीं आया।",
+      "hash": "5cee575016f0e15f45718c6fc8ea202ab90f73fc35134d0916b8dbc70fab66ca",
+      "tone": "explain"
     },
     "uidai-3crore": {
       "chunks": [
@@ -100,6 +98,61 @@ window.AUDIO["2026-12-20"] = {
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
       "hash": "06f4b446e268a680ea500d9f33a035d4bf84ddf1ddeacbdccdd6295780293afb"
+    },
+    "chinakuri-50": {
+      "chunks": [
+        "audio/2026-12-20/chinakuri-50-00.mp3?v=cc02b8f9e9"
+      ],
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "text": "Chinakuri खदान के धमाके में मरने वालों की संख्या 50 हो गई है, और 8 मज़दूर अब भी लापता हैं। पानी और ज़हरीली गैस के बीच तलाश जारी है।",
+      "hash": "cc02b8f9e9b313f398378eb6241a8fe3e3635a5b863b44f98aa09598b54a5f0e",
+      "tone": "serious"
+    },
+    "india-sl-series": {
+      "chunks": [
+        "audio/2026-12-20/india-sl-series-00.mp3?v=43f8a1b978"
+      ],
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "text": "Guddu, India ने Sri Lanka से ODI series 2-1 से जीत ली! <gasp> Decider में क्या हुआ? Sri Lanka ने 311 बनाए, और India ने सिर्फ़ एक wicket खोकर 47 overs में मैच ख़त्म कर दिया। एक wicket? किसने मारा? Captain Shubman Gill 172 और Virat Kohli 107, दोनों नाबाद! <laugh> वाह, पूरी पार्टी दोनों ने ही कर दी!",
+      "hash": "43f8a1b97818e4b22021254cda3e513d0819849181f24544db4effded50d944f",
+      "tone": "excited"
+    },
+    "exports-568": {
+      "chunks": [
+        "audio/2026-12-20/exports-568-00.mp3?v=a1652d2f4a"
+      ],
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "text": "Guddu, एक अच्छी ख़बर। India के exports April से October में करीब 568 billion dollar रहे। पिछले साल से ज़्यादा? हाँ, 16 percent से ज़्यादा। और पूरे पिछले साल में 863 billion dollar थे। तो अब सरकार क्या कर रही है? Banks से कहा है कि exporters, ख़ासकर छोटे कारोबारियों, को loan March तक कम से कम 20 percent बढ़ाएँ।",
+      "hash": "a1652d2f4a9a5c7bf965946c255baf75760da9f2ba835970e9d419d62b462aeb",
+      "tone": "explain"
+    },
+    "black-sea-tanker": {
+      "chunks": [
+        "audio/2026-12-20/black-sea-tanker-00.mp3?v=058a177224"
+      ],
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "text": "Guddu, Black Sea में एक tanker पर drone हमला हुआ, और उस पर दो Indian नाविक थे। <gasp> वो ठीक हैं? हाँ, Minister Sonowal ने बताया कि दोनों सुरक्षित हैं और Romania पहुँचा दिए गए हैं। पर ship के Turkish captain लापता हैं। हमला किसने किया? Romania का आरोप है कि Russia ने तीन जहाज़ों पर drones चलाए। Russia कहता है कि वो merchant जहाज़ों को निशाना नहीं बनाता।",
+      "hash": "058a17722403345bcc2bd26a68805e6c6f079e34ecf6f26aa175e7bf044a5133",
+      "tone": "gossip"
+    },
+    "whatsapp-ai": {
+      "chunks": [
+        "audio/2026-12-20/whatsapp-ai-00.mp3?v=947711b959"
+      ],
+      "script": "talk",
+      "voice": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "text": "Guddu, WhatsApp ने दूसरी companies के AI assistants बंद करने शुरू किए, और फिर अपना AI Muse launch कर दिया। <gasp> ये तो सीधा competition हटाना हुआ? सरकार भी सवाल पूछ रही है। IT Minister वैष्णव ने कहा कि Meta को बुलाकर पूछेंगे कि ये restrictive policy क्यों है। Meta क्या कह रहा है? Report के मुताबिक Meta ने अभी जवाब नहीं दिया। IT ministry इस पर अध्ययन करेगी।",
+      "hash": "947711b95931cc311fd4d8833a637410ebd5da848d613e50a9165a3ea5d7040d",
+      "tone": "explain"
     }
   },
   "made": "2026-12-20 11:44"
