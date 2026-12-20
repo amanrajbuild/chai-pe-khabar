@@ -1694,18 +1694,8 @@ function speak(id){
   var st=CUR.filter(function(x){return x.id===id;})[0]; if(!st) return;
   var files=audioFor(id);
   if(files){ stopSpeech(); speakingId=id; paintListen(); audQueue=files.slice(); audNext(); return; }
-  if(!CAN_SPEAK) return;
-  stopSpeech();
-  speechSynthesis.cancel(); speakingId=id; paintListen();
-  var cs=chunks(storyText(st));
-  cs.forEach(function(c,i){
-    var u=new SpeechSynthesisUtterance(c);
-    if(VOICE){ u.voice=VOICE; u.lang=VOICE.lang; } else u.lang='en-IN';
-    u.rate=0.95;
-    if(i===cs.length-1){ u.onend=function(){ if(speakingId===id){ speakingId=null; paintListen(); } }; }
-    u.onerror=function(){ if(speakingId===id){ speakingId=null; paintListen(); } };
-    speechSynthesis.speak(u);
-  });
+  /* No pre-made audio yet: never fall back to the phone's robotic voice (Aman, 20 Dec). */
+  stopSpeech(); toast('Audio for this story is still being made. Please check back soon.');
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-listen]'); if(!b) return;

@@ -6,6 +6,10 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/kaggle-voxcpm2.yml']
+  # Runs by itself right after the Gemini narration for the Top 5 and Politics finishes.
+  workflow_run:
+    workflows: ['Narrate daily Top 5 and Politics']
+    types: [completed]
 permissions:
   contents: write
   pull-requests: write
@@ -14,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   narrate:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -34,14 +38,16 @@ jobs:
           const isGemini=s=>s&&((s.engine||s.voice||'')==='gemini'||String(s.model||'').startsWith('gemini'));
           // Top 5 and any Gemini-voiced story (e.g. Politics talk) stay as they are.
           const todo=c.STORIES.filter(s=>!top.has(s.id)&&!isGemini(old[s.id])&&s.say&&s.say.trim()).map(s=>({id:s.id,text:s.say,tone:s.tone||'explain'}));
-          if(!todo.length) throw Error('Nothing to narrate for '+day);
+          if(!todo.length){ console.log('Nothing to narrate for '+day); fs.appendFileSync(process.env.GITHUB_ENV,'SKIP=1\n'); process.exit(0); }
           fs.writeFileSync('/tmp/chai-kaggle-input.json',JSON.stringify({date:day,sha:process.env.GITHUB_SHA,stories:todo}));
           fs.appendFileSync(process.env.GITHUB_ENV,'EDITION_DATE='+day+'\n');
           console.log(day+': '+todo.length+' stories for VoxCPM2');
           JS
       - name: Install Kaggle CLI
+        if: env.SKIP != '1'
         run: python -m pip install --quiet --upgrade kaggle
       - name: Submit one private free-GPU notebook and retrieve result
+        if: env.SKIP != '1'
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         shell: bash
@@ -143,12 +149,14 @@ jobs:
           print('Kaggle outputs downloaded',flush=True)
           PY
       - name: Install ffmpeg
+        if: env.SKIP != '1'
         shell: bash
         run: |
           set -euo pipefail
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           ffmpeg -version | head -1
       - name: Write audio branch and open review PR
+        if: env.SKIP != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
