@@ -19,15 +19,25 @@ VOICES = {'A': 'Fola', 'B': 'Rami'}
 MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']   # each has its own free daily quota
 GAP_SEC = 7          # stay under the ~10 requests a minute limit
 _last = [0.0]
-_spent = set()       # models whose daily quota ran out during this run
+_spent = set()       # (key number, model) pairs whose daily quota ran out during this run
+
+
+def api_keys():
+    """Every key we were given: GEMINI_API_KEY, then GEMINI_API_KEY_2 ... _9 (Aman, 20 Dec: several keys)."""
+    keys = []
+    for name in ['GEMINI_API_KEY'] + ['GEMINI_API_KEY_%d' % i for i in range(2, 10)]:
+        k = os.environ.get(name, '').strip()
+        if k and k not in keys:
+            keys.append(k)
+    p = os.path.join(HERE, 'gemini_key.txt')
+    if not keys and os.path.exists(p):
+        keys.append(open(p, encoding='utf-8-sig').read().strip())
+    return keys
 
 
 def api_key():
-    k = os.environ.get('GEMINI_API_KEY', '').strip()
-    p = os.path.join(HERE, 'gemini_key.txt')
-    if not k and os.path.exists(p):
-        k = open(p, encoding='utf-8-sig').read().strip()
-    return k
+    keys = api_keys()
+    return keys[0] if keys else ''
 
 
 def available():
@@ -42,16 +52,16 @@ def available():
     return True, ''
 
 
-_CLIENT = []
+_CLIENT = {}
 
 
-def _client():
-    """One client kept for the whole run: newer google-genai closes a client as soon as nothing holds it."""
-    if not _CLIENT:
+def _client(ki=0):
+    """One client per key, kept for the whole run: newer google-genai closes a client as soon as nothing holds it."""
+    if ki not in _CLIENT:
         from google import genai
         from google.genai import types
-        _CLIENT.append(genai.Client(api_key=api_key(), http_options=types.HttpOptions(api_version='v1beta')))
-    return _CLIENT[0]
+        _CLIENT[ki] = genai.Client(api_key=api_keys()[ki], http_options=types.HttpOptions(api_version='v1beta'))
+    return _CLIENT[ki]
 
 
 def _meta(types, speaker, style):
@@ -67,7 +77,7 @@ def _meta(types, speaker, style):
         return types.SpeechMetadata(**kw) if kw else None
 
 
-def _request(model, talk):
+def _request(model, talk, ki=0):
     from google.genai import types
     names = {'A': 'Speaker 1', 'B': 'Speaker 2'}
     who = {line[0] for line in talk}
@@ -92,7 +102,7 @@ def _request(model, talk):
     if wait > 0:
         time.sleep(wait)
     _last[0] = time.time()
-    client = _client()
+    client = _client(ki)
     r = client.models.generate_content(model=model, contents=[types.Content(role='user', parts=parts)], config=cfg)
     pcm, mime = bytearray(), ''
     for c in (r.candidates or []):
@@ -129,22 +139,27 @@ def synth(talk, to_mp3):
     if os.path.exists(mp3):
         return mp3, 'cache'
     errors = []
-    for model in MODELS:
-        if model in _spent:
+    for ki, model in [(k, m) for k in range(len(api_keys())) for m in MODELS]:
+        if (ki, model) in _spent:
             continue
         try:
-            data, mime = _request(model, talk)
+            data, mime = _request(model, talk, ki)
         except Exception as e:
             if _quota(e):
-                _spent.add(model)
-            errors.append(f'{model}: {str(e)[:200]}')
+                _spent.add((ki, model))
+            errors.append(f'key {ki + 1} {model}: {str(e)[:200]}')
             continue
         wav = mp3[:-4] + '.wav'
         open(wav, 'wb').write(_to_wav(data, mime))
         to_mp3(wav, mp3, 1.0)
         os.remove(wav)
-        return mp3, model
+        return mp3, model + ('' if ki == 0 else ' (key %d)' % (ki + 1))
     raise RuntimeError(' | '.join(errors) or 'daily free limit reached')
+
+
+def all_spent():
+    """True once every key and model has run out of free quota in this run."""
+    return len(_spent) >= len(api_keys()) * len(MODELS)
 
 
 def check():

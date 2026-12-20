@@ -1,4 +1,6 @@
 name: Narrate daily Top 5 and Politics
+# Since 20 Dec (Aman): Gemini voices EVERY story, Top 5 first, rotating through all GEMINI_API_KEY* secrets.
+# Stories left over when every key is out of free quota go to the fallback workflow that runs after this one.
 on:
   workflow_dispatch:
   push:
@@ -17,7 +19,7 @@ jobs:
   narrate:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v6
       - name: Validate and install speech dependencies
@@ -28,6 +30,10 @@ jobs:
       - name: Check access and narrate missing or revised dialogues
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
         run: |
           test -n "$GEMINI_API_KEY"
           python - <<'PY'
@@ -58,9 +64,15 @@ jobs:
           lookup={s['id']:s for s in stories}
           ids=[row[0] for row in digest]
           assert len(set(ids))==len(ids)==5
-          # Politics stories with a two-voice script get Gemini too (at most 6, after the Top 5)
-          extra=[s['id'] for s in stories if s.get('cat')=='rajneeti' and s.get('talk') and s['id'] not in ids][:6]
-          ids=ids+extra
+          # Then every Politics story with a two-voice script, then every other story read from its `say` (one voice).
+          extra=[s['id'] for s in stories if s.get('cat')=='rajneeti' and s.get('talk') and s['id'] not in ids]
+          rest=[s['id'] for s in stories if s['id'] not in ids+extra and (s.get('say') or '').strip()]
+          ids=ids+extra+rest
+          STYLE={'serious':'calm, gentle and respectful, a little sad','excited':'bright and excited','light':'light and friendly'}
+          for sid in rest:
+              s=lookup[sid]
+              if not s.get('talk'):
+                  s['talk']=[['A',STYLE.get(s.get('tone') or ('serious' if s.get('mood')=='serious' else ''),'clear and friendly, like a news anchor'),s['say'].strip()]]
           todo=[]
           def decode(path):
               call('ffmpeg','-nostdin','-v','error','-xerror','-i',str(path),'-f','null','-')
@@ -90,21 +102,27 @@ jobs:
           index.parent.mkdir(parents=True,exist_ok=True)
           def encode(wav,mp3,speed):
               call('ffmpeg','-nostdin','-v','error','-y','-i',wav,'-af','atempo='+str(speed),'-b:a','96k',mp3)
+          done=0
           for sid,talk,text,h in todo:
               try: audio,model=speech.synth(talk,encode)
               except Exception as err:
-                  if sid in extra:
-                      print('Skipped politics story',sid,type(err).__name__)
-                      continue
-                  sys.exit('Speech generation stopped: '+type(err).__name__)
+                  print('Skipped',sid,type(err).__name__)
+                  if speech.all_spent():
+                      print('::warning::Every Gemini key is out of free quota; the fallback voice will read the remaining stories')
+                      break
+                  continue
+              done+=1
               decode(audio)
               path=folder/(sid+'-00.mp3')
               path.write_bytes(Path(audio).read_bytes())
               doc['stories'][sid]=dict(chunks=[str(path)+'?v='+h[:10]],script='talk',voice='gemini',model=model,text=text,hash=h,tone=lookup[sid].get('tone','explain'))
               call('git','add','-f','--',str(path))
           index.write_text('window.AUDIO = window.AUDIO || {};\nwindow.AUDIO["'+day+'"] = '+json.dumps(doc,ensure_ascii=False,indent=2)+';\n')
+          if not done:
+              print('No new Gemini tracks this run')
+              sys.exit(0)
           call('git','add','--',str(index))
-          call('git','-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Narrate Top 5 and Politics for '+day)
+          call('git','-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Narrate '+str(done)+' stories with Gemini for '+day)
           PY
       - name: Publish only complete Top 5 and verify public files
         run: |
@@ -119,6 +137,7 @@ jobs:
             done
           fi
           day=$(TZ=Asia/Kolkata date +%F)
+          if [ ! -f "data/audio/$day.js" ]; then echo "No audio yet for $day"; exit 0; fi
           for attempt in 1 2 3 4 5 6; do
             ok=1
             for file in data/stories.js "data/audio/$day.js" audio/"$day"/*.mp3; do
