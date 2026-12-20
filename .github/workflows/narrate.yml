@@ -118,6 +118,8 @@ jobs:
               doc['stories'][sid]=dict(chunks=[str(path)+'?v='+h[:10]],script='talk',voice='gemini',model=model,text=text,hash=h,tone=lookup[sid].get('tone','explain'))
               call('git','add','-f','--',str(path))
           index.write_text('window.AUDIO = window.AUDIO || {};\nwindow.AUDIO["'+day+'"] = '+json.dumps(doc,ensure_ascii=False,indent=2)+';\n')
+          if speech.flagged():
+              Path('/tmp/gemini-flagged').write_text(' '.join(map(str,speech.flagged())))
           if not done:
               print('No new Gemini tracks this run')
               sys.exit(0)
@@ -150,4 +152,11 @@ jobs:
             sleep 20
           done
           exit 1
-
+      - name: Alert if Google flagged a Gemini key
+        if: always()
+        run: |
+          # Aman (20 Dec): tell him only when Google flags or suspends a key. A failed run emails him.
+          if [ -f /tmp/gemini-flagged ]; then
+            echo "::error::Google refused Gemini key(s) $(cat /tmp/gemini-flagged) (suspended, disabled or invalid, not a quota limit). Time to switch to a paid key."
+            exit 1
+          fi
