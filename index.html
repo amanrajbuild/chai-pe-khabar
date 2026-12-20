@@ -786,44 +786,6 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .fc .fc-d{flex-basis:100%}
 @media (max-width:340px){.meta{flex-wrap:wrap}}
 @media (max-width:380px){.meta{gap:5px}.meta .pill,.meta .upd-tag,.meta .tone{padding:3px 6px;letter-spacing:.03em}.listen{width:32px;height:32px}}
-/* ---------- Chai Radio: play the Top 5 back to back (prototype) ---------- */
-.radio{margin:0 0 12px}
-.radio[hidden]{display:none}
-.rd-start{width:100%;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px 8px 8px;border:0;border-radius:16px;background:#1A1738;color:#F2F0FF;font:800 16px/1.2 var(--font-body);text-align:left;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
-.rd-start:hover{box-shadow:0 4px 14px rgba(26,23,56,.28);transform:translateY(-1px)}
-.rd-start:focus-visible,.rd-btn:focus-visible,.rd-seek:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.rd-start .rd-ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#1A1738;display:grid;place-items:center}
-.rd-start .rd-ico svg{width:14px;height:14px;margin-left:2px}
-.rd-start .rd-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
-.rd-start small{font:600 12.5px/1.2 var(--font-body);color:#B1ADD6}
-.rd-start[aria-disabled="true"]{background:var(--surface-2);color:var(--ink-2);cursor:default;box-shadow:none;transform:none}
-.rd-start[aria-disabled="true"] .rd-ico{background:var(--line);color:var(--ink-2)}
-.rd-start[aria-disabled="true"] small{color:var(--ink-2)}
-.rd-player{background:#1A1738;color:#F2F0FF;border-radius:18px;padding:12px 14px 10px;box-shadow:0 6px 20px rgba(26,23,56,.22)}
-.rd-top{display:flex;align-items:center;gap:8px;font:700 12px/1.2 var(--font-body);color:#B1ADD6;letter-spacing:.02em}
-.rd-top .rd-x{margin-left:auto}
-.rd-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
-.rd-eq i{width:3px;height:100%;background:var(--accent);border-radius:2px;transform-origin:bottom;transform:scaleY(.35)}
-.rd-player.playing .rd-eq i{animation:rdEq .9s ease-in-out infinite}
-.rd-eq i:nth-child(2){animation-delay:-.3s!important}.rd-eq i:nth-child(3){animation-delay:-.6s!important}
-@keyframes rdEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-.rd-h{font:700 16px/1.3 var(--font-display);margin:6px 0 8px;overflow-wrap:anywhere}
-.rd-seek{width:100%;margin:0;accent-color:#FFB400;height:22px;cursor:pointer}
-.rd-time{display:flex;justify-content:space-between;font:600 11.5px/1 var(--font-body);color:#B1ADD6;font-variant-numeric:tabular-nums;margin-top:2px}
-.rd-ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
-.rd-btn{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:999px;border:1px solid rgba(242,240,255,.22);background:transparent;color:#F2F0FF;font:700 13px/1 var(--font-body);cursor:pointer}
-.rd-btn svg{width:18px;height:18px}
-.rd-btn:disabled{opacity:.35;cursor:default}
-.rd-btn.rd-pp{width:56px;height:56px;background:var(--accent);border-color:var(--accent);color:#1A1738}
-.rd-btn.rd-pp svg{width:22px;height:22px}
-.rd-btn.rd-x{min-width:36px;height:36px;padding:0 12px;font-size:12px}
-.rd-extra{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
-.rd-extra .rd-btn{flex:1;height:38px}
-.rd-btn[aria-pressed="true"]{background:rgba(255,180,0,.16);border-color:var(--accent);color:var(--accent)}
-.dg li.on-air a{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.dg li.on-air .no{color:#B26A00}
-:root[data-theme="dark"] .dg li.on-air .no{color:var(--accent)}
-@media (prefers-reduced-motion:reduce){.rd-player.playing .rd-eq i{animation:none;transform:scaleY(.8)}.rd-start{transition:none}}
 </style>
 </head>
 <body>
@@ -867,7 +829,6 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
       <button type="button" class="st-open" id="stOpen" hidden></button>
       <div class="short-row"><b id="shortlab">Short mode</b><button type="button" class="sw-btn" id="shortbtn" role="switch" aria-checked="false" aria-labelledby="shortlab" aria-describedby="shortdesc"><i></i></button><span class="vh" id="shortdesc">Sirf top 5 khabrein dikhao</span></div>
     </div>
-    <div class="radio" id="radio" hidden></div>
     <ol class="dg" id="dg"></ol>
     <div class="ckq" id="ckq" hidden></div>
   </div>
@@ -1255,7 +1216,7 @@ function show(data,iso){
   viewing=iso||'';
   refTs=viewing?utcOf(viewing):todayTs();
   var E=data.EDITION||{}, S=data.STORIES, D=data.DIGEST; CUR=S; DIG=D||[];
-  setTimeout(function(){ loadAudio(viewing||LATEST_DATE); stPaintOpen(); radioPaint(); },0);
+  setTimeout(function(){ loadAudio(viewing||LATEST_DATE); stPaintOpen(); },0);
   setStamp(E);
   var en=document.getElementById('ednote'); if(en) en.textContent=E.note||'';
   document.getElementById('tabs').hidden=SHORT;
@@ -1714,7 +1675,6 @@ function markAI(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-listen]'),function(b){
     if(audioFor(b.getAttribute('data-listen'))){ b.setAttribute('data-ai','1'); b.title='AI voice (Chai)'; }
   });
-  if(typeof radioPaint==='function') radioPaint();
 }
 function loadAudio(d){
   if(window.AUDIO&&window.AUDIO[d]){ markAI(); return; }
@@ -1743,189 +1703,6 @@ document.addEventListener('click',function(e){
   if(speakingId===id) stopSpeech(); else speak(id);
 });
 window.addEventListener('pagehide',stopSpeech);
-
-/* ---------- Chai Radio (prototype): play the day's Top 5 MP3s back to back ----------
-   Only the pre-made MP3s from data/audio/<date>.js. Never the phone's built-in voice (Aman, 20 Dec).
-   A story with no MP3 yet is skipped with "Audio for this story is still being made". */
-var RD={el:new Audio(),list:[],i:-1,c:0,on:false,date:'',speeds:[0.75,1,1.25,1.5,2]};
-RD.el.preload='auto'; window.CPK_RADIO=RD;   /* handy for testing in the console */
-try{ RD.speed=parseFloat(localStorage.getItem('cpk-radio-speed'))||1; }catch(e){ RD.speed=1; }
-var RD_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>';
-var RD_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>';
-var RD_PREV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.5v14H5zM20 5v14L8.5 12z" fill="currentColor"/></svg>';
-var RD_NEXT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 5H19v14h-2.5zM4 5v14l11.5-7z" fill="currentColor"/></svg>';
-function rdDate(){ return (typeof viewing!=='undefined' && viewing)||LATEST_DATE; }
-function rdTracks(){
-  return (DIG||[]).map(function(d){ return {id:d[0], h:plain(d[2]), files:audioFor(d[0])}; });
-}
-function rdFmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
-function rdSpeedLabel(){ return 'Speed '+String(RD.speed).replace(/^0\./,'0.')+'x'; }
-function radioPaint(){
-  var box=document.getElementById('radio'); if(!box) return;
-  if(RD.date && RD.date!==rdDate()) radioStop();
-  if(!DIG || !DIG.length){ box.hidden=true; return; }
-  box.hidden=false;
-  if(RD.i>=0){ rdPaintPlayer(); return; }
-  var t=rdTracks(), ready=t.filter(function(x){return x.files;}).length;
-  var sub = !ready ? 'Audio for the Top 5 is still being made' : ready<t.length ? ready+' of '+t.length+' stories ready · plays back to back' : t.length+' stories · plays back to back';
-  box.innerHTML='<button type="button" class="rd-start" id="rdStart"'+(ready?'':' aria-disabled="true"')+'><span class="rd-ico">'+RD_PLAY+'</span><span class="rd-tx"><span>Play Top 5</span><small>'+sub+'</small></span></button>';
-  paintOnAir();
-}
-function rdPaintPlayer(){
-  var box=document.getElementById('radio'), tr=RD.list[RD.i]; if(!tr) return;
-  if(!box.querySelector('.rd-player')){
-    box.innerHTML='<div class="rd-player" role="region" aria-label="Top 5 player">'+
-      '<div class="rd-top"><span class="rd-eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="rdPos"></span><button type="button" class="rd-btn rd-x" data-rd="close">Close</button></div>'+
-      '<div class="rd-h" id="rdH" aria-live="polite"></div>'+
-      '<input type="range" class="rd-seek" id="rdSeek" min="0" max="100" step="0.1" value="0" aria-label="Seek">'+
-      '<div class="rd-time"><span id="rdCur">0:00</span><span id="rdDur">0:00</span></div>'+
-      '<div class="rd-ctl"><button type="button" class="rd-btn" data-rd="prev" aria-label="Previous story">'+RD_PREV+'</button>'+
-      '<button type="button" class="rd-btn rd-pp" data-rd="pp" id="rdPP"></button>'+
-      '<button type="button" class="rd-btn" data-rd="next" aria-label="Next story">'+RD_NEXT+'</button></div>'+
-      '<div class="rd-extra"><button type="button" class="rd-btn" data-rd="speed" id="rdSpeed"></button>'+
-      ('caches' in window?'<button type="button" class="rd-btn" data-rd="save" id="rdSave" aria-pressed="false">Save for offline</button>':'')+'</div></div>';
-    rdCheckSaved();
-  }
-  box.querySelector('.rd-player').classList.toggle('playing',RD.on);
-  document.getElementById('rdPos').textContent=(RD.on?'Now playing':'Paused')+' · Story '+(RD.i+1)+' of '+RD.list.length;
-  document.getElementById('rdH').textContent=tr.h;
-  var pp=document.getElementById('rdPP'); pp.innerHTML=RD.on?RD_PAUSE:RD_PLAY; pp.setAttribute('aria-label',RD.on?'Pause':'Play');
-  document.getElementById('rdSpeed').textContent=rdSpeedLabel();
-  box.querySelector('[data-rd="prev"]').disabled=!rdFind(RD.i-1,-1,true);
-  box.querySelector('[data-rd="next"]').disabled=!rdFind(RD.i+1,1,true);
-  paintOnAir();
-}
-function paintOnAir(){
-  var id=RD.i>=0&&RD.list[RD.i]?RD.list[RD.i].id:null;
-  Array.prototype.forEach.call(document.querySelectorAll('#dg li'),function(li){
-    var a=li.querySelector('[data-go]'); li.classList.toggle('on-air',!!id && a && a.getAttribute('data-go')===id);
-  });
-}
-/* find the next story (in direction dir) that has an MP3; tells the listener about any it skips */
-function rdFind(i,dir,quiet){
-  var skipped=0;
-  for(;i>=0 && i<RD.list.length;i+=dir){
-    if(RD.list[i].files){ if(skipped && !quiet) toast(skipped>1?'Audio for '+skipped+' stories is still being made. Skipping them.':'Audio for this story is still being made. Skipping to the next one.'); return {i:i}; }
-    skipped++;
-  }
-  return null;
-}
-function rdLoad(i,c){
-  RD.i=i; RD.c=c||0; RD.date=rdDate();
-  var tr=RD.list[i];
-  RD.el.src=tr.files[RD.c];
-  RD.el.playbackRate=RD.speed; RD.el.defaultPlaybackRate=RD.speed;
-  rdMeta(tr);
-  rdPlay();
-  var nx=tr.files[RD.c+1]||(RD.list[i+1]&&RD.list[i+1].files&&RD.list[i+1].files[0]);
-  if(nx){ var pre=new Audio(); pre.preload='auto'; pre.src=nx; }
-}
-function rdPlay(){
-  if(typeof stopSpeech==='function' && speakingId) stopSpeech();
-  RD.on=true; rdPaintPlayer();
-  var p=RD.el.play(); if(p&&p.catch) p.catch(function(){ RD.on=false; rdPaintPlayer(); });
-  if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing';
-}
-function rdPause(){ RD.on=false; RD.el.pause(); rdPaintPlayer(); if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused'; }
-function rdGo(dir){
-  var f=rdFind(RD.i+dir,dir,false);
-  if(f) rdLoad(f.i,0);
-  else if(dir>0) rdFinish();
-  else { RD.el.currentTime=0; }
-}
-function rdFinish(){ toast('That was the Top 5. Thanks for listening!'); radioStop(); }
-function radioStart(){
-  RD.list=rdTracks();
-  var f=rdFind(0,1,false);
-  if(!f){ document.querySelectorAll('.toast').forEach(function(t){t.remove();}); toast('Audio for the Top 5 is still being made. Please check back soon.'); RD.list=[]; return; }
-  rdLoad(f.i,0);
-}
-function radioStop(){
-  RD.on=false; RD.i=-1; RD.list=[]; RD.date='';
-  try{ RD.el.pause(); RD.el.removeAttribute('src'); RD.el.load(); }catch(e){}
-  if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata=null; navigator.mediaSession.playbackState='none'; }catch(e){} }
-  var box=document.getElementById('radio'); if(box) box.innerHTML='';
-  radioPaint();
-}
-/* lock screen and headphone controls */
-function rdMeta(tr){
-  if(!('mediaSession' in navigator)) return;
-  try{
-    navigator.mediaSession.metadata=new MediaMetadata({title:tr.h, artist:'Chai Pe Khabar · Top 5 ('+(RD.i+1)+' of '+RD.list.length+')', album:longDate(rdDate()),
-      artwork:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]});
-  }catch(e){}
-}
-if('mediaSession' in navigator){
-  var rdH={play:rdPlay,pause:rdPause,previoustrack:function(){rdGo(-1);},nexttrack:function(){rdGo(1);},stop:radioStop,
-    seekbackward:function(d){ RD.el.currentTime=Math.max(0,RD.el.currentTime-((d&&d.seekOffset)||10)); },
-    seekforward:function(d){ RD.el.currentTime=Math.min(RD.el.duration||0,RD.el.currentTime+((d&&d.seekOffset)||10)); },
-    seekto:function(d){ if(d&&d.seekTime!=null) RD.el.currentTime=d.seekTime; }};
-  Object.keys(rdH).forEach(function(k){ try{ navigator.mediaSession.setActionHandler(k,function(d){ if(RD.i>=0) rdH[k](d); }); }catch(e){} });
-}
-RD.el.addEventListener('ended',function(){
-  var tr=RD.list[RD.i]; if(!tr) return;
-  if(tr.files[RD.c+1]) rdLoad(RD.i,RD.c+1); else rdGo(1);
-});
-RD.el.addEventListener('error',function(){ if(RD.i>=0 && RD.el.getAttribute('src')){ toast('Audio for this story is still being made. Skipping to the next one.'); rdGo(1); } });
-RD.el.addEventListener('timeupdate',function(){
-  var s=document.getElementById('rdSeek'); if(!s) return;
-  var d=RD.el.duration||0;
-  if(!RD.drag) s.value=d?(RD.el.currentTime/d*100):0;
-  document.getElementById('rdCur').textContent=rdFmt(RD.el.currentTime);
-  document.getElementById('rdDur').textContent=rdFmt(d);
-  if('mediaSession' in navigator && navigator.mediaSession.setPositionState && d && isFinite(d)){
-    try{ navigator.mediaSession.setPositionState({duration:d,playbackRate:RD.el.playbackRate,position:Math.min(RD.el.currentTime,d)}); }catch(e){}
-  }
-});
-document.addEventListener('input',function(e){
-  if(e.target.id!=='rdSeek') return;
-  RD.drag=true; var d=RD.el.duration||0; if(d) RD.el.currentTime=e.target.value/100*d;
-});
-document.addEventListener('change',function(e){ if(e.target.id==='rdSeek') RD.drag=false; });
-document.addEventListener('click',function(e){
-  if(e.target.closest('#rdStart')){ radioStart(); return; }
-  var b=e.target.closest('[data-rd]'); if(!b) return;
-  var k=b.getAttribute('data-rd');
-  if(k==='pp'){ if(RD.on) rdPause(); else rdPlay(); }
-  else if(k==='next') rdGo(1);
-  else if(k==='prev'){ if(RD.el.currentTime>3) RD.el.currentTime=0; else rdGo(-1); }
-  else if(k==='close') radioStop();
-  else if(k==='speed'){
-    var n=RD.speeds[(RD.speeds.indexOf(RD.speed)+1)%RD.speeds.length]||1;
-    RD.speed=n; RD.el.playbackRate=n; RD.el.defaultPlaybackRate=n;
-    try{ localStorage.setItem('cpk-radio-speed',String(n)); }catch(e){}
-    rdPaintPlayer();
-  }
-  else if(k==='save') rdSave(b);
-});
-/* a story's own Listen button stops the radio, so two voices never overlap */
-document.addEventListener('click',function(e){ if(RD.i>=0 && e.target.closest('[data-listen]')) radioStop(); },true);
-/* offline: put today's Top 5 MP3s into the app's cache (the service worker already serves cached audio when offline) */
-function rdUrls(){
-  var u=['data/audio/'+rdDate()+'.js'];
-  RD.list.forEach(function(t){ (t.files||[]).forEach(function(f){ u.push(f); }); });
-  return u;
-}
-function rdCheckSaved(){
-  var b=document.getElementById('rdSave'); if(!b) return;
-  var files=rdUrls().slice(1); if(!files.length) return;
-  Promise.all(files.map(function(f){ return caches.match(f,{ignoreSearch:true}); })).then(function(r){
-    if(r.every(Boolean)){ b.textContent='Saved for offline'; b.setAttribute('aria-pressed','true'); }
-  }).catch(function(){});
-}
-function rdSave(b){
-  if(b.getAttribute('aria-pressed')==='true'){ toast('The Top 5 audio is already saved on this phone.'); return; }
-  b.textContent='Saving…'; b.disabled=true;
-  caches.open('cpk-v3').then(function(c){
-    return Promise.all(rdUrls().map(function(u){ return fetch(u).then(function(r){ if(!r.ok) throw 0; return c.put(u,r); }); }));
-  }).then(function(){
-    b.textContent='Saved for offline'; b.setAttribute('aria-pressed','true'); b.disabled=false;
-    toast('Saved. The Top 5 will play even without internet.');
-  }).catch(function(){
-    b.textContent='Save for offline'; b.disabled=false; toast('Could not save right now. Please try again.');
-  });
-}
-window.addEventListener('pagehide',function(){ if(RD.i>=0) rdPause(); });
 
 /* ---------- short mode ---------- */
 document.getElementById('shortbtn').setAttribute('aria-checked',String(SHORT));
