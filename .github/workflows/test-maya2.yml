@@ -1,0 +1,158 @@
+name: TEST Maya 2 voice (test branch only)
+# One-off listening test of Maya 2 Native (maya-research/maya2-native, Apache-2.0) on Kaggle's free T4 GPU.
+# Runs only on the test branch, never on main. It writes MP3s to voice/maya2-test/ on the same test branch.
+on:
+  push:
+    branches: ['claude/project-thread-5bxrqc']
+    paths: ['.github/workflows/test-maya2.yml', 'voice/maya2-test/request.txt']
+permissions:
+  contents: write
+concurrency:
+  group: test-maya2
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the test scripts from the 20 Dec and 18 Dec editions
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm');
+          function ed(day){const c={window:{}};vm.runInNewContext(fs.readFileSync('data/archive/'+day+'.js','utf8'),c,{timeout:3000});return c.window.EDITIONS[day];}
+          const d20=ed('2026-12-20'), d18=ed('2026-12-18');
+          const get=(e,id)=>{const s=e.STORIES.find(x=>x.id===id); if(!s) throw new Error('missing '+id); return s;};
+          const clean=t=>String(t).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+          const clips=[];
+          // Same "say" text that VoxCPM2 voiced on 20 Dec.
+          for(const id of ['bjp-executive','winter-session','uidai-3crore'])
+            clips.push({name:'2026-12-20-'+id+'-say-nivedita',parts:[{voice:'Nivedita',text:clean(get(d20,id).say)}]});
+          clips.push({name:'2026-12-20-bjp-executive-say-abhay',parts:[{voice:'Abhay',text:clean(get(d20,'bjp-executive').say)}]});
+          // Same two-person "talk" script that Gemini voiced on 18 Dec (A = Nivedita, B = Abhay).
+          for(const id of ['winter-session','tiktok-fine'])
+            clips.push({name:'2026-12-18-'+id+'-talk',parts:get(d18,id).talk.map(([who,,text])=>({voice:who==='B'?'Abhay':'Nivedita',text:clean(text)}))});
+          fs.writeFileSync('/tmp/maya-input.json',JSON.stringify({clips},null,1));
+          console.log(clips.length+' clips');
+          JS
+      - name: Run Maya 2 in one private free-GPU Kaggle notebook
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_API_TOKEN" || { echo 'KAGGLE_API_TOKEN is missing'; exit 1; }
+          python -m pip install --quiet --upgrade kaggle
+          python <<'PY'
+          import json, os, re, subprocess, time
+          from pathlib import Path
+          def redact(v):
+              s=os.environ.get('KAGGLE_API_TOKEN','')
+              if s: v=v.replace(s,'[REDACTED]')
+              return re.sub(r'KGAT_[A-Za-z0-9_-]+','[REDACTED]',v)
+          def run(args,label,check=True):
+              p=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+              out=redact(p.stdout)+redact(p.stderr)
+              if check and p.returncode: raise SystemExit(label+' failed: '+out.strip()[-400:])
+              return p.returncode,out
+          payload=json.loads(Path('/tmp/maya-input.json').read_text())
+          # The notebook gets only public news text, never credentials.
+          worker=r'''
+          import json, os, sys, time, subprocess
+          import numpy as np, soundfile as sf, torch
+          safe = os.environ.get('MAYA_SAFE') == '1'
+          if safe:
+              # Turing (T4) fallback: no Triton attention or fused kernels.
+              import serve.fast_backbone as fb
+              orig = fb.StaticBackbone.__init__
+              def patched(self, *a, **k):
+                  k['attention'] = 'gather'; k['fuse_rope'] = False; k['fuse_proj'] = False
+                  return orig(self, *a, **k)
+              fb.StaticBackbone.__init__ = patched
+          from maya3 import Maya3TTS
+          cfg = dict(max_seats=1, capacity=2048)
+          if safe: cfg.update(fused_depth=False)
+          t0 = time.time()
+          tts = Maya3TTS.from_pretrained("maya-research/maya2-native", **cfg)
+          load_s = time.time() - t0
+          data = json.load(open('/tmp/maya-input.json'))
+          out = '/kaggle/working'; stats = {'gpu': torch.cuda.get_device_name(0), 'safe_mode': safe, 'load_s': round(load_s, 1), 'clips': []}
+          gap = np.zeros(int(24000 * 0.35), np.float32)
+          for clip in data['clips']:
+              t = time.time(); pieces = []
+              for i, part in enumerate(clip['parts']):
+                  if i: pieces.append(gap)
+                  pieces.append(tts.generate(part['text'], lang='hi', voice=part['voice'], normalize=True, seed=7))
+              wav = np.concatenate(pieces)
+              synth = time.time() - t
+              sf.write('/tmp/clip.wav', wav, 24000)
+              subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', '/tmp/clip.wav', '-b:a', '96k', out + '/' + clip['name'] + '.mp3'], check=True)
+              stats['clips'].append({'name': clip['name'], 'audio_s': round(len(wav) / 24000, 1), 'synth_s': round(synth, 1)})
+              print(stats['clips'][-1], flush=True)
+          stats['peak_gpu_gb'] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
+          json.dump(stats, open(out + '/maya-stats.json', 'w'), indent=1)
+          tts.close()
+          '''
+          source=r'''
+          import json, subprocess, sys, os, textwrap
+          from pathlib import Path
+          print(sys.version, flush=True)
+          subprocess.run(['nvidia-smi'], check=False)
+          Path('/tmp/maya-input.json').write_text(PAYLOAD)
+          Path('/tmp/maya_worker.py').write_text(WORKER)
+          subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'maya3 @ git+https://github.com/MayaResearch/maya2-native', 'soundfile',
+                          '--extra-index-url', 'https://download.pytorch.org/whl/cu128'], check=True)
+          r = subprocess.run([sys.executable, '/tmp/maya_worker.py'])
+          if r.returncode != 0:
+              print('FAST PATH FAILED, retrying in T4 safe mode', flush=True)
+              r = subprocess.run([sys.executable, '/tmp/maya_worker.py'], env=dict(os.environ, MAYA_SAFE='1'))
+          Path('/kaggle/working/maya-exit.txt').write_text(str(r.returncode))
+          '''
+          import textwrap
+          source=textwrap.dedent(source); worker=textwrap.dedent(worker)
+          source='PAYLOAD = '+repr(json.dumps(payload,ensure_ascii=False))+'\nWORKER = '+repr(worker)+'\n'+source
+          root=Path('/tmp/maya-kernel'); root.mkdir()
+          nb={'cells':[{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':source.splitlines(keepends=True)}],
+              'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'nbformat':4,'nbformat_minor':4}
+          (root/'maya.ipynb').write_text(json.dumps(nb,ensure_ascii=False))
+          _,cfg=run(['kaggle','config','view'],'Kaggle auth')
+          m=re.search(r'(?im)^\s*-?\s*username\s*:\s*([A-Za-z0-9_-]+)\s*$',cfg)
+          if not m: raise SystemExit('No Kaggle username')
+          slug='chai-maya2-test-'+os.environ['GITHUB_RUN_ID']
+          (root/'kernel-metadata.json').write_text(json.dumps({'id':m.group(1)+'/'+slug,'title':slug,'code_file':'maya.ipynb','language':'python','kernel_type':'notebook',
+              'is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[],'competition_sources':[],'kernel_sources':[]}))
+          _,out=run(['kaggle','kernels','push','-p',str(root),'--accelerator','NvidiaTeslaT4','--timeout','3600'],'Kaggle push')
+          print(out)
+          mm=re.search(r'kaggle\.com/(?:code|kernels)/([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)',out)
+          if not mm: raise SystemExit('No notebook URL in push output')
+          kernel=mm.group(1)
+          for i in range(140):
+              time.sleep(30)
+              rc,st=run(['kaggle','kernels','status',kernel],'status',check=False)
+              print(st.strip(),flush=True)
+              if rc and i<6: continue
+              s=st.lower()
+              if re.search(r'\bcomplete(d)?\b',s) or re.search(r'\b(error|failed|cancel)',s): break
+          else: raise SystemExit('Timed out')
+          run(['kaggle','kernels','output',kernel,'-p','/tmp/maya-out','-o'],'Kaggle output',check=False)
+          for f in Path('/tmp/maya-out').glob('*.log'):
+              # Print the notebook log so failures are visible in the Actions run.
+              try:
+                  for e in json.loads(f.read_text()): print('NB '+e.get('stream_name','')+': '+redact(e.get('data','')).rstrip()[-2000:])
+              except Exception: print(redact(f.read_text())[-20000:])
+          print(sorted(p.name for p in Path('/tmp/maya-out').iterdir()))
+          PY
+      - name: Commit MP3s to the test branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p voice/maya2-test
+          ls /tmp/maya-out/*.mp3 >/dev/null 2>&1 || { echo 'No MP3s came back'; exit 1; }
+          cp /tmp/maya-out/*.mp3 /tmp/maya-out/maya-stats.json voice/maya2-test/
+          cat voice/maya2-test/maya-stats.json | tee -a "$GITHUB_STEP_SUMMARY"
+          git add voice/maya2-test
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Test: Maya 2 sample clips (Kaggle run $GITHUB_RUN_ID)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
