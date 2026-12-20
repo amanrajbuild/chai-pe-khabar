@@ -59,6 +59,21 @@ const urlValues = new Set(Object.values(U || {}));
     if (!(s.src || []).length || s.src.length < 2) warn(`${w}: politics story with fewer than 2 sources`);
   }
   (s.parts || []).forEach((p, j) => { if (p && p.type === 'sides' && (!Array.isArray(p.items) || p.items.length < 2 || p.items.some((x) => !x.who || !x.t))) err(`${w}: part ${j} (sides) needs 2+ items with who and t`); });
+  // Legal safety (REFRESH.md "Legal safety"). Errors block the PR; "legal:" warnings are for the Claude audit to check by hand.
+  const all = JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.note, s.say, s.talk, s.detail]);
+  if (/https?:\/\/|www\./i.test(JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.detail]))) err(`${w}: link or image URL inside story text (rule 4: own graphics only, links live in src)`);
+  (s.parts || []).forEach((p, j) => {
+    if (p && p.type === 'quote' && String(p.quote || '').split(/\s+/).filter(Boolean).length > 40) warn(`${w}: legal: part ${j} quote is over 40 words (rule 2)`);
+  });
+  if ((s.parts || []).filter((p) => p && p.type === 'quote').length > 2) warn(`${w}: legal: more than 2 quotes (rule 2)`);
+  if (/suicide|aatmahatya|aatmhatya|khudkushi|आत्महत्या|ख़ुदकुशी|खुदकुशी/i.test(all)) {
+    if (/suicide|aatmahatya|khudkushi/i.test(s.h || '')) err(`${w}: "suicide" in the headline (rule 11)`);
+    if (!/14416/.test(JSON.stringify(s.parts))) err(`${w}: suicide story without the Tele-MANAS 14416 line (rule 11)`);
+    warn(`${w}: legal: suicide story, check no method or note details (rule 11)`);
+  }
+  if (/\b(rape|balatkar|balaatkar|yaun shoshan|sexual assault|pocso|naabaalig|nabalig|juvenile)\b|बलात्कार|नाबालिग/i.test(all)) warn(`${w}: legal: sexual offence or child story, check no name or identifying clue for victim or child (rule 10)`);
+  if (/\b(chor|ghotalebaaz|ghotalebaz|doshi|criminal|guilty|fraudster)\b/i.test(all)) warn(`${w}: legal: words like chor/doshi/guilty; OK only for a court conviction (rule 6)`);
+  if (/\b(khareed lo|kharid lo|bech do|target price|buy now|sell now)\b/i.test(all)) warn(`${w}: legal: reads like a buy/sell tip (rule 14)`);
   // tu/tera register is not allowed anywhere in reader-facing text
   const text = JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.note]);
   if (/\b(tu|tera|teri|tujhe|tujhse|tumhara)\b/i.test(text)) err(`${w}: uses tu/tera register, use aap/tum`);

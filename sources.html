@@ -75,6 +75,12 @@ h2{font:800 22px/1.2 var(--font-display);margin:0 0 12px;letter-spacing:-.01em}
 .nums dd{margin:2px 0 0;font-weight:700;font-size:15px}
 .why{margin:0 0 8px;font-size:14.5px}
 .visit{font-size:13px;font-weight:700;color:var(--ink-2)}
+.disc-short{margin:0;font-size:14.5px;color:var(--ink-2)}
+.disc-more{margin-top:10px}
+.disc-more summary{cursor:pointer;font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center}
+.disc{margin:6px 0 0;padding:0 0 0 18px;display:grid;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.disc b{color:var(--ink)}
+.disc a{font-weight:700;color:var(--ink)}
 .foot{padding-block:28px 48px;color:var(--ink-2);font-size:13.5px}
 .foot p{margin:0 0 10px}
 </style>
@@ -118,6 +124,26 @@ h2{font:800 22px/1.2 var(--font-display);margin:0 0 12px;letter-spacing:-.01em}
     </div>
   </div></section>
 
+  <section id="disclaimer"><div class="wrap">
+    <h2>Disclaimer</h2>
+    <div class="panel">
+      <p class="disc-short">We retell news from the outlets linked on each story, in our own words. Scores are our opinion. Claims are not proven. Made with AI and checked. Not advice. <a href="standards.html">Our editorial standards</a></p>
+      <details class="disc-more">
+        <summary>Read the full disclaimer</summary>
+        <ul class="disc">
+          <li><b>We explain, we don&rsquo;t report.</b> Each story retells facts first published by the outlets linked under it. We are not part of, or paid by, any outlet. Their names and trademarks belong to them.</li>
+          <li><b>Scores are our opinion.</b> Trust scores and Fact check labels are our editorial view, built from public ratings and how many outlets carried a story. They are not a ruling on any outlet or person, and they can be wrong.</li>
+          <li><b>Claims stay claims.</b> If a story says someone is accused, it is not proven. Only a court decides guilt.</li>
+          <li><b>Made with AI.</b> Stories are drafted with AI tools and checked before publishing. The Listen voice is AI, not a real person. Pictures are our own graphics; &ldquo;schematic&rdquo; means not to scale.</li>
+          <li><b>Not advice.</b> Nothing here is financial, legal, medical or investment advice. Check the original source before acting.</li>
+          <li><b>Stars on a story.</b> A line starting with * under the Fact check box flags what to keep in mind for that story, such as &ldquo;Allegations are not proven&rdquo; or &ldquo;Not investment advice&rdquo;.</li>
+          <li><b>Our rules.</b> Read <a href="standards.html">our editorial standards</a> for how every story is made.</li>
+          <li><b>Found a mistake, or want something removed?</b> <a href="https://github.com/amanrajbuild/chai-pe-khabar/issues/new?title=Correction%3A%20" target="_blank" rel="noopener noreferrer">Tell us here</a>. We reply within 15 days, fix errors, and note each correction on the story.</li>
+        </ul>
+      </details>
+    </div>
+  </div></section>
+
   <section><div class="wrap">
     <h2>All 20 sources</h2>
     <div class="chips" id="chips" role="group" aria-label="Filter by section"></div>
@@ -153,6 +179,7 @@ h2{font:800 22px/1.2 var(--font-display);margin:0 0 12px;letter-spacing:-.01em}
   }
   document.getElementById('chips').addEventListener('click',function(e){ var b=e.target.closest('[data-k]'); if(!b) return; cur=b.getAttribute('data-k'); render(); });
   render();
+  if(location.hash==='#disclaimer'){ var dm=document.querySelector('.disc-more'); if(dm) dm.open=true; }
   document.getElementById('checked').textContent='Ratings last checked: '+(window.SOURCES_CHECKED||'')+'. Outlets change, so we re-check these from time to time.';
   document.getElementById('refs').innerHTML='Where the numbers come from: '+(window.SOURCE_REFS||[]).map(function(r){ return '<a href="'+r[1]+'" target="_blank" rel="noopener noreferrer">'+r[0]+'</a>'; }).join(' &middot; ');
 })();

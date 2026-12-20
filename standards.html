@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<title>Our Editorial Standards</title>
+<meta name="description" content="How Chai Pe Khabar makes every story: our rules on sources, copying, fairness, AI, privacy and corrections.">
+<meta name="theme-color" content="#FFB400">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<script>try{var t=localStorage.getItem('cpk-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@700&display=swap">
+<style>
+:root{
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F3F2FA; --surface:#FFFFFF; --surface-2:#ECEAF7;
+  --ink:#1A1738; --ink-2:#4A466E; --line:#D8D5EB;
+  --accent:#FFB400; --on-accent:#1A1738;
+  --good:#0A7F5F; --bad:#CF2F48; --mid:#B86A00;
+  --shadow:0 1px 0 rgba(26,23,56,.05),0 10px 26px -14px rgba(26,23,56,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#100E26; --surface:#1B1840; --surface-2:#25215A;
+    --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A;
+    --good:#3DDBA6; --bad:#FF7088; --mid:#FFB02E;
+    --shadow:0 12px 28px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#100E26; --surface:#1B1840; --surface-2:#25215A;
+  --ink:#F2F0FF; --ink-2:#B1ADD6; --line:#35316A;
+  --good:#3DDBA6; --bad:#FF7088; --mid:#FFB02E;
+  --shadow:0 12px 28px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body)}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.mast{background:var(--accent);color:var(--on-accent);padding-block:18px 26px}
+.back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:var(--on-accent);color:var(--accent);font:700 13px/1 var(--font-body);text-decoration:none}
+.mast h1{font:800 clamp(30px,8vw,46px)/1.02 var(--font-display);letter-spacing:-.02em;margin:18px 0 8px}
+.mast .tag{font:700 clamp(24px,6.4vw,30px)/1.1 "Caveat",cursive;margin:0}
+section{padding-block:22px 4px}
+h2{font:800 22px/1.2 var(--font-display);margin:0 0 12px;letter-spacing:-.01em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.scale{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.scale li{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;font-size:14.5px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:5px 10px;border-radius:999px;font:800 13px/1 var(--font-body);color:#fff}
+.p5{background:var(--good)}.p4{background:#2F6FD6}.p3{background:var(--mid)}.pw{background:var(--bad)}.po{background:var(--ink);color:var(--bg)}
+:root[data-theme="dark"] .p4{background:#5B8BFF}
+.two{display:grid;gap:12px;margin-top:14px;font-size:14.5px;color:var(--ink-2)}
+.two b{color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 13.5px/1 var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:12px}
+.sc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.sc-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sc h3{font:800 19px/1.2 var(--font-display);margin:0}
+.sc .type{margin:3px 0 0;font-size:13px;color:var(--ink-2)}
+.score{flex:none;text-align:right;font-family:var(--font-display)}
+.score b{font-size:30px;line-height:1;font-weight:800}
+.score span{font-size:14px;color:var(--ink-2);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--surface-2);margin:10px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.nums div{background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.nums dt{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.nums dd{margin:2px 0 0;font-weight:700;font-size:15px}
+.why{margin:0 0 8px;font-size:14.5px}
+.visit{font-size:13px;font-weight:700;color:var(--ink-2)}
+.disc-short{margin:0;font-size:14.5px;color:var(--ink-2)}
+.disc-more{margin-top:10px}
+.disc-more summary{cursor:pointer;font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center}
+.disc{margin:6px 0 0;padding:0 0 0 18px;display:grid;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.disc b{color:var(--ink)}
+.disc a{font-weight:700;color:var(--ink)}
+.foot{padding-block:28px 48px;color:var(--ink-2);font-size:13.5px}
+.foot p{margin:0 0 10px}
+
+.std{display:grid;gap:0}
+.std ol,.std ul{margin:0;padding:0 0 0 20px;display:grid;gap:8px;font-size:15px;color:var(--ink-2)}
+.std b{color:var(--ink)}
+.lead{font-size:16px;margin:0}
+.lead b{color:var(--ink)}
+.laws{width:100%;border-collapse:collapse;font-size:14px}
+.laws th,.laws td{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid var(--line)}
+.laws th{font-weight:800;color:var(--ink);width:42%}
+.laws td{color:var(--ink-2)}
+.panel a{font-weight:700}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font:700 13.5px/1 var(--font-body);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="back" href="./">&larr; Back to the news</a>
+    <h1>Our editorial standards</h1>
+    <p class="tag">every story, every day, the same rules.</p>
+  </div>
+</header>
+
+<main>
+  <section><div class="wrap">
+    <div class="panel">
+      <p class="lead"><b>Chai Pe Khabar is a news explainer.</b> We do not do original reporting. Each day we pick stories that trusted outlets have already published, check them against each other, and retell them in simple Hinglish, with a link to every source under the story. The facts stay exactly as the sources report them. Only the telling is ours.</p>
+    </div>
+    <ul class="toc" style="margin-top:14px">
+      <li><a href="#sources">Sources</a></li><li><a href="#copyright">Others&rsquo; work</a></li><li><a href="#fair">Fairness</a></li><li><a href="#people">Protecting people</a></li><li><a href="#ai">AI</a></li><li><a href="#laws">Laws</a></li><li><a href="#complaints">Complaints</a></li>
+    </ul>
+  </div></section>
+
+  <section id="sources"><div class="wrap">
+    <h2>1. Accuracy and sources</h2>
+    <div class="panel std"><ol>
+      <li>We write only what a linked source says. If a source doesn&rsquo;t give a detail, we leave it out or say so.</li>
+      <li>We prefer two or more outlets per story, at least one highly rated. Every story shows a <a href="sources.html">Fact check rating</a> so you can see how well it is sourced.</li>
+      <li>Numbers are copied from the source with their date. Pending results stay &ldquo;pending&rdquo;; we never guess.</li>
+      <li>If a claim rests on one outlet, we name that outlet in the story and mark it with a star.</li>
+      <li>When a story is doubtful and can&rsquo;t be checked in time, we leave it out. A shorter edition is better than a wrong one.</li>
+    </ol></div>
+  </div></section>
+
+  <section id="copyright"><div class="wrap">
+    <h2>2. Respecting other people&rsquo;s work</h2>
+    <div class="panel std"><ol>
+      <li><b>Facts, not sentences.</b> We retell the facts in our own words. We never copy or lightly reword an outlet&rsquo;s paragraphs, and we never copy its headline.</li>
+      <li><b>Short, credited quotes.</b> Quotes are a sentence or two, exact, with who said them.</li>
+      <li><b>No outside images.</b> Every picture, chart and map is our own graphic. We never use, trace or embed a photo, video, chart or logo from an outlet or social media.</li>
+      <li><b>Paywalls respected.</b> We use only what an outlet shows publicly, and we credit exclusives to the outlet that broke them.</li>
+      <li><b>Credit and links.</b> Every story links back to the original reports, so the outlets get the readers who want more.</li>
+    </ol></div>
+  </div></section>
+
+  <section id="fair"><div class="wrap">
+    <h2>3. Fairness</h2>
+    <div class="panel std"><ol>
+      <li>Allegations are always written as allegations, with who makes them. Nobody is called guilty unless a court has convicted them.</li>
+      <li>We include the other side&rsquo;s answer whenever a source has it, and say so when it doesn&rsquo;t.</li>
+      <li>Politics: facts and each side in its own words, in equal space. No opinions, jokes or loaded words about any party or leader.</li>
+      <li>Court cases: we report what the court said or ordered. We never predict or push a verdict.</li>
+      <li>Money stories explain; they never tell you to buy or sell. Nothing here is financial, legal or medical advice.</li>
+    </ol></div>
+  </div></section>
+
+  <section id="people"><div class="wrap">
+    <h2>4. Protecting people</h2>
+    <div class="panel std"><ol>
+      <li>We never name, show or give clues that identify a victim of sexual assault, a child victim or witness, or a child accused of a crime.</li>
+      <li>Private people accused of a crime are named only when trusted outlets have named them. We never publish anyone&rsquo;s address, family or workplace.</li>
+      <li>Suicide is reported without method or details, and with a helpline: Tele-MANAS 14416.</li>
+      <li>In stories of communal or caste violence we don&rsquo;t use community names as a hook.</li>
+      <li>We never draw India&rsquo;s borders ourselves. Maps of a local area are marked &ldquo;schematic&rdquo;.</li>
+      <li>We don&rsquo;t run ads, track you or ask for your data. Your settings stay on your own device.</li>
+    </ol></div>
+  </div></section>
+
+  <section id="ai"><div class="wrap">
+    <h2>5. How we use AI</h2>
+    <div class="panel std"><ol>
+      <li>Stories are drafted with AI tools from the linked reports. Each edition is then checked against these standards and approved by our editor before it goes live.</li>
+      <li>The Listen audio is an AI voice, labelled &ldquo;AI voice&rdquo;. Our voices are our own characters; they never imitate a real person.</li>
+      <li>We never make an AI picture of a real person, a real event photo or a real document.</li>
+    </ol></div>
+  </div></section>
+
+  <section id="laws"><div class="wrap">
+    <h2>6. Laws and codes we follow</h2>
+    <div class="panel"><table class="laws">
+      <tr><th>Copyright Act, 1957 (fair dealing for reporting current events)</th><td>Facts in our own words, short credited quotes, no copied text or images.</td></tr>
+      <tr><th>IT Rules, 2021: Code of Ethics for digital news</th><td>Press Council of India norms of journalistic conduct, and a complaints process with a reply within 15 days.</td></tr>
+      <tr><th>Bharatiya Nyaya Sanhita, 2023, POCSO Act, Juvenile Justice Act</th><td>No identification of victims or children; allegations labelled as allegations.</td></tr>
+      <tr><th>IT Amendment Rules, 2026 (AI-made content)</th><td>AI audio is labelled; no AI imitation of real people.</td></tr>
+      <tr><th>Press Council guidelines on suicide reporting</th><td>No method details, helpline on every such story.</td></tr>
+      <tr><th>Election Commission rules</th><td>No exit polls or campaign material during silence periods.</td></tr>
+    </table></div>
+  </div></section>
+
+  <section id="complaints"><div class="wrap">
+    <h2>7. Complaints and corrections</h2>
+    <div class="panel std"><ol>
+      <li><b>Tell us.</b> <a href="https://github.com/amanrajbuild/chai-pe-khabar/issues/new?title=Complaint%3A%20" target="_blank" rel="noopener noreferrer">Report a mistake or a concern</a>, with the story&rsquo;s date and link.</li>
+      <li><b>We reply within 15 days</b>, usually much sooner.</li>
+      <li><b>Errors are fixed</b> in the next edition, with a &ldquo;Correction:&rdquo; note on the story saying what changed.</li>
+      <li><b>Copyright or privacy concerns</b>, such as an outlet&rsquo;s text or the identity of a victim, are taken down the same day while we check.</li>
+      <li>Fixes reach the archive and the audio too, not only today&rsquo;s page.</li>
+    </ol></div>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>See also: <a href="sources.html">How we rate sources</a> &middot; <a href="sources.html#disclaimer">Disclaimer</a></p>
+  <p>Last updated: 20 December 2026. We review these standards every three months.</p>
+</div></footer>
+</body>
+</html>
