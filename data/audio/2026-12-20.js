@@ -1,8 +1,8 @@
 window.AUDIO = window.AUDIO || {};
 window.AUDIO["2026-12-20"] = {
   "date": "2026-12-20",
-  "engine": "voxcpm2",
-  "engine_name": "VoxCPM2",
+  "engine": "mixed",
+  "engine_name": "Gemini + VoxCPM2",
   "voice": "Chai",
   "stories": {
     "bjp-executive": {
@@ -29,7 +29,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "uidai-3crore": {
       "chunks": [
-        "audio/2026-12-20/uidai-3crore-vox-00.mp3?v=c3abf46f21"
+        "audio/2026-12-20/uidai-3crore-vox-00.mp3?v=e5613ef4e1"
       ],
       "tone": "explain",
       "script": "say",
@@ -37,11 +37,11 @@ window.AUDIO["2026-12-20"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "c3abf46f21be3a5b86abe74b4199553d79f200ebdb882943c860824ee653f8ba"
+      "hash": "e5613ef4e118ec0e2d26322d74444854291dc0417bcde473d31f4985f6b233df"
     },
     "gopalganj-clash": {
       "chunks": [
-        "audio/2026-12-20/gopalganj-clash-vox-00.mp3?v=1c85af3713"
+        "audio/2026-12-20/gopalganj-clash-vox-00.mp3?v=7ff6851bc7"
       ],
       "tone": "serious",
       "script": "say",
@@ -49,11 +49,11 @@ window.AUDIO["2026-12-20"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "1c85af371338eb563381882271aaa9daf54c1b521bfc8e77d23193b76ce90312"
+      "hash": "7ff6851bc7f31b995e3181b5d459aa0cdb6b192bb757d3d8a51d50d1b3dad3fd"
     },
     "us-court-refund": {
       "chunks": [
-        "audio/2026-12-20/us-court-refund-vox-00.mp3?v=e1eb1b1898"
+        "audio/2026-12-20/us-court-refund-vox-00.mp3?v=d65fd770c4"
       ],
       "tone": "explain",
       "script": "say",
@@ -61,11 +61,11 @@ window.AUDIO["2026-12-20"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "e1eb1b1898c1bf6b1398f606b38dc9ea2c258de96b70900488ffcef6d86da46e"
+      "hash": "d65fd770c4c1cffe8ae9f799b230e921fabab306f923bf369c01a97428798fe1"
     },
     "trump-korea": {
       "chunks": [
-        "audio/2026-12-20/trump-korea-vox-00.mp3?v=876e112a81"
+        "audio/2026-12-20/trump-korea-vox-00.mp3?v=3ead0f1cc2"
       ],
       "tone": "gossip",
       "script": "say",
@@ -73,11 +73,11 @@ window.AUDIO["2026-12-20"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "876e112a81f2b4dca12fdb27fafb8de0f6b43baa579183f5156b17d3189e833c"
+      "hash": "3ead0f1cc2847be167ed184488a56665fb82c638d84b2ef628c289810b0f96f3"
     },
     "unifil-exit": {
       "chunks": [
-        "audio/2026-12-20/unifil-exit-vox-00.mp3?v=8950640198"
+        "audio/2026-12-20/unifil-exit-vox-00.mp3?v=e99b907721"
       ],
       "tone": "serious",
       "script": "say",
@@ -85,11 +85,11 @@ window.AUDIO["2026-12-20"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "8950640198cfd00b55e1d60cd13e9d510f7df933dc81b8ea3b873cc375939b17"
+      "hash": "e99b9077215396266719b303eda736fb5856654a86ce5792f96f649ec4340533"
     },
     "quantum-deadline": {
       "chunks": [
-        "audio/2026-12-20/quantum-deadline-vox-00.mp3?v=06f4b446e2"
+        "audio/2026-12-20/quantum-deadline-vox-00.mp3?v=2bfed01fdb"
       ],
       "tone": "explain",
       "script": "say",
@@ -97,7 +97,7 @@ window.AUDIO["2026-12-20"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "06f4b446e268a680ea500d9f33a035d4bf84ddf1ddeacbdccdd6295780293afb"
+      "hash": "2bfed01fdbf4fdabc62c377a038bd2e304e100f8d54699bfb28c7154da718fe2"
     },
     "chinakuri-50": {
       "chunks": [
@@ -155,5 +155,5 @@ window.AUDIO["2026-12-20"] = {
       "tone": "explain"
     }
   },
-  "made": "2026-12-20 11:44"
+  "made": "2026-12-20 12:40"
 };
