@@ -174,8 +174,9 @@ ${JSON.stringify(brief)}
 2. Pick the single top story as "hero".
 3. For each Top 5 story that is not rajneeti, write "talk" following the guide's two-voice rules (deaths and accidents: A alone, one line). Use only facts in that story.
 4. Pick about 10 stories for swipe "cards" and write a "card" object for each, in the best-fitting style from the guide, using only facts in the story. Number them with "n" from 1.
+5. Write the daily Quiz: exactly 5 questions, one for each Top 5 story, in the same order. Each is {"id": story id, "q": question in simple Hinglish, "o": [3 options], "a": index of the right option, "why": 2 to 3 Hinglish sentences explaining the answer with **bold** key facts, saying what the wrong options really were where they come from the story}. Every fact must be in that story. For deaths or disasters, ask about the rescue or response, never the death toll. Never tu/tera.
 
-Answer with only JSON in a \`\`\`json block: {"digest":[["id","cat","one-line headline"], x5], "hero":"id", "talk":{"id":[...]}, "cards":{"id":{...}}}`, { search: false })).text);
+Answer with only JSON in a \`\`\`json block: {"digest":[["id","cat","one-line headline"], x5], "hero":"id", "talk":{"id":[...]}, "cards":{"id":{...}}, "quiz":[{...} x5]}`, { search: false })).text);
   const byId = Object.fromEntries(stories.map((s) => [s.id, s]));
   const DIGEST = (top.digest || []).filter((d) => byId[d[0]]).slice(0, 5).map((d) => [d[0], byId[d[0]].cat, String(d[2] || byId[d[0]].h)]);
   if (DIGEST.length !== 5) throw new Error('Top 5 pick failed (' + DIGEST.length + ')');
@@ -217,6 +218,20 @@ Answer with only the CONCEPT JSON object in a \`\`\`json block.`, { maxTokens: 8
     stories.map((s) => JSON.stringify(s)).join(',\n\n') + '\n];\n\nvar DIGEST = ' + JSON.stringify(DIGEST, null, 1) + ';\n' +
     (CONCEPT ? '\nvar CONCEPT = ' + JSON.stringify(CONCEPT, null, 1) + ';\n' : '');
   fs.writeFileSync(path.join(root, 'data/stories.js'), js);
+
+  // The Quiz is a standing rule (Aman, 20 Dec): every edition gets 5 questions in data/quiz.js.
+  const quiz = (Array.isArray(top.quiz) ? top.quiz : []).filter((x) => x && byId[x.id] && x.q && Array.isArray(x.o) && x.o.length === 3 && Number.isInteger(x.a) && x.a >= 0 && x.a < 3 && x.why)
+    .map((x) => ({ id: x.id, q: String(x.q), o: x.o.map(String), a: x.a, why: String(x.why) }));
+  if (quiz.length !== 5) console.log('::warning::Quiz has ' + quiz.length + ' valid questions (needs 5); Claude must fix it in the audit');
+  if (quiz.length) {
+    const qf = path.join(root, 'data/quiz.js');
+    let qs = fs.readFileSync(qf, 'utf8');
+    if (!qs.includes("'" + today + "'")) {
+      const at = qs.indexOf('window.QUIZ = {') + 'window.QUIZ = {\n'.length;
+      qs = qs.slice(0, at) + '  ' + JSON.stringify(today).replace(/"/g, "'") + ': ' + JSON.stringify(quiz, null, 2).replace(/\n/g, '\n  ') + ',\n' + qs.slice(at);
+      fs.writeFileSync(qf, qs);
+    }
+  }
 
   // Mark the concept as used in CONCEPTS.md.
   if (CONCEPT && CONCEPT.name) {

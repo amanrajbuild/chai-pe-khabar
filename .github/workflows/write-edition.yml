@@ -32,6 +32,7 @@ jobs:
         run: |
           set -eu
           node scripts/validate.js
+          node -e "const c={window:{}};require('vm').runInNewContext(require('fs').readFileSync('data/quiz.js','utf8'),c);const d=new Date(Date.now()+19800e3).toISOString().slice(0,10);const q=c.window.QUIZ[d]||[];console.log('Quiz '+d+': '+q.length+' questions');if(q.length!==5)console.log('::warning::Quiz needs 5 questions')"
           node scripts/archive.js
       - name: Open the edition PR
         env:
@@ -42,7 +43,7 @@ jobs:
           if git diff --quiet; then echo "No new edition"; exit 0; fi
           if [ "$GITHUB_EVENT_NAME" = push ]; then branch="test-edition-$day-$GITHUB_RUN_ID"; else branch="edition-$day"; fi
           git checkout -b "$branch"
-          git add data/stories.js data/archive CONCEPTS.md
+          git add data/stories.js data/archive data/quiz.js CONCEPTS.md
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Edition: $day (Gemini draft)"
           git push -f origin "$branch"
           if [ "$GITHUB_EVENT_NAME" = push ]; then echo "Test draft pushed to $branch (no PR)"; exit 0; fi
