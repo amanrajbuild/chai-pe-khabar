@@ -94,6 +94,9 @@ Aman (20 Dec 2026). This is a working checklist, not formal legal advice. Any st
 17. No AI-made picture that shows a real, identifiable person, real event photo or real document. Graphics stay graphic.
 18. If a mistake is reported, fix it in the next run and add a `note` to that story starting "Correction:" with what changed.
 
+**Story stars (`legal`, optional)**
+The page adds a starred line under each story's Fact check box, linking to the disclaimer: "Allegations are not proven", "Case pending in court", "Not investment advice", "Not medical advice". It works these out from the text. If it gets one wrong, set `legal:['claim','court','money','health']` (any of them, or `[]` for none) on the story.
+
 ## `data/stories.js` schema
 
 ```js

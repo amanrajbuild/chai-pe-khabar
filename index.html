@@ -784,6 +784,10 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .card .note{border:0;padding:0;margin:12px 0 0;font-size:12.5px;font-style:italic;color:var(--ink-2)}
 .fc a{margin-left:auto}
 .fc .fc-d{flex-basis:100%}
+.fc a.fc-dis{flex-basis:100%;margin-left:0;font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;text-decoration:none}
+.fc a.fc-dis:hover{text-decoration:underline}
+.dp-dis{margin:18px 0 0;font-size:12.5px;color:var(--ink-2)}
+.dp-dis a{color:inherit}
 @media (max-width:340px){.meta{flex-wrap:wrap}}
 @media (max-width:380px){.meta{gap:5px}.meta .pill,.meta .upd-tag,.meta .tone{padding:3px 6px;letter-spacing:.03em}.listen{width:32px;height:32px}}
 </style>
@@ -841,6 +845,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 <footer class="foot">
   <div class="wrap">
     <p><a href="sources.html"><b>How much can you trust our sources? &rarr;</b></a></p>
+    <p class="foot-dis">Chai Pe Khabar explains news first reported by other outlets, in its own words, with links to every source. Stories are drafted with AI and checked; the Listen voice is AI. Nothing here is financial, legal or medical advice. <a href="sources.html#disclaimer">Read the disclaimer</a></p>
     <p id="ednote">Ye pehla version hai. Khabrein 1 aur 2 December 2026 ke sources se hain, 2 December ki shaam tak ki. Jis khabar pe 'Ek hi source' likha hai, wo sirf ek jagah mili, toh usse thoda sambhal ke padhna.</p>
     <p>Asli photos ki jagah har khabar ke liye original graphics banaye hain. Naksha ya chitra jahan 'schematic' likha hai, wo sirf samajhne ke liye hai, scale pe nahi.</p>
   </div>
@@ -1120,6 +1125,22 @@ function matchSource(x){
   return null;
 }
 function tnum(o){ return o.trust==='official'?4:o.trust; }
+/* Legal notes: a short starred line under the Fact check strip (REFRESH.md "Legal safety").
+   A story can set legal:['claim','money','health','court'] itself; otherwise it is worked out from the text. */
+var LEGAL_TXT={claim:'Allegations are not proven',court:'Case pending in court',money:'Not investment advice',health:'Not medical advice'};
+function legalFlags(s){
+  if(Array.isArray(s.legal)) return s.legal.filter(function(k){ return LEGAL_TXT[k]; });
+  var t=JSON.stringify([s.h,s.parts,s.gist]).toLowerCase(), f=[];
+  if(/aarop|alleg|accused|aaropi|\bfir\b|giraftaar|arrest|dawa kiya|claims? that/.test(t)) f.push('claim');
+  if(/\bcourt\b|adalat|high court|supreme court|\bbail\b|zamaanat|sunwai|hearing/.test(t) && f.indexOf('claim')>-1) f.push('court');
+  if(s.cat==='paisa' && /share|stock|\bipo\b|sensex|nifty|invest|mutual fund|crypto|bitcoin|sona|gold|fd\b/.test(t)) f.push('money');
+  if(/dawai|vaccine|bimaari|bimari|cancer|medicine|ilaaj|treatment|doctor/.test(t)) f.push('health');
+  return f;
+}
+function legalLine(s){
+  var f=legalFlags(s); if(!f.length) return '';
+  return '<a class="fc-dis" href="sources.html#disclaimer">* '+f.map(function(k){ return LEGAL_TXT[k]; }).join(' \u00b7 ')+'</a>';
+}
 function factCheck(s){
   var hosts={}, rated={}, best=null;
   s.src.forEach(function(x){
@@ -1132,7 +1153,7 @@ function factCheck(s){
   else if(n>=2 || r>0) lvl=['fair','Fair'];
   else lvl=['weak','Weak'];
   var detail=n+(n===1?' outlet':' outlets')+' \u00b7 '+(best?'best: '+best.name.split(' (')[0]+' '+(best.trust==='official'?'(official)':best.trust+'/5'):'none from our trusted list');
-  return '<div class="fc fc-'+lvl[0]+'"><span class="fc-k">Fact check</span><span class="lvl">'+lvl[1]+'</span><a href="sources.html">How we rate &rarr;</a><span class="fc-d">'+detail+'</span></div>';
+  return '<div class="fc fc-'+lvl[0]+'"><span class="fc-k">Fact check</span><span class="lvl">'+lvl[1]+'</span><a href="sources.html">How we rate &rarr;</a><span class="fc-d">'+detail+'</span>'+legalLine(s)+'</div>';
 }
 function readMins(s){
   var txt=[s.h,s.gist||''].concat(s.parts.filter(function(p){return typeof p==='string';})).join(' ').replace(/\*\*/g,'');
@@ -1435,7 +1456,7 @@ function detailHtml(s){
     +'<article class="dp-in"><div class="dp-k"><span class="pill">'+CATS[s.cat].name+'</span><span>VISTAAR SE \u00b7 '+s.day+'</span></div>'
     +'<h1 id="dp-h">'+hl(d.h||s.h)+'</h1><p class="dp-dek">'+hl(d.dek)+'</p>'
     +'<div class="dp-gl"><h2>EK NAZAR MEIN</h2><ul>'+d.glance.map(function(g){ return '<li><span>'+hl(g)+'</span></li>'; }).join('')+'</ul></div>'
-    +secs+jargon+src+next+'</article>';
+    +secs+jargon+src+'<p class="dp-dis">'+(legalFlags(s).length?'* '+legalFlags(s).map(function(k){ return LEGAL_TXT[k]; }).join(' \u00b7 ')+'. ':'')+'Retold from the reports above, drafted with AI and checked. <a href="sources.html#disclaimer">Disclaimer</a></p>'+next+'</article>';
 }
 function detailUrl(id){
   var q=location.search.replace(/^\?/,'').split('&').filter(function(x){ return x && !/^s=/.test(x); });
