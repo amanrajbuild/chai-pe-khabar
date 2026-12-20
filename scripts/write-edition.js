@@ -7,7 +7,7 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const KEY = process.env.GEMINI_API_KEY;
-const MODELS = (process.env.GEMINI_WRITER_MODELS || 'gemini-2.5-flash,gemini-2.5-flash-lite').split(',').map((s) => s.trim()).filter(Boolean);
+let MODELS = (process.env.GEMINI_WRITER_MODELS || '').split(',').map((s) => s.trim()).filter(Boolean);
 const PLAN = { india: 6, rajneeti: 5, duniya: 5, paisa: 4, tech: 4, khel: 4 }; // 28 stories (Aman: 25 to 30)
 const NAMES = { india: 'India (national news, not politics)', rajneeti: 'Indian politics (neutral, both sides)', duniya: 'World news', paisa: 'Business, markets and economy (India first)', tech: 'Technology and science', khel: 'Sports (cricket first, then others)' };
 const VAAR = ['Ravivaar', 'Somvaar', 'Mangalvaar', 'Budhvaar', 'Guruvaar', 'Shukravaar', 'Shanivaar'];
@@ -61,7 +61,7 @@ async function gemini(prompt, { search = true, maxTokens = 32000 } = {}) {
         last = model + ': HTTP ' + r.status + ' ' + String((j.error || {}).message || '').slice(0, 160);
         if (r.status === 404 || r.status === 400) break; // model not offered; try the next
       }
-      console.log('  retry after ' + last);
+      console.log('  ' + last);
       await new Promise((res) => setTimeout(res, r.status === 429 ? 30000 : 5000));
     }
   }
@@ -132,7 +132,22 @@ ${example(cat)}
 Answer with only a JSON array of story objects in a \`\`\`json block.`;
 }
 
+// Pick the newest Flash text models this key can use (Google retires old ones for new users).
+async function pickModels() {
+  if (MODELS.length) return;
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': KEY } });
+  const j = await r.json();
+  const ok = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes('generateContent')).map((m) => m.name.replace('models/', ''))
+    .filter((n) => /^gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n));
+  const ver = (n) => parseFloat(n.split('-')[1]);
+  // Full Flash first (better writing), newest first; Flash-Lite as the fallback.
+  MODELS = ok.sort((a, b) => (a.includes('lite') - b.includes('lite')) || ver(b) - ver(a)).slice(0, 4);
+  if (!MODELS.length) throw new Error('No Gemini Flash model available to this key');
+  console.log('Models: ' + MODELS.join(', '));
+}
+
 (async () => {
+  await pickModels();
   let stories = [];
   const chunks = [];
   for (const [cat, n] of Object.entries(PLAN)) {
