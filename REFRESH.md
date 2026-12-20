@@ -62,6 +62,38 @@ Aman (18 Dec): the Politics tab gives facts and each side's own words, never our
 7. No photos of real people. Visuals are original graphics. Anything schematic says "schematic".
 8. Update `EDITION.date` (YYYY-MM-DD), `EDITION.updated` (time of the last check in IST, like `'6:00 PM'`), `EDITION.stamp` and `EDITION.note`. The page builds the top line itself in English, e.g. "Wednesday, 9 December 2026 (Last updated 6:00 PM IST)", from `date` and `updated`.
 
+## Legal safety (the writer follows it, the Claude audit checks it)
+
+Aman (20 Dec 2026). This is a working checklist, not formal legal advice. Any story that breaks a rule marked **Stop** is cut or rewritten before merge; the audit never "fixes it later".
+
+**Copyright (Copyright Act 1957, fair dealing for reporting current events, s.52)**
+1. Facts are free, sentences are not. Retell every story in our own Hinglish; never paste or lightly reword a source paragraph. No run of more than about 12 words copied from a source, except inside a quote.
+2. Quotes: short (one or two sentences, at most 40 words), exact, and with who said it. At most two quotes per story. **Stop** if a story is mostly quotes.
+3. Never copy a source's headline as our headline.
+4. Images: only our own graphics. Never use, trace or hotlink a photo, chart, map or logo from a source or social media, even with credit. **Stop** on any external image URL.
+5. Paywalled or "exclusive" stories: use only what the outlet put in front of the paywall, and say whose exclusive it is ("Reuters ki exclusive report ke mutabiq").
+
+**Defamation (BNS 2023 s.356, and civil suits)**
+6. Every allegation is labelled as one, with who makes it: "aarop hai", "police ka kehna hai", "X ka dawa hai". Never "chor", "ghotalebaaz", "criminal" or "guilty" for someone not convicted. Arrested = "giraftaar", not "doshi".
+7. Give the other side's answer when any source has it; if none does, say "unka jawab source mein nahi tha".
+8. Private people (not officials, celebrities or companies) accused of a crime: no name unless at least two trusted outlets name them. Never their address, family, workplace or photo.
+9. Court cases: report what the court said or ordered. Never predict the verdict or say who "should" win (contempt risk). A bail is not an acquittal.
+
+**People the law protects. Stop if broken**
+10. Never name, picture, or give clues (village, school, relative's name) that identify: a victim of rape or sexual assault (BNS s.72), any child victim or witness (POCSO s.23), or a child in conflict with the law (JJ Act s.74). Write "peedita", "ek naabaalig".
+11. Suicide: no method, place detail or note contents, no "suicide" in the headline, and end the story with "Madad chahiye toh Tele-MANAS 14416 pe call karein." (Press Council guidelines.)
+12. Communal violence or caste crime: no community names unless the official record or both trusted sources make it central to the story; never as a headline hook.
+
+**Maps, money, elections**
+13. Never draw India's outline or borders ourselves. A map that shows India must use the official boundary (Survey of India) or stay a clearly labelled schematic of the local area only. **Stop** on a wrong India map.
+14. Money stories inform, never tip: no "khareed lo / bech do", no price targets. Any `bill` or market card about what to buy keeps "Ye investment advice nahi hai".
+15. During an Election Commission silence or exit-poll ban period, no exit-poll numbers and no campaign material for a seat that is voting.
+
+**AI content**
+16. The Listen button keeps its "AI voice" label. The AI voices are our own characters (A and Guddu): never imitate a real person's voice, and never make a real person "say" words in audio.
+17. No AI-made picture that shows a real, identifiable person, real event photo or real document. Graphics stay graphic.
+18. If a mistake is reported, fix it in the next run and add a `note` to that story starting "Correction:" with what changed.
+
 ## `data/stories.js` schema
 
 ```js
