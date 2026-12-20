@@ -110,7 +110,13 @@ jobs:
         run: |
           set -eu
           if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
-            git push origin HEAD:main
+            # Main can move while narration runs (a PR merge). Rebase and retry instead of failing.
+            for try in 1 2 3 4 5; do
+              if git push origin HEAD:main; then break; fi
+              [ "$try" = 5 ] && exit 1
+              git pull --rebase origin main
+              sleep 5
+            done
           fi
           day=$(TZ=Asia/Kolkata date +%F)
           for attempt in 1 2 3 4 5 6; do
