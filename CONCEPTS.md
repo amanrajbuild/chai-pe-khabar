@@ -39,7 +39,7 @@ For Spiritual topics: describe what each tradition itself says, side by side whe
 | 3 | Dunning-Kruger Effect | Mind | | Jo kam jaanta hai, wahi sabse zyada confident kyun hota hai | 2026-12-12 |
 | 4 | Confirmation Bias | Mind | | Hum wahi news padhte hain jo humari baat sahi saabit kare | 2026-12-18 |
 | 5 | Sunk Cost Fallacy | Money | | Bekaar movie bhi poori dekhte hain kyunki ticket le liya | 2026-12-13 |
-| 6 | Compound Interest | Money | | Chhoti SIP, lamba time, bada paisa | |
+| 6 | Compound Interest | Money | | Chhoti SIP, lamba time, bada paisa | 2026-12-22 |
 | 7 | Ship of Theseus | Philosophy | | Har part badal diya, kya ye wahi bike hai? | 2026-12-21 |
 | 8 | Karma | Spiritual | | "Jaisa karoge, waisa bharoge" ka asli matlab, Hindu, Buddhist aur Jain soch mein | |
 | 9 | Bystander Effect | Society | | Bheed mein sab dekhte hain, madad koi nahi karta | |
