@@ -181,7 +181,9 @@ Visual parts (`{type: ..., cap: 'caption'}`):
 
 The Listen button plays an AI voice (Kokoro, Hindi) made on Aman's PC after each refresh. It reads `say`, not the page text, because the voice reads Roman Hinglish badly.
 
-- Hindi words in **Devanagari**, English words people use (Sensex, Test, deal, AI) in **English letters**. Example: "India और America की trade deal पे Rubio ने कहा है कि deal बहुत क़रीब है."
+- Hindi words in **Devanagari**, English words people use (Sensex, Test, deal, AI) in **English letters**.
+- **Every name of a person, place or country goes in Devanagari**, spelled the way an Indian says it (Aman, 22 Dec: in English letters the voice says them like a foreigner). गाडी आइज़नकोट, ट्रंप, नरेंद्र मोदी, इज़राइल, बेरूत, अमेरिका, राजकोट, श्रेयस अय्यर. Only company, app and product names (WhatsApp, Micron) and short forms (BJP, US, ODI) stay in English letters. Example: "भारत और अमेरिका की trade deal पे रूबियो ने कहा है कि deal बहुत क़रीब है."
+- Write it the way people talk at home, not like a translated English report: "नरेंद्र मोदी आज आइज़नकोट से मिलने जा रहे हैं", not "मोदी की आइज़नकोट के साथ एक मुलाक़ात निर्धारित है". Hindi word order, Hindi verbs, English only for words people really use.
 - 50 to 90 words. Same facts as the story, nothing new. Keep the hedges: single-source stories say "एक source के मुताबिक", claims stay claims, pending stays pending.
 - Spoken and simple: short sentences, everyday words (no शुद्ध Hindi), numbers the way people say them ("करीब 9 percent", "3 लाख 64 हज़ार"). No brackets, no URLs, no source names except to hedge.
 - Tone follows the news: calm and plain for deaths and accidents, friendly for politics, clear for money, bright for good sports news. Use "!" only where it fits.
@@ -199,18 +201,19 @@ Every story gets `detail` (Aman, 10 Dec 2026: all articles, not just the top 5):
 
 For the 5 stories in `DIGEST` and every `rajneeti` story, also write `talk`: the same story as a short chat between two people, made with Gemini's free voices on Aman's PC (about 10 free requests a day, so only these 5). All other stories just have `say`.
 
-- Format: a list of `["A" or "B", style, text]`. **A** is the anchor (female, clear, explains the news). **B** is Guddu, her younger friend (male, energetic, reacts and asks the questions a listener would ask). A calls him "Guddu", he calls her "दीदी".
+- Format: a list of `["A" or "B", style, text]`. **A** is the anchor (female, clear, explains the news). **B** is Guddu, her younger friend (male, energetic, half of the chat: he reacts, says what he has understood, connects it to daily life and asks what a listener would ask). A calls him "गुड्डू", he calls her "दीदी".
 - `style` is a short delivery note for the whole line in English ("excited", "calm", "curious", "serious", "surprised"), or "" for normal. Inside `text`, use only these sound tags: `<gasp>` `<laugh>` `<chuckle>` `<sigh>` `<whispers>` `<short pause>` `<long pause>`.
-- 4 to 7 lines, about 60 to 100 words in all. Same facts and hedges as `say`, nothing new. A explains the facts; B only reacts or asks, he never adds a fact.
-- Deaths, accidents, disasters: **A alone**, one line, style "calm, gentle and respectful, a little sad", no B and no jokes. Politics: A states the facts and each side's words; B only asks plain questions ("मतलब?", "आगे क्या?"), no reactions, no sound tags, no "दीदी/Guddu" banter. Style for A "clear, calm and neutral, like a news anchor", for B "curious, simple question, no opinion".
+- 6 to 8 lines, about 90 to 130 words in all. Same facts and hedges as `say`, nothing new.
+- **Guddu speaks about a third of the words** (Aman, 22 Dec: tiny questions like "कब है?" are not enough). Most of his lines are a full sentence of 8 to 18 words. In each chat he does at least two of these: repeats the point in his own simple words ("मतलब पहली बार दोनों आमने-सामने बैठेंगे?"), links it to daily life ("तो petrol भी महँगा हो सकता है क्या?"), or gives a light honest reaction. He never states a new fact, number or claim; if he guesses, he asks it and A answers from the story.
+- Deaths, accidents, disasters: **A alone**, one line, style "calm, gentle and respectful, a little sad", no B and no jokes. Politics: A states the facts and each side's words; B only asks, but in full, useful questions ("सरकार ने इस पर क्या जवाब दिया, और अब आगे क्या होगा?"), never an opinion, no reactions, no sound tags, no "दीदी/Guddu" banter. Style for A "clear, calm and neutral, like a news anchor", for B "curious, simple question, no opinion".
 - Same script rules as `say`: Devanagari Hindi with English words in English letters, आप/तुम, never तू or तेरा.
-- Example: `"talk": [["A", "excited", "Guddu, chess की ख़बर सुनी? World Championship में बड़ा मोड़ आया है!"], ["B", "excited", "क्या हुआ? बताओ बताओ!"], ["A", "", "Sindarov ने game 12 में अपनी queen कुर्बान करके Gukesh को हरा दिया."], ["B", "amazed", "<gasp> Queen कुर्बान करके? अब score क्या है?"]]`
+- Example: `"talk": [["A", "excited", "गुड्डू, chess की ख़बर सुनी? World Championship में बड़ा मोड़ आया है!"], ["B", "excited", "क्या हुआ? बताओ बताओ!"], ["A", "", "सिंदारोव ने game 12 में अपनी queen कुर्बान करके गुकेश को हरा दिया."], ["B", "amazed", "<gasp> Queen ही दे दी? मैं तो queen जाते ही game छोड़ देता हूँ दीदी! तो अब score क्या है?"]]`
 
 ## Steps for one run
 
 1. Research today's top stories per category. Fetch the actual pages, not just search snippets.
 2. Rewrite `data/stories.js`. Reuse visual types that fit; do not invent new ones.
-3. `node scripts/validate.js` (or `npm run validate`). Fix every ERROR. Read the warnings.
+3. `node scripts/validate.js` (or `npm run validate`). Fix every ERROR and every "voice:" warning. Read the other warnings.
    Then run `node scripts/archive.js`. It saves today's edition to `data/archive/<date>.js` and updates `data/archive/index.js`, which lets Aman open earlier days from the date at the top of the page. It also rebuilds `data/archive/search.js`, the index behind the search button, so commit that file too. Never delete or edit older files in `data/archive/`.
 4. Open `index.html` in a browser at 400px width and check nothing overflows and no console errors.
 5. Commit `data/stories.js` and `data/archive/` (including `search.js`) together with a message like `Edition: 3 Dec 2026` and push to `main`. GitHub Pages redeploys by itself (about a minute).

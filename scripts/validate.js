@@ -59,6 +59,12 @@ const urlValues = new Set(Object.values(U || {}));
     if (!(s.src || []).length || s.src.length < 2) warn(`${w}: politics story with fewer than 2 sources`);
   }
   (s.parts || []).forEach((p, j) => { if (p && p.type === 'sides' && (!Array.isArray(p.items) || p.items.length < 2 || p.items.some((x) => !x.who || !x.t))) err(`${w}: part ${j} (sides) needs 2+ items with who and t`); });
+  // Voice scripts (Aman, 22 Dec): names in Devanagari so they are not read with a foreign accent, and a fuller part for Guddu.
+  const spoken = [s.say || ''].concat((s.talk || []).map((t) => t[2] || '')).join(' ');
+  const latin = [...new Set(spoken.match(/\b(India|America|Israel|Iran|China|Russia|Ukraine|Pakistan|Bangladesh|Germany|Delhi|Mumbai|Rajkot|Karnataka|Maharashtra|Modi|Narendra|Rahul|Gandhi|Kharge|Trump|Netanyahu|Eisenkot|Putin|Gaza|Kohli|Gill|Iyer|Guddu)\b/g) || [])];
+  if (latin.length) warn(`${w}: voice: write names in Devanagari in say/talk: ${latin.join(', ')}`);
+  const wc = (k) => (s.talk || []).filter((t) => t[0] === k).reduce((n, t) => n + String(t[2]).split(/\s+/).filter(Boolean).length, 0);
+  if (wc('B') && wc('B') / (wc('A') + wc('B')) < 0.25) warn(`${w}: voice: Guddu says only ${Math.round(100 * wc('B') / (wc('A') + wc('B')))}% of the talk (aim for about a third)`);
   // Legal safety (REFRESH.md "Legal safety"). Errors block the PR; "legal:" warnings are for the Claude audit to check by hand.
   const all = JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.note, s.say, s.talk, s.detail]);
   if (/https?:\/\/|www\./i.test(JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.detail]))) err(`${w}: link or image URL inside story text (rule 4: own graphics only, links live in src)`);

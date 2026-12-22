@@ -1,7 +1,7 @@
 """Two-voice news conversations with Google's Gemini TTS (free tier).
 
 A story's `talk` field is a list of [speaker, style, text]:
-  speaker  "A" = the anchor (Fola, like Monika), "B" = the friend (Rami, like Guddu)
+  speaker  "A" = the anchor (didi), "B" = the friend (Guddu, a young man). Both are Indian Hinglish voices.
   style    how to say the whole line ("excited", "calm"), or ""
   text     the words, with sound tags like <gasp> <laugh> <sigh> <short pause> <whispers>
 
@@ -15,7 +15,10 @@ import hashlib, io, json, os, re, sys, time, wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'cache')
-VOICES = {'A': 'Fola', 'B': 'Rami'}
+# From Google's voice library, both listed as Indian and "Speaks Hinglish" (Aman, 22 Dec: the old pair sounded foreign,
+# and it was: Fola and Rami are American voices). A = woman, 31. B = man, 23, "peer-to-peer and curious".
+VOICES = {'A': 'en-in-assistant-8', 'B': 'en-in-assistant-9'}
+OLD_VOICES = {'A': 'Fola', 'B': 'Rami'}   # only if Google refuses the Indian pair, so the day is never silent
 MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']   # each has its own free daily quota
 GAP_SEC = 7          # stay under the ~10 requests a minute limit
 _last = [0.0]
@@ -77,7 +80,8 @@ def _meta(types, speaker, style):
         return types.SpeechMetadata(**kw) if kw else None
 
 
-def _request(model, talk, ki=0):
+def _request(model, talk, ki=0, voices=None):
+    voices = voices or VOICES
     from google.genai import types
     names = {'A': 'Speaker 1', 'B': 'Speaker 2'}
     who = {line[0] for line in talk}
@@ -88,7 +92,7 @@ def _request(model, talk, ki=0):
         parts.append(types.Part(text=text, speech_metadata=m) if m else types.Part(text=text))
     if two:
         cfgs = [types.SpeakerVoiceConfig(speaker=names[k], voice_config=types.VoiceConfig(
-                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICES[k]))) for k in ('A', 'B')]
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voices[k]))) for k in ('A', 'B')]
         try:   # AI Studio sends mode=VERBATIM; older google-genai releases don't have the field
             multi = types.MultiSpeakerVoiceConfig(mode='VERBATIM', speaker_voice_configs=cfgs)
         except Exception:
@@ -96,7 +100,7 @@ def _request(model, talk, ki=0):
         speech = types.SpeechConfig(multi_speaker_voice_config=multi)
     else:
         speech = types.SpeechConfig(voice_config=types.VoiceConfig(
-            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICES[next(iter(who))])))
+            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voices[next(iter(who))])))
     cfg = types.GenerateContentConfig(temperature=1, response_modalities=['audio'], speech_config=speech)
     wait = GAP_SEC - (time.time() - _last[0])
     if wait > 0:
@@ -143,7 +147,16 @@ def synth(talk, to_mp3):
         if (ki, model) in _spent:
             continue
         try:
-            data, mime = _request(model, talk, ki)
+            old = ''
+            try:
+                data, mime = _request(model, talk, ki)
+            except Exception as e:
+                s = str(e)
+                if _quota(e) or not ('400' in s or '404' in s or 'INVALID_ARGUMENT' in s):
+                    raise
+                print('::warning::Indian voices refused, using the old pair:', s[:200])
+                data, mime = _request(model, talk, ki, OLD_VOICES)
+                old = ' (old voices)'
         except Exception as e:
             if _quota(e):
                 _spent.add((ki, model))
@@ -153,7 +166,7 @@ def synth(talk, to_mp3):
         open(wav, 'wb').write(_to_wav(data, mime))
         to_mp3(wav, mp3, 1.0)
         os.remove(wav)
-        return mp3, model + ('' if ki == 0 else ' (key %d)' % (ki + 1))
+        return mp3, model + old + ('' if ki == 0 else ' (key %d)' % (ki + 1))
     raise RuntimeError(' | '.join(errors) or 'daily free limit reached')
 
 
