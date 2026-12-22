@@ -86,7 +86,8 @@ a{color:var(--ink);text-underline-offset:3px}
   .mtop{gap:6px}.mtools{gap:6px}
   .mtop .uw{display:none}
 }
-@media (max-width:330px){ .mtop .datebtn .upd{display:none} }
+@media (max-width:480px){ .mtools .mbtn{padding:0;width:36px;min-width:36px} .mtools{gap:6px} .mtop .uw,.mtop .yr{display:none} }
+@media (max-width:350px){ .mtop .datebtn .upd{display:none} }
 @media (max-width:390px){ .mast .taghint{font-size:11.5px;padding:6px 10px;letter-spacing:-.005em} }
 @media (max-width:440px){ .mtop .uw{display:none} }
 @media (max-width:380px){ .mtop .datebtn .upd{display:none} }
@@ -808,7 +809,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 
 <header class="mast">
   <div class="wrap">
-    <div class="mtop"><button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates" aria-haspopup="dialog"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mtools"><button type="button" class="mbtn aa" id="sizebtn" aria-label="Text size: Normal" title="Text size">Aa</button><button type="button" class="mbtn" id="searchbtn" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div></div>
+    <div class="mtop"><button type="button" class="stamp datebtn" id="stamp" aria-expanded="false" aria-controls="dates" aria-haspopup="dialog"><span id="stamptxt"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mtools"><a class="mbtn" href="drive.html?play=1" id="drivebtn" aria-label="Drive mode: khabrein radio ki tarah suniye" title="Drive mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17v-4.2l2.2-5.6A2 2 0 0 1 7.6 6h8.8a2 2 0 0 1 1.9 1.2l2.2 5.6V17zM4 12.5h16M6 17v2.2M18 17v2.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" class="mbtn aa" id="sizebtn" aria-label="Text size: Normal" title="Text size">Aa</button><button type="button" class="mbtn" id="searchbtn" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="mbtn" id="themebtn" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeico" fill="currentColor" d=""/></svg></button></div></div>
     <div>
       <h1>Chai Pe Khabar</h1>
       <p class="tagline">sab samajh aaye,<br>bina sir khujaaye.</p>
@@ -1233,7 +1234,7 @@ function setStamp(E){
   var el=document.getElementById('stamptxt');
   if(!E.date){ el.textContent=E.stamp||''; return; }
   var t=new Date(utcOf(E.date)), u=updTime(E);
-  el.innerHTML=DAYS[t.getUTCDay()].slice(0,3)+', '+t.getUTCDate()+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()+(u?'<small class="upd">(<span class="uw">Updated </span>'+u+')</small>':'');
+  el.innerHTML=DAYS[t.getUTCDay()].slice(0,3)+', '+t.getUTCDate()+' '+MON[t.getUTCMonth()]+'<span class="yr"> '+t.getUTCFullYear()+'</span>'+(u?'<small class="upd">(<span class="uw">Updated </span>'+u+')</small>':'');
   var full=DAYS[t.getUTCDay()]+', '+longDate(E.date)+(u?', last updated '+u+' IST':'');
   var btn=document.getElementById('stamp'); btn.title=full; btn.setAttribute('aria-label',full+'. Tap to see other days.');
 }

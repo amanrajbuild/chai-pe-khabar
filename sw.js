@@ -1,8 +1,8 @@
 // Chai Pe Khabar service worker: lets the page install as an app and open offline.
 // Today's page and data: network first (always fresh when online), cache as fallback.
 // Archived editions never change, so they are served from cache once seen.
-const CACHE = 'cpk-v3';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'data/stories.js', 'data/archive/index.js', 'icons/icon-192.png'];
+const CACHE = 'cpk-v4';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'data/stories.js', 'data/archive/index.js', 'icons/icon-192.png', 'drive.html', 'drive.webmanifest', 'audio/drive/jingle.mp3'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

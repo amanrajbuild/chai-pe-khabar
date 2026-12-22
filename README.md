@@ -11,6 +11,7 @@ scripts/validate.js schema and style checks for stories.js
 scripts/archive.js  saves the current edition into data/archive/
 REFRESH.md          how a daily run writes stories.js (rules and schema)
 CONCEPTS.md         topic bank for Chai Ke Baad, the daily concept
+drive.html          drive mode: plays the day's story MP3s back to back (no daily change needed)
 chai-ke-baad.html   the Chai Ke Baad page (reads CONCEPT from the edition)
 ```
 

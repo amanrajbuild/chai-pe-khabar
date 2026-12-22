@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chai Pe Khabar Radio</title>
+<meta name="description" content="Aaj ki khabrein radio ki tarah, ek ke baad ek. Bas play dabaiye.">
+<meta name="theme-color" content="#100E26">
+<link rel="manifest" href="drive.webmanifest">
+<link rel="icon" type="image/png" href="icons/drive-192.png">
+<link rel="apple-touch-icon" href="icons/drive-apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chai Radio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+/* Always dark: the same screen has to be easy on the eyes at night in a car. */
+:root{--bg:#100E26;--ink:#F2F0FF;--ink-2:#B1ADD6;--line:#35316A;--accent:#FFB400;--on:#1A1738;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 "DM Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.d{height:100dvh;min-height:320px;display:grid;grid-template:auto minmax(0,1fr) auto auto/1fr;gap:16px;max-width:620px;margin:0 auto;
+ padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 4px;text-decoration:none;color:var(--ink-2);font-weight:700}
+.back svg{width:20px;height:20px}
+.count{font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.now{align-self:center;min-height:0;overflow:hidden}
+.cat{margin:0 0 10px;color:var(--accent);font-weight:700;font-size:19px}
+h1{margin:0;font:800 clamp(28px,8.2vw,44px)/1.12 "Bricolage Grotesque","Trebuchet MS",sans-serif;letter-spacing:-.02em;text-wrap:balance;
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.ctl{display:grid;grid-template-columns:3fr 2fr;gap:14px;height:clamp(130px,31vh,250px)}
+.b{border:0;border-radius:32px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px}
+.b:active{transform:scale(.98)}
+.b svg{width:clamp(52px,17vw,88px);height:auto;aspect-ratio:1}
+#play{background:var(--accent);color:var(--on)}
+#next{background:transparent;color:var(--ink);border:3px solid var(--line)}
+#next svg{width:clamp(40px,12vw,62px)}
+.b:disabled{opacity:.45;cursor:default}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.msg{margin:0;line-height:1.3;color:var(--ink-2);font-size:16px}
+.t{flex:none;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700;cursor:pointer}
+.how{position:fixed;inset:auto 0 0;margin:0 auto;max-width:620px;background:#25215A;border-radius:24px 24px 0 0;padding:22px 22px max(24px,env(safe-area-inset-bottom))}
+.how h2{margin:0 0 8px;font:800 24px/1.2 "Bricolage Grotesque",sans-serif}
+.how ol{margin:0 0 16px;padding-left:22px}.how li{margin:8px 0}
+.how .t{background:var(--accent);color:var(--on);border:0;width:100%}
+@media (orientation:landscape) and (max-height:560px){
+ .d{max-width:none;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.05fr);column-gap:24px;gap:8px 24px}
+ .top{grid-column:1/-1}.ctl{grid-column:2;grid-row:2/4;height:100%}.now{grid-column:1;grid-row:2}.foot{grid-column:1;grid-row:3}
+ h1{font-size:clamp(22px,3.6vw,34px);-webkit-line-clamp:4}.cat{margin-bottom:4px;font-size:17px}
+ .b svg{width:72px}#next svg{width:54px}
+}
+</style>
+</head>
+<body>
+<main class="d">
+  <div class="top">
+    <a class="back" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Khabrein padhein</a>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="now" aria-live="polite"><p class="cat" id="cat"></p><h1 id="title">Chai Pe Khabar Radio</h1></div>
+  <div class="ctl">
+    <button type="button" class="b" id="play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pico" fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg><span id="plab">Play</span></button>
+    <button type="button" class="b" id="next" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5v14l10-7zM16 5h3.5v14H16z"/></svg><span>Next</span></button>
+  </div>
+  <div class="foot"><p class="msg" id="msg" role="status">Khabrein aa rahi hain...</p><button type="button" class="t" id="restart" hidden>Shuru se</button><button type="button" class="t" id="inst" hidden>Icon banayein</button></div>
+</main>
+<section class="how" id="how" role="dialog" aria-labelledby="howh" hidden><h2 id="howh">Radio ko home screen pe lagayein</h2><ol id="steps"></ol><button type="button" class="t" id="howx">Theek hai</button></section>
+
+<script src="data/archive/index.js"></script>
+<script>
+/* Drive mode: plays the edition's ready-made story MP3s one after another, with a short faded jingle in between.
+   Makes no new audio. Needs no daily change: it reads data/stories.js and data/audio/<date>.js like the main page.
+   One <audio> element does everything so it keeps going with the phone locked. The fade is inside the jingle file,
+   because iPhones ignore volume changes from a page. */
+(function(){
+var $=function(i){return document.getElementById(i);};
+var CATS={india:'India',rajneeti:'Politics',duniya:'World',paisa:'Business',tech:'Tech',khel:'Sports'};
+var JINGLE='audio/drive/jingle.mp3';
+var A=new Audio(); A.preload='auto';
+var L=[], date='', old=false, i=0, part=0, mode='idle' /* idle|jingle|story */, want=false, errs=0, blobs={}, loadedAt=Date.now(), token=0;
+
+function script(src){ return new Promise(function(ok,no){ var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
+function bust(){ return '?t='+Math.floor(Date.now()/300000); }
+function build(d,stories){
+  var m=window.AUDIO&&window.AUDIO[d]; if(!m||!m.stories) return [];
+  return stories.filter(function(s){ var a=m.stories[s.id]; return a&&a.chunks&&a.chunks.length; })
+    .map(function(s){ return {id:s.id,h:s.h.replace(/\*\*/g,''),cat:CATS[s.cat]||'',files:m.stories[s.id].chunks}; });
+}
+function loadToday(){
+  return script('data/stories.js'+bust()).then(function(){
+    date=EDITION.date;
+    return script('data/audio/'+date+'.js'+bust()).then(function(){ L=build(date,STORIES); },function(){});
+  });
+}
+/* Early morning, before today's voices are ready: play the last edition that has them. */
+function loadOlder(){
+  var ds=(window.ARCHIVE_DATES||[]).filter(function(d){return d<date;}).sort().reverse().slice(0,3);
+  return ds.reduce(function(p,d){ return p.then(function(){
+    if(L.length) return;
+    return Promise.all([script('data/archive/'+d+'.js'),script('data/audio/'+d+'.js')]).then(function(){
+      L=build(d,window.EDITIONS[d].STORIES); if(L.length){ date=d; old=true; }
+    }).catch(function(){});
+  }); },Promise.resolve());
+}
+function nice(d){ var p=d.split('-'); return +p[2]+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][p[1]-1]; }
+function save(){ try{ localStorage.setItem('cpk-drive',JSON.stringify({d:date,i:i})); }catch(e){} }
+function msg(t){ $('msg').textContent=t; }
+function idleMsg(){ msg(old?'Aaj ki audio ban rahi hai. Tab tak '+nice(date)+' ki khabrein.':nice(date)+' ki khabrein'); }
+
+function paint(){
+  var s=L[i]; if(!s) return;
+  $('title').textContent=s.h; $('cat').textContent=s.cat; $('count').textContent=(i+1)+' / '+L.length;
+  $('pico').setAttribute('d',want?'M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z':'M7 4.5v15l12.5-7.5z');
+  $('plab').textContent=want?'Pause':'Play';
+  $('restart').hidden=want||i===0; $('inst').hidden=want||i>0||installed;
+  if('mediaSession' in navigator){
+    try{
+      navigator.mediaSession.metadata=new MediaMetadata({title:s.h,artist:'Chai Pe Khabar Radio',album:s.cat+' · '+(i+1)+' / '+L.length,
+        artwork:[{src:'icons/drive-192.png',sizes:'192x192',type:'image/png'},{src:'icons/drive-512.png',sizes:'512x512',type:'image/png'}]});
+      navigator.mediaSession.playbackState=want?'playing':'paused';
+    }catch(e){}
+  }
+}
+/* Keep the next stories in memory, so a patch of bad network on the road does not stop the radio. */
+function ahead(){
+  var keep={}; keep[JINGLE]=1;
+  L.slice(i,i+4).forEach(function(s){ s.files.forEach(function(f){ keep[f]=1; }); });
+  Object.keys(blobs).forEach(function(f){ if(!keep[f]&&blobs[f]!==1&&A.src!==blobs[f]){ URL.revokeObjectURL(blobs[f]); delete blobs[f]; } });
+  Object.keys(keep).forEach(function(f){
+    if(blobs[f]) return; blobs[f]=1;
+    fetch(f).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ blobs[f]=URL.createObjectURL(b); }).catch(function(){ delete blobs[f]; });
+  });
+}
+function start(f){
+  var t=++token; A.volume=1;
+  A.src=(blobs[f]&&blobs[f]!==1)?blobs[f]:f;
+  var p=A.play();
+  if(p&&p.catch) p.catch(function(e){
+    if(t!==token) return;
+    if(e&&e.name==='NotAllowedError'){ want=false; mode='idle'; paint(); idleMsg(); }   /* browser wants a tap first */
+  });
+}
+function jingle(){ mode='jingle'; part=0; save(); paint(); ahead(); start(JINGLE); }
+function story(){ mode='story'; paint(); start(L[i].files[part]); }
+function go(n){ i=n; jingle(); }
+function finish(){ want=false; mode='idle'; i=0; part=0; save(); paint(); msg('Bas, itni hi khabrein thi. Play dabaiye, phir se chalengi.'); }
+function ended(){
+  if(mode==='jingle'){ story(); return; }
+  errs=0;
+  if(part<L[i].files.length-1){ part++; story(); return; }
+  if(i<L.length-1) go(i+1); else finish();
+}
+function play(){
+  if(!L.length) return;
+  want=true; msg('');
+  if(mode==='idle') jingle(); else { paint(); var p=A.play(); if(p&&p.catch) p.catch(function(){}); }
+}
+function pause(){ want=false; A.pause(); paint(); idleMsg(); }
+/* Fades the voice out where the phone allows it, then moves on. */
+function skip(step){
+  if(!L.length) return;
+  if(i+step>=L.length){ A.pause(); finish(); return; }
+  var to=Math.max(0,i+step), t=token;
+  want=true; msg('');
+  if(A.paused||document.hidden){ go(to); return; }
+  i=to; paint();
+  var v=1, h=setInterval(function(){
+    v-=.2; if(t!==token){ clearInterval(h); return; }
+    if(v<=0){ clearInterval(h); go(to); } else A.volume=v;
+  },45);
+}
+A.addEventListener('ended',ended);
+A.addEventListener('pause',function(){ if(want&&!A.ended&&mode!=='idle'&&!A.error&&A.currentTime>0) setTimeout(function(){ if(want&&A.paused&&!A.ended&&!A.error&&A.readyState>1){ want=false; paint(); idleMsg(); } },400); });   /* a call, or Bluetooth went off */
+A.addEventListener('playing',function(){ if(!want){ want=true; msg(''); paint(); } });
+A.addEventListener('error',function(){
+  if(!want||mode==='idle') return;
+  if(mode==='jingle'){ story(); return; }
+  if(++errs>=3||i>=L.length-1){ errs=0; want=false; mode='idle'; paint(); msg('Network nahi mil raha. Thodi der mein Play dabaiye.'); return; }
+  go(i+1);
+});
+$('play').addEventListener('click',function(){ want?pause():play(); });
+$('next').addEventListener('click',function(){ skip(1); });
+$('restart').addEventListener('click',function(){ want=true; msg(''); go(0); });
+document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') skip(1); if(e.key==='ArrowLeft') skip(-1); });
+if('mediaSession' in navigator){
+  [['play',play],['pause',pause],['nexttrack',function(){skip(1);}],['previoustrack',function(){skip(-1);}]].forEach(function(x){ try{ navigator.mediaSession.setActionHandler(x[0],x[1]); }catch(e){} });
+}
+/* Opened again from the home screen the next morning: get the new edition. */
+document.addEventListener('visibilitychange',function(){ if(!document.hidden&&!want&&Date.now()-loadedAt>1800000) location.reload(); });
+
+/* home screen */
+var ua=navigator.userAgent||'', ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches, prompt0=null;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); prompt0=e; });
+window.addEventListener('appinstalled',function(){ installed=true; $('inst').hidden=true; });
+$('inst').addEventListener('click',function(){
+  if(prompt0){ prompt0.prompt(); prompt0=null; return; }
+  $('steps').innerHTML=(ios?['Neeche ya upar <b>Share</b> dabaiye. Safari mein yeh <b>⋯</b> ke andar ho sakta hai.','<b>Add to Home Screen</b> chuniye.','<b>Add</b> dabaiye.']
+    :['Browser ka <b>⋮</b> menu kholiye.','<b>Add to Home screen</b> ya <b>Install app</b> dabaiye.','Agar Chai Pe Khabar app pehle se laga hai, toh uske icon ko der tak dabaiye aur <b>Radio</b> chuniye.']).map(function(x){return '<li>'+x+'</li>';}).join('');
+  $('how').hidden=false; $('howx').focus();
+});
+$('howx').addEventListener('click',function(){ $('how').hidden=true; });
+
+loadToday().then(function(){ if(!L.length) return loadOlder(); }).then(function(){
+  if(!L.length){ msg('Aaj ki audio abhi ban rahi hai. Thodi der mein dekhiye.'); return; }
+  try{ var s=JSON.parse(localStorage.getItem('cpk-drive')||'null'); if(s&&s.d===date&&s.i>0&&s.i<L.length) i=s.i; }catch(e){}
+  $('play').disabled=$('next').disabled=false; paint(); idleMsg(); ahead();
+  if(installed||/[?&]play=1/.test(location.search)) play();   /* starts by itself where the browser allows it */
+}).catch(function(){ msg('Network nahi mil raha. Page dobara kholiye.'); });
+if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
