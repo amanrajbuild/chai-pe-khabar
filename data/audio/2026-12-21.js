@@ -5,7 +5,7 @@ window.AUDIO["2026-12-21"] = {
   "stories": {
     "winter-session-shuru": {
       "chunks": [
-        "audio/2026-12-21/winter-session-shuru-00.mp3?v=37c75aa420"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/winter-session-shuru-00-f7762722ed.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -16,7 +16,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "surat-godown-aag": {
       "chunks": [
-        "audio/2026-12-21/surat-godown-aag-00.mp3?v=c587ffd838"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/surat-godown-aag-00-8ac15f7f08.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -27,7 +27,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "bom-92-crore": {
       "chunks": [
-        "audio/2026-12-21/bom-92-crore-00.mp3?v=dd99f90d51"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/bom-92-crore-00-332df8f1b1.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -38,7 +38,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "bangladesh-7-maut": {
       "chunks": [
-        "audio/2026-12-21/bangladesh-7-maut-00.mp3?v=e993c10c4a"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/bangladesh-7-maut-00-6e5906ecda.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -49,7 +49,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "u19-women-asia-cup": {
       "chunks": [
-        "audio/2026-12-21/u19-women-asia-cup-00.mp3?v=18fbe93714"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/u19-women-asia-cup-00-dd1476af0c.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -60,7 +60,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "bjp-modi-samapan": {
       "chunks": [
-        "audio/2026-12-21/bjp-modi-samapan-00.mp3?v=e157d2b3e6"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/bjp-modi-samapan-00-3065419d28.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -71,7 +71,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "chhattisgarh-adivasi-sansad": {
       "chunks": [
-        "audio/2026-12-21/chhattisgarh-adivasi-sansad-00.mp3?v=08306a8e70"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/chhattisgarh-adivasi-sansad-00-60ef761a3f.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -82,7 +82,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "india-bloc-doori": {
       "chunks": [
-        "audio/2026-12-21/india-bloc-doori-00.mp3?v=f8bf6d54c1"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/india-bloc-doori-00-59528d0916.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -93,7 +93,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "bank-bill-49": {
       "chunks": [
-        "audio/2026-12-21/bank-bill-49-00.mp3?v=cac139dd31"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/bank-bill-49-00-c924cd5b20.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -104,7 +104,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "chinakuri-aath-intezaar": {
       "chunks": [
-        "audio/2026-12-21/chinakuri-aath-intezaar-00.mp3?v=b7fcfae0e6"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/chinakuri-aath-intezaar-00-5ed766e84f.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -115,7 +115,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "bsf-pak-summon": {
       "chunks": [
-        "audio/2026-12-21/bsf-pak-summon-00.mp3?v=473ed0d533"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/bsf-pak-summon-00-4b4f490195.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -126,7 +126,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "lakshadweep-raashan": {
       "chunks": [
-        "audio/2026-12-21/lakshadweep-raashan-00.mp3?v=97d3560ebe"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/lakshadweep-raashan-00-4578ff2f69.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -137,7 +137,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "ankur-trainer-jahaz": {
       "chunks": [
-        "audio/2026-12-21/ankur-trainer-jahaz-00.mp3?v=5f60807d35"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/ankur-trainer-jahaz-00-ad6dbbfd8d.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -148,7 +148,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "ukraine-kerch-pul": {
       "chunks": [
-        "audio/2026-12-21/ukraine-kerch-pul-00.mp3?v=3aa72639c7"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/ukraine-kerch-pul-00-d8f8403917.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -159,7 +159,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "gaza-netanyahu-baad": {
       "chunks": [
-        "audio/2026-12-21/gaza-netanyahu-baad-00.mp3?v=3891f2e76e"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/gaza-netanyahu-baad-00-17b211536a.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -170,7 +170,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "houthi-saudi-ports": {
       "chunks": [
-        "audio/2026-12-21/houthi-saudi-ports-00.mp3?v=fbc945bb21"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/houthi-saudi-ports-00-b027af6926.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -181,7 +181,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "brics-china-ko": {
       "chunks": [
-        "audio/2026-12-21/brics-china-ko-00.mp3?v=9c2d6ed4d9"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/brics-china-ko-00-105c28bb5e.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -192,7 +192,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "bazaar-chhota-hafta": {
       "chunks": [
-        "audio/2026-12-21/bazaar-chhota-hafta-00.mp3?v=3d93cdb59f"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/bazaar-chhota-hafta-00-87b3c16d57.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -203,7 +203,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "fpi-30684": {
       "chunks": [
-        "audio/2026-12-21/fpi-30684-00.mp3?v=8780440960"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/fpi-30684-00-246b46e8b6.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -214,7 +214,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "pharma-2-lakh-crore": {
       "chunks": [
-        "audio/2026-12-21/pharma-2-lakh-crore-00.mp3?v=4a3c4a878c"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/pharma-2-lakh-crore-00-be9a92a8ca.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -225,7 +225,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "us-china-gaadi-ban": {
       "chunks": [
-        "audio/2026-12-21/us-china-gaadi-ban-00.mp3?v=f3cd6c7f1c"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/us-china-gaadi-ban-00-a4bcb6cf73.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -236,7 +236,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "anthropic-research-rok": {
       "chunks": [
-        "audio/2026-12-21/anthropic-research-rok-00.mp3?v=4f22a6008b"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/anthropic-research-rok-00-7314b02483.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -247,7 +247,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "faa-ai-whistleblower": {
       "chunks": [
-        "audio/2026-12-21/faa-ai-whistleblower-00.mp3?v=c3d2711efa"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/faa-ai-whistleblower-00-24f3a25ab6.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -258,7 +258,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "chatgpt-live-video": {
       "chunks": [
-        "audio/2026-12-21/chatgpt-live-video-00.mp3?v=a4204eb0c2"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/chatgpt-live-video-00-f767128ae6.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -269,7 +269,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "eff-just-links": {
       "chunks": [
-        "audio/2026-12-21/eff-just-links-00.mp3?v=bc1412d6dc"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/eff-just-links-00-c8f029d8de.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -280,7 +280,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "us-ai-chip-list": {
       "chunks": [
-        "audio/2026-12-21/us-ai-chip-list-00.mp3?v=43d7349588"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/us-ai-chip-list-00-9f91227787.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -291,7 +291,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "saw-odi-series": {
       "chunks": [
-        "audio/2026-12-21/saw-odi-series-00.mp3?v=c9df7ecc48"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/saw-odi-series-00-2c9307d732.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -302,7 +302,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "archery-youth-14": {
       "chunks": [
-        "audio/2026-12-21/archery-youth-14-00.mp3?v=3a0ebc0d4b"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/archery-youth-14-00-e4369aac0d.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -313,7 +313,7 @@ window.AUDIO["2026-12-21"] = {
     },
     "sl-t20-rajkot": {
       "chunks": [
-        "audio/2026-12-21/sl-t20-rajkot-00.mp3?v=8a5d23ee08"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-21/sl-t20-rajkot-00-08693d9585.mp3"
       ],
       "script": "talk",
       "voice": "gemini",

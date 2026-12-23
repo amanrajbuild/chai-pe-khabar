@@ -7,7 +7,7 @@ window.AUDIO["2026-12-19"] = {
   "stories": {
     "chinakuri-42": {
       "chunks": [
-        "audio/2026-12-19/chinakuri-42-vox-00.mp3?v=f55be72d7b"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/chinakuri-42-vox-00-f55be72d7b.mp3"
       ],
       "tone": "serious",
       "script": "say",
@@ -19,7 +19,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "fdi-psb-bill": {
       "chunks": [
-        "audio/2026-12-19/fdi-psb-bill-vox-00.mp3?v=4fd1a1e684"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/fdi-psb-bill-vox-00-4fd1a1e684.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -31,7 +31,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "canada-250bn": {
       "chunks": [
-        "audio/2026-12-19/canada-250bn-vox-00.mp3?v=005ae07f57"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/canada-250bn-vox-00-005ae07f57.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -43,7 +43,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "shreya-voice": {
       "chunks": [
-        "audio/2026-12-19/shreya-voice-vox-00.mp3?v=cf564d2b65"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/shreya-voice-vox-00-cf564d2b65.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -55,7 +55,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "squash-bronze": {
       "chunks": [
-        "audio/2026-12-19/squash-bronze-vox-00.mp3?v=1cb47f8a96"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/squash-bronze-vox-00-1cb47f8a96.mp3"
       ],
       "tone": "excited",
       "script": "say",
@@ -67,7 +67,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "kids-social-media": {
       "chunks": [
-        "audio/2026-12-19/kids-social-media-vox-00.mp3?v=a4762f2985"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/kids-social-media-vox-00-a4762f2985.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -79,7 +79,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "shah-3d": {
       "chunks": [
-        "audio/2026-12-19/shah-3d-vox-00.mp3?v=83062f01d1"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/shah-3d-vox-00-83062f01d1.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -91,7 +91,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "punjab-congress-murder": {
       "chunks": [
-        "audio/2026-12-19/punjab-congress-murder-vox-00.mp3?v=7df10603a5"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/punjab-congress-murder-vox-00-7df10603a5.mp3"
       ],
       "tone": "serious",
       "script": "say",
@@ -103,7 +103,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "umar-khalid-bail": {
       "chunks": [
-        "audio/2026-12-19/umar-khalid-bail-vox-00.mp3?v=8b0d662045"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/umar-khalid-bail-vox-00-8b0d662045.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -115,7 +115,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "bmc-water": {
       "chunks": [
-        "audio/2026-12-19/bmc-water-vox-00.mp3?v=260efece11"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/bmc-water-vox-00-260efece11.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -127,7 +127,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "clat-retest": {
       "chunks": [
-        "audio/2026-12-19/clat-retest-vox-00.mp3?v=feb9fe750d"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/clat-retest-vox-00-feb9fe750d.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -139,7 +139,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "japan-quake": {
       "chunks": [
-        "audio/2026-12-19/japan-quake-vox-00.mp3?v=fe31770d83"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/japan-quake-vox-00-fe31770d83.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -151,7 +151,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "mangione-35": {
       "chunks": [
-        "audio/2026-12-19/mangione-35-vox-00.mp3?v=b392738c59"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/mangione-35-vox-00-b392738c59.mp3"
       ],
       "tone": "serious",
       "script": "say",
@@ -163,7 +163,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "sub-rescue-pact": {
       "chunks": [
-        "audio/2026-12-19/sub-rescue-pact-vox-00.mp3?v=4e413d1674"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/sub-rescue-pact-vox-00-4e413d1674.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -175,7 +175,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "sensex-18dec": {
       "chunks": [
-        "audio/2026-12-19/sensex-18dec-vox-00.mp3?v=a5e9748bd0"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/sensex-18dec-vox-00-a5e9748bd0.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -187,7 +187,7 @@ window.AUDIO["2026-12-19"] = {
     },
     "isl-draws": {
       "chunks": [
-        "audio/2026-12-19/isl-draws-vox-00.mp3?v=fd845cfef2"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-19/isl-draws-vox-00-fd845cfef2.mp3"
       ],
       "tone": "excited",
       "script": "say",

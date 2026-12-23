@@ -5,7 +5,7 @@ window.AUDIO["2026-12-17"] = {
   "stories": {
     "india-eu-deal": {
       "chunks": [
-        "audio/2026-12-17/india-eu-deal-00.mp3?v=c52d7d9572"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-17/india-eu-deal-00-d4831e8c53.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -16,7 +16,7 @@ window.AUDIO["2026-12-17"] = {
     },
     "rohit-179": {
       "chunks": [
-        "audio/2026-12-17/rohit-179-00.mp3?v=c9f145cda7"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-17/rohit-179-00-6055b7a096.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -27,7 +27,7 @@ window.AUDIO["2026-12-17"] = {
     },
     "asansol-khadaan": {
       "chunks": [
-        "audio/2026-12-17/asansol-khadaan-00.mp3?v=9e8585df46"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-17/asansol-khadaan-00-000ea239e0.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -38,7 +38,7 @@ window.AUDIO["2026-12-17"] = {
     },
     "sensex-920": {
       "chunks": [
-        "audio/2026-12-17/sensex-920-00.mp3?v=97114da2e1"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-17/sensex-920-00-774b9952c4.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -49,7 +49,7 @@ window.AUDIO["2026-12-17"] = {
     },
     "google-billion": {
       "chunks": [
-        "audio/2026-12-17/google-billion-00.mp3?v=31c00baf27"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-17/google-billion-00-187de5c55b.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
