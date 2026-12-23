@@ -7,7 +7,7 @@ window.AUDIO["2026-12-19"] = {
   "stories": {
     "chinakuri-42": {
       "chunks": [
-        "audio/2026-12-19/chinakuri-42-vox-00.mp3?v=f55be72d7b"
+        "audio/2026-12-19/chinakuri-42-vox-00.mp3?v=deb04d2fd7"
       ],
       "tone": "serious",
       "script": "say",
@@ -15,11 +15,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "f55be72d7ba5ad48ef161f1949253f948f681b4b96b33720c0219e547be5fc03"
+      "hash": "deb04d2fd7ca30fca8419b9d48fec9a311f478730aad98d1225dc05ee198c470"
     },
     "fdi-psb-bill": {
       "chunks": [
-        "audio/2026-12-19/fdi-psb-bill-vox-00.mp3?v=4fd1a1e684"
+        "audio/2026-12-19/fdi-psb-bill-vox-00.mp3?v=7b83655718"
       ],
       "tone": "explain",
       "script": "say",
@@ -27,11 +27,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "4fd1a1e684f38720acf3839cee2402e632f75e6d6dcb9109b25a7156d23237ec"
+      "hash": "7b8365571833a591c3ba152b00d75078b0dc18ac80b997dcd24bfb2fdcfab76e"
     },
     "canada-250bn": {
       "chunks": [
-        "audio/2026-12-19/canada-250bn-vox-00.mp3?v=005ae07f57"
+        "audio/2026-12-19/canada-250bn-vox-00.mp3?v=b249d6ba27"
       ],
       "tone": "explain",
       "script": "say",
@@ -39,11 +39,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "005ae07f57dd767114c61ac774adea29b61323ae6e6f8232df0b5f006f9aadd9"
+      "hash": "b249d6ba272feec71149593f12b3805fed211f6d94e842cea350fb44fd7193ce"
     },
     "shreya-voice": {
       "chunks": [
-        "audio/2026-12-19/shreya-voice-vox-00.mp3?v=cf564d2b65"
+        "audio/2026-12-19/shreya-voice-vox-00.mp3?v=2c58fdb3f3"
       ],
       "tone": "explain",
       "script": "say",
@@ -51,11 +51,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "cf564d2b6587554fbd78584639df66767a5d06899d20888dac40e67d79fae610"
+      "hash": "2c58fdb3f3f9ddd5125b11714c85b09352ed055a5f8045d6c9732f62f19665b0"
     },
     "squash-bronze": {
       "chunks": [
-        "audio/2026-12-19/squash-bronze-vox-00.mp3?v=1cb47f8a96"
+        "audio/2026-12-19/squash-bronze-vox-00.mp3?v=b85a916bb4"
       ],
       "tone": "excited",
       "script": "say",
@@ -63,11 +63,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "1cb47f8a968fe28085acb2ed212446f372f5bf35e97694b80cb1d825e9d44afb"
+      "hash": "b85a916bb40ff4878c4520620c214fce1a3d800ffa9dfaeb7385186ff63081a4"
     },
     "kids-social-media": {
       "chunks": [
-        "audio/2026-12-19/kids-social-media-vox-00.mp3?v=a4762f2985"
+        "audio/2026-12-19/kids-social-media-vox-00.mp3?v=feb8856f03"
       ],
       "tone": "explain",
       "script": "say",
@@ -75,11 +75,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "a4762f2985c7b2f13a3228bc8f96c445cfe336178c2627a07c84f56e551eadf8"
+      "hash": "feb8856f03f583628967a88dd681d3ffbd2666226c46ee758772c809c1d9fe87"
     },
     "shah-3d": {
       "chunks": [
-        "audio/2026-12-19/shah-3d-vox-00.mp3?v=83062f01d1"
+        "audio/2026-12-19/shah-3d-vox-00.mp3?v=d67715a4bf"
       ],
       "tone": "explain",
       "script": "say",
@@ -87,11 +87,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "83062f01d194a3056231ab00033f0b8d9871522b937b2d545484ce3a497902dd"
+      "hash": "d67715a4bf85a945c51cfedf3151b19c21b4f6652e94bcd5a302b28e52c6b028"
     },
     "punjab-congress-murder": {
       "chunks": [
-        "audio/2026-12-19/punjab-congress-murder-vox-00.mp3?v=7df10603a5"
+        "audio/2026-12-19/punjab-congress-murder-vox-00.mp3?v=83a2f5ebf8"
       ],
       "tone": "serious",
       "script": "say",
@@ -99,11 +99,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "7df10603a52b3a834974821c9dd6a5b083ebfa155882e17379ea63448c98f7bd"
+      "hash": "83a2f5ebf8b60c270d497470cff4f6243ff3881f78cef1be353b4eef13a35feb"
     },
     "umar-khalid-bail": {
       "chunks": [
-        "audio/2026-12-19/umar-khalid-bail-vox-00.mp3?v=8b0d662045"
+        "audio/2026-12-19/umar-khalid-bail-vox-00.mp3?v=83bdb07ddb"
       ],
       "tone": "explain",
       "script": "say",
@@ -111,11 +111,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "8b0d66204535f3f5f9e4006e1fc429c834a183c1b52a8caa2cbed73f9ea9a1b6"
+      "hash": "83bdb07ddbccb21b375ae9e2133474d7de7dc23ddfce7f7b002ed5ca6a90c684"
     },
     "bmc-water": {
       "chunks": [
-        "audio/2026-12-19/bmc-water-vox-00.mp3?v=260efece11"
+        "audio/2026-12-19/bmc-water-vox-00.mp3?v=2fa4a9c830"
       ],
       "tone": "explain",
       "script": "say",
@@ -123,11 +123,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "260efece1147d2ac4e3980604ea5063a412feef3fce1f13c148724f01817560d"
+      "hash": "2fa4a9c830598c95083ae6de7fef42158d7f4a92a21a8056130f5d29a1477ee9"
     },
     "clat-retest": {
       "chunks": [
-        "audio/2026-12-19/clat-retest-vox-00.mp3?v=feb9fe750d"
+        "audio/2026-12-19/clat-retest-vox-00.mp3?v=a04c0b7a37"
       ],
       "tone": "explain",
       "script": "say",
@@ -135,11 +135,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "feb9fe750d3f4fd702468b89be91373feb2518b644300f329741e3281435c40d"
+      "hash": "a04c0b7a370d228a72ca0c41c71a91ddfcbc884c079be0f2370447026955a116"
     },
     "japan-quake": {
       "chunks": [
-        "audio/2026-12-19/japan-quake-vox-00.mp3?v=fe31770d83"
+        "audio/2026-12-19/japan-quake-vox-00.mp3?v=31175fa6ae"
       ],
       "tone": "explain",
       "script": "say",
@@ -147,11 +147,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "fe31770d83548461ce7a3c849eba2d77e8b46a74f68826231870b6b9719c3aff"
+      "hash": "31175fa6aee536429bae4bc4ca4828617b6fdad0ec7eec6aa3bdce13fdf1c54e"
     },
     "mangione-35": {
       "chunks": [
-        "audio/2026-12-19/mangione-35-vox-00.mp3?v=b392738c59"
+        "audio/2026-12-19/mangione-35-vox-00.mp3?v=ebeca60088"
       ],
       "tone": "serious",
       "script": "say",
@@ -159,11 +159,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "b392738c59d17d2e2fda6e3fbed43016643faa5bd2633f6afdf65990156643d7"
+      "hash": "ebeca60088ac5549cf89a101e1d35ba9b82df7d0983bb384d52a265a789e0630"
     },
     "sub-rescue-pact": {
       "chunks": [
-        "audio/2026-12-19/sub-rescue-pact-vox-00.mp3?v=4e413d1674"
+        "audio/2026-12-19/sub-rescue-pact-vox-00.mp3?v=344862954e"
       ],
       "tone": "explain",
       "script": "say",
@@ -171,11 +171,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "4e413d1674990d41bb97555cd03e05888a982a3460398084c2015b9b815a6111"
+      "hash": "344862954e559f436e855cd6f31db8914cc99723784445520213105ff820ba3f"
     },
     "sensex-18dec": {
       "chunks": [
-        "audio/2026-12-19/sensex-18dec-vox-00.mp3?v=a5e9748bd0"
+        "audio/2026-12-19/sensex-18dec-vox-00.mp3?v=acb265d807"
       ],
       "tone": "explain",
       "script": "say",
@@ -183,11 +183,11 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "a5e9748bd0e69773afa39d9b1db9a0d7ea241473370d557973cdcdd208c5e942"
+      "hash": "acb265d80718411257f8dfa33546aa1355145d4808a70ec5fffb3ee755183144"
     },
     "isl-draws": {
       "chunks": [
-        "audio/2026-12-19/isl-draws-vox-00.mp3?v=fd845cfef2"
+        "audio/2026-12-19/isl-draws-vox-00.mp3?v=00b0ccb30f"
       ],
       "tone": "excited",
       "script": "say",
@@ -195,8 +195,8 @@ window.AUDIO["2026-12-19"] = {
       "voice": "voxcpm2",
       "engine": "voxcpm2",
       "model": "openbmb/VoxCPM2",
-      "hash": "fd845cfef2af174673e32a8104983b0bf8b6d72ca10cc27fbdbd31f52e671ce6"
+      "hash": "00b0ccb30f1c126a629fd84b1d94eef7c3d80bd6599e8dcfb771045b24071213"
     }
   },
-  "made": "2026-12-20 12:00"
+  "made": "2026-12-23 14:13"
 };
