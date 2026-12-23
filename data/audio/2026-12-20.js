@@ -7,7 +7,7 @@ window.AUDIO["2026-12-20"] = {
   "stories": {
     "bjp-executive": {
       "chunks": [
-        "audio/2026-12-20/bjp-executive-00.mp3?v=1cb05d5b49"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/bjp-executive-00-3c552fc87b.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -18,7 +18,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "winter-session": {
       "chunks": [
-        "audio/2026-12-20/winter-session-00.mp3?v=5cee575016"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/winter-session-00-70ff8b30ba.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -29,7 +29,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "uidai-3crore": {
       "chunks": [
-        "audio/2026-12-20/uidai-3crore-00.mp3?v=3296600ca3"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/uidai-3crore-00-8306db23f4.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -40,7 +40,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "gopalganj-clash": {
       "chunks": [
-        "audio/2026-12-20/gopalganj-clash-00.mp3?v=e6a5ec8167"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/gopalganj-clash-00-a7fbc239d2.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -51,7 +51,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "us-court-refund": {
       "chunks": [
-        "audio/2026-12-20/us-court-refund-00.mp3?v=e7183c67cb"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/us-court-refund-00-29fc40e22f.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -62,7 +62,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "trump-korea": {
       "chunks": [
-        "audio/2026-12-20/trump-korea-00.mp3?v=27819f4a14"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/trump-korea-00-3e9f3e2041.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -73,7 +73,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "unifil-exit": {
       "chunks": [
-        "audio/2026-12-20/unifil-exit-00.mp3?v=14509d5e3f"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/unifil-exit-00-e3e2df19e7.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -84,7 +84,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "quantum-deadline": {
       "chunks": [
-        "audio/2026-12-20/quantum-deadline-00.mp3?v=12d6813006"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/quantum-deadline-00-b094be8345.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -95,7 +95,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "chinakuri-50": {
       "chunks": [
-        "audio/2026-12-20/chinakuri-50-00.mp3?v=cc02b8f9e9"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/chinakuri-50-00-cea56433ef.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -106,7 +106,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "india-sl-series": {
       "chunks": [
-        "audio/2026-12-20/india-sl-series-00.mp3?v=43f8a1b978"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/india-sl-series-00-6a43576de1.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -117,7 +117,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "exports-568": {
       "chunks": [
-        "audio/2026-12-20/exports-568-00.mp3?v=a1652d2f4a"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/exports-568-00-918be88f7a.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -128,7 +128,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "black-sea-tanker": {
       "chunks": [
-        "audio/2026-12-20/black-sea-tanker-00.mp3?v=058a177224"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/black-sea-tanker-00-1381b54d53.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -139,7 +139,7 @@ window.AUDIO["2026-12-20"] = {
     },
     "whatsapp-ai": {
       "chunks": [
-        "audio/2026-12-20/whatsapp-ai-00.mp3?v=947711b959"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-20/whatsapp-ai-00-dc0f90a815.mp3"
       ],
       "script": "talk",
       "voice": "gemini",

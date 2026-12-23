@@ -8,7 +8,7 @@ window.AUDIO["2026-12-18"] = {
   "stories": {
     "asansol-33": {
       "chunks": [
-        "audio/2026-12-18/asansol-33-00.mp3?v=46f0aae2"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/asansol-33-00-eecc3e3810.mp3"
       ],
       "tone": "serious",
       "script": "talk",
@@ -18,7 +18,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "ganga-floodplain": {
       "chunks": [
-        "audio/2026-12-18/ganga-floodplain-00.mp3?v=2c3c5b27"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/ganga-floodplain-00-d1c6d76720.mp3"
       ],
       "tone": "gossip",
       "script": "talk",
@@ -28,7 +28,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "maharashtra-sir": {
       "chunks": [
-        "audio/2026-12-18/maharashtra-sir-00.mp3?v=68d9abc2"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/maharashtra-sir-00-6e842b194e.mp3"
       ],
       "tone": "explain",
       "script": "talk",
@@ -38,7 +38,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "mohali-congress": {
       "chunks": [
-        "audio/2026-12-18/mohali-congress-vox-00.mp3?v=87dc1b3048"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/mohali-congress-vox-00-87dc1b3048.mp3"
       ],
       "tone": "serious",
       "script": "say",
@@ -50,7 +50,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "delhi-kohra": {
       "chunks": [
-        "audio/2026-12-18/delhi-kohra-vox-00.mp3?v=ffd011cb76"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/delhi-kohra-vox-00-ffd011cb76.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -62,7 +62,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "winter-session": {
       "chunks": [
-        "audio/2026-12-18/winter-session-00.mp3?v=b31cdbd3"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/winter-session-00-157fd39f13.mp3"
       ],
       "tone": "explain",
       "script": "talk",
@@ -72,7 +72,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "lilac-tankers": {
       "chunks": [
-        "audio/2026-12-18/lilac-tankers-00.mp3?v=4e4540fa"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/lilac-tankers-00-85c940d78c.mp3"
       ],
       "tone": "serious",
       "script": "talk",
@@ -82,7 +82,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "zelenskyy-europe": {
       "chunks": [
-        "audio/2026-12-18/zelenskyy-europe-vox-00.mp3?v=0dc60de685"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/zelenskyy-europe-vox-00-0dc60de685.mp3"
       ],
       "tone": "gossip",
       "script": "say",
@@ -94,7 +94,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "golan-peacekeepers": {
       "chunks": [
-        "audio/2026-12-18/golan-peacekeepers-vox-00.mp3?v=f113019eef"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/golan-peacekeepers-vox-00-f113019eef.mp3"
       ],
       "tone": "serious",
       "script": "say",
@@ -106,7 +106,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "sara-duterte": {
       "chunks": [
-        "audio/2026-12-18/sara-duterte-vox-00.mp3?v=a4b0824466"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/sara-duterte-vox-00-a4b0824466.mp3"
       ],
       "tone": "gossip",
       "script": "say",
@@ -118,7 +118,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "us-defence-bill": {
       "chunks": [
-        "audio/2026-12-18/us-defence-bill-vox-00.mp3?v=04f91ff116"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/us-defence-bill-vox-00-04f91ff116.mp3"
       ],
       "tone": "gossip",
       "script": "say",
@@ -130,7 +130,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "sensex-flat": {
       "chunks": [
-        "audio/2026-12-18/sensex-flat-vox-00.mp3?v=3855c44de2"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/sensex-flat-vox-00-3855c44de2.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -142,7 +142,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "accenture-it": {
       "chunks": [
-        "audio/2026-12-18/accenture-it-vox-00.mp3?v=52e895d9f0"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/accenture-it-vox-00-52e895d9f0.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -154,7 +154,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "ecb-boe": {
       "chunks": [
-        "audio/2026-12-18/ecb-boe-vox-00.mp3?v=144b5ed89a"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/ecb-boe-vox-00-144b5ed89a.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -166,7 +166,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "wallstreet-rally": {
       "chunks": [
-        "audio/2026-12-18/wallstreet-rally-vox-00.mp3?v=5fa27a4d67"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/wallstreet-rally-vox-00-5fa27a4d67.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -178,7 +178,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "boj-faisla": {
       "chunks": [
-        "audio/2026-12-18/boj-faisla-vox-00.mp3?v=f918461065"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/boj-faisla-vox-00-f918461065.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -190,7 +190,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "tiktok-fine": {
       "chunks": [
-        "audio/2026-12-18/tiktok-fine-00.mp3?v=890f7caa"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/tiktok-fine-00-a534e9efc4.mp3"
       ],
       "tone": "explain",
       "script": "talk",
@@ -200,7 +200,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "micron-record": {
       "chunks": [
-        "audio/2026-12-18/micron-record-vox-00.mp3?v=adb26924ea"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/micron-record-vox-00-adb26924ea.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -212,7 +212,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "ai-safety-pact": {
       "chunks": [
-        "audio/2026-12-18/ai-safety-pact-vox-00.mp3?v=09b3aecf79"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/ai-safety-pact-vox-00-09b3aecf79.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -224,7 +224,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "starlink-spectrum": {
       "chunks": [
-        "audio/2026-12-18/starlink-spectrum-vox-00.mp3?v=03538a517c"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/starlink-spectrum-vox-00-03538a517c.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -236,7 +236,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "spacex-chip": {
       "chunks": [
-        "audio/2026-12-18/spacex-chip-vox-00.mp3?v=bba5a44a28"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/spacex-chip-vox-00-bba5a44a28.mp3"
       ],
       "tone": "gossip",
       "script": "say",
@@ -248,7 +248,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "harmanpreet-110": {
       "chunks": [
-        "audio/2026-12-18/harmanpreet-110-00.mp3?v=2a99c70a"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/harmanpreet-110-00-2d08aac6c6.mp3"
       ],
       "tone": "excited",
       "script": "talk",
@@ -258,7 +258,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "adelaide-day1": {
       "chunks": [
-        "audio/2026-12-18/adelaide-day1-vox-00.mp3?v=1e2239675c"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/adelaide-day1-vox-00-1e2239675c.mp3"
       ],
       "tone": "excited",
       "script": "say",
@@ -270,7 +270,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "ind-sl-decider": {
       "chunks": [
-        "audio/2026-12-18/ind-sl-decider-vox-00.mp3?v=2b5f8897ee"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/ind-sl-decider-vox-00-2b5f8897ee.mp3"
       ],
       "tone": "excited",
       "script": "say",
@@ -282,7 +282,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "squash-semi": {
       "chunks": [
-        "audio/2026-12-18/squash-semi-vox-00.mp3?v=ddc54313f9"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/squash-semi-vox-00-ddc54313f9.mp3"
       ],
       "tone": "excited",
       "script": "say",
@@ -294,7 +294,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "aiff-patel": {
       "chunks": [
-        "audio/2026-12-18/aiff-patel-vox-00.mp3?v=08297e40ce"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/aiff-patel-vox-00-08297e40ce.mp3"
       ],
       "tone": "gossip",
       "script": "say",
@@ -306,7 +306,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "league-cup-semis": {
       "chunks": [
-        "audio/2026-12-18/league-cup-semis-vox-00.mp3?v=05686ccc3e"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/league-cup-semis-vox-00-05686ccc3e.mp3"
       ],
       "tone": "excited",
       "script": "say",
@@ -318,7 +318,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "rajasthan-rural-polls": {
       "chunks": [
-        "audio/2026-12-18/rajasthan-rural-polls-00.mp3?v=b30954bf"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/rajasthan-rural-polls-00-59ff520046.mp3"
       ],
       "tone": "explain",
       "script": "talk",
@@ -328,7 +328,7 @@ window.AUDIO["2026-12-18"] = {
     },
     "eci-uttarakhand": {
       "chunks": [
-        "audio/2026-12-18/eci-uttarakhand-00.mp3?v=6ea58be0"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-18/eci-uttarakhand-00-ea57589069.mp3"
       ],
       "tone": "explain",
       "script": "talk",

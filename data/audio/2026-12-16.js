@@ -5,7 +5,7 @@ window.AUDIO["2026-12-16"] = {
   "stories": {
     "series-ki-dor": {
       "chunks": [
-        "audio/2026-12-16/series-ki-dor-00.mp3?v=8a56067480"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/series-ki-dor-00-69339ba98f.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -17,7 +17,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "seat-ka-sawaal": {
       "chunks": [
-        "audio/2026-12-16/seat-ka-sawaal-00.mp3?v=7ffb930908"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/seat-ka-sawaal-00-45b8fea664.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -29,7 +29,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "call-ke-baad": {
       "chunks": [
-        "audio/2026-12-16/call-ke-baad-00.mp3?v=63be081ee5"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/call-ke-baad-00-d0dd892634.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -41,7 +41,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "do-ghaate": {
       "chunks": [
-        "audio/2026-12-16/do-ghaate-00.mp3?v=9c78c1ec3f"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/do-ghaate-00-5b9f4db7a7.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -53,7 +53,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "dukaan-ki-file": {
       "chunks": [
-        "audio/2026-12-16/dukaan-ki-file-00.mp3?v=8f7aa8ba33"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/dukaan-ki-file-00-46a87cb1d0.mp3"
       ],
       "script": "talk",
       "voice": "gemini",
@@ -65,7 +65,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "raipur-awaaz": {
       "chunks": [
-        "audio/2026-12-16/raipur-awaaz-00.mp3?v=2f2fd6d49d"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/raipur-awaaz-00-2f2fd6d49d.mp3"
       ],
       "tone": "serious",
       "script": "say",
@@ -77,7 +77,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "canada-darwaza": {
       "chunks": [
-        "audio/2026-12-16/canada-darwaza-00.mp3?v=694f91c24d"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/canada-darwaza-00-694f91c24d.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -89,7 +89,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "kitabon-ki-gali": {
       "chunks": [
-        "audio/2026-12-16/kitabon-ki-gali-00.mp3?v=0ecf749d02"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/kitabon-ki-gali-00-0ecf749d02.mp3"
       ],
       "tone": "light",
       "script": "say",
@@ -101,7 +101,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "paani-ka-inventor": {
       "chunks": [
-        "audio/2026-12-16/paani-ka-inventor-00.mp3?v=0ceec06052"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/paani-ka-inventor-00-0ceec06052.mp3"
       ],
       "tone": "light",
       "script": "say",
@@ -113,7 +113,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "qaidi-ghar-laute": {
       "chunks": [
-        "audio/2026-12-16/qaidi-ghar-laute-00.mp3?v=47571ec7d5"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/qaidi-ghar-laute-00-47571ec7d5.mp3"
       ],
       "tone": "serious",
       "script": "say",
@@ -125,7 +125,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "gansu-raahat": {
       "chunks": [
-        "audio/2026-12-16/gansu-raahat-00.mp3?v=92464a123e"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/gansu-raahat-00-92464a123e.mp3"
       ],
       "tone": "serious",
       "script": "say",
@@ -137,7 +137,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "iran-saat-shartein": {
       "chunks": [
-        "audio/2026-12-16/iran-saat-shartein-00.mp3?v=d23a77f0e4"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/iran-saat-shartein-00-d23a77f0e4.mp3"
       ],
       "tone": "serious",
       "script": "say",
@@ -149,7 +149,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "g20-alag-raay": {
       "chunks": [
-        "audio/2026-12-16/g20-alag-raay-00.mp3?v=9062adecfc"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/g20-alag-raay-00-9062adecfc.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -161,7 +161,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "pmi-ki-raftaar": {
       "chunks": [
-        "audio/2026-12-16/pmi-ki-raftaar-00.mp3?v=ef6bc70b25"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/pmi-ki-raftaar-00-ef6bc70b25.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -173,7 +173,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "rupee-do-hafte": {
       "chunks": [
-        "audio/2026-12-16/rupee-do-hafte-00.mp3?v=5dfab5ac8f"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/rupee-do-hafte-00-5dfab5ac8f.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -185,7 +185,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "nifty-ka-target": {
       "chunks": [
-        "audio/2026-12-16/nifty-ka-target-00.mp3?v=1294424a2b"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/nifty-ka-target-00-1294424a2b.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -197,7 +197,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "spicejet-ruka": {
       "chunks": [
-        "audio/2026-12-16/spicejet-ruka-00.mp3?v=4fb1429c3a"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/spicejet-ruka-00-4fb1429c3a.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -209,7 +209,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "copilot-user-meter": {
       "chunks": [
-        "audio/2026-12-16/copilot-user-meter-00.mp3?v=7d978f037d"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/copilot-user-meter-00-7d978f037d.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -221,7 +221,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "agent-ki-checkpost": {
       "chunks": [
-        "audio/2026-12-16/agent-ki-checkpost-00.mp3?v=a751d9fb3b"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/agent-ki-checkpost-00-a751d9fb3b.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -233,7 +233,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "powerbank-licence": {
       "chunks": [
-        "audio/2026-12-16/powerbank-licence-00.mp3?v=1097679bc9"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/powerbank-licence-00-1097679bc9.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -245,7 +245,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "australia-cyber": {
       "chunks": [
-        "audio/2026-12-16/australia-cyber-00.mp3?v=4aeb1b199a"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/australia-cyber-00-4aeb1b199a.mp3"
       ],
       "tone": "explain",
       "script": "say",
@@ -257,7 +257,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "ipl-auction-goa": {
       "chunks": [
-        "audio/2026-12-16/ipl-auction-goa-00.mp3?v=cb02e178b5"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/ipl-auction-goa-00-cb02e178b5.mp3"
       ],
       "tone": "excited",
       "script": "say",
@@ -269,7 +269,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "psl-naye-naam": {
       "chunks": [
-        "audio/2026-12-16/psl-naye-naam-00.mp3?v=cf65396718"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/psl-naye-naam-00-cf65396718.mp3"
       ],
       "tone": "excited",
       "script": "say",
@@ -281,7 +281,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "psg-sundowns": {
       "chunks": [
-        "audio/2026-12-16/psg-sundowns-00.mp3?v=ce4d2bfc76"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/psg-sundowns-00-ce4d2bfc76.mp3"
       ],
       "tone": "excited",
       "script": "say",
@@ -293,7 +293,7 @@ window.AUDIO["2026-12-16"] = {
     },
     "vinesh-waapsi": {
       "chunks": [
-        "audio/2026-12-16/vinesh-waapsi-00.mp3?v=d7b02bc3d4"
+        "https://github.com/amanrajbuild/chai-pe-khabar/releases/download/audio-2026-12-16/vinesh-waapsi-00-d7b02bc3d4.mp3"
       ],
       "tone": "explain",
       "script": "say",
