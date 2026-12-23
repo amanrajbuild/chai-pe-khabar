@@ -142,6 +142,14 @@ Stories mode (`card`, optional): about 10 stories a day get a `card` object and 
 | `deck` | sports match or head-to-head | `vs:[[name, score],[name, score]]`, `lines[]`, `guess?` |
 | `board` | market close | `rows:[[name, value or '', change, 'up'|'down']]`, `note`, `guess?` |
 | `quote` | a striking quote from a public figure | `quote` (exact words from the source), `by`, `ctx`, `more?` |
+| `paper` | a big India or politics story with a clear lede, told like a newspaper clipping | `dateline` ("City · 17 Dec"), `head` (short Hinglish headline), `lede` (1 sentence), `body` (1 to 2 sentences), `box?:[label, text]` (label in plain English, e.g. "What to do:") |
+| `mappin` | news tied to one place: border clashes, disasters, events abroad | `place` (e.g. "Golan, UNDOF base"), `near?:[up to 3 nearby country or state names]`, `facts:[[short big value, label] x3]`. The map is a fixed schematic, labelled not to scale; never claim exact positions |
+| `ticket` | a dated event coming up or running now: Parliament sessions, matches, launches, exams, deadlines | `venue`, `event`, `from`, `to?` (display dates like "21 Dec"), `start` (YYYY-MM-DD), `end?` (YYYY-MM-DD), `stats?:[[label, value] x up to 3]` (labels in plain English), `line?`. The countdown ("Starts in 3 days", "On now", "Over") is worked out on the reader's day, so `start` must be right |
+| `note` | practical, "what it means for you" news: weather, travel, rules, deadlines | `title` (short Hinglish), `items:[[text, true or false] x3 to 5]` (true = already happened or confirmed, false = to watch or to do) |
+| `faceoff` | two sides with one number each: two central banks, two companies, two teams' totals, two parties' claims | `a:{who, move, big, sub}`, `b:{who, move, big, sub}`, `line?`. Politics stays neutral: same weight for both sides |
+| `tracker` | a slow process with clear stages: approvals, cases in court, bills, rescue, projects | `order` (who or what is being tracked), `status` (short, e.g. "Approval pending"), `steps:[[stage, date or note, 'done'|'now'|'next'] x3 to 5]`, `line?` |
+
+Use a mix: no style more than twice a day, and use the newer six (`paper`, `mappin`, `ticket`, `note`, `faceoff`, `tracker`) wherever a story fits them. Never use `mappin`, `note` or `tracker` playfully on a death or disaster story; those stay `poster` or `cinema`. No `guess` on the newer six.
 
 `guess` = `{q, o:[3 options], a: index of the right one}`. The right answer must be the story's real number; the other two plainly wrong but believable. Never put a guess on a `poster` or `cinema` card. Keep politics neutral in every style.
 
