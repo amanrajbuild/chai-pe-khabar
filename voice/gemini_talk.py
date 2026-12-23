@@ -1,24 +1,30 @@
-"""Two-voice news conversations with Google's Gemini TTS (free tier).
+"""News conversations with Google's Gemini TTS (free tier).
 
 A story's `talk` field is a list of [speaker, style, text]:
-  speaker  "A" = the anchor (didi), "B" = the friend (Guddu, a young man). Both are Indian Hinglish voices.
+  speaker  "A" = Didi (the anchor), "B" = Guddu, or a family member: "Papa", "Chachi", "Pihu"
   style    how to say the whole line ("excited", "calm"), or ""
   text     the words, with sound tags like <gasp> <laugh> <sigh> <short pause> <whispers>
 
-One story = one request. The free tier allows about 10 requests a day per model, so the
-daily run only sends the top stories here; everything else uses the local voice.
+One story = one request for up to two speakers. Google allows two voices per request, so a bigger
+family chat is cut where a third person joins and the pieces are joined again (3 to 4 requests).
+The free tier allows about 10 requests a day per model, so the PC run only sends the top stories here; everything else uses the local voice.
 The API key lives only on this PC: voice/gemini_key.txt (git ignores it) or GEMINI_API_KEY.
 
   py -3.11 voice/gemini_talk.py --check     # is the key and library OK? (uses no speech quota)
 """
-import hashlib, io, json, os, re, sys, time, wave
+import hashlib, io, json, os, re, subprocess, sys, time, wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'cache')
 # From Google's voice library, both listed as Indian and "Speaks Hinglish" (Aman, 22 Dec: the old pair sounded foreign,
 # and it was: Fola and Rami are American voices). A = woman, 31. B = man, 23, "peer-to-peer and curious".
-VOICES = {'A': 'en-in-assistant-8', 'B': 'en-in-assistant-9'}
-OLD_VOICES = {'A': 'Fola', 'B': 'Rami'}   # only if Google refuses the Indian pair, so the day is never silent
+VOICES = {'A': 'en-in-assistant-8', 'B': 'en-in-assistant-9',
+          # The family (Aman picked these by ear, 23 Dec). There is no Mummy: he wants the family kept small.
+          'Papa': 'en-in-tutor-8',          # man, 55, deep and unhurried
+          'Chachi': 'hi-in-csagent-8',      # Pammi Chachi: woman, 52, Haryana, enthusiastic
+          'Pihu': 'hi-in-commercial-5'}     # Guddu's little sister: bright, high voice
+# Only if Google refuses the Indian voices, so the day is never silent.
+OLD_VOICES = {'A': 'Fola', 'B': 'Rami', 'Papa': 'Charon', 'Chachi': 'Gacrux', 'Pihu': 'Leda'}
 MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']   # each has its own free daily quota
 GAP_SEC = 7          # stay under the ~10 requests a minute limit
 _last = [0.0]
@@ -83,8 +89,8 @@ def _meta(types, speaker, style):
 def _request(model, talk, ki=0, voices=None):
     voices = voices or VOICES
     from google.genai import types
-    names = {'A': 'Speaker 1', 'B': 'Speaker 2'}
-    who = {line[0] for line in talk}
+    who = list(dict.fromkeys(line[0] for line in talk))
+    names = {k: 'Speaker %d' % (i + 1) for i, k in enumerate(who)}
     two = len(who) > 1
     parts = []
     for sp, style, text in talk:
@@ -92,7 +98,7 @@ def _request(model, talk, ki=0, voices=None):
         parts.append(types.Part(text=text, speech_metadata=m) if m else types.Part(text=text))
     if two:
         cfgs = [types.SpeakerVoiceConfig(speaker=names[k], voice_config=types.VoiceConfig(
-                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voices[k]))) for k in ('A', 'B')]
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voices[k]))) for k in who]
         try:   # AI Studio sends mode=VERBATIM; older google-genai releases don't have the field
             multi = types.MultiSpeakerVoiceConfig(mode='VERBATIM', speaker_voice_configs=cfgs)
         except Exception:
@@ -100,7 +106,7 @@ def _request(model, talk, ki=0, voices=None):
         speech = types.SpeechConfig(multi_speaker_voice_config=multi)
     else:
         speech = types.SpeechConfig(voice_config=types.VoiceConfig(
-            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voices[next(iter(who))])))
+            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voices[who[0]])))
     cfg = types.GenerateContentConfig(temperature=1, response_modalities=['audio'], speech_config=speech)
     wait = GAP_SEC - (time.time() - _last[0])
     if wait > 0:
@@ -129,39 +135,34 @@ def _to_wav(data, mime):
     return buf.getvalue()
 
 
-_flagged = set()     # key numbers Google refused outright (suspended, disabled or invalid): not a quota limit
-
-
-def _suspended(e):
-    s = str(e)
-    return ('PERMISSION_DENIED' in s or '403' in s or 'suspended' in s.lower() or 'API_KEY_INVALID' in s
-            or 'API key not valid' in s or 'CONSUMER_SUSPENDED' in s or 'has been disabled' in s.lower())
-
-
-def flagged():
-    """Key numbers (1 = GEMINI_API_KEY, 2 = GEMINI_API_KEY_2, ...) that Google refused in this run."""
-    return sorted(k + 1 for k in _flagged)
-
-
 def _quota(e):
     s = str(e)
     return '429' in s or 'RESOURCE_EXHAUSTED' in s or 'quota' in s.lower()
 
 
-def synth(talk, to_mp3):
-    """Returns (mp3_path, model). Cached by script, so a re-run spends no quota.
-    to_mp3(wav, mp3, speed) is engines.to_mp3. Raises if every model fails."""
-    os.makedirs(CACHE, exist_ok=True)
+def scenes(talk):
+    """Cut a chat into runs of at most two speakers."""
+    out = []
+    for line in talk:
+        if out and len({l[0] for l in out[-1]} | {line[0]}) <= 2:
+            out[-1].append(line)
+        else:
+            out.append([line])
+    return out
+
+
+def _scene(talk):
+    """(wav path, model) for one request, trying every key and model."""
     key = hashlib.sha256(json.dumps([VOICES, talk], ensure_ascii=False).encode('utf-8')).hexdigest()[:24]
-    mp3 = os.path.join(CACHE, 'gemini-' + key + '.mp3')
-    if os.path.exists(mp3):
-        return mp3, 'cache'
+    wav = os.path.join(CACHE, 'gemini-' + key + '.wav')
+    if os.path.exists(wav):
+        return wav, 'cache'
     errors = []
     for ki, model in [(k, m) for k in range(len(api_keys())) for m in MODELS]:
         if (ki, model) in _spent:
             continue
+        old = ''
         try:
-            old = ''
             try:
                 data, mime = _request(model, talk, ki)
             except Exception as e:
@@ -172,19 +173,45 @@ def synth(talk, to_mp3):
                 data, mime = _request(model, talk, ki, OLD_VOICES)
                 old = ' (old voices)'
         except Exception as e:
-            if _suspended(e):
-                _flagged.add(ki)
-                _spent.update((ki, m) for m in MODELS)
-            elif _quota(e):
+            if _quota(e):
                 _spent.add((ki, model))
             errors.append(f'key {ki + 1} {model}: {str(e)[:200]}')
             continue
-        wav = mp3[:-4] + '.wav'
         open(wav, 'wb').write(_to_wav(data, mime))
-        to_mp3(wav, mp3, 1.0)
-        os.remove(wav)
-        return mp3, model + old + ('' if ki == 0 else ' (key %d)' % (ki + 1))
+        return wav, model + old + ('' if ki == 0 else ' (key %d)' % (ki + 1))
     raise RuntimeError(' | '.join(errors) or 'daily free limit reached')
+
+
+def _join(wavs, out):
+    """Same loudness for every piece, silence at the edges trimmed, a short breath between them."""
+    trim = 'silenceremove=start_periods=1:start_threshold=-45dB'
+    fx = ''.join(f'[{i}:a]aresample=24000,{trim},areverse,{trim},areverse,loudnorm=I=-18:TP=-2:LRA=11,aresample=24000,apad=pad_dur=0.3[a{i}];'
+                 for i in range(len(wavs)))
+    fx += ''.join(f'[a{i}]' for i in range(len(wavs))) + f'concat=n={len(wavs)}:v=0:a=1[o]'
+    args = ['ffmpeg', '-nostdin', '-v', 'error', '-y']
+    for w in wavs:
+        args += ['-i', w]
+    subprocess.run(args + ['-filter_complex', fx, '-map', '[o]', out], check=True)
+
+
+def synth(talk, to_mp3):
+    """Returns (mp3_path, model). Cached by script, so a re-run spends no quota.
+    to_mp3(wav, mp3, speed) is engines.to_mp3. Raises if every model fails."""
+    os.makedirs(CACHE, exist_ok=True)
+    key = hashlib.sha256(json.dumps([VOICES, talk], ensure_ascii=False).encode('utf-8')).hexdigest()[:24]
+    mp3 = os.path.join(CACHE, 'gemini-' + key + '.mp3')
+    if os.path.exists(mp3):
+        return mp3, 'cache'
+    got = [_scene(sc) for sc in scenes(talk)]
+    wav = got[0][0]
+    if len(got) > 1:
+        wav = mp3[:-4] + '-joined.wav'
+        _join([g[0] for g in got], wav)
+    to_mp3(wav, mp3, 1.0)
+    for w in {wav} | {g[0] for g in got}:   # the MP3 is the cache from here on
+        if os.path.exists(w):
+            os.remove(w)
+    return mp3, ' + '.join(dict.fromkeys(g[1] for g in got))
 
 
 def all_spent():

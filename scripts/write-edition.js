@@ -37,6 +37,11 @@ Follow this style and schema guide exactly. Where the guide talks about Aman's P
 
 ${guide}`;
 
+// The voice cast (Aman, 23 Dec). A wrong name would fail the whole edition, so such a talk is dropped and "say" is read instead.
+const CAST = ['A', 'B', 'Papa', 'Chachi', 'Pihu'];
+const talkOk = (s, t) => Array.isArray(t) && t.length > 0
+  && t.every((l) => Array.isArray(l) && l.length === 3 && CAST.includes(l[0]) && String(l[2] || '').trim())
+  && !((s.cat === 'rajneeti' || s.mood === 'serious' || s.tone === 'serious') && t.some((l) => !['A', 'B'].includes(l[0])));
 const dead = new Set();
 async function gemini(prompt, { search = false, maxTokens = 60000 } = {}) {
   // Streams the answer (long answers took over 5 minutes and plain fetch gave up: "fetch failed", 23 Dec),
@@ -209,7 +214,7 @@ async function pickModels() {
   }
   if (stories.length < 15) throw new Error('Only ' + stories.length + ' stories; not opening a thin edition');
 
-  // Top 5, their two-voice scripts, and about 10 swipe cards (no search needed: only facts already written).
+  // Top 5, their conversation scripts, and about 10 swipe cards (no search needed: only facts already written).
   console.log('Picking the Top 5...');
   const brief = stories.map((s) => ({ id: s.id, cat: s.cat, h: s.h, mood: s.mood, gist: s.gist, say: s.say, parts: s.parts.filter((p) => typeof p === 'string') }));
   const top = parseJson((await gemini(`Here are today's ${stories.length} stories (${today}):
@@ -217,7 +222,7 @@ ${JSON.stringify(brief)}
 
 1. Pick the 5 most important for the Top 5 ("DIGEST"), mixing categories (no more than 2 from one category; a big sad story can lead). Give each a short one-line Hinglish headline, under 60 characters.
 2. Pick the single top story as "hero".
-3. For each Top 5 story that is not rajneeti, write "talk" following the guide's two-voice rules (deaths and accidents: A alone, one line). Use only facts in that story.
+3. For each Top 5 story that is not rajneeti, write "talk" following the guide's conversation rules: A plus one partner who suits the story (B, Papa, Chachi or Pihu), and one light story a day as the family chat. Deaths, accidents and any mood "serious" story: A alone, one line. Use only facts in that story.
 4. Pick about 10 stories for swipe "cards" and write a "card" object for each, in the best-fitting style from the guide's table (24 styles), using only facts in the story and exactly the fields that style lists. Use a mix: no style more than twice, never the same style on two cards in a row, and qa only when nothing else fits. Use sides for politics with two sourced sides, casefile for courts, sure for breaking or disputed news, domino for how an event reaches the reader's pocket, mithai for real good news, and the other newer styles wherever a story fits them. Number them with "n" from 1.
 5. Write the daily Quiz: exactly 5 questions, one for each Top 5 story, in the same order. Each is {"id": story id, "q": question in simple Hinglish, "o": [3 options], "a": index of the right option, "why": 2 to 3 Hinglish sentences explaining the answer with **bold** key facts, saying what the wrong options really were where they come from the story}. Every fact must be in that story. For deaths or disasters, ask about the rescue or response, never the death toll. Never tu/tera.
 
@@ -226,7 +231,8 @@ Answer with only JSON in a \`\`\`json block: {"digest":[["id","cat","one-line he
   const DIGEST = (top.digest || []).filter((d) => byId[d[0]]).slice(0, 5).map((d) => [d[0], byId[d[0]].cat, String(d[2] || byId[d[0]].h)]);
   if (DIGEST.length !== 5) throw new Error('Top 5 pick failed (' + DIGEST.length + ')');
   if (byId[top.hero]) byId[top.hero].hero = true; else byId[DIGEST[0][0]].hero = true;
-  for (const [id, t] of Object.entries(top.talk || {})) if (byId[id] && Array.isArray(t) && byId[id].cat !== 'rajneeti') byId[id].talk = t;
+  for (const [id, t] of Object.entries(top.talk || {})) if (byId[id] && byId[id].cat !== 'rajneeti') { if (talkOk(byId[id], t)) byId[id].talk = t; else console.log('  talk dropped for ' + id + ' (wrong speaker or shape); its "say" is read instead'); }
+  for (const s of stories) if (s.talk && !talkOk(s, s.talk)) { delete s.talk; console.log('  politics talk dropped for ' + s.id); }
   for (const [id, c] of Object.entries(top.cards || {})) if (byId[id] && c && typeof c === 'object') byId[id].card = c;
   // Hero first, then the rest of the Top 5, then the others by category order.
   const order = Object.keys(PLAN);

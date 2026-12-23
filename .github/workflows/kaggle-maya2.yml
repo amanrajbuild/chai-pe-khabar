@@ -53,12 +53,12 @@ jobs:
           const old=(c.window.AUDIO&&c.window.AUDIO[day]&&c.window.AUDIO[day].stories)||{};
           const isGemini=s=>s&&((s.engine||s.voice||'')==='gemini'||String(s.model||'').startsWith('gemini'));
           const clean=t=>String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-          // Everything Gemini did not voice, Top 5 first. Two-voice scripts keep both voices (A = Nivedita, B = Abhay).
+          // Everything Gemini did not voice, Top 5 first. Conversations keep a man and a woman: Guddu (B) and Papa = Abhay, everyone else = Nivedita.
           const top=c.DIGEST.map(x=>x[0]);
           const order=[...c.STORIES].sort((a,b)=>(top.includes(a.id)?0:1)-(top.includes(b.id)?0:1));
           const todo=order.filter(s=>!isGemini(old[s.id])).map(s=>{
             const parts=(Array.isArray(s.talk)&&s.talk.length&&top.includes(s.id)||s.cat==='rajneeti'&&Array.isArray(s.talk)&&s.talk.length)
-              ? s.talk.map(([who,,text])=>({voice:who==='B'?'Abhay':'Nivedita',text:clean(text)})).filter(p=>p.text)
+              ? s.talk.map(([who,,text])=>({voice:who==='B'||who==='Papa'?'Abhay':'Nivedita',text:clean(text)})).filter(p=>p.text)
               : [{voice:'Nivedita',text:clean(s.say)}];
             return {id:s.id,tone:s.tone||'explain',script:parts.length>1||s.talk&&top.includes(s.id)?'talk':'say',text:parts.map(p=>p.text).join(' '),parts};
           }).filter(s=>s.text);
