@@ -42,7 +42,10 @@ py -3.11 voice\build_edition.py               # today's edition with the chosen 
 ```
 
 - Writes `audio/<date>/<story>-NN.mp3` and `data/audio/<date>.js`. The page's Listen button plays those
-  (tagged "AI voice") and falls back to the phone's voice for anything without audio.
+  (tagged "AI voice"). It never falls back to the phone's voice.
+- MP3s don't stay in the repo: the "Move audio out of the repo" workflow uploads any MP3 that lands in git
+  to a GitHub Release (tag `audio-<date>`), relinks `data/audio/<date>.js` to it, checks the copy and
+  deletes the MP3 (`scripts/audio_store.py`). The cloud narration uploads straight to the release.
 - Short chunks, so playback starts after the first sentence. Every chunk is cached by text and settings.
 - Mood per story: politics gossip-style but neutral, money and tech explained simply, sports excited,
   sad news calm and respectful (`mood:'serious'` stories always get low emotion).
