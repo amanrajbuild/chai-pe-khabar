@@ -3,6 +3,63 @@
 // q = question, o = options, a = index of the right option, why = Hinglish explanation shown after answering.
 // A date with no entry here simply shows no Quiz pill on the page.
 window.QUIZ = {
+  '2026-12-23': [
+    {
+      "id": "chinakuri-mine-sc-plea",
+      "q": "Chinakuri coal mine haadse ki jaanch ke liye kis tarah ki maang ki gayi hai?",
+      "o": [
+        "SIT ya CBI jaanch",
+        "Sirf local police inquiry",
+        "International agency investigation"
+      ],
+      "a": 0,
+      "why": "Chinakuri mine haadse mein **42 logon ki maut** ke baad Supreme Court mein arzi daal kar maang ki gayi hai ki iski jaanch SIT ya CBI kare. Local police inquiry ya international agency ka option galat hai kyunki petitioner ne court mein SIT ya CBI ki hi maang ki hai."
+    },
+    {
+      "id": "ind-sl-t20-rajkot-win",
+      "q": "Rajkot T20 match mein India ne Sri Lanka ko kitne wicket se haraya?",
+      "o": [
+        "3 wicket",
+        "5 wicket",
+        "7 wicket"
+      ],
+      "a": 1,
+      "why": "India ne Rajkot mein Sri Lanka ko **5 wicket** se hara kar series mein 1-0 ki lead li hai. 3 wicket aur 7 wicket ke option galat hain kyunki match ka sahi margin 5 wicket tha."
+    },
+    {
+      "id": "parliament-winter-session-day-3",
+      "q": "Winter Session ke teesre din Lok Sabha mein kaun sa hour bina kisi disruption ke chala?",
+      "o": [
+        "Zero Hour",
+        "Question Hour",
+        "Budget Hour"
+      ],
+      "a": 1,
+      "why": "Winter Session ke teesre din **Question Hour** bina kisi shor ke shanti se chala. Zero Hour aur Budget Hour is story ke mutabiq is dauran shant nahi chale the."
+    },
+    {
+      "id": "bank-of-maharashtra-cyber-attack",
+      "q": "Bank of Maharashtra ke cyber-attack ke baad Pune Police ne kitne rupaye freeze kiye hain?",
+      "o": [
+        "₹1 crore",
+        "₹5 crore",
+        "₹9 crore"
+      ],
+      "a": 2,
+      "why": "Pune Police ne cyber-attack ke mamle mein **₹9 crore** freeze kar diye hain. ₹1 crore aur ₹5 crore ke options galat hain kyunki police ne 9 crore rupaye freeze kiye hain."
+    },
+    {
+      "id": "apple-security-flaw",
+      "q": "Apple ne kis naye update mein security flaw ko fix kiya hai?",
+      "o": [
+        "iOS 27.3.1",
+        "iOS 26.1.0",
+        "iOS 28.0.0"
+      ],
+      "a": 0,
+      "why": "Apple ne is flaw ko apne latest update **iOS 27.3.1** mein fix kiya hai. Baaki do versions is story mein mention nahi kiye gaye hain."
+    }
+  ],
   '2026-12-19': [
     {
       id: 'chinakuri-42',
