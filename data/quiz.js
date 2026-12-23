@@ -13,7 +13,18 @@ window.QUIZ = {
         "International agency investigation"
       ],
       "a": 0,
-      "why": "Chinakuri mine haadse mein **42 logon ki maut** ke baad Supreme Court mein arzi daal kar maang ki gayi hai ki iski jaanch SIT ya CBI kare. Local police inquiry ya international agency ka option galat hai kyunki petitioner ne court mein SIT ya CBI ki hi maang ki hai."
+      "why": "Arzi mein maang hai ki jaanch **SIT** kare, jise koi former Supreme Court judge monitor kare, ya phir **CBI**. Reuters ke mutabiq 19 December tak is haadse mein **50 mazdooron ki maut** ho chuki thi."
+    },
+    {
+      "id": "ukraine-russia-strikes-christmas",
+      "q": "Ukraine pe ye hamle kab hue?",
+      "o": [
+        "Christmas ceasefire se kuch ghante pehle",
+        "Ceasefire khatam hone ke baad",
+        "New Year ki raat"
+      ],
+      "a": 0,
+      "why": "Hamle Christmas aur New Year ke ceasefire se **kuch ghante pehle** hue, jinmein kam se kam **10 logon ki maut** hui aur Kyiv mein 18 log ghayal hue. Kyiv aur Zaporizhzhia mein bijli ki supply pe asar pada."
     },
     {
       "id": "ind-sl-t20-rajkot-win",
@@ -35,29 +46,18 @@ window.QUIZ = {
         "Budget Hour"
       ],
       "a": 1,
-      "why": "Winter Session ke teesre din **Question Hour** bina kisi shor ke shanti se chala. Zero Hour aur Budget Hour is story ke mutabiq is dauran shant nahi chale the."
+      "why": "Winter Session ke teesre din Lok Sabha ka **Question Hour** bina shor ke chala. Isse pehle ke dinon mein SIR aur adivasi adhikaaron pe Opposition ke protest ho rahe the. Usi din Lok Sabha ne **₹1,10,426.60 crore** ke extra kharch ko manzoori bhi di."
     },
     {
-      "id": "bank-of-maharashtra-cyber-attack",
-      "q": "Bank of Maharashtra ke cyber-attack ke baad Pune Police ne kitne rupaye freeze kiye hain?",
+      "id": "gst-evasion-record",
+      "q": "FY26 mein GST chori ke kitne case darj hue?",
       "o": [
-        "₹1 crore",
-        "₹5 crore",
-        "₹9 crore"
+        "2,176",
+        "5,266",
+        "40,449"
       ],
-      "a": 2,
-      "why": "Pune Police ne cyber-attack ke mamle mein **₹9 crore** freeze kar diye hain. ₹1 crore aur ₹5 crore ke options galat hain kyunki police ne 9 crore rupaye freeze kiye hain."
-    },
-    {
-      "id": "apple-security-flaw",
-      "q": "Apple ne kis naye update mein security flaw ko fix kiya hai?",
-      "o": [
-        "iOS 27.3.1",
-        "iOS 26.1.0",
-        "iOS 28.0.0"
-      ],
-      "a": 0,
-      "why": "Apple ne is flaw ko apne latest update **iOS 27.3.1** mein fix kiya hai. Baaki do versions is story mein mention nahi kiye gaye hain."
+      "a": 1,
+      "why": "FY26 mein **5,266** case darj hue, jo 5 saal mein sabse zyada hain. **40,449** case nahi, crore rupaye hai: itni rakam ki chori ka aarop hai. 2,176 ka number medical devices wali khabar ka hai."
     }
   ],
   '2026-12-19': [
