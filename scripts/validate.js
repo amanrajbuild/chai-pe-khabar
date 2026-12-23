@@ -28,6 +28,7 @@ if (!EDITION || !/^\d{4}-\d{2}-\d{2}$/.test(EDITION.date || '')) err('EDITION.da
 if (!Array.isArray(STORIES) || !STORIES.length) err('STORIES empty');
 
 const ids = new Set();
+const CAST = ['A', 'B', 'Papa', 'Chachi', 'Pihu'], familyChats = [];
 const urlValues = new Set(Object.values(U || {}));
 (STORIES || []).forEach((s, i) => {
   const w = `story[${i}] ${s.id || '?'}`;
@@ -83,8 +84,16 @@ const urlValues = new Set(Object.values(U || {}));
   const spoken = [s.say || ''].concat((s.talk || []).map((t) => t[2] || '')).join(' ');
   const latin = [...new Set(spoken.match(/\b(India|America|Israel|Iran|China|Russia|Ukraine|Pakistan|Bangladesh|Germany|Delhi|Mumbai|Rajkot|Karnataka|Maharashtra|Modi|Narendra|Rahul|Gandhi|Kharge|Trump|Netanyahu|Eisenkot|Putin|Gaza|Kohli|Gill|Iyer|Guddu)\b/g) || [])];
   if (latin.length) warn(`${w}: voice: write names in Devanagari in say/talk: ${latin.join(', ')}`);
-  const wc = (k) => (s.talk || []).filter((t) => t[0] === k).reduce((n, t) => n + String(t[2]).split(/\s+/).filter(Boolean).length, 0);
-  if (wc('B') && wc('B') / (wc('A') + wc('B')) < 0.25) warn(`${w}: voice: Guddu says only ${Math.round(100 * wc('B') / (wc('A') + wc('B')))}% of the talk (aim for about a third)`);
+  const talk = Array.isArray(s.talk) ? s.talk : [];
+  const words = (f) => talk.filter(f).reduce((n, t) => n + String(t[2]).split(/\s+/).filter(Boolean).length, 0);
+  const share = Math.round(100 * words((t) => t[0] !== 'A') / (words(() => true) || 1));
+  if (talk.some((t) => t[0] !== 'A') && share < 25) warn(`${w}: voice: Guddu or the family says only ${share}% of the talk (aim for about a third)`);
+  // The cast (Aman, 23 Dec): Didi, Guddu, Papa, Chachi, Pihu, and nobody else.
+  const bad = talk.filter((t) => !Array.isArray(t) || t.length !== 3 || !CAST.includes(t[0]) || !String(t[2] || '').trim());
+  if (bad.length) err(`${w}: talk needs [speaker, style, text] with a speaker from ${CAST.join(', ')}`);
+  const who = new Set(talk.map((t) => t[0]));
+  if (['Papa', 'Chachi', 'Pihu'].some((k) => who.has(k)) && (s.cat === 'rajneeti' || s.mood === 'serious' || s.tone === 'serious')) err(`${w}: Papa, Chachi and Pihu never speak in politics or serious stories`);
+  if (who.size > 2) familyChats.push(s.id);
   // Legal safety (REFRESH.md "Legal safety"). Errors block the PR; "legal:" warnings are for the Claude audit to check by hand.
   const all = JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.note, s.say, s.talk, s.detail]);
   if (/https?:\/\/|www\./i.test(JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.detail]))) err(`${w}: link or image URL inside story text (rule 4: own graphics only, links live in src)`);
@@ -116,6 +125,7 @@ CATS.forEach((c) => {
 if ((DIGEST || []).length !== 5) warn(`DIGEST has ${(DIGEST || []).length} entries (expected 5)`);
 
 // Chai Ke Baad (optional but expected daily)
+if (familyChats.length > 1) warn(`${familyChats.length} family chats with 3 or more speakers (${familyChats.join(', ')}): keep one a day, each needs 3 to 4 free Gemini requests`);
 const KINDS = ['mind', 'science', 'philosophy', 'spiritual', 'money', 'society'];
 if (!CONCEPT) warn('no CONCEPT (Chai Ke Baad) in this edition');
 else {

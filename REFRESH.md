@@ -92,7 +92,7 @@ Aman (20 Dec 2026). This is a working checklist, not formal legal advice. Any st
 15. During an Election Commission silence or exit-poll ban period, no exit-poll numbers and no campaign material for a seat that is voting.
 
 **AI content**
-16. The Listen button keeps its "AI voice" label. The AI voices are our own characters (A and Guddu): never imitate a real person's voice, and never make a real person "say" words in audio.
+16. The Listen button keeps its "AI voice" label. The AI voices are our own characters (Didi, Guddu, Papa, Chachi and Pihu): never imitate a real person's voice, and never make a real person "say" words in audio.
 17. No AI-made picture that shows a real, identifiable person, real event photo or real document. Graphics stay graphic.
 18. If a mistake is reported, fix it in the next run and add a `note` to that story starting "Correction:" with what changed.
 
@@ -213,17 +213,34 @@ Every story gets `detail` (Aman, 10 Dec 2026: all articles, not just the top 5):
 - Only facts from the story's sources; more context is welcome if a source says it, nothing guessed. Same hedges: claims stay claims, pending stays pending, single source says so.
 - Tone: calm, clear Hinglish, full sentences, no slang. Sad news stays plain and respectful.
 
-## Two-voice conversation (`talk`), top 5 and Politics
+## Conversation (`talk`), top 5 and Politics
 
-For the 5 stories in `DIGEST` and every `rajneeti` story, also write `talk`: the same story as a short chat between two people, made with Gemini's free voices on Aman's PC (about 10 free requests a day, so only these 5). All other stories just have `say`.
+For the 5 stories in `DIGEST` and every `rajneeti` story, also write `talk`: the same story as a short chat at home, made with Gemini's free voices. All other stories just have `say`.
 
-- Format: a list of `["A" or "B", style, text]`. **A** is the anchor (female, clear, explains the news). **B** is Guddu, her younger friend (male, energetic, half of the chat: he reacts, says what he has understood, connects it to daily life and asks what a listener would ask). A calls him "गुड्डू", he calls her "दीदी".
+**The cast** (Aman, 23 Dec). Use exactly these speaker names, and never add anyone else (no Mummy: the family stays small).
+
+| speaker | who | voice and manner | suits |
+|---|---|---|---|
+| `A` | Didi, the anchor | clear, warm, tells the news | every story |
+| `B` | Guddu, her younger friend | energetic, curious | any story, and all politics |
+| `Papa` | Guddu's father, 55 | deep, slow, dry humour; explains with a mohalla or ghar example | money, economy, government process, cricket history |
+| `Chachi` | Pammi Chachi, 52 | loud, dramatic, loves the drama | sports, films, prices, everyday tech |
+| `Pihu` | Guddu's little sister, a schoolgirl | bright, quick, teases Guddu | tech, science, exams, games |
+
+- **Who speaks when:** A plus **one** partner per story, chosen from the "suits" column, and vary the partner across the Top 5. **One light story a day** may be the family chat with three to five of them. If the day has no light story in the Top 5, skip it.
+- **Order lines in the family chat:** the voice tool takes two speakers per request and cuts where a third joins. Keep it to 10 to 12 lines in at most 4 runs of two speakers (A+B, then Chachi+Pihu, then Papa+B, then A+Papa). It costs 3 to 4 free requests; every other story costs one.
+- **Papa, Chachi and Pihu never appear** in politics, or in any story with `mood` or `tone` `serious` (deaths, accidents, disasters, crime, terror, war). `validate.js` stops the edition if they do.
+- **They bring reactions, not news.** Only A states facts, names, numbers and claims. The family reacts, asks, or explains with an example from home. Their jokes are about the family (Guddu's cricket, Chachi's good morning messages), never about a real person, company, religion, region or community, and never a guess about guilt or motive. In money stories Papa explains; he never says what to buy or sell.
+- How they talk: Papa says "बेटा"; Pihu says "भैया", "दीदी", "चाची"; everyone says "पापा" and "चाची" (Didi and Guddu too). Give the character in `style` each time, for example "calm, deep and slow, dry humour", "dramatic aunty, loving the gossip", "cheeky schoolgirl, bright and quick". Chachi and Pihu also never say तू or तेरा.
+
+- Format: a list of `[speaker, style, text]`, with a speaker from the table. **A** is the anchor (female, clear, explains the news). **B** is Guddu, her younger friend (male, energetic, about a third of the chat: he reacts, says what he has understood, connects it to daily life and asks what a listener would ask). A calls him "गुड्डू", he calls her "दीदी".
 - `style` is a short delivery note for the whole line in English ("excited", "calm", "curious", "serious", "surprised"), or "" for normal. Inside `text`, use only these sound tags: `<gasp>` `<laugh>` `<chuckle>` `<sigh>` `<whispers>` `<short pause>` `<long pause>`.
-- 6 to 8 lines, about 90 to 130 words in all. Same facts and hedges as `say`, nothing new.
-- **Guddu speaks about a third of the words** (Aman, 22 Dec: tiny questions like "कब है?" are not enough). Most of his lines are a full sentence of 8 to 18 words. In each chat he does at least two of these: repeats the point in his own simple words ("मतलब पहली बार दोनों आमने-सामने बैठेंगे?"), links it to daily life ("तो petrol भी महँगा हो सकता है क्या?"), or gives a light honest reaction. He never states a new fact, number or claim; if he guesses, he asks it and A answers from the story.
-- Deaths, accidents, disasters: **A alone**, one line, style "calm, gentle and respectful, a little sad", no B and no jokes. Politics: A states the facts and each side's words; B only asks, but in full, useful questions ("सरकार ने इस पर क्या जवाब दिया, और अब आगे क्या होगा?"), never an opinion, no reactions, no sound tags, no "दीदी/Guddu" banter. Style for A "clear, calm and neutral, like a news anchor", for B "curious, simple question, no opinion".
+- 6 to 8 lines, about 90 to 130 words in all (family chat: 10 to 12 lines, up to 170 words). Same facts and hedges as `say`, nothing new.
+- **Guddu, or whoever is A's partner, speaks about a third of the words** (Aman, 22 Dec: tiny questions like "कब है?" are not enough). Most of his lines are a full sentence of 8 to 18 words. In each chat he does at least two of these: repeats the point in his own simple words ("मतलब पहली बार दोनों आमने-सामने बैठेंगे?"), links it to daily life ("तो petrol भी महँगा हो सकता है क्या?"), or gives a light honest reaction. He never states a new fact, number or claim; if he guesses, he asks it and A answers from the story.
+- Deaths, accidents, disasters: **A alone**, one line, style "calm, gentle and respectful, a little sad", nobody else and no jokes. Politics: A states the facts and each side's words; B only asks, but in full, useful questions ("सरकार ने इस पर क्या जवाब दिया, और अब आगे क्या होगा?"), never an opinion, no reactions, no sound tags, no "दीदी/Guddu" banter. Style for A "clear, calm and neutral, like a news anchor", for B "curious, simple question, no opinion".
 - Same script rules as `say`: Devanagari Hindi with English words in English letters, आप/तुम, never तू or तेरा.
 - Example: `"talk": [["A", "excited", "गुड्डू, chess की ख़बर सुनी? World Championship में बड़ा मोड़ आया है!"], ["B", "excited", "क्या हुआ? बताओ बताओ!"], ["A", "", "सिंदारोव ने game 12 में अपनी queen कुर्बान करके गुकेश को हरा दिया."], ["B", "amazed", "<gasp> Queen ही दे दी? मैं तो queen जाते ही game छोड़ देता हूँ दीदी! तो अब score क्या है?"]]`
+- Example with Papa: `"talk": [["A", "clear and friendly", "पापा, रुपया लगातार चौथे दिन गिरा है. सोमवार को एक dollar 92 रुपये 42 पैसे का हो गया."], ["Papa", "calm, deep and slow, explaining over evening chai", "हम्म. देखो बेटा, सीधी सी बात है. जो चीज़ बाहर से dollar में आती है, उसके लिए अब ज़्यादा रुपये गिनने पड़ेंगे."]]`
 
 ## Steps for one run
 

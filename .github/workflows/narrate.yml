@@ -83,7 +83,7 @@ jobs:
           for sid in ids:
               assert re.fullmatch('[a-z0-9-]+',sid)
               talk=lookup[sid].get('talk')
-              assert talk and all(len(t)==3 and t[0] in ('A','B') and t[2].strip() for t in talk)
+              assert talk and all(len(t)==3 and t[0] in ('A','B','Papa','Chachi','Pihu') and t[2].strip() for t in talk)
               text=' '.join(t[2] for t in talk)
               h=hashlib.sha256(json.dumps(talk,ensure_ascii=False).encode()).hexdigest()
               prev=doc['stories'].get(sid,{})
