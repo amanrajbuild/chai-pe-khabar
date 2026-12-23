@@ -1,0 +1,48 @@
+name: Write daily edition (Gemini)
+# Gemini (free tier, Google Search grounding) drafts today's edition and opens an edition PR.
+# Claude audits and fixes the PR; Aman merges; the voices are made only after the merge.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 0 * * *'   # 5:45 AM IST
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: write-edition
+  cancel-in-progress: false
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Draft the edition with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/write-edition.js
+      - name: Validate and archive
+        run: |
+          set -eu
+          node scripts/validate.js
+          node -e "const c={window:{}};require('vm').runInNewContext(require('fs').readFileSync('data/quiz.js','utf8'),c);const d=new Date(Date.now()+19800e3).toISOString().slice(0,10);const q=c.window.QUIZ[d]||[];console.log('Quiz '+d+': '+q.length+' questions');if(q.length!==5)console.log('::warning::Quiz needs 5 questions')"
+          node scripts/archive.js
+      - name: Open the edition PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          day=$(TZ=Asia/Kolkata date +%F)
+          if git diff --quiet; then echo "No new edition"; exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = push ]; then branch="test-edition-$day-$GITHUB_RUN_ID"; else branch="edition-$day"; fi
+          git checkout -b "$branch"
+          git add data/stories.js data/archive data/quiz.js CONCEPTS.md
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Edition: $day (Gemini draft)"
+          git push -f origin "$branch"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then echo "Test draft pushed to $branch (no PR)"; exit 0; fi
+          gh pr create --base main --head "$branch" --title "Edition: $day (Gemini draft, awaiting Claude audit)" \
+            --body "Drafted by Gemini with Google Search. Claude audits and fixes this PR before Aman merges. Voices are made after the merge." \
+            || echo "::warning::Could not open the PR; branch $branch is pushed"
