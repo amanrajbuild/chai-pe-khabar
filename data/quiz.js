@@ -3,6 +3,80 @@
 // q = question, o = options, a = index of the right option, why = Hinglish explanation shown after answering.
 // A date with no entry here simply shows no Quiz pill on the page.
 window.QUIZ = {
+  '2026-12-19': [
+    {
+      id: 'chinakuri-42',
+      q: 'Chinakuri khadaan haadse ke baad PM Modi ne kya kiya?',
+      o: ['Kulti jaakar rescue site dekhi', 'Brussels se lautne ke baad high-level review meeting li', 'Naye mining kanoon ka elaan kiya'],
+      a: 1,
+      why: 'The Hindu ke mutabiq PM ne **Brussels se lautne ke baad** ek high-level review meeting li. Blast **13 Dec** ko hua tha, aur rescue team ab bhi baaki mazdooron ki talaash mein hai.'
+    },
+    {
+      id: 'fdi-psb-bill',
+      q: 'Naya bill sarkari banks mein videshi nivesh (FDI) ki seema kitni karega?',
+      o: ['20% se 26%', '20% se 49%', '49% se 74%'],
+      a: 1,
+      why: 'Seema **20% se 49%** karne ki taiyari hai. Ye Winter Session (21 se 30 Dec) ke saat billon mein se ek hai. Bill kab pesh hoga, ye abhi **tay nahi**.'
+    },
+    {
+      id: 'canada-250bn',
+      q: 'Trade deal ke tahat Canada ne India mein kitne FDI ka vaada kiya?',
+      o: ['$50 billion, 5 saal mein', '$250 billion, 15 saal mein', '$568 billion, 10 saal mein'],
+      a: 1,
+      why: 'Piyush Goyal ke mutabiq **15 saal mein $250 billion**. $50 billion wala number 2030 tak ke bilateral trade ka lakshya hai. Signing **2027** mein ho sakti hai.'
+    },
+    {
+      id: 'shreya-voice',
+      q: 'Shreya Ghoshal case mein Bombay High Court ne kya roka?',
+      o: ['Unke gaane radio pe bajana', 'Bina ijaazat unka naam, awaaz aur chehra istemaal karna', 'Unke naye album ki release'],
+      a: 1,
+      why: 'Court ne AI platforms aur sellers ko **bina ijaazat naam, awaaz aur chehra** istemaal karne se roka. Court ne likha: "A voice is as personal to a singer as her face and body." Agli sunwai **30 March 2027** ko.'
+    },
+    {
+      id: 'squash-bronze',
+      q: 'World Squash Team Championships mein India ke mardon ka result kya raha?',
+      o: ['Gold, France ko haraakar', 'Bronze, pehli baar podium', '5th, pichhli baar jaisa'],
+      a: 1,
+      why: 'India semi-final mein France se 1-2 se haara, par semi tak pahunchne se **pehla bronze** pakka ho gaya. Isse pehle sabse achha result **2024 mein 5th** tha.'
+    }
+  ],
+  '2026-12-20': [
+    {
+      id: 'chinakuri-50',
+      q: 'Chinakuri khadaan mein rescue mein sabse badi rukawat kya hai?',
+      o: ['Raste mein barf', 'Baadh ka paani aur zehreeli gas', 'Machinery ki kami'],
+      a: 1,
+      why: 'Andar **baadh ka paani aur zehreeli gas** rescue rok rahe hain. Videsh ke mining experts technical madad de rahe hain, aur **8 mazdoor** ab bhi laapata hain.'
+    },
+    {
+      id: 'india-sl-series',
+      q: 'Teesre ODI mein India ne 312 ka target kitne wicket kho kar chase kiya?',
+      o: ['Sirf 1 wicket', '4 wicket', '6 wicket'],
+      a: 0,
+      why: 'Sirf **1 wicket**: India 47.2 over mein **314/1**. Gill **172*** aur Kohli **107*** naabad rahe, aur India ne series **2-1** jeeti.'
+    },
+    {
+      id: 'exports-568',
+      q: 'April-October mein India ke exports kitne rahe?',
+      o: ['Lagbhag $863 billion', 'Lagbhag $568 billion', 'Lagbhag $250 billion'],
+      a: 1,
+      why: 'Lagbhag **$568 billion**, pichhle saal se **16% se zyada**. $863 billion poore 2025-26 ka total tha. Banks se export credit March tak kam se kam **20%** badhane ko kaha gaya hai.'
+    },
+    {
+      id: 'black-sea-tanker',
+      q: 'Black Sea mein hamle ke baad tanker ke do Indian sailor kahan le jaaye gaye?',
+      o: ['Turkey', 'Romania', 'Wapas India'],
+      a: 1,
+      why: 'Minister Sarbananda Sonowal ke mutabiq dono Indian **surakshit** hain aur unhe **Romania** le jaaya gaya. Tanker ke Turkish captain laapata hain. Russia merchant jahaazon ko nishana banane se **inkaar** karta hai.'
+    },
+    {
+      id: 'whatsapp-ai',
+      q: 'Doosre AI assistants band karne ke baad Meta ne India mein WhatsApp pe kaunsa apna AI launch kiya?',
+      o: ['Muse', 'Gemini', 'Copilot'],
+      a: 0,
+      why: 'Meta ne apna AI assistant **Muse** launch kiya. IT Minister Ashwini Vaishnaw ne kaha ki sarkar Meta ko is **restrictive policy** pe baat karne bulayegi. Meta ne report pe jawab nahi diya.'
+    }
+  ],
   '2026-12-12': [
     {
       id: 'lakshya-sf',
