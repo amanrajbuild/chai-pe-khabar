@@ -120,7 +120,7 @@ a{color:inherit}
 </div></header>
 <main class="wrap" id="main"></main>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" hidden aria-label="Saari chuskiyan"><div class="dh"><b>Saari chuskiyan</b><button type="button" class="dx" id="dx" aria-label="Close">&times;</button></div><div class="chips" id="chips"></div><ol class="list" id="list"></ol></aside>
+<aside class="drawer" id="drawer" hidden aria-label="All chuskis"><div class="dh"><b>All chuskis</b><button type="button" class="dx" id="dx" aria-label="Close">&times;</button></div><div class="chips" id="chips"></div><ol class="list" id="list"></ol></aside>
 <script src="data/stories.js"></script>
 <script src="data/concept-images.js"></script>
 <script src="data/archive/chuskis.js"></script>
@@ -180,7 +180,7 @@ function prevNext(c,iso){
   if(newer) next='<a class="nxt" href="'+(newer.d===LATEST?'chai-ke-baad.html':'?d='+newer.d)+'"><small>Agli chuski · '+short(newer.d)+' &rarr;</small><b>'+newer.name+'</b></a>';
   else if(c.next&&c.next.name) next='<div class="nxt"><small>&#128274; Kal subah aayegi</small><b>'+c.next.name+'</b><i>'+(KINDS[c.next.kind]||'')+'</i></div>';
   var html=prev+next;
-  return html?'<nav class="pn" aria-label="Aur chuskiyan">'+html.replace(/class="(prev|nxt)"/,(prev&&next)?'class="$1"':'class="$1 solo"')+'</nav>':'';
+  return html?'<nav class="pn" aria-label="More chuskis">'+html.replace(/class="(prev|nxt)"/,(prev&&next)?'class="$1"':'class="$1 solo"')+'</nav>':'';
 }
 
 /* menu: every chuski so far, filter by kind, tomorrow's one locked at the top */
