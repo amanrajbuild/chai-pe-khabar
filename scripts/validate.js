@@ -56,11 +56,22 @@ const urlValues = new Set(Object.values(U || {}));
   // Stories mode cards: known style and the fields REFRESH.md lists. An unknown style falls back to "number" on the site.
   if (s.card) {
     const CARD = { colour: ['big'], poster: ['big', 'lines'], number: ['big'], qa: ['qa'], chat: ['chat'], bill: ['rows', 'total'], cinema: ['stats'], deck: ['vs'], board: ['rows'], quote: ['quote', 'by'],
-      paper: ['lede'], mappin: ['place', 'facts'], ticket: ['event', 'from', 'start'], note: ['title', 'items'], faceoff: ['a', 'b'], tracker: ['order', 'steps'] };
+      paper: ['lede'], mappin: ['place', 'facts'], ticket: ['event', 'from', 'start'], note: ['title', 'items'], faceoff: ['a', 'b'], tracker: ['order', 'steps'],
+      episodes: ['eps'], sides: ['sides'], casefile: ['court', 'rows'], sure: ['yes'], domino: ['steps'], aboutme: ['ask', 'opts'], guessfirst: ['q', 'a', 'max'], mithai: ['groups'] };
     const need = CARD[s.card.style];
     if (!need) warn(`${w}: card style "${s.card.style}" unknown (shows as "number")`);
     else need.forEach((k) => { if (s.card[k] === undefined) err(`${w}: card (${s.card.style}) missing ${k}`); });
     if (s.card.style === 'ticket' && !/^\d{4}-\d{2}-\d{2}$/.test(s.card.start || '')) err(`${w}: ticket card start must be YYYY-MM-DD`);
+    const c = s.card, list = (k, min) => { if (c[k] !== undefined && (!Array.isArray(c[k]) || c[k].length < min)) err(`${w}: card (${c.style}) ${k} needs a list of ${min} or more`); };
+    if (c.style === 'episodes') list('eps', 2);
+    if (c.style === 'sides') { list('sides', 2); if (Array.isArray(c.sides) && c.sides.some((x) => !x || !x.who || !x.t)) err(`${w}: card (sides) each side needs who and t`); }
+    if (c.style === 'casefile') list('rows', 2);
+    if (c.style === 'sure') ['yes', 'claim', 'unknown'].forEach((k) => list(k, 0));
+    if (c.style === 'domino') list('steps', 3);
+    if (c.style === 'aboutme') { list('opts', 2); if (Array.isArray(c.opts) && c.opts.some((x) => !x || !x.l || !(x.t || Array.isArray(x.rows)))) err(`${w}: card (aboutme) each option needs l and rows or t`); }
+    if (c.style === 'guessfirst' && !(Number.isFinite(c.a) && Number.isFinite(c.max) && c.a >= 0 && c.a <= c.max)) err(`${w}: card (guessfirst) a and max must be numbers, with a between 0 and max`);
+    if (c.style === 'mithai') { list('groups', 1); if (Array.isArray(c.groups) && (c.groups.some((x) => !Array.isArray(x) || !Number.isInteger(x[1]) || x[1] < 1) || c.groups.reduce((n, x) => n + x[1], 0) > 20)) err(`${w}: card (mithai) groups need whole counts, 20 sweets at most`); }
+    if (['mithai', 'guessfirst'].includes(c.style) && (s.mood === 'serious' || s.cat === 'rajneeti')) err(`${w}: card style ${c.style} is not for serious or politics stories`);
   }
   if (s.parts && !s.parts.some((p) => typeof p === 'string' && p.includes('**'))) warn(`${w}: no **highlights** (bold 1-2 key facts per paragraph)`);
   if (s.src && s.src.length === 1) warn(`${w}: single source (page will show the "Ek hi source" tag, hedge the text)`);
