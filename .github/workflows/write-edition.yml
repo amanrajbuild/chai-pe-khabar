@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '15 0 * * *'   # 5:45 AM IST
+  push:
+    branches: [claude/writer-robust]   # TEMPORARY test trigger; removed before merge
+    paths: ['scripts/write-edition.js']
 permissions:
   contents: write
   pull-requests: write

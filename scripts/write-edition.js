@@ -38,33 +38,48 @@ Follow this style and schema guide exactly. Where the guide talks about Aman's P
 ${guide}`;
 
 const dead = new Set();
-async function gemini(prompt, { search = false, maxTokens = 32000 } = {}) {
+async function gemini(prompt, { search = false, maxTokens = 60000 } = {}) {
+  // Streams the answer (long answers took over 5 minutes and plain fetch gave up: "fetch failed", 23 Dec),
+  // asks for strict JSON, and checks it parses before accepting it.
   let last = '';
   for (const model of MODELS.filter((m) => !dead.has(m))) {
     for (let attempt = 1; attempt <= 2; attempt++) {
       const body = {
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.5, maxOutputTokens: maxTokens },
+        generationConfig: { temperature: 0.5, maxOutputTokens: maxTokens, responseMimeType: 'application/json' },
       };
-      if (search) body.tools = [{ google_search: {} }];
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok) {
-        const cand = (j.candidates || [])[0] || {};
-        const text = ((cand.content || {}).parts || []).map((p) => p.text || '').join('');
-        if (text.trim()) return { text, model };
-        last = model + ': empty answer (' + (cand.finishReason || 'no reason') + ')';
-      } else {
-        const quota = ((j.error || {}).details || []).flatMap((d) => d.violations || []).map((v) => v.quotaId + (v.quotaValue ? '=' + v.quotaValue : '')).join(', ');
-        last = model + ': HTTP ' + r.status + ' ' + String((j.error || {}).message || '').slice(0, 90) + (quota ? ' [' + quota + ']' : '');
-        if (r.status === 404 || r.status === 400) break; // model not offered; try the next
-        if (r.status === 429 && /PerDay|limit: 0|quotaValue|exceeded your current quota/i.test(JSON.stringify(j.error || {}))) { console.log('  ' + last); dead.add(model); break; } // daily quota gone: next model
-      }
+      if (search) { body.tools = [{ google_search: {} }]; delete body.generationConfig.responseMimeType; }
+      let status = 0;
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+          method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body),
+        });
+        status = r.status;
+        if (!r.ok) {
+          const j = await r.json().catch(() => ({}));
+          last = model + ': HTTP ' + r.status + ' ' + String((j.error || {}).message || '').slice(0, 90);
+          if (r.status === 404 || r.status === 400) { console.log('  ' + last); break; } // model not offered; try the next
+          if (r.status === 429 && /PerDay|limit: 0|quotaValue|exceeded your current quota/i.test(JSON.stringify(j.error || {}))) { console.log('  ' + last); dead.add(model); break; }
+        } else {
+          const raw = await r.text();
+          let text = '', finish = '';
+          for (const line of raw.split('\n')) {
+            if (!line.startsWith('data:')) continue;
+            try {
+              const c = (JSON.parse(line.slice(5)).candidates || [])[0] || {};
+              text += ((c.content || {}).parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
+              if (c.finishReason) finish = c.finishReason;
+            } catch {}
+          }
+          if (!text.trim()) last = model + ': empty answer (' + (finish || 'no reason') + ')';
+          else {
+            try { parseJson(text); return { text, model }; } catch (e) { last = model + ': bad JSON (' + finish + ') ' + e.message.slice(0, 80); }
+          }
+        }
+      } catch (e) { last = model + ': ' + e.message + (e.cause ? ' (' + (e.cause.code || e.cause.message || '') + ')' : ''); }
       console.log('  ' + last);
-      await new Promise((res) => setTimeout(res, r.status === 429 ? 30000 : 5000));
+      await new Promise((res) => setTimeout(res, status === 429 ? 30000 : 5000));
     }
   }
   throw new Error('Gemini failed: ' + last);
