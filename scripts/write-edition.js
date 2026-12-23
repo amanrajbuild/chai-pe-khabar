@@ -38,33 +38,49 @@ Follow this style and schema guide exactly. Where the guide talks about Aman's P
 ${guide}`;
 
 const dead = new Set();
-async function gemini(prompt, { search = false, maxTokens = 32000 } = {}) {
+async function gemini(prompt, { search = false, maxTokens = 60000 } = {}) {
+  // Streams the answer (long answers took over 5 minutes and plain fetch gave up: "fetch failed", 23 Dec),
+  // asks for strict JSON, and checks it parses before accepting it.
   let last = '';
   for (const model of MODELS.filter((m) => !dead.has(m))) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
       const body = {
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.5, maxOutputTokens: maxTokens },
+        generationConfig: { temperature: 0.5, maxOutputTokens: maxTokens, responseMimeType: 'application/json' },
       };
-      if (search) body.tools = [{ google_search: {} }];
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok) {
-        const cand = (j.candidates || [])[0] || {};
-        const text = ((cand.content || {}).parts || []).map((p) => p.text || '').join('');
-        if (text.trim()) return { text, model };
-        last = model + ': empty answer (' + (cand.finishReason || 'no reason') + ')';
-      } else {
-        const quota = ((j.error || {}).details || []).flatMap((d) => d.violations || []).map((v) => v.quotaId + (v.quotaValue ? '=' + v.quotaValue : '')).join(', ');
-        last = model + ': HTTP ' + r.status + ' ' + String((j.error || {}).message || '').slice(0, 90) + (quota ? ' [' + quota + ']' : '');
-        if (r.status === 404 || r.status === 400) break; // model not offered; try the next
-        if (r.status === 429 && /PerDay|limit: 0|quotaValue|exceeded your current quota/i.test(JSON.stringify(j.error || {}))) { console.log('  ' + last); dead.add(model); break; } // daily quota gone: next model
-      }
+      if (search) { body.tools = [{ google_search: {} }]; delete body.generationConfig.responseMimeType; }
+      let status = 0;
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+          method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body),
+        });
+        status = r.status;
+        if (!r.ok) {
+          const j = await r.json().catch(() => ({}));
+          last = model + ': HTTP ' + r.status + ' ' + String((j.error || {}).message || '').slice(0, 90);
+          if (r.status === 404 || r.status === 400) { console.log('  ' + last); dead.add(model); break; } // model not offered; never again this run
+          if (r.status === 429 && /PerDay|limit: 0|quotaValue|exceeded your current quota/i.test(JSON.stringify(j.error || {}))) { console.log('  ' + last); dead.add(model); break; }
+        } else {
+          const raw = await r.text();
+          let text = '', finish = '';
+          for (const line of raw.split('\n')) {
+            if (!line.startsWith('data:')) continue;
+            try {
+              const c = (JSON.parse(line.slice(5)).candidates || [])[0] || {};
+              text += ((c.content || {}).parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
+              if (c.finishReason) finish = c.finishReason;
+            } catch {}
+          }
+          if (!text.trim()) last = model + ': empty answer (' + (finish || 'no reason') + ')';
+          else {
+            try { parseJson(text); return { text, model }; } catch (e) { last = model + ': bad JSON (' + finish + ') ' + e.message.slice(0, 80); }
+          }
+        }
+      } catch (e) { last = model + ': ' + e.message + (e.cause ? ' (' + (e.cause.code || e.cause.message || '') + ')' : ''); }
       console.log('  ' + last);
-      await new Promise((res) => setTimeout(res, r.status === 429 ? 30000 : 5000));
+      // Overloaded (503) often clears within a minute; a weaker model writes noticeably worse Hinglish.
+      await new Promise((res) => setTimeout(res, status === 503 ? 30000 * attempt : status === 429 ? 30000 : 5000));
     }
   }
   throw new Error('Gemini failed: ' + last);
@@ -148,7 +164,7 @@ Rules:
 ${oldHeads}
 - Do not reuse these ids: ${taken.join(', ') || '(none)'}.
 - Each story must have: id, cat ("${cat}"), day (like "${short(yest)}"), h, parts (with at least one visual part, valid per the schema), gist, jargon (optional), src, tone, say, detail.
-${cat === 'rajneeti' ? '- Politics: also write "talk" for every story, in the Politics style from the guide. Use "sides" visuals for claims. Only Indian politics belongs here.\n' : ''}- Hindi in "say" (and "talk") in Devanagari with English words in English letters, as the guide says. Never tu/tera.
+${cat === 'rajneeti' ? '- Politics: also write "talk" for every story, in the Politics style from the guide. Use "sides" visuals for claims. Only Indian politics belongs here.\n' : ''}- "say" (and "talk") MUST be written in Devanagari script (हिंदी), with only English words like Sensex, Test, AI in English letters. Roman Hinglish in "say" is wrong: the voices read it. Never tu/tera.
 - Do not set hero, card or talk unless told.
 
 Style example from yesterday (match its depth and voice; do not copy its facts):
@@ -243,7 +259,7 @@ Answer with only the CONCEPT JSON object in a \`\`\`json block.`, { maxTokens: 8
 
   const EDITION = {
     date: today, updated: hhmm,
-    stamp: `${VAAR[now.getUTCDay()]}, ${now.getUTCDate()} ${MONTHS[now.getUTCMonth()]} ${now.getUTCFullYear()} · update subah ${hhmm} (IST)`,
+    stamp: `${VAAR[now.getUTCDay()]}, ${now.getUTCDate()} ${MONTHS[now.getUTCMonth()]} ${now.getUTCFullYear()} · update ${now.getUTCHours() < 12 ? 'subah' : now.getUTCHours() < 17 ? 'dopahar' : 'shaam'} ${hhmm} (IST)`,
     note: `${stories.length} khabrein, paanch highlights; ${yest.getUTCDate()} ${MONTHS[yest.getUTCMonth()]} ki reports se. Gemini ne likha, Claude ne jaancha.`,
   };
   const js = '// Chai Pe Khabar: daily edition (rewritten every refresh)\n' +
@@ -273,5 +289,7 @@ Answer with only the CONCEPT JSON object in a \`\`\`json block.`, { maxTokens: 8
     const i = lines.findIndex((l) => l.startsWith('|') && l.split('|')[2] && l.split('|')[2].trim().toLowerCase() === CONCEPT.name.trim().toLowerCase());
     if (i >= 0) { const cells = lines[i].split('|'); if (!cells[cells.length - 2].trim()) { cells[cells.length - 2] = ' ' + today + ' '; lines[i] = cells.join('|'); fs.writeFileSync(path.join(root, 'CONCEPTS.md'), lines.join('\n')); } }
   }
+  const roman = stories.filter((x) => !/[\u0900-\u097F]/.test(x.say || '')).map((x) => x.id);
+  if (roman.length) console.log('::warning::say not in Devanagari (Claude audit must fix): ' + roman.join(', '));
   console.log('Wrote ' + stories.length + ' stories for ' + today);
 })().catch((e) => { console.error(e.message); process.exit(1); });
