@@ -3,6 +3,63 @@
 // q = question, o = options, a = index of the right option, why = Hinglish explanation shown after answering.
 // A date with no entry here simply shows no Quiz pill on the page.
 window.QUIZ = {
+  '2026-12-23': [
+    {
+      "id": "chinakuri-mine-sc-plea",
+      "q": "Chinakuri coal mine haadse ki jaanch ke liye kis tarah ki maang ki gayi hai?",
+      "o": [
+        "SIT ya CBI jaanch",
+        "Sirf local police inquiry",
+        "International agency investigation"
+      ],
+      "a": 0,
+      "why": "Arzi mein maang hai ki jaanch **SIT** kare, jise koi former Supreme Court judge monitor kare, ya phir **CBI**. Reuters ke mutabiq 19 December tak is haadse mein **50 mazdooron ki maut** ho chuki thi."
+    },
+    {
+      "id": "ukraine-russia-strikes-christmas",
+      "q": "Ukraine pe ye hamle kab hue?",
+      "o": [
+        "Christmas ceasefire se kuch ghante pehle",
+        "Ceasefire khatam hone ke baad",
+        "New Year ki raat"
+      ],
+      "a": 0,
+      "why": "Hamle Christmas aur New Year ke ceasefire se **kuch ghante pehle** hue, jinmein kam se kam **10 logon ki maut** hui aur Kyiv mein 18 log ghayal hue. Kyiv aur Zaporizhzhia mein bijli ki supply pe asar pada."
+    },
+    {
+      "id": "ind-sl-t20-rajkot-win",
+      "q": "Rajkot T20 match mein India ne Sri Lanka ko kitne wicket se haraya?",
+      "o": [
+        "3 wicket",
+        "5 wicket",
+        "7 wicket"
+      ],
+      "a": 1,
+      "why": "India ne Rajkot mein Sri Lanka ko **5 wicket** se hara kar series mein 1-0 ki lead li hai. 3 wicket aur 7 wicket ke option galat hain kyunki match ka sahi margin 5 wicket tha."
+    },
+    {
+      "id": "parliament-winter-session-day-3",
+      "q": "Winter Session ke teesre din Lok Sabha mein kaun sa hour bina kisi disruption ke chala?",
+      "o": [
+        "Zero Hour",
+        "Question Hour",
+        "Budget Hour"
+      ],
+      "a": 1,
+      "why": "Winter Session ke teesre din Lok Sabha ka **Question Hour** bina shor ke chala. Isse pehle ke dinon mein SIR aur adivasi adhikaaron pe Opposition ke protest ho rahe the. Usi din Lok Sabha ne **₹1,10,426.60 crore** ke extra kharch ko manzoori bhi di."
+    },
+    {
+      "id": "gst-evasion-record",
+      "q": "FY26 mein GST chori ke kitne case darj hue?",
+      "o": [
+        "2,176",
+        "5,266",
+        "40,449"
+      ],
+      "a": 1,
+      "why": "FY26 mein **5,266** case darj hue, jo 5 saal mein sabse zyada hain. **40,449** case nahi, crore rupaye hai: itni rakam ki chori ka aarop hai. 2,176 ka number medical devices wali khabar ka hai."
+    }
+  ],
   '2026-12-19': [
     {
       id: 'chinakuri-42',
