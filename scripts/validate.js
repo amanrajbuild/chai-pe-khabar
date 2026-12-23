@@ -53,6 +53,15 @@ const urlValues = new Set(Object.values(U || {}));
     if (!Array.isArray(x) || x.length !== 2 || !/^https:\/\//.test(x[1] || '')) err(`${w}: src entry must be [label, https url]`);
   });
   (s.parts || []).forEach((p, j) => { if (typeof p === 'string' && (p.split('**').length - 1) % 2) err(`${w}: part ${j} has an unclosed ** highlight`); });
+  // Stories mode cards: known style and the fields REFRESH.md lists. An unknown style falls back to "number" on the site.
+  if (s.card) {
+    const CARD = { colour: ['big'], poster: ['big', 'lines'], number: ['big'], qa: ['qa'], chat: ['chat'], bill: ['rows', 'total'], cinema: ['stats'], deck: ['vs'], board: ['rows'], quote: ['quote', 'by'],
+      paper: ['lede'], mappin: ['place', 'facts'], ticket: ['event', 'from', 'start'], note: ['title', 'items'], faceoff: ['a', 'b'], tracker: ['order', 'steps'] };
+    const need = CARD[s.card.style];
+    if (!need) warn(`${w}: card style "${s.card.style}" unknown (shows as "number")`);
+    else need.forEach((k) => { if (s.card[k] === undefined) err(`${w}: card (${s.card.style}) missing ${k}`); });
+    if (s.card.style === 'ticket' && !/^\d{4}-\d{2}-\d{2}$/.test(s.card.start || '')) err(`${w}: ticket card start must be YYYY-MM-DD`);
+  }
   if (s.parts && !s.parts.some((p) => typeof p === 'string' && p.includes('**'))) warn(`${w}: no **highlights** (bold 1-2 key facts per paragraph)`);
   if (s.src && s.src.length === 1) warn(`${w}: single source (page will show the "Ek hi source" tag, hedge the text)`);
   if (s.cat === 'rajneeti') {
