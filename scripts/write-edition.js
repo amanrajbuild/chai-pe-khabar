@@ -30,7 +30,8 @@ vm.runInContext(fs.readFileSync(path.join(root, 'data/stories.js'), 'utf8') + '\
 if (prev.E.date === today && !process.env.FORCE) { console.log('Edition for ' + today + ' already exists'); process.exit(0); }
 const guide = fs.readFileSync(path.join(root, 'REFRESH.md'), 'utf8');
 const concepts = fs.readFileSync(path.join(root, 'CONCEPTS.md'), 'utf8');
-const example = (cat) => JSON.stringify(prev.S.filter((s) => s.cat === cat)[0] || prev.S[0]);
+// "detail" is left out: articles have their own step (writeArticles), and copying yesterday's length made them shorter every day.
+const example = (cat) => JSON.stringify({ ...(prev.S.filter((s) => s.cat === cat)[0] || prev.S[0]), detail: undefined });
 const oldHeads = prev.S.map((s) => '- ' + s.id + ': ' + s.h).join('\n');
 
 const SYSTEM = `You write the daily edition of Chai Pe Khabar, a Hinglish news explainer for young Indian readers.
@@ -128,11 +129,11 @@ async function readFeed(outlet, url) {
     return items.filter((i) => i.title && /^https:\/\//.test(i.link) && (!i.when || Date.now() - i.when < 40 * 3600e3));
   } catch (e) { console.log('  feed ' + outlet + ' failed: ' + e.message); return []; }
 }
-async function readArticle(url) {
+async function readArticle(url, max = 2200) {
   try {
     const html = await getText(url, 12000);
     const paras = [...html.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi)].map((m) => decode(m[1])).filter((t) => t.length > 60);
-    return paras.join(' ').slice(0, 2200);
+    return paras.join(' ').slice(0, max);
   } catch { return ''; }
 }
 async function candidates(cat) {
@@ -169,7 +170,7 @@ Rules:
 - Do not repeat these stories from yesterday unless there is real new development; then set "update": true and say what is new:
 ${oldHeads}
 - Do not reuse these ids: ${taken.join(', ') || '(none)'}.
-- Each story must have: id, cat ("${cat}"), day (like "${short(yest)}"), h, parts (with at least one visual part, valid per the schema), gist, jargon (optional), src, tone, say, detail.
+- Each story must have: id, cat ("${cat}"), day (like "${short(yest)}"), h, parts (with at least one visual part, valid per the schema), gist, jargon (optional), src, tone, say. Do not write "detail": the full article is written in a later step.
 ${cat === 'rajneeti' ? '- Politics: also write "talk" for every story, in the Politics style from the guide. Use "sides" visuals for claims. Only Indian politics belongs here.\n' : ''}- "say" (and "talk") MUST be written in Devanagari script (हिंदी), with only English words like Sensex, Test, AI in English letters. Roman Hinglish in "say" is wrong: the voices read it. Never tu/tera.
 - Do not set hero, card or talk unless told.
 
@@ -196,6 +197,64 @@ async function pickModels() {
   console.log('Models: ' + MODELS.join(', '));
 }
 
+// ---------- full articles ("detail") ----------
+const feedItems = new Map(); // article URL -> feed item, to reuse its summary if the page will not open again
+const FULL_WORDS = 250; // a normal full article; validate.js warns below this
+const secWords = (d) => d.secs.map((x) => x[1]).join(' ').split(/\s+/).filter(Boolean).length;
+const articleOk = (d) => !!d && typeof d === 'object' && [d.h, d.dek].every((x) => typeof x === 'string' && x.trim())
+  && Array.isArray(d.glance) && d.glance.length === 3 && d.glance.every((x) => typeof x === 'string' && x.trim())
+  && Array.isArray(d.secs) && d.secs.length >= 3 && d.secs.every((x) => Array.isArray(x) && x.length === 2 && x.every((y) => typeof y === 'string' && y.trim()))
+  && !/https?:\/\/|www\./i.test(JSON.stringify(d));
+
+function articlePrompt(batch, retry) {
+  const list = batch.map(({ s, sources }) => `### ${s.id} (${s.cat}${s.mood ? ', mood ' + s.mood : ''})
+CARD: ${JSON.stringify({ h: s.h, parts: s.parts, gist: s.gist })}
+${sources.map((x) => `SOURCE ${x.label}: ${x.text}`).join('\n')}`).join('\n\n');
+  return `Today is ${today} (IST). The short cards below are done. Now write the FULL ARTICLE ("detail") for each story, for a reader who tapped "Read full article" and wants the whole story, not a summary.
+
+Rules:
+- Length: 300 to 500 words across "secs" (5 to 7 sections, 50 to 90 words each) whenever the sources have enough. If the sources are short, write everything they support and stop: never pad, repeat or guess.
+- Use ONLY facts in that story's SOURCE text. Go well beyond the card: background, how it unfolded, every important number, who said what, both sides, why it matters, what it means for India where a source says so. Always end with "Aage kya".
+- Retell in our own simple Roman Hinglish, calm and clear, full sentences, no slang. Never copy or closely translate source sentences. At most two short exact quotes per story, each with the speaker's name.
+- Follow the guide's Legal safety and Honesty rules: claims stay claims with who makes them, pending stays pending, victims and children are never identified. Politics stays neutral, with equal space for each side. Never tu/tera. No links in the text.
+- Shape: {"h": plain serious headline, "dek": 1 to 2 sentences, "glance": [exactly 3 key facts with **bold** numbers], "secs": [[heading, text], ...]}. Put **double stars** around the 1 or 2 key facts in each section.
+${retry ? '- Your last try was missing, too short or badly shaped. Use more of the source facts this time.\n' : ''}
+STORIES:
+${list}
+
+Answer with only a JSON object in a \`\`\`json block: {"story-id": {"h": ..., "dek": ..., "glance": [...], "secs": [...]}, ...}`;
+}
+
+// A separate step, a few stories per request, each with the longer source text. A failed batch costs only those articles.
+async function writeArticles(stories) {
+  const jobs = await Promise.all(stories.map(async (s) => ({
+    s,
+    sources: await Promise.all(s.src.slice(0, 3).map(async ([label, url]) => {
+      const it = feedItems.get(url) || {};
+      return { label, text: (await readArticle(url, 7000)) || it.text || it.desc || '' };
+    })),
+  })));
+  const richness = (j) => j.sources.reduce((n, x) => n + x.text.length, 0);
+  const run = async (list, size, retry) => {
+    for (let i = 0; i < list.length; i += size) {
+      const batch = list.slice(i, i + size);
+      try {
+        const r = await gemini(articlePrompt(batch, retry));
+        const got = parseJson(r.text);
+        for (const { s } of batch) if (articleOk(got[s.id]) && (!s.detail || secWords(got[s.id]) > secWords(s.detail))) s.detail = got[s.id];
+        console.log('  ' + batch.map(({ s }) => s.id + ' ' + (s.detail ? secWords(s.detail) : 0)).join(', ') + ' words (' + r.model + ')');
+      } catch (e) { console.log('  articles failed for ' + batch.map(({ s }) => s.id).join(', ') + ': ' + e.message); }
+    }
+  };
+  await run(jobs, 4, false);
+  // One more try for missing articles, and for short ones whose sources had enough to say.
+  await run(jobs.filter((j) => !j.s.detail || (secWords(j.s.detail) < FULL_WORDS && richness(j) > 2500)), 3, true);
+  // Rule 11: a longer article may mention suicide where the card did not; validate.js then requires the helpline line.
+  for (const s of stories) if (/suicide|aatmahatya|aatmhatya|khudkushi/i.test(JSON.stringify(s.detail || '')) && !/14416/.test(JSON.stringify(s.parts))) s.parts.push('Madad chahiye toh Tele-MANAS 14416 pe call karein.');
+  const thin = stories.filter((s) => !s.detail || secWords(s.detail) < FULL_WORDS).map((s) => s.id + ' (' + (s.detail ? secWords(s.detail) + ' words' : 'missing') + ')');
+  if (thin.length) console.log('::warning::Full article missing or short (Claude audit must fill): ' + thin.join(', '));
+}
+
 (async () => {
   await pickModels();
   let stories = [];
@@ -207,7 +266,8 @@ async function pickModels() {
       if (cands.length < 3) throw new Error('feeds returned too little');
       const r = await gemini(storyPrompt(cat, n, stories.map((s) => s.id), cands));
       const got = parseJson(r.text).filter((s) => s && typeof s === 'object');
-      got.forEach((s) => { s.cat = cat; s.id = String(s.id || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''); delete s.hero; delete s.card; if (cat !== 'rajneeti') delete s.talk; });
+      got.forEach((s) => { delete s.detail; s.cat = cat; s.id = String(s.id || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''); delete s.hero; delete s.card; if (cat !== 'rajneeti') delete s.talk; });
+      for (const c of cands) feedItems.set(c.link, c);
       const checked = checkSources(got.filter((s) => s.id && !stories.some((t) => t.id === s.id)), cands);
       console.log('  ' + checked.length + ' stories (' + r.model + ')');
       stories = stories.concat(checked);
@@ -239,6 +299,10 @@ Answer with only JSON in a \`\`\`json block: {"digest":[["id","cat","one-line he
   const order = Object.keys(PLAN);
   const rank = (s) => (s.hero ? -2 : DIGEST.some((d) => d[0] === s.id) ? -1 : order.indexOf(s.cat));
   stories.sort((a, b) => rank(a) - rank(b));
+
+  // After the Top 5 pick and sort, so the big stories get their articles first if the free quota runs out.
+  console.log('Writing the full articles...');
+  await writeArticles(stories);
 
   // Chai Ke Baad: yesterday's promised concept, else the first unused one.
   console.log('Writing Chai Ke Baad...');

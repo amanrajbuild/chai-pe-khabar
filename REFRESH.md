@@ -210,6 +210,7 @@ The Listen button plays an AI voice (Kokoro, Hindi) made on Aman's PC after each
 Every story gets `detail` (Aman, 10 Dec 2026: all articles, not just the top 5): the calmer, fuller version that opens from the card's "Read full article" pill (link `?s=<id>`). The card stays short and Gen Z; the detail page is for readers who want the whole thing.
 
 - Shape: `{h, dek, glance:[3 lines], secs:[[heading, text], ...]}`. `h` is a plain, serious headline (no jokes). `dek` is 1 to 2 sentences. `glance` = 3 key facts with `**bold**` numbers. `secs` = 5 to 7 sections (Aman, 10 Dec: "even more descriptive": background, the numbers, who said what with short quotes, what it means), e.g. "Kya hua", "Kyun", "Dono taraf ki baat" (both sides, for politics), "India pe asar" where it applies, and always "Aage kya" last.
+- Length: 300 to 500 words across `secs` (50 to 90 words a section) whenever the sources have enough (Aman, 24 Dec: full articles, not another summary). Read the full source article, not just its summary. If the sources are thin, write what they support and stop; never pad. `validate.js` warns under 250 words or when `detail` is missing.
 - Only facts from the story's sources; more context is welcome if a source says it, nothing guessed. Same hedges: claims stay claims, pending stays pending, single source says so.
 - Tone: calm, clear Hinglish, full sentences, no slang. Sad news stays plain and respectful.
 
