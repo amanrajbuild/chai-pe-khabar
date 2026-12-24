@@ -4,7 +4,10 @@ name: Write daily edition (Gemini)
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 0 * * *'   # 5:45 AM IST
+    # GitHub starts this repo's scheduled runs hours late (often 5-6 h), so start early
+    # and keep a later backup. A scheduled run skips if today's edition branch exists.
+    - cron: '7 21 * * *'   # 2:37 AM IST
+    - cron: '15 0 * * *'   # 5:45 AM IST (backup)
 permissions:
   contents: write
   pull-requests: write
@@ -17,20 +20,33 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Skip if today's edition already exists
+        id: guard
+        run: |
+          day=$(TZ=Asia/Kolkata date +%F)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && git ls-remote --exit-code --heads origin "edition-$day" >/dev/null; then
+            echo "edition-$day already exists; not overwriting it"; echo "skip=1" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = schedule ] && grep -q "^var EDITION = {\"date\":\"$day\"" data/stories.js; then
+            echo "Today's edition is already on main"; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != '1'
         with:
           node-version: '22'
       - name: Draft the edition with Gemini
+        if: steps.guard.outputs.skip != '1'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/write-edition.js
       - name: Validate and archive
+        if: steps.guard.outputs.skip != '1'
         run: |
           set -eu
           node scripts/validate.js
           node -e "const c={window:{}};require('vm').runInNewContext(require('fs').readFileSync('data/quiz.js','utf8'),c);const d=new Date(Date.now()+19800e3).toISOString().slice(0,10);const q=c.window.QUIZ[d]||[];console.log('Quiz '+d+': '+q.length+' questions');if(q.length!==5)console.log('::warning::Quiz needs 5 questions')"
           node scripts/archive.js
       - name: Open the edition PR
+        if: steps.guard.outputs.skip != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
