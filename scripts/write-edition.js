@@ -4,6 +4,7 @@
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
 const KEY = process.env.GEMINI_API_KEY;
@@ -268,12 +269,22 @@ Answer with only the CONCEPT JSON object in a \`\`\`json block.`, { maxTokens: 8
     stamp: `${VAAR[now.getUTCDay()]}, ${now.getUTCDate()} ${MONTHS[now.getUTCMonth()]} ${now.getUTCFullYear()} · update ${now.getUTCHours() < 12 ? 'subah' : now.getUTCHours() < 17 ? 'dopahar' : 'shaam'} ${hhmm} (IST)`,
     note: `${stories.length} khabrein, paanch highlights; ${yest.getUTCDate()} ${MONTHS[yest.getUTCMonth()]} ki reports se. Gemini ne likha, Claude ne jaancha.`,
   };
-  const js = '// Chai Pe Khabar: daily edition (rewritten every refresh)\n' +
+  const render = () => '// Chai Pe Khabar: daily edition (rewritten every refresh)\n' +
     '// Draft written by the Gemini writer (scripts/write-edition.js); audited by Claude before merge.\n' +
     'var EDITION = ' + JSON.stringify(EDITION) + ';\nvar U = {};\nvar STORIES = [\n\n' +
     stories.map((s) => JSON.stringify(s)).join(',\n\n') + '\n];\n\nvar DIGEST = ' + JSON.stringify(DIGEST, null, 1) + ';\n' +
     (CONCEPT ? '\nvar CONCEPT = ' + JSON.stringify(CONCEPT, null, 1) + ';\n' : '');
-  fs.writeFileSync(path.join(root, 'data/stories.js'), js);
+  const save = () => fs.writeFileSync(path.join(root, 'data/stories.js'), render());
+  save();
+
+  // One badly shaped swipe card must not cost the whole edition (it did on 24 Dec): drop that card, keep the story.
+  const check = spawnSync(process.execPath, [path.join(__dirname, 'validate.js')], { cwd: root, encoding: 'utf8' });
+  const badCards = new Set([...String(check.stdout).matchAll(/^ERROR: story\[\d+\] (\S+): card /gm)].map((m) => m[1]));
+  for (const id of badCards) if (byId[id] && byId[id].card) { console.log('::warning::card dropped for ' + id + ' (style ' + byId[id].card.style + ', wrong shape)'); delete byId[id].card; }
+  if (badCards.size) {
+    stories.filter((s) => s.card).sort((a, b) => (a.card.n || 0) - (b.card.n || 0)).forEach((s, i) => { s.card.n = i + 1; });
+    save();
+  }
 
   // The Quiz is a standing rule (Aman, 20 Dec): every edition gets 5 questions in data/quiz.js.
   const quiz = (Array.isArray(top.quiz) ? top.quiz : []).filter((x) => x && byId[x.id] && x.q && Array.isArray(x.o) && x.o.length === 3 && Number.isInteger(x.a) && x.a >= 0 && x.a < 3 && x.why)
