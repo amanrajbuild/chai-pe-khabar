@@ -135,6 +135,20 @@ def _to_wav(data, mime):
     return buf.getvalue()
 
 
+_flagged = set()     # key numbers Google refused outright (suspended, disabled or invalid): not a quota limit
+
+
+def _suspended(e):
+    s = str(e)
+    return ('PERMISSION_DENIED' in s or '403' in s or 'suspended' in s.lower() or 'API_KEY_INVALID' in s
+            or 'API key not valid' in s or 'CONSUMER_SUSPENDED' in s or 'has been disabled' in s.lower())
+
+
+def flagged():
+    """Key numbers (1 = GEMINI_API_KEY, 2 = GEMINI_API_KEY_2, ...) that Google refused in this run."""
+    return sorted(k + 1 for k in _flagged)
+
+
 def _quota(e):
     s = str(e)
     return '429' in s or 'RESOURCE_EXHAUSTED' in s or 'quota' in s.lower()
@@ -167,13 +181,16 @@ def _scene(talk):
                 data, mime = _request(model, talk, ki)
             except Exception as e:
                 s = str(e)
-                if _quota(e) or not ('400' in s or '404' in s or 'INVALID_ARGUMENT' in s):
+                if _suspended(e) or _quota(e) or not ('400' in s or '404' in s or 'INVALID_ARGUMENT' in s):
                     raise
                 print('::warning::Indian voices refused, using the old pair:', s[:200])
                 data, mime = _request(model, talk, ki, OLD_VOICES)
                 old = ' (old voices)'
         except Exception as e:
-            if _quota(e):
+            if _suspended(e):
+                _flagged.add(ki)
+                _spent.update((ki, m) for m in MODELS)
+            elif _quota(e):
                 _spent.add((ki, model))
             errors.append(f'key {ki + 1} {model}: {str(e)[:200]}')
             continue
