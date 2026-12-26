@@ -94,6 +94,14 @@ const urlValues = new Set(Object.values(U || {}));
   const who = new Set(talk.map((t) => t[0]));
   if (['Papa', 'Chachi', 'Pihu'].some((k) => who.has(k)) && (s.cat === 'rajneeti' || s.mood === 'serious' || s.tone === 'serious')) err(`${w}: Papa, Chachi and Pihu never speak in politics or serious stories`);
   if (who.size > 2) familyChats.push(s.id);
+  // Every story opens to a full article (Aman, 10 and 24 Dec), not a second summary.
+  if (!s.detail) warn(`${w}: article: no full article (detail), so the card has no "Read full article" button`);
+  else {
+    const secs = Array.isArray(s.detail.secs) ? s.detail.secs : [];
+    const n = secs.map((x) => String((x || [])[1] || '')).join(' ').split(/\s+/).filter(Boolean).length;
+    if (!s.detail.h || !s.detail.dek || !Array.isArray(s.detail.glance) || !secs.length || secs.some((x) => !Array.isArray(x) || x.length !== 2)) err(`${w}: article: detail needs h, dek, glance [] and secs [[heading, text], ...]`);
+    else if (n < 250) warn(`${w}: article: only ${n} words (aim for 300 to 500 where the sources allow; never pad)`);
+  }
   // Legal safety (REFRESH.md "Legal safety"). Errors block the PR; "legal:" warnings are for the Claude audit to check by hand.
   const all = JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.note, s.say, s.talk, s.detail]);
   if (/https?:\/\/|www\./i.test(JSON.stringify([s.h, s.parts, s.gist, s.jargon, s.detail]))) err(`${w}: link or image URL inside story text (rule 4: own graphics only, links live in src)`);
