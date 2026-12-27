@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build lab/stories-lab-2.html: a standalone copy of the News stories viewer with the eight test styles.
+"""Build lab/stories-lab-2.html: a standalone copy of the News stories viewer with the current week's test styles.
 Takes the viewer's CSS and helpers from index.html so the test page always matches the real one. Run from the repo root."""
 import re
 s = open('index.html', encoding='utf-8').read()
@@ -13,13 +13,13 @@ page = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Stories Lab 2</title>
-<meta name="claude:search" content="A phone-style news stories viewer with eight test card styles for Chai Pe Khabar: story so far, both sides, case file, how sure are we, dominoes, is it about me, guess first and mithai box. Tap the right or left side to move between stories.">
+<meta name="claude:search" content="A phone-style news stories viewer with two test card styles for sports news: a series scoreboard with a bar for each innings, and a player card built around one big number. Tap the right or left side to move between stories.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 {fonts}
 <style>{css}</style>
 <style>
-{open('lab/stories-lab-2.css', encoding='utf-8').read()}</style>
+{open('lab/week-2026-12-27.css', encoding='utf-8').read()}</style>
 </head>
 <body>
 <div id="st" role="main" aria-label="Stories Lab"><div class="st-in">
@@ -30,11 +30,11 @@ page = f'''<!DOCTYPE html>
 </div></div>
 <script>
 {{
-var CATS={ {k: {'name': v} for k, v in cats.items()} }, STYLES={{}}, ST={{list:[],i:0}}, stTheme=function(){{ return ['#fff','#1A1738','#5A2DBF','#eee']; }};
+var CATS={ {k: {'name': v} for k, v in cats.items()} }, STYLES={{}}, ST={{list:[],i:0}};
 function esc(t){{ return String(t).replace(/[&<>"]/g,function(c){{ return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]; }}); }}
 {fn('stCat')}
 {fn('stFit')}
-{open('lab/stories-lab-2.js', encoding='utf-8').read()}
+{open('lab/week-2026-12-27.js', encoding='utf-8').read()}
 ST.list=L2STORIES;
 function show(d){{
   var s=ST.list[ST.i], th=stTheme(s), st=document.getElementById('st'), box=document.getElementById('stBody');
