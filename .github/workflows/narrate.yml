@@ -53,7 +53,10 @@ jobs:
           import audio_store as store
           def call(*args):
               sp.run(args,check=True)
-          day=datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat()
+          # Voice the edition that is on the site, even on a later day, so a missed day can still get its voices.
+          today=datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat()
+          day=sp.check_output(['node','-e',"const c={window:{}};require('vm').runInNewContext(require('fs').readFileSync('data/stories.js','utf8'),c,{timeout:3000});console.log(c.EDITION.date)"],text=True).strip()
+          assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',day) and day<=today, 'Bad edition date '+day
           index=Path('data/audio',day+'.js')
           folder=Path('audio',day)
           edition,stories,digest,old=json.loads(sp.check_output(['node','-e',"""
@@ -62,7 +65,8 @@ jobs:
             vm.runInNewContext(fs.readFileSync(f,'utf8'),c,{timeout:3000});
           console.log(JSON.stringify([c.EDITION.date,c.STORIES,c.DIGEST,c.window.AUDIO?.[c.EDITION.date]]))
           """,str(index)]))
-          if edition!=day: sys.exit('Waiting for today’s edition')
+          assert edition==day
+          print('Voicing the '+day+' edition')
           if index.exists() and (not old or old.get('date')!=day): sys.exit('Incorrect manifest date')
           doc=old or dict(date=day,engine='gemini',stories={})
           lookup={s['id']:s for s in stories}
@@ -155,7 +159,7 @@ jobs:
               sleep 5
             done
           fi
-          day=$(TZ=Asia/Kolkata date +%F)
+          day=$(node -p "const c={window:{}};require('vm').runInNewContext(require('fs').readFileSync('data/stories.js','utf8'),c);c.EDITION.date")
           if [ ! -f "data/audio/$day.js" ]; then echo "No audio yet for $day"; exit 0; fi
           for attempt in 1 2 3 4 5 6; do
             ok=1
