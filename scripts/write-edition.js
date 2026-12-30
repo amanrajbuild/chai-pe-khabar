@@ -45,22 +45,32 @@ const talkOk = (s, t) => Array.isArray(t) && t.length > 0
   && t.every((l) => Array.isArray(l) && l.length === 3 && CAST.includes(l[0]) && String(l[2] || '').trim())
   && !((s.cat === 'rajneeti' || s.mood === 'serious' || s.tone === 'serious') && t.some((l) => !['A', 'B'].includes(l[0])));
 const dead = new Set();
-async function gemini(prompt, { search = false, maxTokens = 60000 } = {}) {
+const STARTED = Date.now();
+const ARTICLES_UNTIL = STARTED + 65 * 60e3; // the job is cancelled at 100 minutes; articles must never cost the edition
+const CALL_LIMIT = 6 * 60e3;
+const cooling = new Map(); // overloaded model -> when to try it again
+async function gemini(prompt, { search = false, maxTokens = 60000, until = Infinity } = {}) {
   // Streams the answer (long answers took over 5 minutes and plain fetch gave up: "fetch failed", 23 Dec),
   // asks for strict JSON, and checks it parses before accepting it.
   let last = '';
-  for (const model of MODELS.filter((m) => !dead.has(m))) {
-    for (let attempt = 1; attempt <= 3; attempt++) {
+  // Overloads (503) lasted for hours on 26 to 30 Dec, so move on to the next full Flash model quickly instead of
+  // waiting on one. Go round the full models twice before Flash-Lite, which writes noticeably worse Hinglish.
+  const full = MODELS.filter((m) => !m.includes('lite'));
+  for (const model of [...full, 'wait', ...full, ...MODELS.filter((m) => m.includes('lite'))]) {
+    if (model === 'wait') { if (full.some((m) => !dead.has(m)) && Date.now() < until) await new Promise((res) => setTimeout(res, 60000)); cooling.clear(); continue; }
+    if (dead.has(model) || cooling.get(model) > Date.now()) continue;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      if (Date.now() > until) throw new Error('out of time' + (last ? ' (' + last + ')' : ''));
       const body = {
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: { temperature: 0.5, maxOutputTokens: maxTokens, responseMimeType: 'application/json' },
       };
       if (search) { body.tools = [{ google_search: {} }]; delete body.generationConfig.responseMimeType; }
-      let status = 0;
+      let status = 0, slow = false;
       try {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
-          method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body),
+          method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body), signal: AbortSignal.timeout(CALL_LIMIT),
         });
         status = r.status;
         if (!r.ok) {
@@ -84,10 +94,10 @@ async function gemini(prompt, { search = false, maxTokens = 60000 } = {}) {
             try { parseJson(text); return { text, model }; } catch (e) { last = model + ': bad JSON (' + finish + ') ' + e.message.slice(0, 80); }
           }
         }
-      } catch (e) { last = model + ': ' + e.message + (e.cause ? ' (' + (e.cause.code || e.cause.message || '') + ')' : ''); }
+      } catch (e) { slow = true; last = model + ': ' + e.message + (e.cause ? ' (' + (e.cause.code || e.cause.message || '') + ')' : ''); }
       console.log('  ' + last);
-      // Overloaded (503) often clears within a minute; a weaker model writes noticeably worse Hinglish.
-      await new Promise((res) => setTimeout(res, status === 503 ? 30000 * attempt : status === 429 ? 30000 : 5000));
+      if (slow || (status === 503 && attempt === 2)) { cooling.set(model, Date.now() + 8 * 60e3); break; }
+      await new Promise((res) => setTimeout(res, status === 503 ? 15000 : status === 429 ? 30000 : 5000));
     }
   }
   throw new Error('Gemini failed: ' + last);
@@ -236,15 +246,17 @@ async function writeArticles(stories) {
   })));
   const richness = (j) => j.sources.reduce((n, x) => n + x.text.length, 0);
   const run = async (list, size, retry) => {
-    for (let i = 0; i < list.length; i += size) {
-      const batch = list.slice(i, i + size);
+    const queue = [];
+    for (let i = 0; i < list.length; i += size) queue.push(list.slice(i, i + size));
+    const worker = async () => { for (let batch; (batch = queue.shift());) {
       try {
-        const r = await gemini(articlePrompt(batch, retry));
+        const r = await gemini(articlePrompt(batch, retry), { until: ARTICLES_UNTIL });
         const got = parseJson(r.text);
         for (const { s } of batch) if (articleOk(got[s.id]) && (!s.detail || secWords(got[s.id]) > secWords(s.detail))) s.detail = got[s.id];
         console.log('  ' + batch.map(({ s }) => s.id + ' ' + (s.detail ? secWords(s.detail) : 0)).join(', ') + ' words (' + r.model + ')');
       } catch (e) { console.log('  articles failed for ' + batch.map(({ s }) => s.id).join(', ') + ': ' + e.message); }
-    }
+    } };
+    await Promise.all([worker(), worker()]); // two requests at a time
   };
   await run(jobs, 4, false);
   // One more try for missing articles, and for short ones whose sources had enough to say.
