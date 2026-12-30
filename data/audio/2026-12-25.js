@@ -4,7 +4,7 @@ window.AUDIO["2026-12-25"] = {
   "engine": "svara",
   "engine_name": "Svara (with emotions)",
   "voice": "Chai",
-  "made": "2026-12-25 12:33",
+  "made": "2026-12-28 19:22",
   "stories": {
     "gst-bills-lok-sabha-passed": {
       "chunks": [
@@ -14,7 +14,7 @@ window.AUDIO["2026-12-25"] = {
       "script": "talk",
       "text": "लोक सभा ने गुरुवार को तीन GST amendment bills voice vote से पास कर दिए। ये हैं Central GST, Integrated GST और Union Territory GST. रिपोर्ट के मुताबिक़ show-cause notice के लिए कम से कम दस हज़ार रुपये की रक़म तय हुई है, और prosecution की limit पाँच करोड़ रुपये बताई गई है। वित्त मंत्री निर्मला सीतारमण ने GST को एक justifiable reform कहा। ओवैसी ने इसे बड़े businesses के लिए New Year का तोहफ़ा बताया। दोनों Sadan सोमवार को फिर बैठेंगे।",
       "voice": "gemini",
-      "model": "gemini-3.8-flash-tts"
+      "model": "cache"
     },
     "banking-bill-standing-committee": {
       "chunks": [
@@ -24,7 +24,7 @@ window.AUDIO["2026-12-25"] = {
       "script": "talk",
       "text": "वित्त मंत्री निर्मला सीतारमण ने गुरुवार को लोक सभा में Banking Corporate Governance Reforms Bill पेश किया। रिपोर्ट के मुताबिक़ इससे public sector banks में FDI की limit बीस percent से बढ़कर उनचास percent होगी, voting rights पर cap के साथ। विपक्ष की माँग के बाद bill को Standing Committee on Finance के पास भेज दिया गया। कांग्रेस के गौरव गोगोई ने bill की आलोचना की। सरकार का अपना बयान हमारी sources में नहीं मिला।",
       "voice": "gemini",
-      "model": "gemini-3.8-flash-tts"
+      "model": "cache"
     },
     "chinakuri-mine-update": {
       "chunks": [
@@ -34,7 +34,7 @@ window.AUDIO["2026-12-25"] = {
       "script": "talk",
       "text": "चिनाकुरी खदान हादसे में बचाव का काम जारी है। बाईस दिसंबर को खान मंत्री जी किशन रेड्डी ने राज्य सभा को बताया कि छत्तीस शव निकाले जा चुके हैं। एक और रिपोर्ट के मुताबिक़ करीब बीस मज़दूर अब भी फँसे माने जा रहे थे। कोल इंडिया ने मुआवज़े का एलान किया है, और सरकार ने जाँच के लिए एक पैनल बनाया है। अलग रिपोर्ट्स में आँकड़े अलग हैं।",
       "voice": "gemini",
-      "model": "gemini-3.8-flash-lite-tts"
+      "model": "cache"
     },
     "ukraine-russia-christmas-truce": {
       "chunks": [
@@ -44,7 +44,7 @@ window.AUDIO["2026-12-25"] = {
       "script": "talk",
       "text": "अमेरिका की मध्यस्थता से रूस और यूक्रेन के बीच Christmas ceasefire शुरू हुआ है। Al Jazeera की रिपोर्ट के मुताबिक़ ये बुधवार रात से शुक्रवार के अंत तक चलेगा। रूस के रक्षा मंत्रालय का आरोप है कि यूक्रेन ने drone और artillery हमले जारी रखे। यूक्रेन का जवाब उस रिपोर्ट में नहीं था। ज़ेलेंस्की ने truce को सात जनवरी तक बढ़ाने का प्रस्ताव रखा है, जबकि क्रेमलिन ने कहा कि अभी बढ़ाने की बात नहीं हुई।",
       "voice": "gemini",
-      "model": "gemini-3.8-flash-lite-tts"
+      "model": "cache"
     },
     "hasina-return-window": {
       "chunks": [
@@ -62,7 +62,7 @@ window.AUDIO["2026-12-25"] = {
       "script": "talk",
       "text": "क्रिसमस से पहले के दिन शेयर बाज़ार में बड़ी गिरावट आई। Sensex सात सौ छियासी points गिरकर बयासी हज़ार एक सौ उनासी पर बंद हुआ, और Nifty दो सौ पैंतालीस points गिरकर पच्चीस हज़ार दो सौ अस्सी पर। Sensex के तीस में से सत्ताईस shares लाल रहे, और IT index क़रीब ढाई percent गिरा। बाज़ार शुक्रवार को बंद है और सोमवार को खुलेगा। ये investment advice नहीं है।",
       "voice": "gemini",
-      "model": "gemini-3.8-flash-lite-tts"
+      "model": "cache"
     },
     "rupee-93-dollar": {
       "chunks": [
@@ -80,7 +80,7 @@ window.AUDIO["2026-12-25"] = {
       "script": "talk",
       "text": "क्रिकेट में गुरुवार को कटक के Barabati Stadium में इंडिया ने Sri Lanka को तीस रन से हरा दिया। इंडिया ने पहले batting करते हुए एक सौ इक्यानवे रन आठ विकेट पर बनाए, और Sri Lanka एक सौ इकसठ रन सात विकेट पर रुक गया। Tharindu Ratnayake ने इक्यावन रन बनाए। शिवम दुबे और अर्शदीप सिंह को दो-दो विकेट मिले। पहला T20I इंडिया पाँच विकेट से जीता था, यानी series में इंडिया दो-शून्य से आगे है। एक ही page की report है।",
       "voice": "gemini",
-      "model": "gemini-3.8-flash-lite-tts"
+      "model": "cache"
     },
     "delhi-fog-flights-cancelled": {
       "chunks": [
