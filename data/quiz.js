@@ -3,6 +3,63 @@
 // q = question, o = options, a = index of the right option, why = Hinglish explanation shown after answering.
 // A date with no entry here simply shows no Quiz pill on the page.
 window.QUIZ = {
+  '2026-12-31': [
+    {
+      "id": "delimitation-commission-formed",
+      "q": "Naye Delimitation Commission ka chairperson kise banaya gaya hai?",
+      "o": [
+        "Justice Satish Chandra Sharma",
+        "Chief Election Commissioner Gyanesh Kumar",
+        "Law Minister"
+      ],
+      "a": 0,
+      "why": "Supreme Court ke retired judge **Justice Satish Chandra Sharma** ko Delimitation Commission ka chairperson banaya gaya hai. Chief Election Commissioner **Gyanesh Kumar** is panel mein ex-officio sadasya hain. Commission ko apna kaam poora karne ke liye **2 saal ka samay** diya gaya hai."
+    },
+    {
+      "id": "google-gemini-code-hack",
+      "q": "Google ke kin do AI models ka confidential code Christmas ke dauran chori hua?",
+      "o": [
+        "Gemini 4 Hydrogen aur Carbon",
+        "Gemini 3 Pro aur Flash",
+        "Gemini Ultra aur Nano"
+      ],
+      "a": 0,
+      "why": "Hacker ne Google ke testing environment se **Gemini 4 Hydrogen aur Gemini 4 Carbon** ka secret code chura liya. Google ne spasht kiya ki **customer data safe hai** aur kisi model se chhedchhad nahi hui. Is mamle ki jaanch ab **FBI ke sath milkar** ki ja rahi hai."
+    },
+    {
+      "id": "ukraine-new-year-ceasefire-swap",
+      "q": "New Year ceasefire ke tehat kitne kaidiyon ki adla-badli ka pehla daur shuru hua?",
+      "o": [
+        "1,400 mein se 700 log",
+        "500 log",
+        "2,000 log"
+      ],
+      "a": 0,
+      "why": "Belarus mein kul **1,400 kaidiyon ki swap deal** ke pehle daur mein **700 logon ko riha** kiya gaya. Yeh ceasefire **48 ghante** ke liye laagu kiya gaya hai jo 1 January ki shaam tak chalega. Agle **500 kaidiyon ka exchange** January ke shuruat mein tay kiya gaya hai."
+    },
+    {
+      "id": "yes-bank-smbc-investment",
+      "q": "Japan ke SMBC ne Yes Bank mein kitne crore ke investment plan ko manzoori di hai?",
+      "o": [
+        "₹53,180 crore",
+        "₹35,000 crore",
+        "₹75,000 crore"
+      ],
+      "a": 0,
+      "why": "Yes Bank Board ne Japan ke SMBC ke **₹53,180 crore** ke investment plan ko manzoori di hai. Is deal mein SMBC ki Bharat mein sthit **4 branches ka amalgamation** shamil hai. Sath hi SMBC **₹22.10 per share** par open offer laakar bank ka naya promoter banega."
+    },
+    {
+      "id": "world-blitz-carlsen-bodhana-2026",
+      "q": "World Blitz Championship 2026 mein kis 11 saal ki khiladi ne silver medal jeetkar itihaas racha?",
+      "o": [
+        "Bodhana Sivanandan",
+        "Zhu Jiner",
+        "Divya Deshmukh"
+      ],
+      "a": 0,
+      "why": "Indian-origin British player **Bodhana Sivanandan** ne 11 saal ki umar mein silver medal jeeta. Final mein unhe China ki **Zhu Jiner** se haar mili. Wahin open category mein Norway ke **Magnus Carlsen ne 10va title** jeetkar kul 22 world titles poore kiye."
+    }
+  ],
   '2026-12-23': [
     {
       "id": "chinakuri-mine-sc-plea",
