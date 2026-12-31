@@ -44,7 +44,7 @@ For Spiritual topics: describe what each tradition itself says, side by side whe
 | 8 | Karma | Spiritual | | "Jaisa karoge, waisa bharoge" ka asli matlab, Hindu, Buddhist aur Jain soch mein | 2026-12-25 |
 | 9 | Bystander Effect | Society | | Bheed mein sab dekhte hain, madad koi nahi karta | 2026-12-23 |
 | 10 | FOMO | Mind | Trend | Sab Goa gaye, main ghar pe | 2026-12-29 |
-| 11 | Butterfly Effect | Science | | Ek chhoti baat se poora din badal jaata hai | |
+| 11 | Butterfly Effect | Science | | Ek chhoti baat se poora din badal jaata hai | 2026-12-31 |
 | 12 | Opportunity Cost | Money | | Ek cheez chuni, toh doosri chhodi | |
 | 13 | Trolley Problem | Philosophy | | Ek ko bachao ya paanch ko? | |
 | 14 | Cobra Effect | Society | | Angrezon ne saanp maarne pe inaam diya, log saanp paalne lage | |

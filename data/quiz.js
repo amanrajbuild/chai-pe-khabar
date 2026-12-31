@@ -3,6 +3,63 @@
 // q = question, o = options, a = index of the right option, why = Hinglish explanation shown after answering.
 // A date with no entry here simply shows no Quiz pill on the page.
 window.QUIZ = {
+  '2026-12-31': [
+    {
+      "id": "delimitation-commission-formed",
+      "q": "Naye Delimitation Commission ka chairperson kise banaya gaya hai?",
+      "o": [
+        "Chief Election Commissioner Gyanesh Kumar",
+        "Justice Satish Chandra Sharma",
+        "Union Law Minister"
+      ],
+      "a": 1,
+      "why": "Supreme Court ke retired judge **Justice Satish Chandra Sharma** ko Delimitation Commission ka chairperson banaya gaya hai. Chief Election Commissioner **Gyanesh Kumar** is panel mein ex-officio sadasya hain. Commission ko apna kaam poora karne ke liye **2 saal ka samay** diya gaya hai."
+    },
+    {
+      "id": "google-gemini-code-hack",
+      "q": "Christmas ke dauran Google ke kin do AI models ka code chori hua?",
+      "o": [
+        "Gemini 3 Pro aur Flash",
+        "Gemini Ultra aur Nano",
+        "Gemini 4 Hydrogen aur Carbon"
+      ],
+      "a": 2,
+      "why": "24 aur 25 December ko hacker ne Google ke testing environment se **Gemini 4 Hydrogen aur Gemini 4 Carbon** ka code nikaal liya. Google ka kehna hai ki **customer data tak pahunch ka koi saboot nahi mila**. Jaanch mein Google **FBI ke saath** kaam kar raha hai."
+    },
+    {
+      "id": "ukraine-new-year-ceasefire-swap",
+      "q": "New Year ceasefire ke saath shuru hui adla-badli mein pehle din kitne kaidi laute?",
+      "o": [
+        "700",
+        "500",
+        "1,400"
+      ],
+      "a": 0,
+      "why": "Pehle din dono taraf se 350-350, yaani **700 kaidi** laute. **1,400** poori adla-badli ka total hai, aur **500** aur kaidiyon ki adla-badli January ki shuruaat mein tay hai."
+    },
+    {
+      "id": "yes-bank-smbc-investment",
+      "q": "Yes Bank ke board ne SMBC ke kitne crore ke investment plan ko manzoori di?",
+      "o": [
+        "₹35,000 crore",
+        "₹75,000 crore",
+        "₹53,180 crore"
+      ],
+      "a": 2,
+      "why": "Yes Bank ke board ne Japan ke SMBC ke **₹53,180 crore** ke plan ko haan ki. SMBC **₹22.10 per share** par open offer bhi laayega. Shareholders ka vote aur **RBI ki manzoori abhi baaki** hai."
+    },
+    {
+      "id": "world-blitz-carlsen-bodhana-2026",
+      "q": "World Blitz ke women's final mein 11 saal ki kis khiladi ne silver jeeta?",
+      "o": [
+        "Zhu Jiner",
+        "Bodhana Sivanandan",
+        "Ediz Gurel"
+      ],
+      "a": 1,
+      "why": "11 saal ki Indian-origin British khiladi **Bodhana Sivanandan** ne silver jeeta. Final mein unhe China ki **Zhu Jiner** ne 3-1 se haraya. **Ediz Gurel** open final mein Magnus Carlsen se haare, jinka ye 10va Blitz title hai."
+    }
+  ],
   '2026-12-23': [
     {
       "id": "chinakuri-mine-sc-plea",
