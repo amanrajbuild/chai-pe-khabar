@@ -45,22 +45,32 @@ const talkOk = (s, t) => Array.isArray(t) && t.length > 0
   && t.every((l) => Array.isArray(l) && l.length === 3 && CAST.includes(l[0]) && String(l[2] || '').trim())
   && !((s.cat === 'rajneeti' || s.mood === 'serious' || s.tone === 'serious') && t.some((l) => !['A', 'B'].includes(l[0])));
 const dead = new Set();
-async function gemini(prompt, { search = false, maxTokens = 60000 } = {}) {
+const STARTED = Date.now();
+const ARTICLES_UNTIL = STARTED + 65 * 60e3; // the job is cancelled at 100 minutes; articles must never cost the edition
+const CALL_LIMIT = 6 * 60e3;
+const cooling = new Map(); // overloaded model -> when to try it again
+async function gemini(prompt, { search = false, maxTokens = 60000, until = Infinity } = {}) {
   // Streams the answer (long answers took over 5 minutes and plain fetch gave up: "fetch failed", 23 Dec),
   // asks for strict JSON, and checks it parses before accepting it.
   let last = '';
-  for (const model of MODELS.filter((m) => !dead.has(m))) {
-    for (let attempt = 1; attempt <= 3; attempt++) {
+  // Overloads (503) lasted for hours on 26 to 30 Dec, so move on to the next full Flash model quickly instead of
+  // waiting on one. Go round the full models twice before Flash-Lite, which writes noticeably worse Hinglish.
+  const full = MODELS.filter((m) => !m.includes('lite'));
+  for (const model of [...full, 'wait', ...full, ...MODELS.filter((m) => m.includes('lite'))]) {
+    if (model === 'wait') { if (full.some((m) => !dead.has(m)) && Date.now() < until) await new Promise((res) => setTimeout(res, 60000)); cooling.clear(); continue; }
+    if (dead.has(model) || cooling.get(model) > Date.now()) continue;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      if (Date.now() > until) throw new Error('out of time' + (last ? ' (' + last + ')' : ''));
       const body = {
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: { temperature: 0.5, maxOutputTokens: maxTokens, responseMimeType: 'application/json' },
       };
       if (search) { body.tools = [{ google_search: {} }]; delete body.generationConfig.responseMimeType; }
-      let status = 0;
+      let status = 0, slow = false;
       try {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
-          method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body),
+          method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body), signal: AbortSignal.timeout(CALL_LIMIT),
         });
         status = r.status;
         if (!r.ok) {
@@ -84,10 +94,10 @@ async function gemini(prompt, { search = false, maxTokens = 60000 } = {}) {
             try { parseJson(text); return { text, model }; } catch (e) { last = model + ': bad JSON (' + finish + ') ' + e.message.slice(0, 80); }
           }
         }
-      } catch (e) { last = model + ': ' + e.message + (e.cause ? ' (' + (e.cause.code || e.cause.message || '') + ')' : ''); }
+      } catch (e) { slow = true; last = model + ': ' + e.message + (e.cause ? ' (' + (e.cause.code || e.cause.message || '') + ')' : ''); }
       console.log('  ' + last);
-      // Overloaded (503) often clears within a minute; a weaker model writes noticeably worse Hinglish.
-      await new Promise((res) => setTimeout(res, status === 503 ? 30000 * attempt : status === 429 ? 30000 : 5000));
+      if (slow || (status === 503 && attempt === 2)) { cooling.set(model, Date.now() + 8 * 60e3); break; }
+      await new Promise((res) => setTimeout(res, status === 503 ? 15000 : status === 429 ? 30000 : 5000));
     }
   }
   throw new Error('Gemini failed: ' + last);
@@ -215,6 +225,11 @@ ${sources.map((x) => `SOURCE ${x.label}: ${x.text}`).join('\n')}`).join('\n\n');
 Rules:
 - Length: 300 to 500 words across "secs" (5 to 7 sections, 50 to 90 words each) whenever the sources have enough. If the sources are short, write everything they support and stop: never pad, repeat or guess.
 - Use ONLY facts in that story's SOURCE text. Go well beyond the card: background, how it unfolded, every important number, who said what, both sides, why it matters, what it means for India where a source says so. Always end with "Aage kya".
+- If a SOURCE is only a line or two, write a short article. Do not fill it with general background, effects or motives that no source states.
+- "Aage kya" gives only a next step or date from the sources. If there is none, say in one line that the sources gave none. No predictions.
+- Check what each number measures (one party's figure or everyone's, a share or a change) before you write it.
+- Roman letters only, no Devanagari. Everyday words, not shudh Hindi: court not adalat, unconstitutional not asanvaidhanik, experts not visheshagya, formal not aupcharik, pollution not pradushan, dispute not vivaad.
+- Never name a victim or survivor of a sexual offence, even if a source does. An arrested person is "giraftaar", never "apradhi".
 - Retell in our own simple Roman Hinglish, calm and clear, full sentences, no slang. Never copy or closely translate source sentences. At most two short exact quotes per story, each with the speaker's name.
 - Follow the guide's Legal safety and Honesty rules: claims stay claims with who makes them, pending stays pending, victims and children are never identified. Politics stays neutral, with equal space for each side. Never tu/tera. No links in the text.
 - Shape: {"h": plain serious headline, "dek": 1 to 2 sentences, "glance": [exactly 3 key facts with **bold** numbers], "secs": [[heading, text], ...]}. Put **double stars** around the 1 or 2 key facts in each section.
@@ -236,15 +251,17 @@ async function writeArticles(stories) {
   })));
   const richness = (j) => j.sources.reduce((n, x) => n + x.text.length, 0);
   const run = async (list, size, retry) => {
-    for (let i = 0; i < list.length; i += size) {
-      const batch = list.slice(i, i + size);
+    const queue = [];
+    for (let i = 0; i < list.length; i += size) queue.push(list.slice(i, i + size));
+    const worker = async () => { for (let batch; (batch = queue.shift());) {
       try {
-        const r = await gemini(articlePrompt(batch, retry));
+        const r = await gemini(articlePrompt(batch, retry), { until: ARTICLES_UNTIL });
         const got = parseJson(r.text);
         for (const { s } of batch) if (articleOk(got[s.id]) && (!s.detail || secWords(got[s.id]) > secWords(s.detail))) s.detail = got[s.id];
         console.log('  ' + batch.map(({ s }) => s.id + ' ' + (s.detail ? secWords(s.detail) : 0)).join(', ') + ' words (' + r.model + ')');
       } catch (e) { console.log('  articles failed for ' + batch.map(({ s }) => s.id).join(', ') + ': ' + e.message); }
-    }
+    } };
+    await Promise.all([worker(), worker()]); // two requests at a time
   };
   await run(jobs, 4, false);
   // One more try for missing articles, and for short ones whose sources had enough to say.
@@ -266,7 +283,10 @@ async function writeArticles(stories) {
       if (cands.length < 3) throw new Error('feeds returned too little');
       const r = await gemini(storyPrompt(cat, n, stories.map((s) => s.id), cands));
       const got = parseJson(r.text).filter((s) => s && typeof s === 'object');
-      got.forEach((s) => { delete s.detail; s.cat = cat; s.id = String(s.id || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''); delete s.hero; delete s.card; if (cat !== 'rajneeti') delete s.talk; });
+      got.forEach((s) => { delete s.detail; s.cat = cat;
+        // "facts" items need their label in "u"; Gemini sometimes puts it in "d" or "l", which showed as "undefined" (31 Dec).
+        for (const p of Array.isArray(s.parts) ? s.parts : []) if (p && p.type === 'facts' && Array.isArray(p.items)) for (const it of p.items) if (it && !it.u) { it.u = it.l || it.d || ''; if (it.u === it.d) delete it.d; delete it.l; }
+        s.id = String(s.id || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''); delete s.hero; delete s.card; if (cat !== 'rajneeti') delete s.talk; });
       for (const c of cands) feedItems.set(c.link, c);
       const checked = checkSources(got.filter((s) => s.id && !stories.some((t) => t.id === s.id)), cands);
       console.log('  ' + checked.length + ' stories (' + r.model + ')');
@@ -352,7 +372,11 @@ Answer with only the CONCEPT JSON object in a \`\`\`json block.`, { maxTokens: 8
 
   // The Quiz is a standing rule (Aman, 20 Dec): every edition gets 5 questions in data/quiz.js.
   const quiz = (Array.isArray(top.quiz) ? top.quiz : []).filter((x) => x && byId[x.id] && x.q && Array.isArray(x.o) && x.o.length === 3 && Number.isInteger(x.a) && x.a >= 0 && x.a < 3 && x.why)
-    .map((x) => ({ id: x.id, q: String(x.q), o: x.o.map(String), a: x.a, why: String(x.why) }));
+    .map((x, i) => {
+      // Gemini always put the right answer first (31 Dec), so rotate the options by day and question.
+      const o = x.o.map(String), shift = (now.getUTCDate() + [0, 2, 1, 1, 2][i % 5]) % 3;
+      return { id: x.id, q: String(x.q), o: o.map((_, k) => o[(k + shift) % 3]), a: (x.a - shift + 3) % 3, why: String(x.why) };
+    });
   if (quiz.length !== 5) console.log('::warning::Quiz has ' + quiz.length + ' valid questions (needs 5); Claude must fix it in the audit');
   if (quiz.length) {
     const qf = path.join(root, 'data/quiz.js');

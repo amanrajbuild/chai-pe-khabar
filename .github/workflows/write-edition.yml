@@ -17,7 +17,7 @@ concurrency:
 jobs:
   write:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - name: Skip if today's edition already exists
@@ -43,7 +43,7 @@ jobs:
         run: |
           set -eu
           node scripts/validate.js
-          node -e "const c={window:{}};require('vm').runInNewContext(require('fs').readFileSync('data/quiz.js','utf8'),c);const d=new Date(Date.now()+19800e3).toISOString().slice(0,10);const q=c.window.QUIZ[d]||[];console.log('Quiz '+d+': '+q.length+' questions');if(q.length!==5)console.log('::warning::Quiz needs 5 questions')"
+          node -e "const c={window:{}};require('vm').runInNewContext(require('fs').readFileSync('data/quiz.js','utf8'),c);const d=new Date(Date.now()+19800e3).toISOString().slice(0,10);const q=c.window.QUIZ[d]||[];console.log('Quiz '+d+': '+q.length+' questions');if(q.length!==5)console.log('::warning::Quiz needs 5 questions');if(q.length>1&&q.every(x=>x.a===q[0].a))console.log('::warning::Every Quiz answer is the same option')"
           node scripts/archive.js
       - name: Open the edition PR
         if: steps.guard.outputs.skip != '1'

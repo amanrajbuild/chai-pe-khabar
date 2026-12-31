@@ -94,6 +94,9 @@ const urlValues = new Set(Object.values(U || {}));
   const who = new Set(talk.map((t) => t[0]));
   if (['Papa', 'Chachi', 'Pihu'].some((k) => who.has(k)) && (s.cat === 'rajneeti' || s.mood === 'serious' || s.tone === 'serious')) err(`${w}: Papa, Chachi and Pihu never speak in politics or serious stories`);
   if (who.size > 2) familyChats.push(s.id);
+  (s.parts || []).forEach((p, j) => {
+    if (p && p.type === 'facts' && (p.items || []).some((it) => !it || it.u == null)) err(`${w}: part ${j} facts items need their label in "u" (it shows as "undefined" on the page)`);
+  });
   // Every story opens to a full article (Aman, 10 and 24 Dec), not a second summary.
   if (!s.detail) warn(`${w}: article: no full article (detail), so the card has no "Read full article" button`);
   else {
