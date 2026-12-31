@@ -8,56 +8,56 @@ window.QUIZ = {
       "id": "delimitation-commission-formed",
       "q": "Naye Delimitation Commission ka chairperson kise banaya gaya hai?",
       "o": [
-        "Justice Satish Chandra Sharma",
         "Chief Election Commissioner Gyanesh Kumar",
-        "Law Minister"
+        "Justice Satish Chandra Sharma",
+        "Union Law Minister"
       ],
-      "a": 0,
+      "a": 1,
       "why": "Supreme Court ke retired judge **Justice Satish Chandra Sharma** ko Delimitation Commission ka chairperson banaya gaya hai. Chief Election Commissioner **Gyanesh Kumar** is panel mein ex-officio sadasya hain. Commission ko apna kaam poora karne ke liye **2 saal ka samay** diya gaya hai."
     },
     {
       "id": "google-gemini-code-hack",
-      "q": "Google ke kin do AI models ka confidential code Christmas ke dauran chori hua?",
+      "q": "Christmas ke dauran Google ke kin do AI models ka code chori hua?",
       "o": [
-        "Gemini 4 Hydrogen aur Carbon",
         "Gemini 3 Pro aur Flash",
-        "Gemini Ultra aur Nano"
+        "Gemini Ultra aur Nano",
+        "Gemini 4 Hydrogen aur Carbon"
       ],
-      "a": 0,
-      "why": "Hacker ne Google ke testing environment se **Gemini 4 Hydrogen aur Gemini 4 Carbon** ka secret code chura liya. Google ne spasht kiya ki **customer data safe hai** aur kisi model se chhedchhad nahi hui. Is mamle ki jaanch ab **FBI ke sath milkar** ki ja rahi hai."
+      "a": 2,
+      "why": "24 aur 25 December ko hacker ne Google ke testing environment se **Gemini 4 Hydrogen aur Gemini 4 Carbon** ka code nikaal liya. Google ka kehna hai ki **customer data tak pahunch ka koi saboot nahi mila**. Jaanch mein Google **FBI ke saath** kaam kar raha hai."
     },
     {
       "id": "ukraine-new-year-ceasefire-swap",
-      "q": "New Year ceasefire ke tehat kitne kaidiyon ki adla-badli ka pehla daur shuru hua?",
+      "q": "New Year ceasefire ke saath shuru hui adla-badli mein pehle din kitne kaidi laute?",
       "o": [
-        "1,400 mein se 700 log",
-        "500 log",
-        "2,000 log"
+        "700",
+        "500",
+        "1,400"
       ],
       "a": 0,
-      "why": "Belarus mein kul **1,400 kaidiyon ki swap deal** ke pehle daur mein **700 logon ko riha** kiya gaya. Yeh ceasefire **48 ghante** ke liye laagu kiya gaya hai jo 1 January ki shaam tak chalega. Agle **500 kaidiyon ka exchange** January ke shuruat mein tay kiya gaya hai."
+      "why": "Pehle din dono taraf se 350-350, yaani **700 kaidi** laute. **1,400** poori adla-badli ka total hai, aur **500** aur kaidiyon ki adla-badli January ki shuruaat mein tay hai."
     },
     {
       "id": "yes-bank-smbc-investment",
-      "q": "Japan ke SMBC ne Yes Bank mein kitne crore ke investment plan ko manzoori di hai?",
+      "q": "Yes Bank ke board ne SMBC ke kitne crore ke investment plan ko manzoori di?",
       "o": [
-        "₹53,180 crore",
         "₹35,000 crore",
-        "₹75,000 crore"
+        "₹75,000 crore",
+        "₹53,180 crore"
       ],
-      "a": 0,
-      "why": "Yes Bank Board ne Japan ke SMBC ke **₹53,180 crore** ke investment plan ko manzoori di hai. Is deal mein SMBC ki Bharat mein sthit **4 branches ka amalgamation** shamil hai. Sath hi SMBC **₹22.10 per share** par open offer laakar bank ka naya promoter banega."
+      "a": 2,
+      "why": "Yes Bank ke board ne Japan ke SMBC ke **₹53,180 crore** ke plan ko haan ki. SMBC **₹22.10 per share** par open offer bhi laayega. Shareholders ka vote aur **RBI ki manzoori abhi baaki** hai."
     },
     {
       "id": "world-blitz-carlsen-bodhana-2026",
-      "q": "World Blitz Championship 2026 mein kis 11 saal ki khiladi ne silver medal jeetkar itihaas racha?",
+      "q": "World Blitz ke women's final mein 11 saal ki kis khiladi ne silver jeeta?",
       "o": [
-        "Bodhana Sivanandan",
         "Zhu Jiner",
-        "Divya Deshmukh"
+        "Bodhana Sivanandan",
+        "Ediz Gurel"
       ],
-      "a": 0,
-      "why": "Indian-origin British player **Bodhana Sivanandan** ne 11 saal ki umar mein silver medal jeeta. Final mein unhe China ki **Zhu Jiner** se haar mili. Wahin open category mein Norway ke **Magnus Carlsen ne 10va title** jeetkar kul 22 world titles poore kiye."
+      "a": 1,
+      "why": "11 saal ki Indian-origin British khiladi **Bodhana Sivanandan** ne silver jeeta. Final mein unhe China ki **Zhu Jiner** ne 3-1 se haraya. **Ediz Gurel** open final mein Magnus Carlsen se haare, jinka ye 10va Blitz title hai."
     }
   ],
   '2026-12-23': [
