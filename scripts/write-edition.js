@@ -225,6 +225,11 @@ ${sources.map((x) => `SOURCE ${x.label}: ${x.text}`).join('\n')}`).join('\n\n');
 Rules:
 - Length: 300 to 500 words across "secs" (5 to 7 sections, 50 to 90 words each) whenever the sources have enough. If the sources are short, write everything they support and stop: never pad, repeat or guess.
 - Use ONLY facts in that story's SOURCE text. Go well beyond the card: background, how it unfolded, every important number, who said what, both sides, why it matters, what it means for India where a source says so. Always end with "Aage kya".
+- If a SOURCE is only a line or two, write a short article. Do not fill it with general background, effects or motives that no source states.
+- "Aage kya" gives only a next step or date from the sources. If there is none, say in one line that the sources gave none. No predictions.
+- Check what each number measures (one party's figure or everyone's, a share or a change) before you write it.
+- Roman letters only, no Devanagari. Everyday words, not shudh Hindi: court not adalat, unconstitutional not asanvaidhanik, experts not visheshagya, formal not aupcharik, pollution not pradushan, dispute not vivaad.
+- Never name a victim or survivor of a sexual offence, even if a source does. An arrested person is "giraftaar", never "apradhi".
 - Retell in our own simple Roman Hinglish, calm and clear, full sentences, no slang. Never copy or closely translate source sentences. At most two short exact quotes per story, each with the speaker's name.
 - Follow the guide's Legal safety and Honesty rules: claims stay claims with who makes them, pending stays pending, victims and children are never identified. Politics stays neutral, with equal space for each side. Never tu/tera. No links in the text.
 - Shape: {"h": plain serious headline, "dek": 1 to 2 sentences, "glance": [exactly 3 key facts with **bold** numbers], "secs": [[heading, text], ...]}. Put **double stars** around the 1 or 2 key facts in each section.
