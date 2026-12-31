@@ -283,7 +283,10 @@ async function writeArticles(stories) {
       if (cands.length < 3) throw new Error('feeds returned too little');
       const r = await gemini(storyPrompt(cat, n, stories.map((s) => s.id), cands));
       const got = parseJson(r.text).filter((s) => s && typeof s === 'object');
-      got.forEach((s) => { delete s.detail; s.cat = cat; s.id = String(s.id || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''); delete s.hero; delete s.card; if (cat !== 'rajneeti') delete s.talk; });
+      got.forEach((s) => { delete s.detail; s.cat = cat;
+        // "facts" items need their label in "u"; Gemini sometimes puts it in "d" or "l", which showed as "undefined" (31 Dec).
+        for (const p of Array.isArray(s.parts) ? s.parts : []) if (p && p.type === 'facts' && Array.isArray(p.items)) for (const it of p.items) if (it && !it.u) { it.u = it.l || it.d || ''; if (it.u === it.d) delete it.d; delete it.l; }
+        s.id = String(s.id || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''); delete s.hero; delete s.card; if (cat !== 'rajneeti') delete s.talk; });
       for (const c of cands) feedItems.set(c.link, c);
       const checked = checkSources(got.filter((s) => s.id && !stories.some((t) => t.id === s.id)), cands);
       console.log('  ' + checked.length + ' stories (' + r.model + ')');
@@ -369,7 +372,11 @@ Answer with only the CONCEPT JSON object in a \`\`\`json block.`, { maxTokens: 8
 
   // The Quiz is a standing rule (Aman, 20 Dec): every edition gets 5 questions in data/quiz.js.
   const quiz = (Array.isArray(top.quiz) ? top.quiz : []).filter((x) => x && byId[x.id] && x.q && Array.isArray(x.o) && x.o.length === 3 && Number.isInteger(x.a) && x.a >= 0 && x.a < 3 && x.why)
-    .map((x) => ({ id: x.id, q: String(x.q), o: x.o.map(String), a: x.a, why: String(x.why) }));
+    .map((x, i) => {
+      // Gemini always put the right answer first (31 Dec), so rotate the options by day and question.
+      const o = x.o.map(String), shift = (now.getUTCDate() + [0, 2, 1, 1, 2][i % 5]) % 3;
+      return { id: x.id, q: String(x.q), o: o.map((_, k) => o[(k + shift) % 3]), a: (x.a - shift + 3) % 3, why: String(x.why) };
+    });
   if (quiz.length !== 5) console.log('::warning::Quiz has ' + quiz.length + ' valid questions (needs 5); Claude must fix it in the audit');
   if (quiz.length) {
     const qf = path.join(root, 'data/quiz.js');
