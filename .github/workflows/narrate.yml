@@ -152,6 +152,9 @@ jobs:
           shopt -s nullglob   # MP3s now live in GitHub Release files, so audio/DAY/ may be empty
           if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
             # Main can move while narration runs (a PR merge). Rebase and retry instead of failing.
+            # The rebase rewrites the commit, so git needs a name; without one the finished audio list is lost (31 Dec).
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             for try in 1 2 3 4 5; do
               if git push origin HEAD:main; then break; fi
               [ "$try" = 5 ] && exit 1
