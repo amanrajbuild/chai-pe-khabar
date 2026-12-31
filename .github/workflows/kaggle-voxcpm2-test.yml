@@ -1,0 +1,203 @@
+name: Kaggle VoxCPM2 isolated one-shot test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: kaggle-voxcpm2-2026-12-16
+  cancel-in-progress: false
+jobs:
+  test:
+    # Disabled after the authorized one-shot run; requires separate approval to enable.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      EDITION_DATE: '2026-12-16'
+      EDITION_SHA: '474332b7f5fadee8469bcdb8a261d9ead8742dc7'
+      EDITION_BRANCH: 'edition-2026-12-16'
+      AUDIO_BRANCH: 'audio-2026-12-16'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 474332b7f5fadee8469bcdb8a261d9ead8742dc7
+          fetch-depth: 0
+      - name: Validate full edition and verify archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/validate.js
+          node scripts/archive.js
+          git diff --exit-code -- data/archive
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),c={};
+          vm.runInNewContext(fs.readFileSync('data/stories.js','utf8'),c,{timeout:3000});
+          const ids=c.DIGEST.map(x=>x[0]), stories=c.STORIES;
+          if(c.EDITION.date!==process.env.EDITION_DATE||stories.length<25||stories.length>30||new Set(ids).size!==5||stories.some(x=>!x.say?.trim())) throw Error('Edition scope or voice scripts invalid');
+          const extra=stories.filter(x=>!ids.includes(x.id)).map(x=>({id:x.id,text:x.say,tone:x.tone||'explain'}));
+          fs.writeFileSync('/tmp/chai-kaggle-input.json',JSON.stringify({date:c.EDITION.date,sha:process.env.EDITION_SHA,stories:extra}));
+          console.log(stories.length+' stories, '+ids.length+' highlights, '+extra.length+' VoxCPM2 scripts');
+          JS
+      - name: Install Kaggle CLI
+        run: python -m pip install --quiet --upgrade kaggle
+      - name: Submit one private free-GPU notebook and retrieve result
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_API_TOKEN" || { echo 'KAGGLE_API_TOKEN is missing'; exit 1; }
+          python <<'PY'
+          import json, os, re, subprocess, time
+          from pathlib import Path
+          def run(args, label):
+              p=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+              if p.returncode:
+                  # Only expose a redacted, single diagnostic line, not command output or credentials.
+                  lines=[x.strip() for x in p.stderr.splitlines() if x.strip()]
+                  msg=lines[-1] if lines else 'nonzero exit'
+                  secret=os.environ.get('KAGGLE_API_TOKEN','')
+                  if secret: msg=msg.replace(secret,'[REDACTED]')
+                  msg=re.sub(r'KGAT_[A-Za-z0-9_-]+','[REDACTED]',msg)
+                  raise SystemExit(label+' failed: '+msg[:250])
+              return p.stdout
+          config=run(['kaggle','config','view'],'Kaggle authentication')
+          m=re.search(r'(?im)^\s*-?\s*username\s*:\s*([A-Za-z0-9_-]+)\s*$',config)
+          if not m: raise SystemExit('Kaggle CLI did not resolve account username')
+          owner=m.group(1)
+          slug='chai-voxcpm2-test-'+os.environ['GITHUB_RUN_ID']
+          kernel=owner+'/'+slug
+          root=Path('/tmp/chai-kaggle-kernel'); root.mkdir()
+          payload=json.loads(Path('/tmp/chai-kaggle-input.json').read_text())
+          # The notebook receives only public-news scripts, never GitHub/Kaggle credentials.
+          source=r'''
+          import json, subprocess, sys
+          from pathlib import Path
+          subprocess.run([sys.executable,'-m','pip','install','-q','voxcpm','soundfile'],check=True)
+          import torch, soundfile as sf
+          from voxcpm import VoxCPM
+          assert torch.cuda.is_available(), 'Free Kaggle GPU unavailable'
+          data=json.loads(PAYLOAD)
+          model=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False)
+          out=Path('/kaggle/working'); out.mkdir(exist_ok=True)
+          for story in data['stories']:
+              sid=story['id']
+              wav=model.generate(text=story['text'],cfg_value=2.0,inference_timesteps=10)
+              target=out/(sid+'-00.mp3')
+              tmp=Path('/tmp/chai-voxcpm.wav')
+              sf.write(str(tmp),wav,model.tts_model.sample_rate)
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(tmp),'-b:a','96k',str(target)],check=True)
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(target),'-f','null','-'],check=True)
+          (out/'result.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
+          '''
+          source='PAYLOAD = '+repr(json.dumps(payload,ensure_ascii=False))+'\n'+source
+          notebook={'cells':[{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':source.splitlines(keepends=True)}],'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'nbformat':4,'nbformat_minor':4}
+          (root/'narrate.ipynb').write_text(json.dumps(notebook,ensure_ascii=False))
+          (root/'kernel-metadata.json').write_text(json.dumps({'id':kernel,'title':slug,'code_file':'narrate.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[],'competition_sources':[],'kernel_sources':[]}))
+          # Expose push diagnostics only, with credential redaction even on unexpected errors.
+          def redact(value):
+              secret=os.environ.get('KAGGLE_API_TOKEN','')
+              if secret: value=value.replace(secret,'[REDACTED]')
+              value=re.sub(r'KGAT_[A-Za-z0-9_-]+','[REDACTED]',value,flags=re.I)
+              value=re.sub(r'(?i)(authorization\s*[:=]\s*(?:bearer\s+)?|(?:kaggle_api_token|api[_-]?key|access[_-]?token|token|password)\s*[:=]\s*)[^\s,;]+',r'\1[REDACTED]',value)
+              return value
+          p=subprocess.run(['kaggle','kernels','push','-p',str(root),'--accelerator','NvidiaTeslaT4','--timeout','2400'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+          stdout,stderr=redact(p.stdout),redact(p.stderr)
+          for label,value in [('stdout',stdout),('stderr',stderr)]:
+              for line in (value.splitlines() or ['(empty)']):
+                  print('Kaggle push '+label+': '+line,flush=True)
+          diagnostic=' | '.join(' '.join(v.split()) for v in (stdout,stderr) if v.strip()) or '(no output)'
+          if p.returncode:
+              raise SystemExit('Kaggle push failed (exit '+str(p.returncode)+'): '+diagnostic)
+          # Parse the returned notebook URL from either stream.
+          match=re.search(r'https?://(?:www\.)?kaggle\.com/(?:code|kernels)/([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)',stdout+'\n'+stderr,re.I)
+          if match:
+              kernel=match.group(1)
+          else:
+              raise SystemExit('Kaggle push did not return a recognizable notebook URL: '+diagnostic)
+          print('Private Kaggle GPU run submitted; using returned notebook ID',flush=True)
+          registered_by=time.monotonic()+120
+          for attempt in range(80):
+              try:
+                  p=subprocess.run(['kaggle','kernels','status',kernel],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                  status_stdout,status_stderr=redact(p.stdout),redact(p.stderr)
+                  for label,value in [('stdout',status_stdout),('stderr',status_stderr)]:
+                      for line in (value.splitlines() or ['(empty)']):
+                          print('Kaggle status '+label+': '+line,flush=True)
+                  if p.returncode:
+                      detail=' | '.join(' '.join(v.split()) for v in (status_stdout,status_stderr) if v.strip()) or '(no output)'
+                      raise SystemExit('Kaggle status failed: '+detail)
+                  status=status_stdout.lower()
+              except SystemExit as exc:
+                  if time.monotonic()<registered_by and re.search(r'404|not found|could not find|does not exist|try .?kaggle search',str(exc),re.I):
+                      print('Kaggle registration pending; retrying',flush=True)
+                      time.sleep(15)
+                      continue
+                  raise
+              if re.search(r'\bcomplete(d)?\b',status): break
+              if re.search(r'\b(error|failed|cancelled|canceled|cancel_acknowledged)\b',status): raise SystemExit('Kaggle notebook finished with error/cancelled status')
+              time.sleep(30)
+          else: raise SystemExit('Kaggle notebook timed out awaiting result')
+          run(['kaggle','kernels','output',kernel,'-p','/tmp/chai-kaggle-output','-o'],'Kaggle output')
+          print('Kaggle outputs downloaded',flush=True)
+          PY
+      - name: Install ffmpeg
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - name: Append verified non-DIGEST audio and open review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main "$EDITION_BRANCH"
+          # Prefer main only when it already contains this exact edition; otherwise stack audio on the unmerged edition PR.
+          base="$EDITION_BRANCH"
+          if git show origin/main:data/stories.js | cmp -s - data/stories.js; then base=main; fi
+          git show "origin/$base:data/stories.js" | cmp -s - data/stories.js || { echo 'Edition changed since test input'; exit 1; }
+          if git ls-remote --exit-code --heads origin "refs/heads/$AUDIO_BRANCH" >/dev/null 2>&1; then echo 'Audio branch already exists; refusing overwrite'; exit 1; fi
+          git switch --create "$AUDIO_BRANCH" "origin/$base"
+          python <<'PY'
+          import hashlib,json,os,re,shutil,subprocess
+          from pathlib import Path
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          inp=json.loads(Path('/tmp/chai-kaggle-input.json').read_text())
+          out=Path('/tmp/chai-kaggle-output')
+          receipt=json.loads((out/'result.json').read_text())
+          assert receipt==inp, 'Output input/date/SHA mismatch'
+          day=inp['date']; assert day==os.environ['EDITION_DATE']
+          index=Path('data/audio')/(day+'.js'); folder=Path('audio')/day
+          if index.exists():
+              js=index.read_text()
+              prefix='window.AUDIO["'+day+'"] = '
+              if prefix not in js: raise SystemExit('Unexpected manifest format')
+              manifest=json.loads(js.split(prefix,1)[1].strip().removesuffix(';'))
+          else: manifest={'date':day,'engine':'voxcpm2','engine_name':'VoxCPM2','voice':'Chai','stories':{}}
+          assert manifest['date']==day and isinstance(manifest['stories'],dict)
+          for prev in manifest['stories'].values():
+              if prev.get('voice')=='gemini' or str(prev.get('model','')).startswith('gemini'): prev.setdefault('engine','gemini')
+          folder.mkdir(parents=True,exist_ok=True); index.parent.mkdir(parents=True,exist_ok=True)
+          expected={s['id']+'-00.mp3' for s in inp['stories']}
+          assert {p.name for p in out.glob('*.mp3')}==expected, 'Missing or unexpected MP3 files'
+          for story in inp['stories']:
+              sid=story['id']; assert re.fullmatch('[a-z0-9-]+',sid)
+              if sid in manifest['stories']: raise SystemExit('Existing track collision: '+sid)
+              src=out/(sid+'-00.mp3'); dst=folder/src.name
+              if dst.exists(): raise SystemExit('Existing audio file collision: '+sid)
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(src),'-f','null','-'],check=True)
+              shutil.copyfile(src,dst); digest=hashlib.sha256(dst.read_bytes()).hexdigest()
+              manifest['stories'][sid]={'chunks':[str(dst)+'?v='+digest[:10]],'tone':story['tone'],'script':'say','text':story['text'],'voice':'voxcpm2','engine':'voxcpm2','model':'openbmb/VoxCPM2','hash':digest}
+          engines={v.get('engine') or v.get('voice') for v in manifest['stories'].values()}
+          if len(engines)>1: manifest['engine']='mixed'; manifest['engine_name']='Gemini + VoxCPM2'
+          manifest['made']=datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%Y-%m-%d %H:%M')
+          index.write_text('window.AUDIO = window.AUDIO || {};\nwindow.AUDIO["'+day+'"] = '+json.dumps(manifest,ensure_ascii=False,indent=2)+';\n')
+          PY
+          git add -f -- "audio/$EDITION_DATE/" "data/audio/$EDITION_DATE.js"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Audio: VoxCPM2 test for $EDITION_DATE"
+          git push origin "HEAD:refs/heads/$AUDIO_BRANCH"
+          gh pr create --base "$base" --head "$AUDIO_BRANCH" --title "Audio: VoxCPM2 $EDITION_DATE" --body "Isolated Kaggle GPU test. Non-DIGEST tracks only; review before merging. If stacked on the edition branch, retarget/reconcile after Gemini publishes."
