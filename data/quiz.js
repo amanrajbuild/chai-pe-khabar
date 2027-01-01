@@ -3,6 +3,63 @@
 // q = question, o = options, a = index of the right option, why = Hinglish explanation shown after answering.
 // A date with no entry here simply shows no Quiz pill on the page.
 window.QUIZ = {
+  '2027-01-01': [
+    {
+      "id": "gurez-avalanche-disaster",
+      "q": "Kashmir ke Gurez avalanche haadse ke baad relief operation ke liye kitne logon ko surakshit nikal liya gaya hai?",
+      "o": [
+        "500 logon ko",
+        "100 logon ko",
+        "233 logon ko"
+      ],
+      "a": 2,
+      "why": "Administration ne disaster affected ilaqon se **233 logon ko surakshit** bahar nikala hai. 500 aur 100 ghalat numbers hain."
+    },
+    {
+      "id": "sp-congress-up-seat-sharing-2027",
+      "q": "UP 2027 chunav ke liye Samajwadi Party ne Congress ko pehli list mein kitni seats offer ki hain?",
+      "o": [
+        "44 seats",
+        "80 seats",
+        "25 seats"
+      ],
+      "a": 0,
+      "why": "SP ne Congress ko **44 seats ki list** saumpi hai aur 10-12 aur offer karne ke sanket diye hain. 80 aur 25 galat hain."
+    },
+    {
+      "id": "rbi-new-rules-jan-2027",
+      "q": "RBI ke naye rules ke tehat cyber fraud par kitne dino ke andar complaint darj karana zaroori hai?",
+      "o": [
+        "30 dino ke andar",
+        "5 dino ke andar",
+        "15 dino ke andar"
+      ],
+      "a": 1,
+      "why": "85% tak refund paane ke liye bank aur 1930 helpline par **5 dino ke andar** complaint darj karni hogi."
+    },
+    {
+      "id": "rail-parcel-app-door-to-door",
+      "q": "Indian Railways ki 'Rail Parcel App' pehle phase mein kitne shahron mein shuru ho rahi hai?",
+      "o": [
+        "50 shahron mein",
+        "8 shahron mein",
+        "20 shahron mein"
+      ],
+      "a": 1,
+      "why": "Pehle phase mein **8 shahron** (Delhi, Mumbai, Kolkata, Chennai, Ahmedabad, Hyderabad, Pune, Bengaluru) mein ye service shuru hogi."
+    },
+    {
+      "id": "la28-cricket-direct-qualification",
+      "q": "2028 Los Angeles Olympics ke T20 Cricket Men's event mein kitni teams ko direct qualification mila hai?",
+      "o": [
+        "5 teams",
+        "12 teams",
+        "8 teams"
+      ],
+      "a": 0,
+      "why": "Men's event mein **5 teams** (India, Australia, SA, Great Britain, USA) ko direct entry mili hai. Chhethi team qualifier se aayegi."
+    }
+  ],
   '2026-12-31': [
     {
       "id": "delimitation-commission-formed",
