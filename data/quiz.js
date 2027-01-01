@@ -6,58 +6,58 @@ window.QUIZ = {
   '2027-01-01': [
     {
       "id": "gurez-avalanche-disaster",
-      "q": "Kashmir ke Gurez avalanche haadse ke baad relief operation ke liye kitne logon ko surakshit nikal liya gaya hai?",
+      "q": "Gurez ke haadse ke baad mausam vibhag ne kitne districts mein avalanche ka high-danger alert jari kiya?",
       "o": [
-        "500 logon ko",
-        "100 logon ko",
-        "233 logon ko"
+        "5 districts",
+        "12 districts",
+        "20 districts"
       ],
-      "a": 2,
-      "why": "Administration ne disaster affected ilaqon se **233 logon ko surakshit** bahar nikala hai. 500 aur 100 ghalat numbers hain."
+      "a": 1,
+      "why": "Alert **12 districts** ke liye hai, jinme Bandipora, Baramulla, Ganderbal aur Kupwara shamil hain. Pahadi ilaqon mein jaane se pehle mausam ki chetavni dekhna zaroori hai."
     },
     {
       "id": "sp-congress-up-seat-sharing-2027",
-      "q": "UP 2027 chunav ke liye Samajwadi Party ne Congress ko pehli list mein kitni seats offer ki hain?",
+      "q": "UP 2027 chunav ke liye SP ne Congress ko kitni seats ki list di hai?",
       "o": [
-        "44 seats",
-        "80 seats",
-        "25 seats"
+        "26 seats",
+        "181 seats",
+        "44 seats"
       ],
-      "a": 0,
-      "why": "SP ne Congress ko **44 seats ki list** saumpi hai aur 10-12 aur offer karne ke sanket diye hain. 80 aur 25 galat hain."
+      "a": 2,
+      "why": "List **44 seats** ki hai. 26 SP ka pehla offer tha aur 181 Congress ki shuruaati maang thi. Final number abhi **pending** hai."
     },
     {
       "id": "rbi-new-rules-jan-2027",
-      "q": "RBI ke naye rules ke tehat cyber fraud par kitne dino ke andar complaint darj karana zaroori hai?",
+      "q": "RBI ke naye niyam mein cyber fraud ki raahat ke liye kitne din ke andar shikayat karni hogi?",
       "o": [
-        "30 dino ke andar",
-        "5 dino ke andar",
-        "15 dino ke andar"
+        "5 din",
+        "15 din",
+        "30 din"
       ],
-      "a": 1,
-      "why": "85% tak refund paane ke liye bank aur 1930 helpline par **5 dino ke andar** complaint darj karni hogi."
+      "a": 0,
+      "why": "**5 din** ke andar, bank ko bhi aur 1930 helpline ya cyber crime portal par bhi. Raahat nuksan ka 85% tak hai, zyada se zyada ₹25,000, aur zindagi mein sirf ek baar."
     },
     {
       "id": "rail-parcel-app-door-to-door",
-      "q": "Indian Railways ki 'Rail Parcel App' pehle phase mein kitne shahron mein shuru ho rahi hai?",
+      "q": "Railways ki 'Ghar Se Ghar Tak' parcel service kab shuru honi hai?",
       "o": [
-        "50 shahron mein",
-        "8 shahron mein",
-        "20 shahron mein"
+        "1 January",
+        "26 January",
+        "15 January"
       ],
-      "a": 1,
-      "why": "Pehle phase mein **8 shahron** (Delhi, Mumbai, Kolkata, Chennai, Ahmedabad, Hyderabad, Pune, Bengaluru) mein ye service shuru hogi."
+      "a": 2,
+      "why": "**15 January** se, pehle 8 shahron mein. App par booking hogi, logistics partner ghar se saaman uthayega aur train use doosre shahar le jayegi."
     },
     {
       "id": "la28-cricket-direct-qualification",
-      "q": "2028 Los Angeles Olympics ke T20 Cricket Men's event mein kitni teams ko direct qualification mila hai?",
+      "q": "LA 2028 Olympics ke men's cricket mein chhathi team kaise aayegi?",
       "o": [
-        "5 teams",
-        "12 teams",
-        "8 teams"
+        "ICC vote karega",
+        "Bangladesh mein qualifier se",
+        "Toss se"
       ],
-      "a": 0,
-      "why": "Men's event mein **5 teams** (India, Australia, SA, Great Britain, USA) ko direct entry mili hai. Chhethi team qualifier se aayegi."
+      "a": 1,
+      "why": "Paanch teams tay hain: India, Australia, South Africa, Great Britain aur USA. Chhathi team **February 2028** mein Bangladesh mein hone wale qualifier se aayegi."
     }
   ],
   '2026-12-31': [
