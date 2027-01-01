@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Stories Lab 2</title>
-<meta name="claude:search" content="A phone-style news stories viewer with eight test card styles for Chai Pe Khabar: story so far, both sides, case file, how sure are we, dominoes, is it about me, guess first and mithai box. Tap the right or left side to move between stories.">
+<meta name="claude:search" content="A phone-style news stories viewer with two test card styles for sports news: a series scoreboard with a bar for each innings, and a player card built around one big number. Tap the right or left side to move between stories.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@700&family=DM+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
@@ -791,10 +791,92 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .dp-dis a{color:inherit}
 @media (max-width:340px){.meta{flex-wrap:wrap}}
 @media (max-width:380px){.meta{gap:5px}.meta .pill,.meta .upd-tag,.meta .tone{padding:3px 6px;letter-spacing:.03em}.listen{width:32px;height:32px}}
-</style>
-<style>
-/* Stories Lab 2: eight test styles for the News stories viewer (experiment only, not loaded by index.html) */
-.lab-tag{align-self:flex-start;font:800 11px/1.2 var(--font-body);padding:5px 10px;border-radius:999px;background:#FFB400;color:#1A1738;border:1.5px solid #1A1738}
+/* News stories: paper, mappin, ticket, note, faceoff, tracker */
+/* Newspaper */
+.sl-paper{background:var(--st-panel);color:#1A1738;padding:16px 16px 18px;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);font-family:Georgia,"Times New Roman",serif;clip-path:polygon(0 1%,6% 0,14% 1.2%,24% .2%,36% 1%,50% 0,62% 1.1%,75% .3%,88% 1%,100% 0,100% 99%,92% 100%,80% 98.8%,66% 100%,52% 99%,38% 100%,24% 98.9%,10% 100%,0 99%);animation:stIn .5s ease backwards}
+.sl-mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double #1A1738;padding-bottom:6px}
+.sl-mast span{font:900 20px Georgia,serif;letter-spacing:.04em}
+.sl-mast small{font:italic 12px Georgia,serif}
+.sl-kicker{margin-top:10px;font:700 11px var(--font-body);letter-spacing:.1em;color:#8A4B00}
+.sl-ph{margin:4px 0 10px;font:700 25px/1.12 Georgia,serif}
+.sl-cols{columns:2;column-gap:14px;column-rule:1px solid rgba(26,23,56,.25);font-size:14px;line-height:1.45;text-align:left}
+.sl-cols p{margin:0 0 8px}
+.sl-drop{float:left;font:700 40px/.85 Georgia,serif;margin:4px 5px 0 0}
+.sl-box{margin-top:6px;border:1.5px solid #1A1738;padding:8px 10px;font-size:14px;line-height:1.4}
+
+/* Map pin */
+.sl-mapwrap{border-radius:18px;overflow:hidden;background:var(--st-panel)}
+.sl-map{display:block;width:100%;height:auto}
+.sl-ml{font:800 11px var(--font-body);letter-spacing:.12em;fill:#6E6250}
+.sl-pin{animation:slDrop .6s cubic-bezier(.3,1.6,.5,1) .3s backwards}
+.sl-pulse{fill:#E02F6B;opacity:.35;transform-origin:0 0;animation:slPulse 1.8s ease-out infinite}
+@keyframes slDrop{from{transform:translate(150px,30px);opacity:0}}
+@keyframes slPulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.6);opacity:0}}
+.sl-place{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+.sl-place b{font:800 16px var(--font-display)}
+.sl-place span{font-size:11.5px;opacity:.7}
+.sl-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sl-facts div{background:var(--st-panel);border-radius:14px;padding:10px;display:grid;gap:3px}
+.sl-facts b{font:800 20px var(--font-display);color:var(--st-ac)}
+.sl-facts span{font-size:12.5px;line-height:1.3;opacity:.9}
+
+/* Ticket */
+.sl-ticket{background:#FFF8E6;color:#1A1738;border-radius:18px;padding:16px;position:relative;box-shadow:0 18px 40px -20px rgba(0,0,0,.7);animation:stIn .5s ease backwards}
+.sl-t-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1.5px dashed #C9BFA4;padding-bottom:10px}
+.sl-t-top span{font-size:12px;font-weight:700;opacity:.7}
+.sl-t-top b{font:800 18px var(--font-display)}
+.sl-t-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.sl-t-row small{display:block;font:800 10.5px var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.sl-t-row b{font:800 28px/1.1 var(--font-display)}
+.sl-t-arrow{font-size:26px;color:#8A4B00}
+.sl-t-3 b{font-size:20px}
+.sl-t-tear{margin:14px -16px 0;border-top:2px dashed #C9BFA4;position:relative}
+.sl-t-tear::before,.sl-t-tear::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--st-bg)}
+.sl-t-tear::before{left:-10px}.sl-t-tear::after{right:-10px}
+.sl-t-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+.sl-count{background:#1A1738;color:#FFB400;font:800 14px var(--font-body);padding:7px 12px;border-radius:999px}
+.sl-bars{width:110px;height:30px;background:repeating-linear-gradient(90deg,#1A1738 0 2px,transparent 2px 4px,#1A1738 4px 7px,transparent 7px 9px)}
+
+/* Sticky note */
+.sl-note{position:relative;background:var(--st-panel);padding:24px 18px 16px;transform:rotate(1.5deg);box-shadow:0 14px 26px -14px rgba(0,0,0,.45);font-family:"Caveat",cursive;animation:stIn .5s ease backwards}
+.sl-tape{position:absolute;top:-10px;left:50%;width:90px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.6)}
+.sl-n-h{font:700 28px/1 "Caveat",cursive;text-decoration:underline;text-decoration-thickness:2px;margin-bottom:8px}
+.sl-note ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sl-note li{display:flex;gap:10px;align-items:flex-start;font:600 23px/1.15 "Caveat",cursive;animation:rise .4s ease backwards;animation-delay:calc(var(--i)*.25s + .3s)}
+.sl-box2{flex:0 0 18px;height:18px;margin-top:3px;border:2px solid #1A1738;border-radius:3px;position:relative}
+.sl-box2.on::after{content:"";position:absolute;left:3px;top:-3px;width:7px;height:13px;border:solid #CF2F48;border-width:0 3px 3px 0;transform:rotate(40deg)}
+.sl-sign{text-align:right;font:700 24px "Caveat",cursive;color:var(--st-ac);margin-top:6px}
+
+/* Face-off */
+.sl-face{display:grid;gap:8px;position:relative}
+.sl-half{border-radius:18px;padding:14px 16px;display:grid;gap:2px;animation:stIn .5s ease backwards}
+.sl-half.a{background:#FFE7A0;color:#1A1738}
+.sl-half.b{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);animation-delay:.25s}
+.sl-who{font:800 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.sl-move{font:700 16px var(--font-body)}
+.sl-num{font:800 54px/1 var(--font-display);letter-spacing:-.03em}
+.sl-sub{font-weight:700;font-size:14px;opacity:.85}
+.sl-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#1A1738;color:#FFB400;font:900 14px var(--font-display);border:3px solid var(--st-bg);z-index:1}
+
+/* Order tracker */
+.sl-track{background:var(--st-panel);border-radius:18px;padding:16px;box-shadow:0 10px 24px -16px rgba(26,23,56,.35)}
+.sl-tr-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sl-tr-h span{font:800 16px var(--font-display)}
+.sl-tr-h b{font-size:12px;background:#FFF2CC;color:#8A4B00;padding:5px 10px;border-radius:999px}
+.sl-rail{position:relative;height:8px;border-radius:4px;background:#E6E0F5;margin:26px 4px 14px}
+.sl-rail i{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:4px;background:var(--st-ac);animation:slGrow 1.2s ease .3s backwards}
+.sl-van{position:absolute;left:var(--p);top:-24px;transform:translateX(-50%) scaleX(-1);font-size:22px;animation:slVan 1.2s ease .3s backwards}
+@keyframes slGrow{from{width:0}}
+@keyframes slVan{from{left:0}}
+.sl-track ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sl-track li{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;font-size:15px}
+.sl-track li .d{width:14px;height:14px;border-radius:50%;border:2.5px solid #C9C0E6}
+.sl-track li.done .d{background:var(--st-ac);border-color:var(--st-ac)}
+.sl-track li.now .d{border-color:var(--st-ac);box-shadow:0 0 0 4px rgba(90,45,191,.18)}
+.sl-track li.next{opacity:.55}
+.sl-track li small{font-size:12.5px;opacity:.75}
+@media (prefers-reduced-motion:reduce){.sl-pulse,.sl-pin,.sl-rail i,.sl-van,.sl-note li,.sl-half,.sl-ticket,.sl-paper,.sl-note{animation:none}}
+/* News stories: episodes, sides, casefile, sure, domino, aboutme, guessfirst, mithai */
 .l2-h{font-size:clamp(22px,6.2vw,29px)}
 
 /* 1. Story so far: a season of episodes */
@@ -853,7 +935,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .l2-dom span{display:block;font-size:14.5px;line-height:1.38;margin-top:2px}
 
 /* 6. Is it about me: pick your row */
-.l2-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.l2-pick{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px}
 .l2-pick button{min-height:52px;border-radius:12px;border:2px solid #5A2DBF;background:transparent;color:#1A1738;font:800 15px/1.1 var(--font-body);cursor:pointer;padding:4px}
 .l2-pick button[aria-pressed="true"]{background:#5A2DBF;color:#fff}
 .l2-pick button:focus-visible,.l2-g button:focus-visible{outline:3px solid #FFB400;outline-offset:2px}
@@ -891,7 +973,55 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 .l2-key svg{width:34px;height:34px;grid-row:span 2}
 .l2-key b{font:800 25px/1 var(--font-display)}
 .l2-key span{font-size:13px;font-weight:700}
-@media (prefers-reduced-motion:reduce){#st *{animation-duration:.01s!important;animation-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.l2-eps li,.l2-mic,.l2-file,.l2-sheet dl>div,.l2-sure section,.l2-dom li,.l2-rev.on,.l2-box,.l2-tray svg,.l2-stamp{animation-duration:.01s;animation-delay:0s}.l2-dom .t{animation-duration:.01s;animation-delay:0s}}
+</style>
+<style>
+/* Weekly style check, 27 Dec 2026: two sports test styles (experiment only, not loaded by index.html) */
+.lab-tag{align-self:flex-start;font:800 11px/1.2 var(--font-body);padding:5px 10px;border-radius:999px;background:#FFB400;color:#1A1738;border:1.5px solid #1A1738}
+.l3-h{font-size:clamp(22px,6.2vw,29px)}
+
+/* Series scoreboard: the hand-changed board at a maidan */
+.l3-board{background:#14261F;color:#F4F1E4;border-radius:10px;border:3px solid #0B1612;padding:12px;box-shadow:0 14px 0 -8px rgba(0,0,0,.28)}
+.l3-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;font:800 16px/1.15 var(--font-display)}
+.l3-top span:last-child{text-align:right}
+.l3-pl{display:flex;gap:6px}
+.l3-pl b{width:48px;height:58px;border-radius:5px;display:grid;place-content:center;font:800 40px/1 var(--font-display);color:#14261F;background:linear-gradient(#fff 49%,#CFCBB8 49%,#CFCBB8 51%,#F4F1E4 51%);transform-origin:top;animation:l3drop .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.l3-pl b+b{animation-delay:.15s}
+@keyframes l3drop{from{transform:rotateX(-85deg);opacity:0}}
+.l3-m{list-style:none;margin:12px 0 0;padding:0}
+.l3-m li{border-top:1px solid rgba(244,241,228,.22);padding:9px 0 8px}
+.l3-m li:last-child{padding-bottom:0}
+.l3-r{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.35;margin-bottom:5px}
+.l3-r b{font-size:14px;color:#FFD166;text-align:right}
+.l3-bar{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;align-items:center;font:700 14px/1 var(--font-body);font-variant-numeric:tabular-nums;margin-top:4px}
+.l3-bar div{height:17px;border-radius:3px;background:#7F9389;color:#0B1612;font:700 12px/17px var(--font-body);padding-left:7px;white-space:nowrap;transform-origin:left;animation:l3grow .7s .25s ease-out backwards}
+.l3-bar.win div{background:#FFD166}
+@keyframes l3grow{from{transform:scaleX(0)}}
+.l3-m .nx{margin-top:2px;border:1.5px dashed rgba(244,241,228,.5);border-radius:6px;padding:9px 10px;font-size:14px;line-height:1.35}
+.l3-m .nx:last-child{padding-bottom:9px}
+
+/* Player card: a collectible card, no photo or likeness */
+.l3-card{background:#fff;color:#14213D;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+.l3-hero{background:#FFC533;border-radius:13px;padding:13px 14px 12px}
+.l3-hero .nm{font:800 clamp(25px,7.4vw,31px)/1 var(--font-display);letter-spacing:-.02em}
+.l3-hero .tm{font-size:13.5px;font-weight:700;margin-top:5px}
+.l3-num{display:flex;align-items:flex-end;gap:12px;margin-top:12px}
+.l3-num b{font:800 clamp(66px,20vw,84px)/.82 var(--font-display);letter-spacing:-.05em}
+.l3-num span{font-size:15px;line-height:1.3;font-weight:700}
+.l3-dots{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;margin-top:13px}
+.l3-dots i{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E8574A,#B3202A 70%);animation:l3pop .3s backwards;animation-delay:calc(var(--i)*12ms + .2s)}
+@keyframes l3pop{from{transform:scale(0)}}
+.l3-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.l3-st div{padding:11px 12px 9px}
+.l3-st div+div{border-left:1px solid #D5DAE6}
+.l3-st b{display:block;font:800 27px/1.05 var(--font-display)}
+.l3-st span{display:block;font-size:13.5px;line-height:1.35;margin-top:3px}
+.st-body.fit1 .l3-board{padding:10px}
+.st-body.fit1 .l3-pl b{height:46px;width:40px;font-size:32px}
+.st-body.fit1 .l3-m{margin-top:8px}
+.st-body.fit1 .l3-m li{padding:7px 0 6px}
+.st-body.fit1 .l3-num b{font-size:62px}
+@media (prefers-reduced-motion:reduce){.l3-pl b,.l3-bar div,.l3-dots i{animation:none}}
 </style>
 </head>
 <body>
@@ -903,7 +1033,7 @@ details.jargon summary{cursor:pointer;font-weight:700;font-size:14px}
 </div></div>
 <script>
 {
-var CATS={'india': {'name': 'India'}, 'rajneeti': {'name': 'Politics'}, 'duniya': {'name': 'World'}, 'paisa': {'name': 'Business'}, 'tech': {'name': 'Tech'}, 'khel': {'name': 'Sports'}}, STYLES={}, ST={list:[],i:0}, stTheme=function(){ return ['#fff','#1A1738','#5A2DBF','#eee']; };
+var CATS={'india': {'name': 'India'}, 'rajneeti': {'name': 'Politics'}, 'duniya': {'name': 'World'}, 'paisa': {'name': 'Business'}, 'tech': {'name': 'Tech'}, 'khel': {'name': 'Sports'}}, STYLES={}, ST={list:[],i:0};
 function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function stCat(s){ return (CATS[s.cat]?CATS[s.cat].name:s.cat).toUpperCase(); }
 function stFit(){
@@ -921,116 +1051,41 @@ function stFit(){
   if(over()){ reset(); box.classList.add('fit4'); shrink(.75); }
   if(over()) box.classList.add('tall');
 }
-/* Stories Lab 2: eight test styles for the News stories viewer. Experiment only, never loaded by index.html.
-   Uses the viewer's own helpers (STYLES, stTheme, stHead, stCat, esc), so an approved style can be moved over as it is. */
-function l2tag(n){ return '<div class="lab-tag">Test style '+n+'</div>'; }
-function l2head(s){ return '<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h l2-h">'+esc(s.h)+'</h2>'; }
+/* Weekly style check, 27 Dec 2026. All nine sports cards of the last seven editions used `deck`.
+   series: "Where does the series stand?"   player: "Who is this person?" (no photo, no likeness) */
+function stTheme(s){ return s.card.style==='player'?['#1746A2','#FFFFFF','#FFC533','rgba(255,255,255,.12)']:['#A8431F','#FFFFFF','#FFE2B8','rgba(255,255,255,.14)']; }
+function l3tag(n){ return '<div class="lab-tag">Test style: '+n+'</div>'; }
+function l3head(s){ return '<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h l3-h">'+esc(s.h)+'</h2>'; }
 
-STYLES.episodes=function(s,c){
-  var last=c.eps.length-1;
-  return l2tag('1: Story so far')+l2head(s)+'<ol class="l2-eps">'+c.eps.map(function(e,i){
-    return '<li class="'+(i===last?'new':'')+'" style="--i:'+i+'"><div class="no"><small>'+(i===last?'New':'Part')+'</small>'+(i+1)+'</div><p><time>'+esc(e[0])+'</time>'+esc(e[1])+'</p></li>'; }).join('')+'</ol>'
-    +'<div class="l2-nextep"><b>Next part:</b> '+esc(c.next)+'</div>';
+/* teams:[a,b], score:[a,b], m:[{d, r, runs:[["169/5"],["168/8"]], w: 0|1}], next?, line? */
+STYLES.series=function(s,c){
+  var top=Math.max.apply(null,c.m.map(function(m){ return Math.max(parseInt(m.runs[0],10),parseInt(m.runs[1],10)); }));
+  return l3tag('Series scoreboard')+l3head(s)+'<div class="l3-board"><div class="l3-top"><span>'+esc(c.teams[0])+'</span><div class="l3-pl"><b>'+c.score[0]+'</b><b>'+c.score[1]+'</b></div><span>'+esc(c.teams[1])+'</span></div><ol class="l3-m">'
+    +c.m.map(function(m){ return '<li><div class="l3-r"><span>'+esc(m.d)+'</span><b>'+esc(m.r)+'</b></div>'
+      +m.runs.map(function(r,i){ return '<div class="l3-bar'+(m.w===i?' win':'')+'"><div style="width:'+(100*parseInt(r,10)/top).toFixed(1)+'%">'+esc(c.teams[i])+'</div><span>'+esc(r)+'</span></div>'; }).join('')+'</li>'; }).join('')
+    +(c.next?'<li class="nx"><b>Next:</b> '+esc(c.next)+'</li>':'')+'</ol></div>'+(c.line?'<p class="st-p">'+esc(c.line)+'</p>':'');
 };
-STYLES.sides=function(s,c){
-  var mic='<svg viewBox="0 0 58 74" aria-hidden="true"><rect x="18" y="3" width="22" height="36" rx="11" fill="#C9CEE2"/><path d="M18 14h22M18 21h22M18 28h22" stroke="#3A4060" stroke-width="2"/><path d="M11 26v4a18 18 0 0 0 36 0v-4M29 48v26" fill="none" stroke="#C9CEE2" stroke-width="4" stroke-linecap="round"/></svg>';
-  return l2tag('2: Both sides')+l2head(s)+'<div class="l2-rec"><b>On record</b>'+esc(c.record)+'</div>'
-    +'<div class="l2-mics">'+c.sides.map(function(x){ return '<div class="l2-mic">'+mic+'<div><b>'+esc(x.who)+'</b><p>'+esc(x.t)+'</p><small>'+esc(x.by)+'</small></div></div>'; }).join('')+'</div>'
-    +'<p class="st-p">'+esc(c.next)+'</p>';
+/* name, team, big, label, count? (one mark per thing, up to 100), stats:[[value, meaning] x2], line? */
+STYLES.player=function(s,c){
+  var d=''; for(var i=0;i<(c.count||0);i++) d+='<i style="--i:'+i+'"></i>';
+  return l3tag('Player card')+l3head(s)+'<div class="l3-card"><div class="l3-hero"><div class="nm">'+esc(c.name)+'</div><div class="tm">'+esc(c.team)+'</div><div class="l3-num"><b>'+esc(c.big)+'</b><span>'+esc(c.label)+'</span></div>'
+    +(d?'<div class="l3-dots" role="img" aria-label="'+esc(c.alt)+'">'+d+'</div>':'')+'</div><div class="l3-st">'
+    +c.stats.map(function(x){ return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('')+'</div></div>'+(c.line?'<p class="st-p">'+esc(c.line)+'</p>':'');
 };
-STYLES.casefile=function(s,c){
-  return l2tag('3: Case file')+l2head(s)+'<div class="l2-file" data-tab="'+esc(c.court)+'"><div class="l2-sheet"><dl>'
-    +c.rows.map(function(r,i){ return '<div style="--i:'+i+'"><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join('')+'</dl></div></div>'
-    +'<div class="l2-stamp">'+esc(c.stamp)+'</div>';
-};
-STYLES.sure=function(s,c){
-  var names=['Confirmed','Claimed, not proven','Not known yet'];
-  return l2tag('4: How sure are we')+l2head(s)+'<div class="l2-sure">'+[c.yes,c.claim,c.unknown].map(function(a,i){
-    return '<section class="s'+(i+1)+'" style="--i:'+i+'"><h3>'+names[i]+'</h3>'+a.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')+'</section>'; }).join('')+'</div>';
-};
-STYLES.domino=function(s,c){
-  var n=c.steps.length;
-  return l2tag('5: Dominoes')+l2head(s)+'<ol class="l2-dom">'+c.steps.map(function(x,i){
-    var pips=''; for(var k=0;k<=i;k++) pips+='<circle cx="'+(k%2?39:29)+'" cy="'+(40+Math.floor(k/2)*9)+'" r="2.8" fill="#FFB400"/>';
-    return '<li style="--i:'+i+';--a:'+(i<n-1?17:0)+'deg"><svg viewBox="0 0 54 66" aria-hidden="true"><g class="t"><rect x="22" y="4" width="24" height="58" rx="5" fill="#1A1738"/><path d="M26 33h16" stroke="#FFB400" stroke-width="1.6"/>'+pips+'</g></svg><div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div></li>'; }).join('')+'</ol>';
-};
-function l2ans(o){ return o.rows?o.rows.map(function(r){ return '<div><span>'+esc(r[0])+'</span><em class="'+(r[2]||'')+'">'+esc(r[1])+'</em></div>'; }).join(''):'<p>'+esc(o.t)+'</p>'; }
-STYLES.aboutme=function(s,c){
-  return l2tag('6: Is it about me?')+l2head(s)+'<div><span class="l2-lab">'+esc(c.ask)+'</span><div class="l2-pick" role="group" aria-label="'+esc(c.ask)+'">'
-    +c.opts.map(function(o,i){ return '<button type="button" data-l2pick="'+i+'" aria-pressed="'+(i===c.start)+'">'+esc(o.l)+'</button>'; }).join('')+'</div></div>'
-    +'<div class="l2-ans" aria-live="polite">'+l2ans(c.opts[c.start])+'</div><p class="st-p">'+esc(c.line)+'</p>';
-};
-STYLES.guessfirst=function(s,c){
-  return l2tag('7: Guess first')+'<div class="st-cat">'+stCat(s)+'</div><h2 class="st-h l2-h">'+esc(c.q)+'</h2>'
-    +'<div class="l2-g"><output>'+c.pre+Math.round(c.max/2)+c.suf+'</output><div class="cap">Your guess</div>'
-    +'<div class="l2-tr"><i style="left:calc(8px + (100% - 16px)*'+(c.a/c.max)+')"></i><input type="range" min="0" max="'+c.max+'" step="'+c.step+'" value="'+c.max/2+'" aria-label="Your guess"><span style="left:0">'+c.pre+'0</span><span style="right:0">'+c.pre+c.max+c.suf+'</span></div>'
-    +'<button type="button" data-l2show>Show the answer</button></div>'
-    +'<div class="l2-rev"><p class="st-p">'+esc(c.line)+'</p><ul>'+c.scale.map(function(x){ return '<li><b>'+esc(x[0])+'</b>'+esc(x[1])+'</li>'; }).join('')+'</ul></div>';
-};
-var L2SWEET={
-  gold:'<circle cx="23" cy="24" r="18" fill="#F2A81D"/><g fill="#D9860B"><circle cx="16" cy="17" r="2.4"/><circle cx="26" cy="14" r="2.4"/><circle cx="32" cy="22" r="2.4"/><circle cx="22" cy="25" r="2.4"/><circle cx="13" cy="27" r="2.4"/><circle cx="30" cy="32" r="2.4"/><circle cx="20" cy="35" r="2.4"/></g><path d="M20 20l5-3 1 4z" fill="#7FA23A"/>',
-  silver:'<path d="M23 4L43 24 23 44 3 24z" fill="#E3E4EA" stroke="#A9ACBB" stroke-width="1.5"/><path d="M23 11L36 24 23 28 14 20z" fill="#fff"/>',
-  bronze:'<circle cx="23" cy="24" r="18" fill="#8A421A"/><ellipse cx="17" cy="16" rx="7" ry="4" fill="#C67A48" transform="rotate(-28 17 16)"/><path d="M8 33a18 18 0 0 0 30 0" fill="none" stroke="#5E2A0E" stroke-width="2.5"/>'
-};
-function l2sweet(k,i){ return '<svg viewBox="0 0 46 46" aria-hidden="true" style="--i:'+(i||0)+'">'+L2SWEET[k]+'</svg>'; }
-STYLES.mithai=function(s,c){
-  var i=0;
-  return l2tag('8: Mithai box')+l2head(s)+'<div class="l2-box"><div class="l2-tray" role="img" aria-label="'+esc(c.alt)+'">'
-    +c.groups.map(function(g){ var o=''; for(var k=0;k<g[1];k++) o+=l2sweet(g[2],i++); return o; }).join('')+'</div></div>'
-    +'<div class="l2-key">'+c.groups.map(function(g){ return '<div>'+l2sweet(g[2])+'<b>'+g[1]+'</b><span>'+esc(g[0])+'</span></div>'; }).join('')+'</div>'
-    +c.lines.map(function(l){ return '<p class="st-p">'+esc(l)+'</p>'; }).join('');
-};
+function l2click(){ return false; }
 
-var L2THEME={
-  episodes:['#1C0D12','#F7F1F2','#FF8A97','rgba(255,255,255,.08)'], sides:['#3A4060','#FFFFFF','#D5DAF0','rgba(255,255,255,.12)'],
-  casefile:['#23443A','#FFFFFF','#F3D493','rgba(255,255,255,.1)'], sure:['#0F3B3D','#EAF6F4','#9ED6CF','rgba(255,255,255,.1)'],
-  domino:['#FFC93C','#1A1738','#6B3A00','rgba(255,255,255,.4)'], aboutme:['#E9DEFF','#1A1738','#5A2DBF','#FFFFFF'],
-  guessfirst:['#CFE0FF','#1A1738','#2440B8','rgba(255,255,255,.75)'], mithai:['#FFD3E0','#1A1738','#A30F47','#FFFFFF']
-};
-var oldL2=stTheme; stTheme=function(s){ return L2THEME[s.card.style]||oldL2(s); };
-
-/* taps inside the interactive styles must not turn the page */
-function l2click(t){
-  var p=t.closest('[data-l2pick]');
-  if(p){ var c=ST.list[ST.i].card, i=+p.getAttribute('data-l2pick');
-    Array.prototype.forEach.call(p.parentNode.children,function(b){ b.setAttribute('aria-pressed',String(b===p)); });
-    document.querySelector('.l2-ans').innerHTML=l2ans(c.opts[i]); return true; }
-  if(t.closest('[data-l2show]')){ var g=t.closest('.l2-g'), c2=ST.list[ST.i].card, inp=g.querySelector('input'), diff=Math.abs(+inp.value-c2.a);
-    g.classList.add('done'); inp.disabled=true; g.querySelector('output').textContent=c2.pre+c2.a+c2.suf;
-    g.querySelector('.cap').textContent='Actual figure. You guessed '+c2.pre+inp.value+c2.suf+(diff<=c2.max*.05?', very close!':'.');
-    document.querySelector('.l2-rev').classList.add('on'); return true; }
-  return !!t.closest('.l2-g,.l2-pick');
-}
-document.addEventListener('input',function(e){ var g=e.target.closest&&e.target.closest('.l2-g'); if(!g) return; var c=ST.list[ST.i].card; g.querySelector('output').textContent=c.pre+e.target.value+c.suf; });
-
-/* Real stories from past editions. Every fact below is in that story in data/archive. */
+/* Real stories from this week's editions. Every fact below is in data/archive. */
 var L2STORIES=[
- {id:'whatsapp-meta-ai-assistants',cat:'tech',h:'WhatsApp aur doosre AI assistants: ab tak ki kahani',card:{style:'episodes',
-   eps:[['14 Dec','Meta ne WhatsApp pe doosri companies ke AI assistants band karna shuru kiya.'],['16 Dec','Meta ne apna AI agent Muse India mein launch kiya.'],['18 Dec','IT Minister Vaishnaw bole: Meta ko bulakar is policy pe baat karenge.'],['21 Dec','Ministry ke ek adhikari ke hisaab se bulana abhi sirf “vichaar mein” hai.']],
-   next:'Meeting ki tareekh pending hai. Meta ne news agency ko jawab nahi diya.'}},
- {id:'satra-chhota-7-sittings',cat:'rajneeti',h:'Winter Session sirf 7 sittings ka: dono taraf ne kya kaha',card:{style:'sides',
-   record:'7 sittings, 21 se 30 December. The Week ke hisaab se lagbhag do dashak mein sabse chhota.',
-   sides:[{who:'Government',t:'Ye success manane ka session hai. Growth lagbhag 8 percent hai.',by:'Narendra Modi, Prime Minister'},{who:'Opposition',t:'Session jaan-boojh kar chhota hai, sirf formality. Kam se kam 15 din chahiye.',by:'Mallikarjun Kharge, Congress'}],
-   next:'Aage kya? Session 30 December tak chalega.'}},
- {id:'ganga-floodplain',cat:'india',h:'Ganga ke kinare naya ghar? Supreme Court ne rok laga di',card:{style:'casefile',court:'Supreme Court',
-   rows:[['Order','Ganga ke flood zones mein har naye nirmaan pe rok. Order 16 Dec ka hai.'],['Who must act','11 states ko ye zones mark karne hain.'],['What changes','Unauthorised dhaanche hataane honge. Satellite se nigrani hogi.'],['For you','Ganga ke paas zameen ya flat dekh rahe hain toh naksha aur manzoori pehle jaanchein.'],['Next hearing','24 February 2027']],stamp:'Case still open'}},
- {id:'black-sea-tanker',cat:'duniya',h:'Black Sea mein tanker pe drone hamla: kya pakka hai, kya nahi',card:{style:'sure',
-   yes:['Tanker MT Oris Sofi pe drone hamla hua aur use chhodna pada.','Us par sawaar do Indian sailor surakshit hain, Romania pahunchaye gaye.'],
-   claim:['Romania ka aarop: drone Russia ne chalaye.','Russia merchant jahaazon ko nishana banane se inkaar karta hai.'],
-   unknown:['Tanker ke Turkish captain kahan hain. Woh laapata hain.']}},
- {id:'tel-90-hormuz-jazan',cat:'paisa',h:'Hormuz ka hamla aapke petrol tak kaise pahunchta hai?',card:{style:'domino',
-   steps:[['Hormuz mein 2 jahaz pe hamla','UKMTO ke hisaab se dono mein aag lagi.'],['Raaste ki chinta badhi','Ek analyst ke hisaab se supply se badi chinta raasta hai.'],['Tel $90 ke paas','Brent Monday ko $90.84 tak gaya, phir lagbhag $89.76 pe aaya.'],['India pe asar','India tel bahar se khareedta hai.'],['Aap tak','Daam badhein toh petrol, diesel aur mehngai pe dabaav aata hai.']]}},
- {id:'kids-social-media',cat:'tech',h:'Bachchon ke social media ke naye draft niyam: aapke ghar pe kya asar?',card:{style:'aboutme',ask:'Bachche ki umar chuniye',start:1,
-   opts:[{l:'Under 13',rows:[['Parents ki manzoori','Needed'],['Algorithm feed aur autoplay','Off','off']]},
-         {l:'13 to 15',rows:[['Algorithm feed aur autoplay','Off','off'],['AI chatbot aur AI dost','Off','off']]},
-         {l:'16 to 17',rows:[['Algorithm feed aur autoplay','Off','off'],['Infinite scroll','Ask parents']]},
-         {l:'18+',t:'Ye draft bachchon ke liye hai. Aap apni raay de sakte hain.'}],
-   line:'Ye abhi draft hai, niyam nahi. NCPCR website pe raay 20 January 2027 tak.'}},
- {id:'exports-568',cat:'paisa',h:'Exports',card:{style:'guessfirst',q:'April se October mein India ka export kitna raha?',pre:'$',suf:' bn',max:1000,step:10,a:568,
-   line:'Pichhle saal ke inhi mahino se 16% se zyada.',scale:[['$2.65 bn','har din ka average, 214 din mein'],['$863 bn','pichhle poore saal ka total']]}},
- {id:'archery-youth-14',cat:'khel',h:'Meetha ho jaaye: archery mein India ke 14 medal',card:{style:'mithai',alt:'A sweet box with 14 sweets: 8 gold, 4 silver and 2 bronze',
-   groups:[['Gold',8,'gold'],['Silver',4,'silver'],['Bronze',2,'bronze']],
-   lines:['Asian Youth Championships, Sharjah. Nishtha Gupta aur Devansh Singh ne teen-teen gold jeete.','Ginti 20 December tak ki hai, NewsOnAir ki report se.']}}
+ {id:'ind-sl-t20-cuttack',cat:'khel',h:'Do match, do jeet: T20 series ab kahan khadi hai?',card:{style:'series',teams:['India','Sri Lanka'],score:[2,0],
+   m:[{d:'22 Dec, Rajkot',r:'India 5 wicket se jeeta',runs:['169/5','168/8'],w:0},{d:'24 Dec, Cuttack',r:'India 30 run se jeeta',runs:['191/8','161/7'],w:0}],
+   next:'27 Dec, Pune',line:'Rajkot mein Axar Patel ke 4 wicket, Cuttack mein Dube aur Arshdeep ke 2-2.'}},
+ {id:'ind-sl-t20-rajkot-win',cat:'khel',h:'Ek saal, 90 chhakke: Rohit Sharma ka record toota',card:{style:'player',name:'Abhishek Sharma',team:'India, T20I',big:'90',label:'chhakke 2026 mein, 22 December tak',count:90,alt:'90 cricket balls, one for each six',
+   stats:[['32 run','ek hi over mein, Rajkot T20I'],['2nd','T20I mein India ka doosra sabse bada over']]}},
+ {id:'saw-teesra-odi-bloemfontein',cat:'khel',h:'South Africa mein India ki ladkiyan 2-0 se aage',card:{style:'series',teams:['India','South Africa'],score:[2,0],
+   m:[{d:'16 Dec, Paarl',r:'India 80 run se jeeta',runs:['286','206'],w:0},{d:'19 Dec, Cape Town',r:'India 130 run se jeeta',runs:['366/5','236'],w:0}],
+   next:'22 Dec, Bloemfontein',line:'Women’s ODI series. Ye card 22 December ke edition se hai.'}},
+ {id:'saw-odi-series',cat:'khel',h:'Pehle 110, phir 98: Harmanpreet ka South Africa daura',card:{style:'player',name:'Harmanpreet Kaur',team:'India Women, ODI',big:'208',label:'run, pehle do ODI mein',
+   stats:[['110','103 ball, Paarl, 16 Dec'],['98','98 ball, Cape Town, 19 Dec']],line:'Dono match India jeeta: 80 run aur 130 run se.'}}
 ];
 
 ST.list=L2STORIES;

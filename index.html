@@ -2057,7 +2057,7 @@ var STYLES={
       '<div class="st-stats">'+c.stats.map(function(x){ return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('')+'</div></div>';
   },
   deck:function(s,c){
-    var a=c.vs[0], b=c.vs[1], lead=a[1]>b[1]?0:1;
+    var a=c.vs[0], b=c.vs[1], x=parseFloat(a[1]), y=parseFloat(b[1]), lead=x>y?0:y>x?1:-1;   /* as numbers: 99/8 is less than 172/4; no leader before a match */
     return stHead(s)+'<div class="st-vs"><div class="'+(lead===0?'lead':'')+'"><div class="nm">'+esc(a[0])+'</div><div class="sc">'+a[1]+'</div></div><div class="'+(lead===1?'lead':'')+'"><div class="nm">'+esc(b[0])+'</div><div class="sc">'+b[1]+'</div></div></div>'+
       (c.lines?stPoints(c.lines):'')+stIx(c)+(c.guess?stGuess(c.guess):'');
   },
@@ -2240,7 +2240,7 @@ function stRender(dir){
   var s=ST.list[ST.i], th=stTheme(s);
   st.style.setProperty('--st-bg',th[0]); st.style.setProperty('--st-fg',th[1]); st.style.setProperty('--st-ac',th[2]); st.style.setProperty('--st-panel',th[3]);
   cnt.textContent=(ST.i+1)+' of '+ST.list.length;
-  box.innerHTML=(STYLES[s.card.style]||STYLES.number)(s,s.card);
+  box.innerHTML=(STYLES[s.card.style]||STYLES.number)(s,s.card).replace(/\*\*/g,'');   /* cards are plain text: drop the writer's ** bold marks */
   box.scrollTop=0;
   stShowPage(dir);
   clearTimeout(ST.ft); ST.ft=setTimeout(stFit,350);
