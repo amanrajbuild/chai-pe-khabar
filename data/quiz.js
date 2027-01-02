@@ -6,58 +6,58 @@ window.QUIZ = {
   '2027-01-02': [
     {
       "id": "kashmir-gurez-avalanche-rescue",
-      "q": "Gurez aur Tulail mein avalanches ke baad sena aur NDRF ne kitne logon ko surakshit rescue kiya?",
+      "q": "Gurez aur Tulail se ab tak kitne logon ko surakshit nikala gaya hai?",
       "o": [
-        "72 log",
-        "120 se zyada",
-        "47 log"
+        "Kareeb 20",
+        "120",
+        "500 se zyada"
       ],
       "a": 1,
-      "why": "Rescue teams ne mushkil halaat ke beech **120 se zyada logon ko safe** nikala. **47** akele GG Sheikh gaon mein mauton ka aakda tha, jabki **72** ab tak ki kul casualties hain."
+      "why": "Sena, Air Force, Police aur NDRF ne **120 logon ko** nikala. Raaste aur phone band hone se madad pahunchne mein kai din lage."
     },
     {
       "id": "us-israel-fresh-strikes-iran",
-      "q": "US aur Israel ke joint missile strikes ka nishana Iran ke kaun se thikane the?",
+      "q": "Israeli army ke mutabiq Iran par naye hamlon ka maqsad kya hai?",
       "o": [
-        "Sirf civilian airports",
-        "Oil refineries aur port docks",
-        "Nuclear aur military capabilities"
+        "Iran ke tel ke kuon par kabza",
+        "Hormuz mein tolls band karwana",
+        "Iran ke nuclear programme ko kamzor karna"
       ],
       "a": 2,
-      "why": "Israel ke PM Gadi Eisenkot ke mutabiq yeh joint operation Iran ki **nuclear aur military capabilities** ko kamzor karne ke liye kiya gaya tha."
+      "why": "Israeli army ka kehna hai ki maqsad **nuclear programme ko kamzor karna** hai, aur nishane par commanders, missile sites aur air defence the. Jawab mein Iran ne Israel par 30 se zyada missiles daagi."
     },
     {
       "id": "bjp-congress-fy26-ec-audit-report",
-      "q": "ECI ke FY26 annual audit report ke mutabiq BJP ki kul aamadani kitni darj hui?",
+      "q": "FY26 ki audit report ke mutabiq BJP ki kul aamadani kitni rahi?",
       "o": [
         "₹3,178 crore",
         "₹547 crore",
         "₹1,789 crore"
       ],
       "a": 0,
-      "why": "ECI aakdon ke mutabiq FY26 mein BJP ki kul income **₹3,178 crore** rahi. **₹547 crore** Congress ki income thi, jabki **₹1,789 crore** BJP ka kul kharch tha."
+      "why": "BJP ki aamadani **₹3,178 crore** rahi. ₹1,789 crore BJP ka kharch tha, aur ₹547 crore Congress ki aamadani thi."
     },
     {
       "id": "whatsapp-sim-binding-dot-rules",
-      "q": "DoT ke naye SIM-binding niyam ke mutabiq messaging apps chalane ke liye kya shart zaroori hai?",
+      "q": "1 January 2027 se SIM-binding sabse pehle kin accounts par zaroori hui?",
       "o": [
-        "Registered active SIM usi phone mein hona",
-        "Sirf high-speed Wi-Fi connection",
-        "Har hafte OTP verification"
+        "Sirf business accounts",
+        "Naye banne wale accounts",
+        "Sirf WhatsApp Web wale"
       ],
-      "a": 0,
-      "why": "Naye niyam ke tehat **registered SIM ka usi device ke andar physically active hona zaroori hai**, warna app ka access restrict ho jayega."
+      "a": 1,
+      "why": "**Naye accounts** ab sirf SIM-binding ke saath banenge. Purane accounts ki jaanch charan mein hogi, aur uski aakhri tareekh abhi nahi bataayi gayi."
     },
     {
       "id": "adani-100-billion-ai-data-centres",
-      "q": "Adani Group ne 2035 tak green AI data centres mein kitna investment karne ka elaan kiya hai?",
+      "q": "Adani Group ne 2030 tak kitni AI data centre capacity ka target rakha hai?",
       "o": [
-        "$50 billion",
-        "₹2.5 lakh crore",
-        "$100 billion"
+        "3 GW",
+        "5 GW",
+        "10 GW"
       ],
-      "a": 2,
-      "why": "Gautam Adani ne **$100 billion** green AI data centres mein lagane ka roadmap diya. **₹2.5 lakh crore** ka aakda alag se 10 GW nuclear power setup ke liye taiy kiya gaya hai."
+      "a": 0,
+      "why": "2030 tak ka target **3 GW** hai. 5 GW ka target 2035 tak ka hai, aur 10 GW alag se nuclear power ka plan hai."
     }
   ],
   '2026-12-31': [
