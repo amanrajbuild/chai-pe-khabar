@@ -45,8 +45,8 @@ For Spiritual topics: describe what each tradition itself says, side by side whe
 | 9 | Bystander Effect | Society | | Bheed mein sab dekhte hain, madad koi nahi karta | 2026-12-23 |
 | 10 | FOMO | Mind | Trend | Sab Goa gaye, main ghar pe | 2026-12-29 |
 | 11 | Butterfly Effect | Science | | Ek chhoti baat se poora din badal jaata hai | 2026-12-31 |
-| 12 | Opportunity Cost | Money | | Ek cheez chuni, toh doosri chhodi | |
-| 13 | Trolley Problem | Philosophy | | Ek ko bachao ya paanch ko? | |
+| 12 | Opportunity Cost | Money | | Ek cheez chuni, toh doosri chhodi | 2027-01-01 |
+| 13 | Trolley Problem | Philosophy | | Ek ko bachao ya paanch ko? | 2027-01-02 |
 | 14 | Cobra Effect | Society | | Angrezon ne saanp maarne pe inaam diya, log saanp paalne lage | |
 | 15 | Spotlight Effect | Mind | | Lagta hai sab humare kapdon pe daag dekh rahe hain | |
 | 16 | Placebo Effect | Science | | Sugar ki goli se bhi aaram kaise mil jaata hai | |

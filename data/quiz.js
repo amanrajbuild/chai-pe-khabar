@@ -3,6 +3,120 @@
 // q = question, o = options, a = index of the right option, why = Hinglish explanation shown after answering.
 // A date with no entry here simply shows no Quiz pill on the page.
 window.QUIZ = {
+  '2027-01-02': [
+    {
+      "id": "kashmir-gurez-avalanche-rescue",
+      "q": "Gurez aur Tulail se ab tak kitne logon ko surakshit nikala gaya hai?",
+      "o": [
+        "Kareeb 20",
+        "120",
+        "500 se zyada"
+      ],
+      "a": 1,
+      "why": "Sena, Air Force, Police aur NDRF ne **120 logon ko** nikala. Raaste aur phone band hone se madad pahunchne mein kai din lage."
+    },
+    {
+      "id": "us-israel-fresh-strikes-iran",
+      "q": "Israeli army ke mutabiq Iran par naye hamlon ka maqsad kya hai?",
+      "o": [
+        "Iran ke tel ke kuon par kabza",
+        "Hormuz mein tolls band karwana",
+        "Iran ke nuclear programme ko kamzor karna"
+      ],
+      "a": 2,
+      "why": "Israeli army ka kehna hai ki maqsad **nuclear programme ko kamzor karna** hai, aur nishane par commanders, missile sites aur air defence the. Jawab mein Iran ne Israel par 30 se zyada missiles daagi."
+    },
+    {
+      "id": "bjp-congress-fy26-ec-audit-report",
+      "q": "FY26 ki audit report ke mutabiq BJP ki kul aamadani kitni rahi?",
+      "o": [
+        "₹3,178 crore",
+        "₹547 crore",
+        "₹1,789 crore"
+      ],
+      "a": 0,
+      "why": "BJP ki aamadani **₹3,178 crore** rahi. ₹1,789 crore BJP ka kharch tha, aur ₹547 crore Congress ki aamadani thi."
+    },
+    {
+      "id": "whatsapp-sim-binding-dot-rules",
+      "q": "1 January 2027 se SIM-binding sabse pehle kin accounts par zaroori hui?",
+      "o": [
+        "Sirf business accounts",
+        "Naye banne wale accounts",
+        "Sirf WhatsApp Web wale"
+      ],
+      "a": 1,
+      "why": "**Naye accounts** ab sirf SIM-binding ke saath banenge. Purane accounts ki jaanch charan mein hogi, aur uski aakhri tareekh abhi nahi bataayi gayi."
+    },
+    {
+      "id": "adani-100-billion-ai-data-centres",
+      "q": "Adani Group ne 2030 tak kitni AI data centre capacity ka target rakha hai?",
+      "o": [
+        "3 GW",
+        "5 GW",
+        "10 GW"
+      ],
+      "a": 0,
+      "why": "2030 tak ka target **3 GW** hai. 5 GW ka target 2035 tak ka hai, aur 10 GW alag se nuclear power ka plan hai."
+    }
+  ],
+  '2027-01-01': [
+    {
+      "id": "gurez-avalanche-disaster",
+      "q": "Gurez ke haadse ke baad mausam vibhag ne kitne districts mein avalanche ka high-danger alert jari kiya?",
+      "o": [
+        "5 districts",
+        "12 districts",
+        "20 districts"
+      ],
+      "a": 1,
+      "why": "Alert **12 districts** ke liye hai, jinme Bandipora, Baramulla, Ganderbal aur Kupwara shamil hain. Pahadi ilaqon mein jaane se pehle mausam ki chetavni dekhna zaroori hai."
+    },
+    {
+      "id": "sp-congress-up-seat-sharing-2027",
+      "q": "UP 2027 chunav ke liye SP ne Congress ko kitni seats ki list di hai?",
+      "o": [
+        "26 seats",
+        "181 seats",
+        "44 seats"
+      ],
+      "a": 2,
+      "why": "List **44 seats** ki hai. 26 SP ka pehla offer tha aur 181 Congress ki shuruaati maang thi. Final number abhi **pending** hai."
+    },
+    {
+      "id": "rbi-new-rules-jan-2027",
+      "q": "RBI ke naye niyam mein cyber fraud ki raahat ke liye kitne din ke andar shikayat karni hogi?",
+      "o": [
+        "5 din",
+        "15 din",
+        "30 din"
+      ],
+      "a": 0,
+      "why": "**5 din** ke andar, bank ko bhi aur 1930 helpline ya cyber crime portal par bhi. Raahat nuksan ka 85% tak hai, zyada se zyada ₹25,000, aur zindagi mein sirf ek baar."
+    },
+    {
+      "id": "rail-parcel-app-door-to-door",
+      "q": "Railways ki 'Ghar Se Ghar Tak' parcel service kab shuru honi hai?",
+      "o": [
+        "1 January",
+        "26 January",
+        "15 January"
+      ],
+      "a": 2,
+      "why": "**15 January** se, pehle 8 shahron mein. App par booking hogi, logistics partner ghar se saaman uthayega aur train use doosre shahar le jayegi."
+    },
+    {
+      "id": "la28-cricket-direct-qualification",
+      "q": "LA 2028 Olympics ke men's cricket mein chhathi team kaise aayegi?",
+      "o": [
+        "ICC vote karega",
+        "Bangladesh mein qualifier se",
+        "Toss se"
+      ],
+      "a": 1,
+      "why": "Paanch teams tay hain: India, Australia, South Africa, Great Britain aur USA. Chhathi team **February 2028** mein Bangladesh mein hone wale qualifier se aayegi."
+    }
+  ],
   '2026-12-31': [
     {
       "id": "delimitation-commission-formed",
