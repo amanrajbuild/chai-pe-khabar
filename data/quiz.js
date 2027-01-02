@@ -3,6 +3,63 @@
 // q = question, o = options, a = index of the right option, why = Hinglish explanation shown after answering.
 // A date with no entry here simply shows no Quiz pill on the page.
 window.QUIZ = {
+  '2027-01-02': [
+    {
+      "id": "kashmir-gurez-avalanche-rescue",
+      "q": "Gurez aur Tulail mein avalanches ke baad sena aur NDRF ne kitne logon ko surakshit rescue kiya?",
+      "o": [
+        "72 log",
+        "120 se zyada",
+        "47 log"
+      ],
+      "a": 1,
+      "why": "Rescue teams ne mushkil halaat ke beech **120 se zyada logon ko safe** nikala. **47** akele GG Sheikh gaon mein mauton ka aakda tha, jabki **72** ab tak ki kul casualties hain."
+    },
+    {
+      "id": "us-israel-fresh-strikes-iran",
+      "q": "US aur Israel ke joint missile strikes ka nishana Iran ke kaun se thikane the?",
+      "o": [
+        "Sirf civilian airports",
+        "Oil refineries aur port docks",
+        "Nuclear aur military capabilities"
+      ],
+      "a": 2,
+      "why": "Israel ke PM Gadi Eisenkot ke mutabiq yeh joint operation Iran ki **nuclear aur military capabilities** ko kamzor karne ke liye kiya gaya tha."
+    },
+    {
+      "id": "bjp-congress-fy26-ec-audit-report",
+      "q": "ECI ke FY26 annual audit report ke mutabiq BJP ki kul aamadani kitni darj hui?",
+      "o": [
+        "₹3,178 crore",
+        "₹547 crore",
+        "₹1,789 crore"
+      ],
+      "a": 0,
+      "why": "ECI aakdon ke mutabiq FY26 mein BJP ki kul income **₹3,178 crore** rahi. **₹547 crore** Congress ki income thi, jabki **₹1,789 crore** BJP ka kul kharch tha."
+    },
+    {
+      "id": "whatsapp-sim-binding-dot-rules",
+      "q": "DoT ke naye SIM-binding niyam ke mutabiq messaging apps chalane ke liye kya shart zaroori hai?",
+      "o": [
+        "Registered active SIM usi phone mein hona",
+        "Sirf high-speed Wi-Fi connection",
+        "Har hafte OTP verification"
+      ],
+      "a": 0,
+      "why": "Naye niyam ke tehat **registered SIM ka usi device ke andar physically active hona zaroori hai**, warna app ka access restrict ho jayega."
+    },
+    {
+      "id": "adani-100-billion-ai-data-centres",
+      "q": "Adani Group ne 2035 tak green AI data centres mein kitna investment karne ka elaan kiya hai?",
+      "o": [
+        "$50 billion",
+        "₹2.5 lakh crore",
+        "$100 billion"
+      ],
+      "a": 2,
+      "why": "Gautam Adani ne **$100 billion** green AI data centres mein lagane ka roadmap diya. **₹2.5 lakh crore** ka aakda alag se 10 GW nuclear power setup ke liye taiy kiya gaya hai."
+    }
+  ],
   '2026-12-31': [
     {
       "id": "delimitation-commission-formed",
